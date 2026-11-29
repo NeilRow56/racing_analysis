@@ -1,5 +1,5 @@
 import { EPOCHS } from "./prospective-epoch-config";
-import { loadEpochManifest, assertEpochSources } from "./prospective-epoch-integrity";
+import { loadEpochChain, requireActiveEpoch } from "./prospective-epoch-integrity";
 import { loadPositiveNeutral, matchingPositiveNeutralCapture, type PositiveNeutralData } from "./tissue-positive-neutral";
 import { loadHurdleV3Shadow, type HurdleV3ShadowData } from "./hurdle-v3-shadow";
 import { loadHurdleMarketEdge, matchingMarketEdgeShadow, type HurdleMarketEdgeData } from "./hurdle-v3-market-edge";
@@ -46,27 +46,39 @@ export function summarizeCollectionEpoch(epoch: string, positive: PositiveNeutra
   return [...rows.values()];
 }
 export async function collectionEpochReport() {
-  const [manifest, generation, oldPositive, oldShadow, oldEdge, positive, shadow, edge] = await Promise.all([
-    loadEpochManifest(), loadTissueGeneration(), loadPositiveNeutral(), loadHurdleV3Shadow(), loadHurdleMarketEdge(),
-    loadPositiveNeutral(EPOCHS.positiveNeutral.ledger), loadHurdleV3Shadow(EPOCHS.shadow.ledger), loadHurdleMarketEdge(EPOCHS.marketEdge.ledger),
+  const [chain, generation, oldPositive, oldShadow, oldEdge] = await Promise.all([
+    loadEpochChain(), loadTissueGeneration(), loadPositiveNeutral(), loadHurdleV3Shadow(), loadHurdleMarketEdge(),
   ]);
+  const entries = await Promise.all(chain.map(async ({ manifest }) => {
+    const { epochs } = manifest;
+    const [positive, shadow, edge] = await Promise.all([
+      loadPositiveNeutral(epochs.positiveNeutral.ledger), loadHurdleV3Shadow(epochs.shadow.ledger), loadHurdleMarketEdge(epochs.marketEdge.ledger),
+    ]);
+    return { manifest, positive, shadow, edge };
+  }));
+  const active = entries.at(-1);
   let sourceStatus = "NOT ARMED";
-  if (manifest) {
+  if (active) {
     try {
-      await assertEpochSources(manifest);
-      if (!positive || !shadow || !edge || [positive, shadow, edge].some(d => d.armedAt !== manifest.activatedAt)) throw new Error("Missing or misaligned epoch ledger");
+      await requireActiveEpoch();
+      if ([active.positive, active.shadow, active.edge].some(d => d?.armedAt !== active.manifest.activatedAt)) {
+        throw new Error("Missing or misaligned epoch ledger");
+      }
       sourceStatus = "ACTIVE";
-    }
-    catch (error) { sourceStatus = `BLOCKED: ${error instanceof Error ? error.message : String(error)}`; }
+    } catch (error) { sourceStatus = `BLOCKED: ${error instanceof Error ? error.message : String(error)}`; }
   }
-  // Distinct calls and explicit IDs; no combined profitability total exists.
-  return { activatedAt: manifest?.activatedAt ?? null, sourceStatus, collectionSemantics: manifest?.collectionSemantics ?? null,
-    settlementVersion: manifest?.settlementVersion ?? null, historicalBackfill: false,
-    epochs: EPOCHS, counts: { positiveNeutral: positive?.observations.length ?? 0, shadow: shadow?.observations.length ?? 0, marketEdge: edge?.observations.length ?? 0 },
+  return {
+    activatedAt: active?.manifest.activatedAt ?? null, sourceStatus,
+    collectionSemantics: active?.manifest.collectionSemantics ?? null, settlementVersion: active?.manifest.settlementVersion ?? null,
+    historicalBackfill: false, epochs: active?.manifest.epochs ?? EPOCHS,
+    counts: { positiveNeutral: active?.positive?.observations.length ?? 0, shadow: active?.shadow?.observations.length ?? 0, marketEdge: active?.edge?.observations.length ?? 0 },
     rows: [
       ...summarizeCollectionEpoch("ORIGINAL_V1", oldPositive, oldShadow, oldEdge, generation),
-      ...summarizeCollectionEpoch(EPOCHS.positiveNeutral.id, positive, null, null, generation),
-      ...summarizeCollectionEpoch(EPOCHS.shadow.id, null, shadow, null, generation),
-      ...summarizeCollectionEpoch(EPOCHS.marketEdge.id, null, shadow, edge, generation).filter(r => r.programme === "Market Edge"),
-    ] };
+      ...entries.flatMap(({ manifest, positive, shadow, edge }) => [
+        ...summarizeCollectionEpoch(manifest.epochs.positiveNeutral.id, positive, null, null, generation),
+        ...summarizeCollectionEpoch(manifest.epochs.shadow.id, null, shadow, null, generation),
+        ...summarizeCollectionEpoch(manifest.epochs.marketEdge.id, null, shadow, edge, generation).filter(r => r.programme === "Market Edge"),
+      ]),
+    ],
+  };
 }

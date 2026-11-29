@@ -182,3 +182,28 @@ Only consider replacing live data after verifying the separate database and
 tracker copies, making another current backup, and stopping all writers. Plan
 that replacement explicitly; no destructive live restore command is provided.
 Do not reconstruct or modify original prospective timestamps to fill gaps.
+
+## Successor epoch rehearsal and v7 archives
+
+Run the successor activation command from the exact reviewed, clean checkout.
+Use a new epoch ID and the full commit SHA. The command validates the original
+manifests and ledger dependencies against Git before publishing the successor.
+The final manifest is the publication marker. A directory without this marker
+is ineligible for collection. After an interrupted attempt, stop writers and
+inspect any unpublished directory and routing lock before removing only the
+incomplete staging or choosing a fresh ID.
+
+```sh
+bun scripts/activate-prospective-epochs.ts successor epoch-example FULL_COMMIT_SHA 'Reason approved for this cutover'
+bun run backup:weekly --dry-run
+bun run backup:weekly
+```
+
+A v7 archive includes every registered epoch's manifest and ledgers, the current
+Git bundle, active recovery sources, and exact historical dependency bytes for
+pins that differ from the active checkout. Follow the same extracted-hash
+verification and isolated database restore procedure. Clone the supplied
+`source.bundle` and check out the active revision recorded in the archive before
+placing the research files in that checkout. Keep the original ledger paths.
+A published epoch is never reopened or deleted during rollback. Pause writers
+and register a later epoch after reviewing the rollback code revision.

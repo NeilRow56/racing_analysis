@@ -13,7 +13,7 @@ import { EPOCH_MANIFEST, EPOCHS } from "../src/lib/racing/prospective-epoch-conf
 import { loadPositiveNeutral } from "../src/lib/racing/tissue-positive-neutral";
 import { loadHurdleV3Shadow } from "../src/lib/racing/hurdle-v3-shadow";
 import { loadHurdleMarketEdge } from "../src/lib/racing/hurdle-v3-market-edge";
-import { epochManifestSchema } from "../src/lib/racing/prospective-epoch-integrity";
+import { decodeEpochChain, epochManifestSchema, loadEpochChain, ORIGINAL_EPOCH_REVISION, SUCCESSOR_ROOT, type EpochRecord } from "../src/lib/racing/prospective-epoch-integrity";
 import { loadAwProfitShadow } from "../src/lib/racing/aw-profit-shadow";
 import { loadAwSameOrShadow } from "../src/lib/racing/aw-same-or-shadow";
 import { AW_PROFIT_BACKUP_TRACKER, AW_PROFIT_RECOVERY_SOURCES, AW_SAME_OR_BACKUP_TRACKER,
@@ -77,6 +77,10 @@ export async function sha256(path: string) {
 }
 
 async function validateActiveLedger(path: string, filename: string) {
+  const successor = filename.startsWith(SUCCESSOR_ROOT.replace("data/research/", "") + "/");
+  if (successor && filename.endsWith("/positive-neutral.json") && !await loadPositiveNeutral(path)) throw new Error("Missing successor Positive/Neutral ledger");
+  if (successor && filename.endsWith("/hurdle-v3-shadow.json") && !await loadHurdleV3Shadow(path)) throw new Error("Missing successor Shadow ledger");
+  if (successor && filename.endsWith("/hurdle-v3-market-edge.json") && !await loadHurdleMarketEdge(path)) throw new Error("Missing successor Market Edge ledger");
   if (`data/research/${filename}` === EPOCHS.positiveNeutral.ledger) await loadPositiveNeutral(path);
   if (`data/research/${filename}` === EPOCHS.shadow.ledger) await loadHurdleV3Shadow(path);
   if (`data/research/${filename}` === EPOCHS.marketEdge.ledger) await loadHurdleMarketEdge(path);
@@ -116,9 +120,38 @@ function safeRelativePath(filename: string) {
 // Keep references verbatim. Active pins must match; reviewed historical ledger
 // differences additionally require original bytes. Artifact development references
 // retain their existing informational status (not collection authorisation).
-async function researchDependencies(files: Tracker[], read: (filename: string) => Promise<Buffer>, legacy = false) {
+async function researchDependencies(files: Tracker[], read: (filename: string) => Promise<Buffer>, legacy = false, chain: EpochRecord[] = []) {
   const sources = new Set<string>([...(legacy ? BACKUP_RECOVERY_SOURCES.slice(0, 7) : BACKUP_RECOVERY_SOURCES), ...files.map(file => file.source)]);
-  const pins: { owner: string; filename: string; sha256: string; requiredMatch: boolean }[] = [];
+  const pins: { owner: string; filename: string; sha256: string; requiredMatch: boolean; historicalRevision?: string }[] = [];
+  const epochOwners = new Map<string, { historicalRevision?: string }>();
+  const captures = new Map<string, Set<string>>();
+  for (const [index, epoch] of chain.entries()) {
+    const { manifest } = epoch;
+    const filename = epoch.path.replace("data/research/", "");
+    const closed = index < chain.length - 1;
+    const historicalRevision = closed ? manifest.version === 3 ? manifest.sourceRevision : ORIGINAL_EPOCH_REVISION : undefined;
+    epochOwners.set(filename, { historicalRevision });
+    for (const [key, binding] of Object.entries(manifest.epochs)) {
+      const ledgerFilename = binding.ledger.replace("data/research/", "");
+      if (!files.some(file => file.filename === ledgerFilename)) throw new Error(`Missing epoch ledger: ${binding.ledger}`);
+      const ledger = JSON.parse((await read(ledgerFilename)).toString("utf8"));
+      if (ledger.armedAt !== manifest.activatedAt) throw new Error(`Epoch activation boundary mismatch: ${binding.ledger}`);
+      if (manifest.version === 3 && JSON.stringify(ledger.sourceHashes) !== JSON.stringify(manifest.ledgerSourceHashes[key as keyof typeof manifest.epochs])) {
+        throw new Error(`Successor ledger pins changed: ${binding.ledger}`);
+      }
+      const upper = chain[index + 1]?.manifest.activatedAt;
+      const known = captures.get(key) ?? new Set<string>();
+      captures.set(key, known);
+      if (ledger.observations.some((entry: { raceId: string; capturedAt: string }) => {
+        if (known.has(entry.raceId) || entry.capturedAt < manifest.activatedAt || upper && entry.capturedAt >= upper) return true;
+        known.add(entry.raceId);
+        return false;
+      })) {
+        throw new Error(`Ledger capture is outside its epoch: ${binding.ledger}`);
+      }
+      epochOwners.set(ledgerFilename, { historicalRevision });
+    }
+  }
   for (const file of files) {
     if (file.filename === AW_PROFIT_BACKUP_TRACKER[0]) {
       AW_PROFIT_RECOVERY_SOURCES.forEach(source => sources.add(source));
@@ -143,7 +176,8 @@ async function researchDependencies(files: Tracker[], read: (filename: string) =
         if (JSON.stringify(Object.keys(ledger.sourceHashes ?? {}).sort()) !== JSON.stringify(Object.keys(original.sourceHashes ?? {}).sort())) throw new Error(`Epoch ledger pin set mismatch: ${epoch.ledger}`);
         if (ledger.armedAt !== manifest.activatedAt) throw new Error(`Epoch activation boundary mismatch: ${epoch.ledger}`);
         for (const [path, hash] of Object.entries(ledger.sourceHashes ?? {})) {
-          if (manifest.sourceHashes[path] !== undefined && manifest.sourceHashes[path] !== hash) throw new Error(`Epoch ledger pin mismatch: ${epoch.ledger} -> ${path}`);
+          const declared = manifest.sourceHashes[path] ?? (chain.length ? original.sourceHashes[path] : undefined);
+          if (declared !== undefined && declared !== hash) throw new Error(`Epoch ledger pin mismatch: ${epoch.ledger} -> ${path}`);
         }
       }
       for (const [path, hash] of Object.entries(manifest.originalEvidenceHashes)) {
@@ -159,15 +193,15 @@ async function researchDependencies(files: Tracker[], read: (filename: string) =
         if (typeof hash !== "string" || !/^[a-f0-9]{64}$/.test(hash)) throw new Error(`Invalid dependency hash: ${file.filename}/${filename}`);
         if (!filename.startsWith("data/research/")) sources.add(filename);
         else if (!files.some(item => `data/research/${item.filename}` === filename)) throw new Error(`Required research dependency not inventoried: ${filename} (${file.filename})`);
-        pins.push({ owner: file.filename, filename, sha256: hash, requiredMatch: !("role" in file) || (!legacy && file.filename === EPOCH_MANIFEST.replace("data/research/", "")) });
+        pins.push({ owner: file.filename, filename, sha256: hash, requiredMatch: epochOwners.has(file.filename) || !("role" in file) || (!legacy && file.filename === EPOCH_MANIFEST.replace("data/research/", "")), ...(epochOwners.get(file.filename)?.historicalRevision ? { historicalRevision: epochOwners.get(file.filename)!.historicalRevision } : {}) });
       }
     }
   }
   return { sources: [...sources].sort(), pins };
 }
 
-export async function inspectRecoverySources(root: string, files: Tracker[]) {
-  const dependencies = await researchDependencies(files, filename => readFile(join(root, "data/research", filename)));
+export async function inspectRecoverySources(root: string, files: Tracker[], chain: EpochRecord[] = []) {
+  const dependencies = await researchDependencies(files, filename => readFile(join(root, "data/research", filename)), false, chain);
   const recoverySources = await Promise.all(dependencies.sources.map(async filename => {
     let buffer: Buffer;
     try { buffer = await readFile(join(root, safeRelativePath(filename))); }
@@ -182,7 +216,7 @@ export async function inspectRecoverySources(root: string, files: Tracker[]) {
       : recoverySources.find(file => file.filename === pin.filename)!.sha256;
     let historicalPath: string | undefined;
     if (pin.requiredMatch && actual !== pin.sha256) {
-      const known = HISTORICAL_DEPENDENCIES.find(item => item.owner === pin.owner && item.path === pin.filename && item.expected === pin.sha256 && item.current === actual);
+      const known = pin.historicalRevision ? { revision: pin.historicalRevision, path: pin.filename } : HISTORICAL_DEPENDENCIES.find(item => item.owner === pin.owner && item.path === pin.filename && item.expected === pin.sha256 && item.current === actual);
       if (!known) throw new Error(`Required ledger dependency checksum mismatch: ${pin.owner} -> ${pin.filename}`);
       let bytes: Buffer;
       try { bytes = (await gitFile("git", ["-C", root, "show", `${known.revision}:${known.path}`], { encoding: "buffer", maxBuffer: 16 * 1024 * 1024 })).stdout; }
@@ -198,9 +232,10 @@ export async function inspectRecoverySources(root: string, files: Tracker[]) {
   return { recoverySources, references, historicalSources: [...new Map(historicalSources.map(item => [item.filename, item])).values()], historicalBytes };
 }
 
-export function buildManifest(input: { createdAt: string; name: string; database: string; dump: { bytes: number; sha256: string }; trackers: Tracker[]; artifacts?: Artifact[]; recoverySources?: RecoverySource[]; historicalSources?: HistoricalSource[]; references?: Awaited<ReturnType<typeof inspectRecoverySources>>["references"]; commit: string; branch: string; pgDumpVersion: string }) {
+export function buildManifest(input: { createdAt: string; name: string; database: string; dump: { bytes: number; sha256: string }; trackers: Tracker[]; artifacts?: Artifact[]; recoverySources?: RecoverySource[]; historicalSources?: HistoricalSource[]; references?: Awaited<ReturnType<typeof inspectRecoverySources>>["references"]; commit: string; branch: string; pgDumpVersion: string; epochIds?: string[]; sourceBundle?: { bytes: number; sha256: string } }) {
   return {
-    backupVersion: 6, project: "racing-analysis", createdAt: input.createdAt,
+    backupVersion: input.epochIds ? 7 : 6,
+    ...(input.epochIds ? { epochIds: input.epochIds, sourceBundle: input.sourceBundle } : {}), project: "racing-analysis", createdAt: input.createdAt,
     gitCommitSha: input.commit, gitBranch: input.branch,
     database: { name: input.database, filename: "postgres.dump", ...input.dump, format: "postgres-custom", verification: "PASS" },
     trackers: input.trackers.map((tracker) => ({ ...tracker, path: `research/${tracker.filename}` })),
@@ -253,7 +288,7 @@ type WeeklyManifest = ReturnType<typeof buildManifest>;
 export type VerifiableManifest = Omit<WeeklyManifest, "artifacts" | "recoverySources" | "dependencyReferences" | "totalArtifactCount" | "totalRecoverySourceCount" | "historicalSources"> & Partial<Pick<WeeklyManifest, "artifacts" | "recoverySources" | "dependencyReferences" | "totalArtifactCount" | "totalRecoverySourceCount" | "historicalSources">>;
 
 export async function verifyExtracted(directory: string, manifest: VerifiableManifest) {
-  if (![2, 3, 4, 5, 6].includes(manifest.backupVersion)) throw new Error(`Unsupported backup version: ${manifest.backupVersion}`);
+  if (![2, 3, 4, 5, 6, 7].includes(manifest.backupVersion)) throw new Error(`Unsupported backup version: ${manifest.backupVersion}`);
   if (manifest.backupVersion >= 3) {
     if (!Array.isArray(manifest.artifacts) || !Array.isArray(manifest.recoverySources) || !Array.isArray(manifest.dependencyReferences)) throw new Error("Incomplete v3 research manifest");
     if (manifest.totalTrackerCount !== manifest.trackers.length || manifest.totalArtifactCount !== manifest.artifacts.length || manifest.totalRecoverySourceCount !== manifest.recoverySources.length) throw new Error("Manifest payload count mismatch");
@@ -264,7 +299,8 @@ export async function verifyExtracted(directory: string, manifest: VerifiableMan
     for (const [filename, role, source] of (manifest.backupVersion === 3 ? BACKUP_ARTIFACTS.slice(0, 18) : BACKUP_ARTIFACTS)) if (!manifest.artifacts.some(file => file.filename === filename && file.role === role && file.source === source)) throw new Error(`Manifest missing required artifact: ${filename}`);
   }
   if (manifest.backupVersion >= 4 && !Array.isArray(manifest.historicalSources)) throw new Error("Incomplete historical manifest");
-  const payloads = [{ path: "postgres.dump", ...manifest.database }, ...manifest.trackers, ...(manifest.artifacts ?? []), ...(manifest.recoverySources ?? []), ...(manifest.historicalSources ?? [])];
+  if (manifest.backupVersion === 7 && !manifest.sourceBundle) throw new Error("Missing v7 source bundle");
+  const payloads = [{ path: "postgres.dump", ...manifest.database }, ...manifest.sourceBundle ? [{ path: "source.bundle", ...manifest.sourceBundle }] : [], ...manifest.trackers, ...(manifest.artifacts ?? []), ...(manifest.recoverySources ?? []), ...(manifest.historicalSources ?? [])];
   const paths = new Set<string>();
   for (const item of payloads) {
     safeRelativePath(item.path);
@@ -281,7 +317,23 @@ export async function verifyExtracted(directory: string, manifest: VerifiableMan
     for (const file of research) if (file.path !== `research/${safeRelativePath(file.filename)}`) throw new Error(`Invalid research payload path: ${file.path}`);
     for (const file of manifest.recoverySources!) if (file.path !== `recovery/${safeRelativePath(file.filename)}`) throw new Error(`Invalid recovery payload path: ${file.path}`);
     if (manifest.backupVersion >= 4) for (const file of research) await validateActiveLedger(join(directory, file.path), file.filename);
-    const dependencies = await researchDependencies(research, filename => readFile(join(directory, "research", filename)), manifest.backupVersion === 3);
+    const read = (filename: string) => readFile(join(directory, "research", filename));
+    const chain = manifest.backupVersion === 7 ? decodeEpochChain(await read(EPOCH_MANIFEST.replace("data/research/", "")),
+      await Promise.all(research.filter(f => f.filename.startsWith(SUCCESSOR_ROOT.replace("data/research/", "") + "/") && f.filename.endsWith("/activation.json"))
+        .map(async f => ({ path: f.source, bytes: await read(f.filename) })))) : [];
+    if (manifest.backupVersion === 7 && (chain.length < 2 || JSON.stringify(chain.map(e => e.id)) !== JSON.stringify(manifest.epochIds))) {
+      throw new Error("Archive epoch inventory mismatch");
+    }
+    if (manifest.backupVersion === 7) {
+      const active = chain.at(-1)!.manifest;
+      const heads = await gitFile("git", ["bundle", "list-heads", join(directory, "source.bundle")]);
+      if (active.version !== 3 || manifest.gitCommitSha !== active.sourceRevision ||
+          !heads.stdout.split("\n").includes(`${active.sourceRevision} HEAD`)) throw new Error("Archived active revision does not match Git bundle");
+      for (const name of ["aw-t1-price-band-switch-v1.json", "chase-t2-comment-reduced-v1.json"]) {
+        if (!manifest.trackers.some(f => f.filename === name)) throw new Error(`Missing required tracker: ${name}`);
+      }
+    }
+    const dependencies = await researchDependencies(research, read, manifest.backupVersion === 3, chain);
     for (const filename of dependencies.sources) if (!manifest.recoverySources!.some(file => file.filename === filename)) throw new Error(`Manifest missing required recovery source: ${filename}`);
     const references = dependencies.pins.map(pin => {
       const actual = pin.filename.startsWith("data/research/")
@@ -289,7 +341,7 @@ export async function verifyExtracted(directory: string, manifest: VerifiableMan
         : manifest.recoverySources!.find(file => file.filename === pin.filename)!.sha256;
       let historicalPath: string | undefined;
       if (pin.requiredMatch && actual !== pin.sha256) {
-        const known = manifest.backupVersion >= 4 && HISTORICAL_DEPENDENCIES.find(item => item.owner === pin.owner && item.path === pin.filename && item.expected === pin.sha256 && item.current === actual);
+        const known = pin.historicalRevision ? { revision: pin.historicalRevision } : manifest.backupVersion >= 4 && HISTORICAL_DEPENDENCIES.find(item => item.owner === pin.owner && item.path === pin.filename && item.expected === pin.sha256 && item.current === actual);
         const original = manifest.historicalSources?.find(item => item.originalFilename === pin.filename && item.sha256 === pin.sha256);
         historicalPath = `historical/${pin.sha256}/${pin.filename}`;
         if (!known || !original || original.revision !== known.revision || original.path !== historicalPath || original.filename !== historicalPath) throw new Error(`Required ledger dependency checksum mismatch: ${pin.owner} -> ${pin.filename}`);
@@ -318,9 +370,24 @@ export async function createWeeklyBackup(options: { dryRun?: boolean; root?: str
   try { shadowFiles = (await readdir(shadowDirectory)).filter(f => f.endsWith(".json")).sort(); }
   catch { throw new Error(`Required research snapshot directory missing or unreadable: ${CHASE_SPEED_SNAPSHOT_DIRECTORY}`); }
   const shadowTrackers = shadowFiles.map(f => [`chase-speed-reliability-shadow-v1/${f}`, "src/lib/racing/chase-speed-reliability-capture.ts"] as const);
-  const trackers = await Promise.all([...BACKUP_TRACKERS, ...shadowTrackers].map(([filename, source]) => inspectTracker(root, filename, source)));
-  const artifacts = await Promise.all(BACKUP_ARTIFACTS.map(([filename, role, source]) => inspectArtifact(root, filename, role, source)));
-  const { recoverySources, references, historicalSources, historicalBytes } = await inspectRecoverySources(root, [...trackers, ...artifacts]);
+  const chain = await loadEpochChain(root);
+  const successors = chain.slice(1);
+  const extraTrackers = successors.flatMap(entry => [
+    [entry.path.replace("data/research/", ""), entry.path] as const,
+    ...Object.values(entry.manifest.epochs).map(b => [b.ledger.replace("data/research/", ""), b.ledger] as const),
+  ]);
+  if (successors.length) {
+    const active = successors.at(-1)!.manifest;
+    if (active.version !== 3 || active.sourceRevision !== commit) throw new Error("Backup source revision does not match active epoch");
+
+  }
+  const trackers = await Promise.all([...BACKUP_TRACKERS, ...shadowTrackers, ...extraTrackers,
+    ...(successors.length ? [
+      ["aw-t1-price-band-switch-v1.json", "src/lib/racing/aw-price-band-shadow.ts"],
+      ["chase-t2-comment-reduced-v1.json", "src/lib/racing/chase-comment-shadow.ts"],
+    ] as const : [])].map(([filename, source]) => inspectTracker(root, filename, source)));
+  const artifacts = await Promise.all([...BACKUP_ARTIFACTS, ...(successors.length ? [["chase-t2-comment-reduced-v1-model.json", "model", "src/lib/racing/chase-comment-shadow.ts"]] as const : [])].map(([filename, role, source]) => inspectArtifact(root, filename, role, source)));
+  const { recoverySources, references, historicalSources, historicalBytes } = await inspectRecoverySources(root, [...trackers, ...artifacts], successors.length ? chain : []);
   for (const reference of references.filter(pin => !pin.matches)) console.warn(`Historical provenance reference differs from current bytes: ${reference.owner} -> ${reference.filename}; both hashes retained in manifest; ledger originals additionally preserved under historical/.`);
   console.log(`Required artifacts: ${artifacts.length}\nRecovery sources: ${recoverySources.length}`);
   console.log(`Database: ${config.database}\nLocal destination: ${destination.local}\nOffsite destination: ${destination.offsite ?? "NOT CONFIGURED"}\nTrackers (${trackers.length}):\n${trackers.map((t) => t.filename).join("\n")}`);
@@ -364,7 +431,13 @@ export async function createWeeklyBackup(options: { dryRun?: boolean; root?: str
       await mkdir(dirname(join(directory, path)), { recursive: true });
       await writeFile(join(directory, path), bytes, { flag: "wx" });
     }
-    manifest = buildManifest({ createdAt: now.toISOString(), name, database: config.database, dump: { bytes: (await stat(dumpPath)).size, sha256: await sha256(dumpPath) }, trackers, artifacts, recoverySources, historicalSources, references, commit, branch, pgDumpVersion });
+    let sourceBundle: { bytes: number; sha256: string } | undefined;
+    if (successors.length) {
+      const bundle = join(directory, "source.bundle");
+      await gitFile("git", ["-C", root, "bundle", "create", bundle, "HEAD"]);
+      sourceBundle = { bytes: (await stat(bundle)).size, sha256: await sha256(bundle) };
+    }
+    manifest = buildManifest({ createdAt: now.toISOString(), name, database: config.database, dump: { bytes: (await stat(dumpPath)).size, sha256: await sha256(dumpPath) }, trackers, artifacts, recoverySources, historicalSources, references, commit, branch, pgDumpVersion, epochIds: successors.length ? chain.map(e => e.id) : undefined, sourceBundle });
     await writeFile(join(directory, "manifest.json"), `${JSON.stringify(manifest, null, 2)}\n`, { flag: "wx", mode: 0o600 });
     const partial = join(staging, archiveFilename);
     console.log("Creating archive and verifying extracted checksums...");

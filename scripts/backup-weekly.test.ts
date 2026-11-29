@@ -389,13 +389,29 @@ test("isolated full evidence archive preserves historical and active epochs and 
   await writeFile(join(root, ".git"), `gitdir: ${join(process.cwd(), ".git")}\n`);
   const research = [...await Promise.all(BACKUP_TRACKERS_V5.map(([f, s]) => inspectTracker(process.cwd(), f, s))),
     ...await Promise.all(BACKUP_ARTIFACTS.map(([f, r, s]) => inspectArtifact(process.cwd(), f, r, s)))];
-  const preflight = await inspectRecoverySources(process.cwd(), research);
-  for (const file of research) await copyFile(join(process.cwd(), "data/research", file.filename), join(root, "data/research", file.filename));
-  for (const file of preflight.recoverySources) {
-    await mkdir(dirname(join(root, file.filename)), { recursive: true });
-    await copyFile(join(process.cwd(), file.filename), join(root, file.filename));
+  // A v6 fixture represents the source revision in force before the successor.
+  const rootManifest = JSON.parse(await readFile("data/research/prospective-epochs-2026-11-11/activation.json", "utf8"));
+  const sources = new Set<string>([...BACKUP_RECOVERY_SOURCES, ...AW_PROFIT_RECOVERY_SOURCES, ...AW_SAME_OR_RECOVERY_SOURCES, sameOrWriter]);
+  for (const file of research) {
+    const original = join(process.cwd(), "data/research", file.filename);
+    const target = join(root, "data/research", file.filename);
+    await copyFile(original, target);
+    sources.add(file.source);
+    const data = JSON.parse(await readFile(original, "utf8"));
+    for (const key of ["sourceHashes", "codeHashes", "scoringCodeHashes"]) {
+      for (const source of Object.keys(data[key] ?? {})) if (!source.startsWith("data/research/")) sources.add(source);
+    }
   }
-  for (const file of [sameOrWriter, ...AW_SAME_OR_RECOVERY_SOURCES]) await copyFile(join(process.cwd(), file), join(root, file));
+  for (const filename of sources) {
+    const output = join(root, filename);
+    await mkdir(dirname(output), { recursive: true });
+    const expected = rootManifest.sourceHashes[filename];
+    if (expected && await sha256(filename) !== expected) {
+      const saved = await promisify(execFile)("git", ["show", `e1b142d:${filename}`], { encoding: "buffer" });
+      await writeFile(output, saved.stdout);
+      assert.equal(await sha256(output), expected);
+    } else await copyFile(filename, output);
+  }
   const result = (await createWeeklyBackup({ root, env, now, run: runner }))!;
   assert.equal(result.manifest.historicalSources.length, 7);
   assert.equal(new Set(result.manifest.historicalSources.map(s => s.path)).size, 7);

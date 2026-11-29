@@ -1,9 +1,11 @@
-import { readFile, writeFile, mkdir } from "node:fs/promises";
+import { execFile } from "node:child_process";
+import { promisify } from "node:util";
+import { link, readFile, rm, writeFile, mkdir } from "node:fs/promises";
 import { relative, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import ts from "typescript";
 import { COLLECTION_SEMANTICS, EPOCH_MANIFEST, EPOCH_ROOT, EPOCHS } from "@/lib/racing/prospective-epoch-config";
-import { assertEpochSources, epochManifestSchema, loadEpochManifest, sha256 } from "@/lib/racing/prospective-epoch-integrity";
+import { assertEpochSources, decodeEpochChain, epochManifestSchema, loadEpochChain, loadEpochManifest, ORIGINAL_EPOCH_REVISION, sha256, successorManifestPath, successorManifestSchema, withEpochRoutingLock } from "@/lib/racing/prospective-epoch-integrity";
 import { initializePositiveNeutral, loadPositiveNeutral, POSITIVE_NEUTRAL_PATH } from "@/lib/racing/tissue-positive-neutral";
 import { HURDLE_V3_SHADOW_PATH, initializeHurdleV3Shadow, loadHurdleV3Shadow } from "@/lib/racing/hurdle-v3-shadow";
 import { initializeHurdleMarketEdge, loadHurdleMarketEdge, MARKET_EDGE_PATH } from "@/lib/racing/hurdle-v3-market-edge";
@@ -18,7 +20,7 @@ import { CANONICAL_SETTLEMENT_VERSION } from "@/lib/racing/research-settlement-v
 export const ROOTS = ["scripts/track-tissue-generation.ts", "scripts/run-research-workflow.ts", "src/lib/racing/tissue-generation-sync.ts", "src/lib/racing/prospective-epoch-collection.ts",
   "src/lib/racing/hurdle-v3-shadow-sync.ts", "scripts/settle-research-results.ts", "scripts/activate-prospective-epochs.ts",
   "src/app/racing/today/tissue-market-badge.ts", "src/app/racing/research/forward-value/prospective-epoch-monitor.tsx"];
-export async function buildDependencyProvenance(roots = ROOTS) {
+export async function buildDependencyProvenance(roots = ROOTS, extraArtifacts: string[] = []) {
   const config = ts.readConfigFile("tsconfig.json", ts.sys.readFile);
   const options = ts.parseJsonConfigFileContent(config.config, ts.sys, process.cwd()).options;
   const sourceHashes: Record<string, string> = {}, dependencyGraph: Record<string, string[]> = {};
@@ -37,7 +39,7 @@ export async function buildDependencyProvenance(roots = ROOTS) {
   }
   for (const root of roots) await visit(root);
   for (const path of ["package.json", "bun.lock", "tsconfig.json", ...TISSUE_VALUE_FAMILIES.map(generationModelPath),
-    HURDLE_V3_CHALLENGER_PATH, AW_TISSUE_V2_MODEL_PATH, JUMP_TISSUE_MODEL_PATH, TISSUE_V3_CONFIG.modelPath]) {
+    HURDLE_V3_CHALLENGER_PATH, AW_TISSUE_V2_MODEL_PATH, JUMP_TISSUE_MODEL_PATH, TISSUE_V3_CONFIG.modelPath, ...extraArtifacts]) {
     sourceHashes[path] = sha256(await readFile(path)); dependencyGraph[path] ??= [];
   }
   return { sourceHashes: Object.fromEntries(Object.entries(sourceHashes).sort()), dependencyGraph: Object.fromEntries(Object.entries(dependencyGraph).sort()) };
@@ -72,8 +74,97 @@ export async function activateProspectiveEpochs() {
   await writeFile(EPOCH_MANIFEST, JSON.stringify(manifest, null, 2) + "\n", { flag: "wx" });
   return manifest;
 }
+const git = promisify(execFile);
+async function readGit(revision: string, path: string) {
+  return (await git("git", ["show", `${revision}:${path}`], { encoding: "buffer", maxBuffer: 32 * 1024 * 1024 })).stdout;
+}
+
+export async function activateSuccessor(id: string, reason: string, approvedRevision: string) {
+  if (!/^epoch-[a-z0-9][a-z0-9-]{0,62}$/.test(id) || !reason.trim() || !/^[a-f0-9]{40}$/.test(approvedRevision)) {
+    throw new Error("Successor requires an epoch ID, reason and full reviewed Git revision");
+  }
+  return withEpochRoutingLock(async () => {
+    const { stdout: revision } = await git("git", ["rev-parse", "HEAD"]);
+    const { stdout: status } = await git("git", ["status", "--porcelain"]);
+    if (revision.trim() !== approvedRevision || status.trim()) throw new Error("Successor requires the clean reviewed checkout");
+    const chain = await loadEpochChain(), previous = chain.at(-1), original = chain[0];
+    if (!previous || !original || chain.some(entry => entry.id === id)) throw new Error("Invalid successor predecessor or ID");
+    const base = original.manifest;
+    const seen = { positiveNeutral: new Set<string>(), shadow: new Set<string>(), marketEdge: new Set<string>() };
+    for (const entry of chain) {
+      const m = entry.manifest;
+      const sourceRevision = m.version === 3 ? m.sourceRevision : ORIGINAL_EPOCH_REVISION;
+      for (const [path, hash] of Object.entries(m.sourceHashes)) {
+        if (sha256(await readGit(sourceRevision, path)) !== hash) throw new Error(`Missing original dependency: ${entry.id} -> ${path}`);
+      }
+      const positive = await loadPositiveNeutral(m.epochs.positiveNeutral.ledger);
+      const shadow = await loadHurdleV3Shadow(m.epochs.shadow.ledger);
+      const edge = await loadHurdleMarketEdge(m.epochs.marketEdge.ledger);
+      for (const [key, data] of [["positiveNeutral", positive], ["shadow", shadow], ["marketEdge", edge]] as const) {
+        if (!data || data.armedAt !== m.activatedAt) throw new Error("Historical ledger binding mismatch");
+        if (m.version === 3 && JSON.stringify(m.ledgerSourceHashes[key]) !== JSON.stringify(data.sourceHashes)) {
+          throw new Error("Historical ledger pins changed");
+        }
+        for (const [path, hash] of Object.entries(data.sourceHashes)) {
+          if (sha256(await readGit(sourceRevision, path)) !== hash) throw new Error(`Historical ledger dependency mismatch: ${path}`);
+        }
+        const upper = chain[chain.indexOf(entry) + 1]?.manifest.activatedAt;
+        for (const row of data.observations) {
+          if (seen[key].has(row.raceId) || upper && row.capturedAt >= upper) throw new Error("Historical capture crosses epoch boundary");
+          seen[key].add(row.raceId);
+        }
+      }
+    }
+    for (const [path, hash] of Object.entries(base.originalEvidenceHashes)) {
+      if (sha256(await readFile(path)) !== hash) throw new Error(`Original evidence changed: ${path}`);
+    }
+    const models = await verifyFrozenEpochModels();
+    const provenance = await buildDependencyProvenance(base.roots, ["data/research/chase-t2-comment-reduced-v1-model.json"]);
+    const path = successorManifestPath(id);
+    const directory = path.slice(0, path.lastIndexOf("/"));
+    const binding = (name: string) => ({ id: `${id}/${name}`, ledger: `${directory}/${name}.json` });
+    const epochs = { positiveNeutral: binding("positive-neutral"), shadow: binding("hurdle-v3-shadow"), marketEdge: binding("hurdle-v3-market-edge") };
+    // The directory is unregistered until the complete manifest is linked into place.
+    await mkdir(directory);
+    const staging = `${directory}/.activation.staged`;
+    try {
+      const now = new Date();
+      const positive = await initializePositiveNeutral(epochs.positiveNeutral.ledger, now);
+      const shadow = await initializeHurdleV3Shadow(epochs.shadow.ledger, now);
+      const edge = await initializeHurdleMarketEdge(epochs.marketEdge.ledger, now);
+      const manifest = successorManifestSchema.parse({ ...base, ...provenance, version: 3, id,
+        predecessor: { id: previous.id, sha256: previous.sha256 }, sourceRevision: approvedRevision, reason,
+        activatedAt: now.toISOString(), epochs, shadowEpoch: epochs.shadow.id, models,
+        ledgerSourceHashes: { positiveNeutral: positive.sourceHashes, shadow: shadow.sourceHashes, marketEdge: edge.sourceHashes } });
+      await assertEpochSources(manifest);
+      for (const pins of [manifest.sourceHashes, ...Object.values(manifest.ledgerSourceHashes)]) {
+        for (const [source, hash] of Object.entries(pins)) {
+          if (sha256(await readGit(approvedRevision, source)) !== hash || sha256(await readFile(source)) !== hash) {
+            throw new Error(`Approved revision does not match current source: ${source}`);
+          }
+        }
+      }
+      const bytes = Buffer.from(JSON.stringify(manifest, null, 2) + "\n");
+      decodeEpochChain(await readFile(original.path), [
+        ...await Promise.all(chain.slice(1).map(async entry => ({ path: entry.path, bytes: await readFile(entry.path) }))),
+        { path, bytes },
+      ]);
+      await writeFile(staging, bytes, { flag: "wx" });
+      await link(staging, path);
+      return manifest;
+    } finally { await rm(staging, { force: true }); }
+  });
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
-  if (process.argv[2] !== "activate" || process.argv.length !== 3) throw new Error("Usage: bun scripts/activate-prospective-epochs.ts activate");
-  const manifest = await activateProspectiveEpochs();
-  console.log(JSON.stringify({ activatedAt: manifest.activatedAt, epochs: EPOCHS, sources: Object.keys(manifest.sourceHashes).length, historicalBackfill: false }, null, 2));
+  if (process.argv[2] === "successor" && process.argv.length === 6) {
+    const manifest = await activateSuccessor(process.argv[3], process.argv[5], process.argv[4]);
+    console.log(JSON.stringify(manifest, null, 2));
+  } else {
+    if (process.argv[2] !== "activate" || process.argv.length !== 3) {
+      throw new Error("Usage: bun scripts/activate-prospective-epochs.ts activate | successor ID REVISION REASON");
+    }
+    const manifest = await activateProspectiveEpochs();
+    console.log(JSON.stringify({ activatedAt: manifest.activatedAt, epochs: EPOCHS, sources: Object.keys(manifest.sourceHashes).length, historicalBackfill: false }, null, 2));
+  }
 }

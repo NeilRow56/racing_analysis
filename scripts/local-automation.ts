@@ -7,7 +7,7 @@ import { homedir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import postgres from "postgres";
-import { assertEpochSources, loadEpochManifest } from "../src/lib/racing/prospective-epoch-integrity";
+import { loadEpochChain, requireActiveEpoch } from "../src/lib/racing/prospective-epoch-integrity";
 import { atomicOperationalJson, maintainLogs, RETENTION, type RetentionReport } from "./local-automation-retention";
 
 export const ROOT = "/Users/neilrowland/racing-analysis";
@@ -393,15 +393,15 @@ export async function statusReport(logRoot = LOG_ROOT, root = ROOT, now = new Da
   const read = async <T>(path: string) => JSON.parse(await readFile(join(root, path), "utf8")) as T;
   let evidence: ReturnType<typeof evidenceStatus> | { unavailable: true; reason: string };
   try {
-    const epoch = "data/research/prospective-epochs-2026-11-11";
-    const [generation, shadow, edge, positive, activation] = await Promise.all([
+    const active = (await loadEpochChain(root)).at(-1)?.manifest;
+    if (!active) throw new Error("active_epoch_manifest_missing");
+    const [generation, shadow, edge, positive] = await Promise.all([
       read<{ races: Book[] }>("data/research/tissue-generation-forward-2026-11.json"),
-      read<{ observations: Snapshot["shadow"] }>(`${epoch}/hurdle-v3-shadow-v2.json`),
-      read<{ observations: Snapshot["edge"] }>(`${epoch}/hurdle-v3-market-edge-v2.json`),
-      read<{ observations: Snapshot["positive"] }>(`${epoch}/positive-neutral-v2.json`),
-      read<{ activatedAt: string }>(`${epoch}/activation.json`),
+      read<{ observations: Snapshot["shadow"] }>(active.epochs.shadow.ledger),
+      read<{ observations: Snapshot["edge"] }>(active.epochs.marketEdge.ledger),
+      read<{ observations: Snapshot["positive"] }>(active.epochs.positiveNeutral.ledger),
     ]);
-    evidence = evidenceStatus({ generation: generation.races, shadow: shadow.observations, edge: edge.observations, positive: positive.observations }, now, activation.activatedAt);
+    evidence = evidenceStatus({ generation: generation.races, shadow: shadow.observations, edge: edge.observations, positive: positive.observations }, now, active.activatedAt);
   } catch { evidence = { unavailable: true, reason: "ledger_read_or_shape_failure_no_changes_attempted" }; }
   let lock: unknown = null;
   try { lock = JSON.parse(await readFile(join(logRoot, "workflow.lock"), "utf8")); } catch (error) { if ((error as NodeJS.ErrnoException).code !== "ENOENT") lock = "unreadable"; }
@@ -504,9 +504,7 @@ export function formatStatus(report: Awaited<ReturnType<typeof statusReport>>) {
 }
 
 async function auditGaps() {
-  const manifest = await loadEpochManifest();
-  if (!manifest) throw new Error("active_epoch_manifest_missing");
-  await assertEpochSources(manifest);
+  await requireActiveEpoch();
   const report = await statusReport();
   const evidence = report.evidence as { unavailable?: boolean; gaps?: Record<string, string[]> };
   if (evidence.unavailable || !evidence.gaps) throw new Error("evidence_monitor_unavailable");

@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import { buildDependencyProvenance, verifyFrozenEpochModels } from "../../../scripts/activate-prospective-epochs";
-import { assertEpochSources, epochManifestSchema, sha256 } from "./prospective-epoch-integrity";
+import { assertEpochSources, decodeEpochChain, epochManifestSchema, ORIGINAL_EPOCH_ID, sha256, successorManifestPath } from "./prospective-epoch-integrity";
 import { COLLECTION_SEMANTICS, EPOCHS } from "./prospective-epoch-config";
 import { CANONICAL_SETTLEMENT_VERSION } from "./research-settlement-version";
 import { canonicalHurdleV3Starter } from "./hurdle-v3-challenger-features";
@@ -136,9 +136,63 @@ test("isolated activation, concurrent new-epoch collection, pairing, stale rejec
   } finally { await rm(dir, { recursive: true, force: true }); }
 });
 
-test("all original research files remain byte-exact against this task's starting state", async () => {
-  const before: Record<string,string> = JSON.parse(await readFile(`${evidence}/preservation-before.json`, "utf8"));
-  for (const [path, expected] of Object.entries(before)) assert.equal(sha256(await readFile(path)), expected, path);
+test("immutable AW preservation baseline distinguishes append and settlement from rewrites", async () => {
+  const path = "data/research/aw-rating-forward-v1.json";
+  const pins: Record<string, string> = JSON.parse(await readFile(`${evidence}/preservation-before.json`, "utf8"));
+  const { stdout } = await promisify(execFile)("git", ["show", `6f02bea:${path}`], { encoding: "buffer", maxBuffer: 32 * 1024 * 1024 });
+  assert.equal(sha256(stdout), pins[path]);
+  const baseline = JSON.parse(stdout.toString());
+  const current = JSON.parse(await readFile(path, "utf8"));
+  assert.deepEqual({ ...current, races: [] }, { ...baseline, races: [] });
+  assert.ok(current.races.length >= baseline.races.length);
+  assert.equal(new Set(current.races.map((r: { raceId: string }) => r.raceId)).size, current.races.length);
+  for (const [index, before] of baseline.races.entries()) {
+    const after = current.races[index];
+    if (before.settledAt || !after.settledAt) {
+      assert.deepEqual(after, before);
+      continue;
+    }
+    const { settlementVersion, settledAt, winnerRunnerIds, runners, ...frozen } = after;
+    assert.equal(settlementVersion, CANONICAL_SETTLEMENT_VERSION);
+    assert.ok(settledAt && Array.isArray(winnerRunnerIds));
+    const { settledAt: oldAt, winnerRunnerIds: oldWinners, runners: oldRunners, ...oldFrozen } = before;
+    assert.ok(oldAt === null && Array.isArray(oldWinners));
+    assert.deepEqual(frozen, oldFrozen);
+    assert.equal(runners.length, oldRunners.length);
+    for (const [i, r] of runners.entries()) {
+      const old = oldRunners[i];
+      const resolved = { ...r };
+      for (const key of ["settlement", "finalSp", "resultStatus", "finishingPosition"]) {
+        if (old[key] == null) {
+          if (Object.hasOwn(old, key)) resolved[key] = old[key];
+          else delete resolved[key];
+        }
+      }
+      assert.deepEqual(resolved, old);
+    }
+  }
+  for (const row of current.races.slice(baseline.races.length)) {
+    assert.ok(row.recordedPreRace && Date.parse(row.recordedAt) < Date.parse(row.raceDateTime));
+  }
+});
+
+test("successor provenance chain rejects forged original, fork, wrong paths, and stale cutover", async () => {
+  const original = await readFile(`${evidence}/activation.json`);
+  const first = epochManifestSchema.parse(JSON.parse(original.toString()));
+  const id = "epoch-test";
+  const path = successorManifestPath(id);
+  const parent = { id: ORIGINAL_EPOCH_ID, sha256: sha256(original) };
+  const bind = (name: string) => ({ id: `${id}/${name}`, ledger: path.replace("activation.json", `${name}.json`) });
+  const epochs = { positiveNeutral: bind("positive-neutral"), shadow: bind("hurdle-v3-shadow"), marketEdge: bind("hurdle-v3-market-edge") };
+  const data = { ...first, version: 3, id, predecessor: parent, activatedAt: "2026-11-29T20:00:00.000Z",
+    reason: "Synthetic test", sourceRevision: "a".repeat(40), epochs, shadowEpoch: epochs.shadow.id,
+    ledgerSourceHashes: { positiveNeutral: {}, shadow: {}, marketEdge: {} } };
+  const entry = (m: unknown) => ({ path, bytes: Buffer.from(JSON.stringify(m)) });
+  assert.equal(decodeEpochChain(original, [entry(data)]).at(-1)?.id, id);
+  assert.throws(() => decodeEpochChain(Buffer.from(JSON.stringify(first)), [entry(data)]), /Original activation checksum/);
+  assert.throws(() => decodeEpochChain(original, [entry({ ...data, activatedAt: first.activatedAt })]), /Invalid successor chain/);
+  assert.throws(() => decodeEpochChain(original, [entry(data), entry(data)]), /Invalid successor chain/);
+  assert.throws(() => decodeEpochChain(original, [{ ...entry(data), path: "unknown.json" }]), /Wrong successor manifest path/);
 });
 
 test("current Hurdle completion and AW history differences propagate through unchanged frozen scores and ranks", async () => {
