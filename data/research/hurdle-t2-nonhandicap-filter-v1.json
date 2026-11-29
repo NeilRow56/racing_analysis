@@ -1,5 +1,1755 @@
 {
   "policy": "HURDLE_T2_NONHANDICAP_FILTER_V1",
   "armedAt": "2026-11-26T14:22:13.897Z",
-  "races": []
+  "races": [
+    {
+      "raceId": "a81fae3e-1f18-44bf-866b-b45101472843",
+      "raceDate": "2026-11-27",
+      "course": "Newbury",
+      "scheduledOff": "2026-11-27T11:40:00.000Z",
+      "sourceCapturedAt": "2026-11-27T08:05:21.080Z",
+      "featureCutoffAt": "2026-11-27T08:05:01.098Z",
+      "capturedAt": "2026-11-27T08:05:34.967Z",
+      "modelHash": "53defc50d717aba63c80c9f3c01c4df4360b709f6f4a21509a514179e23cce90",
+      "handicap": "non-handicap",
+      "handicapEvidence": {
+        "source": "frozen_tissue_handicap_input",
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "distanceFurlongs": 16.313636363636363,
+      "t2": {
+        "runnerId": "98d2df62-2435-43f7-bd66-9b7e596a7d27",
+        "horseId": "6cbf5587-6763-4efd-8322-068d80e7d347",
+        "horseName": "River Kwai",
+        "rank": 2,
+        "capturedPrice": 4
+      },
+      "decision": "NO BET",
+      "selectionRunnerId": null,
+      "abstentionReason": "confirmed_non_handicap_under_18f",
+      "settlement": {
+        "version": "canonical_settlement_v3",
+        "status": "settled",
+        "recordedAt": "2026-11-27T13:03:06.079Z",
+        "winner": true,
+        "finishPosition": 1,
+        "deadHeatDivisor": 1,
+        "capturedProfitLoss": 3,
+        "finalSp": {
+          "fractional": "11/8",
+          "decimal": 2.375,
+          "profitLoss": 1.375
+        }
+      }
+    },
+    {
+      "raceId": "406caa01-a53a-49f3-8d1d-bf7dd3ade8c8",
+      "raceDate": "2026-11-27",
+      "course": "Newbury",
+      "scheduledOff": "2026-11-27T12:10:00.000Z",
+      "sourceCapturedAt": "2026-11-27T08:05:21.080Z",
+      "featureCutoffAt": "2026-11-27T08:05:01.098Z",
+      "capturedAt": "2026-11-27T08:05:34.968Z",
+      "modelHash": "53defc50d717aba63c80c9f3c01c4df4360b709f6f4a21509a514179e23cce90",
+      "handicap": "non-handicap",
+      "handicapEvidence": {
+        "source": "frozen_tissue_handicap_input",
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "distanceFurlongs": 16.313636363636363,
+      "t2": {
+        "runnerId": "3903d574-4238-416a-9fc7-c6e67221c3e9",
+        "horseId": "19c46679-7127-46a7-98d6-688cb809994b",
+        "horseName": "Octo Gane",
+        "rank": 2,
+        "capturedPrice": 4
+      },
+      "decision": "NO BET",
+      "selectionRunnerId": null,
+      "abstentionReason": "confirmed_non_handicap_under_18f",
+      "settlement": {
+        "version": "canonical_settlement_v3",
+        "status": "NR",
+        "recordedAt": "2026-11-27T13:03:06.079Z",
+        "winner": null,
+        "finishPosition": null,
+        "deadHeatDivisor": 1,
+        "capturedProfitLoss": null,
+        "finalSp": null
+      }
+    },
+    {
+      "raceId": "086980b4-785b-4930-b310-880f01b5935e",
+      "raceDate": "2026-11-27",
+      "course": "Newbury",
+      "scheduledOff": "2026-11-27T13:15:00.000Z",
+      "sourceCapturedAt": "2026-11-27T08:05:21.080Z",
+      "featureCutoffAt": "2026-11-27T08:05:01.098Z",
+      "capturedAt": "2026-11-27T08:05:34.969Z",
+      "modelHash": "53defc50d717aba63c80c9f3c01c4df4360b709f6f4a21509a514179e23cce90",
+      "handicap": "non-handicap",
+      "handicapEvidence": {
+        "source": "frozen_tissue_handicap_input",
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "distanceFurlongs": 16.313636363636363,
+      "t2": {
+        "runnerId": "999bdc24-9782-44a7-a522-6ccff592c020",
+        "horseId": "7960c658-f72f-444a-b3fa-ea5ea527449d",
+        "horseName": "Echo Valley",
+        "rank": 2,
+        "capturedPrice": 17
+      },
+      "decision": "NO BET",
+      "selectionRunnerId": null,
+      "abstentionReason": "confirmed_non_handicap_under_18f",
+      "settlement": {
+        "version": "canonical_settlement_v3",
+        "status": "settled",
+        "recordedAt": "2026-11-27T16:02:35.305Z",
+        "winner": false,
+        "finishPosition": 2,
+        "deadHeatDivisor": 1,
+        "capturedProfitLoss": -1,
+        "finalSp": {
+          "fractional": "14/1",
+          "decimal": 15,
+          "profitLoss": -1
+        }
+      }
+    },
+    {
+      "raceId": "eda10aef-364b-456f-b608-0235f49c9ddd",
+      "raceDate": "2026-11-27",
+      "course": "Newbury",
+      "scheduledOff": "2026-11-27T15:00:00.000Z",
+      "sourceCapturedAt": "2026-11-27T08:05:21.080Z",
+      "featureCutoffAt": "2026-11-27T08:05:01.098Z",
+      "capturedAt": "2026-11-27T08:05:34.970Z",
+      "modelHash": "53defc50d717aba63c80c9f3c01c4df4360b709f6f4a21509a514179e23cce90",
+      "handicap": "non-handicap",
+      "handicapEvidence": {
+        "source": "frozen_tissue_handicap_input",
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "distanceFurlongs": 24.259090909090908,
+      "t2": {
+        "runnerId": "ba73b404-3dbd-42a2-a9e3-86806c4175a8",
+        "horseId": "4b968012-09b4-4db1-b836-5a6898e34519",
+        "horseName": "Wade Out",
+        "rank": 2,
+        "capturedPrice": 8.5
+      },
+      "decision": "BET",
+      "selectionRunnerId": "ba73b404-3dbd-42a2-a9e3-86806c4175a8",
+      "abstentionReason": null,
+      "settlement": {
+        "version": "canonical_settlement_v3",
+        "status": "settled",
+        "recordedAt": "2026-11-27T16:02:35.305Z",
+        "winner": false,
+        "finishPosition": 8,
+        "deadHeatDivisor": 1,
+        "capturedProfitLoss": -1,
+        "finalSp": {
+          "fractional": "7/1",
+          "decimal": 8,
+          "profitLoss": -1
+        }
+      }
+    },
+    {
+      "raceId": "a0900b42-c3a6-49d6-969d-456f93444f22",
+      "raceDate": "2026-11-27",
+      "course": "Newbury",
+      "scheduledOff": "2026-11-27T15:35:00.000Z",
+      "sourceCapturedAt": "2026-11-27T08:05:21.080Z",
+      "featureCutoffAt": "2026-11-27T08:05:01.098Z",
+      "capturedAt": "2026-11-27T08:05:34.971Z",
+      "modelHash": "53defc50d717aba63c80c9f3c01c4df4360b709f6f4a21509a514179e23cce90",
+      "handicap": "handicap",
+      "handicapEvidence": {
+        "source": "frozen_tissue_handicap_input",
+        "values": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "distanceFurlongs": 24.259090909090908,
+      "t2": {
+        "runnerId": "5c022ce4-6dbd-450e-8fe2-7554e1efd22d",
+        "horseId": "92fdba38-0f76-4d25-8b0c-f50549ec6bcd",
+        "horseName": "Harbour Light",
+        "rank": 2,
+        "capturedPrice": 5
+      },
+      "decision": "BET",
+      "selectionRunnerId": "5c022ce4-6dbd-450e-8fe2-7554e1efd22d",
+      "abstentionReason": null,
+      "settlement": {
+        "version": "canonical_settlement_v3",
+        "status": "settled",
+        "recordedAt": "2026-11-27T16:02:35.305Z",
+        "winner": false,
+        "finishPosition": 8,
+        "deadHeatDivisor": 1,
+        "capturedProfitLoss": -1,
+        "finalSp": {
+          "fractional": "2/1",
+          "decimal": 3,
+          "profitLoss": -1
+        }
+      }
+    },
+    {
+      "raceId": "2da3f99b-d917-4720-b106-848e16aab353",
+      "raceDate": "2026-11-27",
+      "course": "Musselburgh",
+      "scheduledOff": "2026-11-27T11:50:00.000Z",
+      "sourceCapturedAt": "2026-11-27T08:05:21.080Z",
+      "featureCutoffAt": "2026-11-27T08:05:01.098Z",
+      "capturedAt": "2026-11-27T08:05:34.972Z",
+      "modelHash": "53defc50d717aba63c80c9f3c01c4df4360b709f6f4a21509a514179e23cce90",
+      "handicap": "non-handicap",
+      "handicapEvidence": {
+        "source": "frozen_tissue_handicap_input",
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "distanceFurlongs": 15.563636363636364,
+      "t2": {
+        "runnerId": "e96c563a-8f87-4572-a202-e8069c7577a5",
+        "horseId": "a2749c8f-8c72-40e4-9281-5d9cb6fedad4",
+        "horseName": "Phantom Shadow",
+        "rank": 2,
+        "capturedPrice": 19
+      },
+      "decision": "NO BET",
+      "selectionRunnerId": null,
+      "abstentionReason": "confirmed_non_handicap_under_18f",
+      "settlement": {
+        "version": "canonical_settlement_v3",
+        "status": "settled",
+        "recordedAt": "2026-11-27T13:03:06.079Z",
+        "winner": false,
+        "finishPosition": null,
+        "deadHeatDivisor": 1,
+        "capturedProfitLoss": -1,
+        "finalSp": {
+          "fractional": "25/1",
+          "decimal": 26,
+          "profitLoss": -1
+        }
+      }
+    },
+    {
+      "raceId": "f612eeb8-462a-4d5d-aba4-7092e3668c62",
+      "raceDate": "2026-11-27",
+      "course": "Musselburgh",
+      "scheduledOff": "2026-11-27T12:50:00.000Z",
+      "sourceCapturedAt": "2026-11-27T08:05:21.080Z",
+      "featureCutoffAt": "2026-11-27T08:05:01.098Z",
+      "capturedAt": "2026-11-27T08:05:34.973Z",
+      "modelHash": "53defc50d717aba63c80c9f3c01c4df4360b709f6f4a21509a514179e23cce90",
+      "handicap": "non-handicap",
+      "handicapEvidence": {
+        "source": "frozen_tissue_handicap_input",
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "distanceFurlongs": 15.563636363636364,
+      "t2": {
+        "runnerId": "dd341513-42d1-40b9-a0d7-127af6cf8b1e",
+        "horseId": "e4f57e9e-fbb5-4e16-bddb-737698226fc5",
+        "horseName": "Battle Of Arsuf",
+        "rank": 2,
+        "capturedPrice": 15
+      },
+      "decision": "NO BET",
+      "selectionRunnerId": null,
+      "abstentionReason": "confirmed_non_handicap_under_18f",
+      "settlement": {
+        "version": "canonical_settlement_v3",
+        "status": "settled",
+        "recordedAt": "2026-11-27T16:02:35.305Z",
+        "winner": false,
+        "finishPosition": 2,
+        "deadHeatDivisor": 1,
+        "capturedProfitLoss": -1,
+        "finalSp": {
+          "fractional": "28/1",
+          "decimal": 29,
+          "profitLoss": -1
+        }
+      }
+    },
+    {
+      "raceId": "df20747a-f5da-4e0b-8b66-f2acdf41d595",
+      "raceDate": "2026-11-27",
+      "course": "Musselburgh",
+      "scheduledOff": "2026-11-27T13:25:00.000Z",
+      "sourceCapturedAt": "2026-11-27T08:05:21.080Z",
+      "featureCutoffAt": "2026-11-27T08:05:01.098Z",
+      "capturedAt": "2026-11-27T08:05:34.974Z",
+      "modelHash": "53defc50d717aba63c80c9f3c01c4df4360b709f6f4a21509a514179e23cce90",
+      "handicap": "handicap",
+      "handicapEvidence": {
+        "source": "frozen_tissue_handicap_input",
+        "values": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "distanceFurlongs": 19.777272727272727,
+      "t2": {
+        "runnerId": "04b50834-c1a8-49ec-afa7-94626bd26905",
+        "horseId": "a9af25cc-8a58-477c-9496-1ee7d6e63704",
+        "horseName": "Snowrocco",
+        "rank": 2,
+        "capturedPrice": 4.5
+      },
+      "decision": "BET",
+      "selectionRunnerId": "04b50834-c1a8-49ec-afa7-94626bd26905",
+      "abstentionReason": null,
+      "settlement": {
+        "version": "canonical_settlement_v3",
+        "status": "settled",
+        "recordedAt": "2026-11-27T16:02:35.305Z",
+        "winner": false,
+        "finishPosition": 4,
+        "deadHeatDivisor": 1,
+        "capturedProfitLoss": -1,
+        "finalSp": {
+          "fractional": "11/4",
+          "decimal": 3.75,
+          "profitLoss": -1
+        }
+      }
+    },
+    {
+      "raceId": "0d08d336-0b83-4d74-9b65-5dd845a32ef2",
+      "raceDate": "2026-11-27",
+      "course": "Musselburgh",
+      "scheduledOff": "2026-11-27T14:32:00.000Z",
+      "sourceCapturedAt": "2026-11-27T08:05:21.080Z",
+      "featureCutoffAt": "2026-11-27T08:05:01.098Z",
+      "capturedAt": "2026-11-27T08:05:34.975Z",
+      "modelHash": "53defc50d717aba63c80c9f3c01c4df4360b709f6f4a21509a514179e23cce90",
+      "handicap": "handicap",
+      "handicapEvidence": {
+        "source": "frozen_tissue_handicap_input",
+        "values": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "distanceFurlongs": 15.563636363636364,
+      "t2": {
+        "runnerId": "d8c054bf-e070-40e6-b1a3-e7836378e613",
+        "horseId": "7486ab75-d128-45d7-a443-09ada1169f54",
+        "horseName": "Saint Polo",
+        "rank": 2,
+        "capturedPrice": 6
+      },
+      "decision": "BET",
+      "selectionRunnerId": "d8c054bf-e070-40e6-b1a3-e7836378e613",
+      "abstentionReason": null,
+      "settlement": {
+        "version": "canonical_settlement_v3",
+        "status": "settled",
+        "recordedAt": "2026-11-27T16:02:35.305Z",
+        "winner": false,
+        "finishPosition": 2,
+        "deadHeatDivisor": 1,
+        "capturedProfitLoss": -1,
+        "finalSp": {
+          "fractional": "4/1",
+          "decimal": 5,
+          "profitLoss": -1
+        }
+      }
+    },
+    {
+      "raceId": "d3bbdab6-43d4-4469-8198-f9e079a3ab5c",
+      "raceDate": "2026-11-27",
+      "course": "Musselburgh",
+      "scheduledOff": "2026-11-27T15:07:00.000Z",
+      "sourceCapturedAt": "2026-11-27T08:05:21.080Z",
+      "featureCutoffAt": "2026-11-27T08:05:01.098Z",
+      "capturedAt": "2026-11-27T08:05:34.976Z",
+      "modelHash": "53defc50d717aba63c80c9f3c01c4df4360b709f6f4a21509a514179e23cce90",
+      "handicap": "handicap",
+      "handicapEvidence": {
+        "source": "frozen_tissue_handicap_input",
+        "values": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "distanceFurlongs": 19.777272727272727,
+      "t2": {
+        "runnerId": "2720a348-8553-44a7-b022-374967503d2a",
+        "horseId": "a70803bf-e762-49ee-8814-d09049740323",
+        "horseName": "Presentandcorrect",
+        "rank": 2,
+        "capturedPrice": 6
+      },
+      "decision": "BET",
+      "selectionRunnerId": "2720a348-8553-44a7-b022-374967503d2a",
+      "abstentionReason": null,
+      "settlement": {
+        "version": "canonical_settlement_v3",
+        "status": "settled",
+        "recordedAt": "2026-11-27T16:02:35.305Z",
+        "winner": false,
+        "finishPosition": 5,
+        "deadHeatDivisor": 1,
+        "capturedProfitLoss": -1,
+        "finalSp": {
+          "fractional": "10/3",
+          "decimal": 4.333333333333334,
+          "profitLoss": -1
+        }
+      }
+    },
+    {
+      "raceId": "87e9873e-7cef-4978-b073-454ebed57261",
+      "raceDate": "2026-11-27",
+      "course": "Doncaster",
+      "scheduledOff": "2026-11-27T12:30:00.000Z",
+      "sourceCapturedAt": "2026-11-27T08:05:21.080Z",
+      "featureCutoffAt": "2026-11-27T08:05:01.098Z",
+      "capturedAt": "2026-11-27T08:05:34.980Z",
+      "modelHash": "53defc50d717aba63c80c9f3c01c4df4360b709f6f4a21509a514179e23cce90",
+      "handicap": "unknown",
+      "handicapEvidence": {
+        "source": "frozen_tissue_handicap_input",
+        "values": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "distanceFurlongs": 16.581818181818182,
+      "t2": {
+        "runnerId": "188ebaea-e34f-4624-8d8f-4622d657ec97",
+        "horseId": "ff724cce-2534-4a4e-972b-28484f990010",
+        "horseName": "Low Tide",
+        "rank": 2,
+        "capturedPrice": 5
+      },
+      "decision": "BET",
+      "selectionRunnerId": "188ebaea-e34f-4624-8d8f-4622d657ec97",
+      "abstentionReason": null,
+      "settlement": {
+        "version": "canonical_settlement_v3",
+        "status": "settled",
+        "recordedAt": "2026-11-27T13:03:06.079Z",
+        "winner": false,
+        "finishPosition": 4,
+        "deadHeatDivisor": 1,
+        "capturedProfitLoss": -1,
+        "finalSp": {
+          "fractional": "15/8",
+          "decimal": 2.875,
+          "profitLoss": -1
+        }
+      }
+    },
+    {
+      "raceId": "2744b184-0830-4465-9b48-2f00998fa012",
+      "raceDate": "2026-11-27",
+      "course": "Doncaster",
+      "scheduledOff": "2026-11-27T13:00:00.000Z",
+      "sourceCapturedAt": "2026-11-27T08:05:21.080Z",
+      "featureCutoffAt": "2026-11-27T08:05:01.098Z",
+      "capturedAt": "2026-11-27T08:05:34.981Z",
+      "modelHash": "53defc50d717aba63c80c9f3c01c4df4360b709f6f4a21509a514179e23cce90",
+      "handicap": "non-handicap",
+      "handicapEvidence": {
+        "source": "frozen_tissue_handicap_input",
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "distanceFurlongs": 20.822727272727274,
+      "t2": {
+        "runnerId": "74889b6e-c7df-4288-97a7-55dd847238f4",
+        "horseId": "5619261f-3af8-4b1d-86c7-a640f49fc2c8",
+        "horseName": "Matty's Mate",
+        "rank": 2,
+        "capturedPrice": 1.4
+      },
+      "decision": "BET",
+      "selectionRunnerId": "74889b6e-c7df-4288-97a7-55dd847238f4",
+      "abstentionReason": null,
+      "settlement": {
+        "version": "canonical_settlement_v3",
+        "status": "settled",
+        "recordedAt": "2026-11-27T16:02:35.305Z",
+        "winner": false,
+        "finishPosition": 3,
+        "deadHeatDivisor": 1,
+        "capturedProfitLoss": -1,
+        "finalSp": {
+          "fractional": "4/7",
+          "decimal": 1.5714285714285714,
+          "profitLoss": -1
+        }
+      }
+    },
+    {
+      "raceId": "e99eebb9-a570-43a7-a371-cae06fce10c8",
+      "raceDate": "2026-11-27",
+      "course": "Doncaster",
+      "scheduledOff": "2026-11-27T14:10:00.000Z",
+      "sourceCapturedAt": "2026-11-27T08:05:21.080Z",
+      "featureCutoffAt": "2026-11-27T08:05:01.098Z",
+      "capturedAt": "2026-11-27T08:05:34.982Z",
+      "modelHash": "53defc50d717aba63c80c9f3c01c4df4360b709f6f4a21509a514179e23cce90",
+      "handicap": "handicap",
+      "handicapEvidence": {
+        "source": "frozen_tissue_handicap_input",
+        "values": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "distanceFurlongs": 16.581818181818182,
+      "t2": {
+        "runnerId": "eff8f0c3-47b1-4422-a831-1e28799b4517",
+        "horseId": "1b3cfab8-e71d-468c-84d8-15c937109faf",
+        "horseName": "Nobody Told Me",
+        "rank": 2,
+        "capturedPrice": 1.53
+      },
+      "decision": "BET",
+      "selectionRunnerId": "eff8f0c3-47b1-4422-a831-1e28799b4517",
+      "abstentionReason": null,
+      "settlement": {
+        "version": "canonical_settlement_v3",
+        "status": "settled",
+        "recordedAt": "2026-11-27T16:02:35.305Z",
+        "winner": true,
+        "finishPosition": 1,
+        "deadHeatDivisor": 1,
+        "capturedProfitLoss": 0.53,
+        "finalSp": {
+          "fractional": "8/15",
+          "decimal": 1.5333333333333332,
+          "profitLoss": 0.5333333333333332
+        }
+      }
+    },
+    {
+      "raceId": "8e36497a-37e9-430c-bbcb-3ccfe92a3d62",
+      "raceDate": "2026-11-27",
+      "course": "Doncaster",
+      "scheduledOff": "2026-11-27T14:45:00.000Z",
+      "sourceCapturedAt": "2026-11-27T08:05:21.080Z",
+      "featureCutoffAt": "2026-11-27T08:05:01.098Z",
+      "capturedAt": "2026-11-27T08:05:34.983Z",
+      "modelHash": "53defc50d717aba63c80c9f3c01c4df4360b709f6f4a21509a514179e23cce90",
+      "handicap": "handicap",
+      "handicapEvidence": {
+        "source": "frozen_tissue_handicap_input",
+        "values": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "distanceFurlongs": 19.4,
+      "t2": {
+        "runnerId": "a8473a1e-76f1-4dda-bdeb-d09d0ac4384a",
+        "horseId": "265701b2-9826-43c1-b15d-2e408da3a5c6",
+        "horseName": "Thesoldiersminit",
+        "rank": 2,
+        "capturedPrice": 4.33
+      },
+      "decision": "BET",
+      "selectionRunnerId": "a8473a1e-76f1-4dda-bdeb-d09d0ac4384a",
+      "abstentionReason": null,
+      "settlement": {
+        "version": "canonical_settlement_v3",
+        "status": "settled",
+        "recordedAt": "2026-11-27T16:02:35.305Z",
+        "winner": false,
+        "finishPosition": 3,
+        "deadHeatDivisor": 1,
+        "capturedProfitLoss": -1,
+        "finalSp": {
+          "fractional": "11/4",
+          "decimal": 3.75,
+          "profitLoss": -1
+        }
+      }
+    },
+    {
+      "raceId": "3a347189-e3fb-4cd4-a1dc-455b027b1360",
+      "raceDate": "2026-11-27",
+      "course": "Doncaster",
+      "scheduledOff": "2026-11-27T15:20:00.000Z",
+      "sourceCapturedAt": "2026-11-27T08:05:21.080Z",
+      "featureCutoffAt": "2026-11-27T08:05:01.098Z",
+      "capturedAt": "2026-11-27T08:05:34.984Z",
+      "modelHash": "53defc50d717aba63c80c9f3c01c4df4360b709f6f4a21509a514179e23cce90",
+      "handicap": "handicap",
+      "handicapEvidence": {
+        "source": "frozen_tissue_handicap_input",
+        "values": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "distanceFurlongs": 24.381818181818183,
+      "t2": {
+        "runnerId": "5cfc4a0c-e8f2-4d63-a05a-022bed5bc0f9",
+        "horseId": "5e8789bc-261c-4f90-95b5-485078b1e677",
+        "horseName": "Sledgehammer",
+        "rank": 2,
+        "capturedPrice": 1.73
+      },
+      "decision": "BET",
+      "selectionRunnerId": "5cfc4a0c-e8f2-4d63-a05a-022bed5bc0f9",
+      "abstentionReason": null,
+      "settlement": {
+        "version": "canonical_settlement_v3",
+        "status": "settled",
+        "recordedAt": "2026-11-27T16:02:35.305Z",
+        "winner": false,
+        "finishPosition": 2,
+        "deadHeatDivisor": 1,
+        "capturedProfitLoss": -1,
+        "finalSp": {
+          "fractional": "8/11",
+          "decimal": 1.7272727272727273,
+          "profitLoss": -1
+        }
+      }
+    },
+    {
+      "raceId": "1286d51b-f078-46bd-9965-b0873acfa2ce",
+      "raceDate": "2026-11-28",
+      "course": "Newbury",
+      "scheduledOff": "2026-11-28T12:00:00.000Z",
+      "sourceCapturedAt": "2026-11-28T08:05:52.073Z",
+      "featureCutoffAt": "2026-11-28T08:05:33.295Z",
+      "capturedAt": "2026-11-28T08:06:04.822Z",
+      "modelHash": "53defc50d717aba63c80c9f3c01c4df4360b709f6f4a21509a514179e23cce90",
+      "handicap": "non-handicap",
+      "handicapEvidence": {
+        "source": "frozen_tissue_handicap_input",
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "distanceFurlongs": 20.536363636363635,
+      "t2": {
+        "runnerId": "23182444-22a8-493c-8e35-f8b5a8910b0c",
+        "horseId": "c095d7c8-85f5-46b4-9d1c-a7a51e7a7571",
+        "horseName": "Sappingirl",
+        "rank": 2,
+        "capturedPrice": 5.5
+      },
+      "decision": "BET",
+      "selectionRunnerId": "23182444-22a8-493c-8e35-f8b5a8910b0c",
+      "abstentionReason": null,
+      "settlement": {
+        "version": "canonical_settlement_v3",
+        "status": "settled",
+        "recordedAt": "2026-11-28T13:03:23.489Z",
+        "winner": true,
+        "finishPosition": 1,
+        "deadHeatDivisor": 1,
+        "capturedProfitLoss": 4.5,
+        "finalSp": {
+          "fractional": "11/4",
+          "decimal": 3.75,
+          "profitLoss": 2.75
+        }
+      }
+    },
+    {
+      "raceId": "971e86a9-5eae-4a37-891f-2f1a5e1229e6",
+      "raceDate": "2026-11-28",
+      "course": "Newbury",
+      "scheduledOff": "2026-11-28T12:35:00.000Z",
+      "sourceCapturedAt": "2026-11-28T08:05:52.073Z",
+      "featureCutoffAt": "2026-11-28T08:05:33.295Z",
+      "capturedAt": "2026-11-28T08:06:04.823Z",
+      "modelHash": "53defc50d717aba63c80c9f3c01c4df4360b709f6f4a21509a514179e23cce90",
+      "handicap": "non-handicap",
+      "handicapEvidence": {
+        "source": "frozen_tissue_handicap_input",
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "distanceFurlongs": 16.313636363636363,
+      "t2": {
+        "runnerId": "2db13dd4-7fc6-4f88-85b2-2c11d8736939",
+        "horseId": "a88fa5e9-76bf-4d24-9888-cd0b412ea03d",
+        "horseName": "L'amandine",
+        "rank": 2,
+        "capturedPrice": 15
+      },
+      "decision": "NO BET",
+      "selectionRunnerId": null,
+      "abstentionReason": "confirmed_non_handicap_under_18f",
+      "settlement": {
+        "version": "canonical_settlement_v3",
+        "status": "settled",
+        "recordedAt": "2026-11-28T13:03:23.489Z",
+        "winner": false,
+        "finishPosition": 8,
+        "deadHeatDivisor": 1,
+        "capturedProfitLoss": -1,
+        "finalSp": {
+          "fractional": "16/1",
+          "decimal": 17,
+          "profitLoss": -1
+        }
+      }
+    },
+    {
+      "raceId": "001882b8-cfe9-4c75-ab4c-daa7c5e3b102",
+      "raceDate": "2026-11-28",
+      "course": "Newbury",
+      "scheduledOff": "2026-11-28T13:40:00.000Z",
+      "sourceCapturedAt": "2026-11-28T08:05:52.073Z",
+      "featureCutoffAt": "2026-11-28T08:05:33.295Z",
+      "capturedAt": "2026-11-28T08:06:04.824Z",
+      "modelHash": "53defc50d717aba63c80c9f3c01c4df4360b709f6f4a21509a514179e23cce90",
+      "handicap": "handicap",
+      "handicapEvidence": {
+        "source": "frozen_tissue_handicap_input",
+        "values": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "distanceFurlongs": 20.536363636363635,
+      "t2": {
+        "runnerId": "6bdf7cda-2ed1-45c0-945b-7a6dba8c53f8",
+        "horseId": "1ddc7533-e840-49a8-8707-8c1973bbd88d",
+        "horseName": "One Horse Town",
+        "rank": 2,
+        "capturedPrice": 29
+      },
+      "decision": "BET",
+      "selectionRunnerId": "6bdf7cda-2ed1-45c0-945b-7a6dba8c53f8",
+      "abstentionReason": null,
+      "settlement": {
+        "version": "canonical_settlement_v3",
+        "status": "settled",
+        "recordedAt": "2026-11-28T16:02:34.018Z",
+        "winner": false,
+        "finishPosition": null,
+        "deadHeatDivisor": 1,
+        "capturedProfitLoss": -1,
+        "finalSp": {
+          "fractional": "20/1",
+          "decimal": 21,
+          "profitLoss": -1
+        }
+      }
+    },
+    {
+      "raceId": "a73c9c53-7a5a-48b1-8395-7aa431ea1e99",
+      "raceDate": "2026-11-28",
+      "course": "Newbury",
+      "scheduledOff": "2026-11-28T14:20:00.000Z",
+      "sourceCapturedAt": "2026-11-28T08:05:52.073Z",
+      "featureCutoffAt": "2026-11-28T08:05:33.295Z",
+      "capturedAt": "2026-11-28T08:06:04.825Z",
+      "modelHash": "53defc50d717aba63c80c9f3c01c4df4360b709f6f4a21509a514179e23cce90",
+      "handicap": "handicap",
+      "handicapEvidence": {
+        "source": "frozen_tissue_handicap_input",
+        "values": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "distanceFurlongs": 16.313636363636363,
+      "t2": {
+        "runnerId": "8e2c36b7-f6ce-4286-b564-2e40cc2a8a08",
+        "horseId": "4c217eb3-c987-4b3f-ba92-681ec9f25456",
+        "horseName": "La Conquiere",
+        "rank": 2,
+        "capturedPrice": 7
+      },
+      "decision": "BET",
+      "selectionRunnerId": "8e2c36b7-f6ce-4286-b564-2e40cc2a8a08",
+      "abstentionReason": null,
+      "settlement": {
+        "version": "canonical_settlement_v3",
+        "status": "settled",
+        "recordedAt": "2026-11-28T16:02:34.018Z",
+        "winner": false,
+        "finishPosition": 3,
+        "deadHeatDivisor": 1,
+        "capturedProfitLoss": -1,
+        "finalSp": {
+          "fractional": "7/1",
+          "decimal": 8,
+          "profitLoss": -1
+        }
+      }
+    },
+    {
+      "raceId": "5f87fbda-9efd-4b06-8ba6-62fa7020d072",
+      "raceDate": "2026-11-28",
+      "course": "Newcastle",
+      "scheduledOff": "2026-11-28T11:40:00.000Z",
+      "sourceCapturedAt": "2026-11-28T08:05:52.073Z",
+      "featureCutoffAt": "2026-11-28T08:05:33.295Z",
+      "capturedAt": "2026-11-28T08:06:04.826Z",
+      "modelHash": "53defc50d717aba63c80c9f3c01c4df4360b709f6f4a21509a514179e23cce90",
+      "handicap": "non-handicap",
+      "handicapEvidence": {
+        "source": "frozen_tissue_handicap_input",
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "distanceFurlongs": 16.863636363636363,
+      "t2": {
+        "runnerId": "84a7a8f4-a6ef-42a2-9e4d-5df8a2c09312",
+        "horseId": "207def12-5bee-4ecc-93ab-ad41d738aed3",
+        "horseName": "Leader Allen",
+        "rank": 2,
+        "capturedPrice": 1.67
+      },
+      "decision": "NO BET",
+      "selectionRunnerId": null,
+      "abstentionReason": "confirmed_non_handicap_under_18f",
+      "settlement": {
+        "version": "canonical_settlement_v3",
+        "status": "settled",
+        "recordedAt": "2026-11-28T13:03:23.489Z",
+        "winner": false,
+        "finishPosition": 2,
+        "deadHeatDivisor": 1,
+        "capturedProfitLoss": -1,
+        "finalSp": {
+          "fractional": "8/13",
+          "decimal": 1.6153846153846154,
+          "profitLoss": -1
+        }
+      }
+    },
+    {
+      "raceId": "17631390-75d4-4100-8306-7d8679d58bb7",
+      "raceDate": "2026-11-28",
+      "course": "Newcastle",
+      "scheduledOff": "2026-11-28T12:50:00.000Z",
+      "sourceCapturedAt": "2026-11-28T08:05:52.073Z",
+      "featureCutoffAt": "2026-11-28T08:05:33.295Z",
+      "capturedAt": "2026-11-28T08:06:04.827Z",
+      "modelHash": "53defc50d717aba63c80c9f3c01c4df4360b709f6f4a21509a514179e23cce90",
+      "handicap": "non-handicap",
+      "handicapEvidence": {
+        "source": "frozen_tissue_handicap_input",
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "distanceFurlongs": 22,
+      "t2": {
+        "runnerId": "ea5d05dc-2cd7-4c67-a6db-1fc5214785be",
+        "horseId": "8bb83d01-62fb-4aba-bf5a-99be1236344d",
+        "horseName": "Splendid Fellow",
+        "rank": 2,
+        "capturedPrice": 2.75
+      },
+      "decision": "BET",
+      "selectionRunnerId": "ea5d05dc-2cd7-4c67-a6db-1fc5214785be",
+      "abstentionReason": null,
+      "settlement": {
+        "version": "canonical_settlement_v3",
+        "status": "settled",
+        "recordedAt": "2026-11-28T16:02:34.018Z",
+        "winner": true,
+        "finishPosition": 1,
+        "deadHeatDivisor": 1,
+        "capturedProfitLoss": 1.75,
+        "finalSp": {
+          "fractional": "2/1",
+          "decimal": 3,
+          "profitLoss": 2
+        }
+      }
+    },
+    {
+      "raceId": "07bb6288-59f3-4d2a-be9a-a43d041ae4e0",
+      "raceDate": "2026-11-28",
+      "course": "Newcastle",
+      "scheduledOff": "2026-11-28T14:00:00.000Z",
+      "sourceCapturedAt": "2026-11-28T08:05:52.073Z",
+      "featureCutoffAt": "2026-11-28T08:05:33.295Z",
+      "capturedAt": "2026-11-28T08:06:04.828Z",
+      "modelHash": "53defc50d717aba63c80c9f3c01c4df4360b709f6f4a21509a514179e23cce90",
+      "handicap": "non-handicap",
+      "handicapEvidence": {
+        "source": "frozen_tissue_handicap_input",
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "distanceFurlongs": 16.863636363636363,
+      "t2": {
+        "runnerId": "5f199a1e-3510-44e8-8bef-3267fbcc84e3",
+        "horseId": "5390b52e-af34-4e82-bf46-94bd5d517740",
+        "horseName": "Minella Study",
+        "rank": 2,
+        "capturedPrice": 19
+      },
+      "decision": "NO BET",
+      "selectionRunnerId": null,
+      "abstentionReason": "confirmed_non_handicap_under_18f",
+      "settlement": {
+        "version": "canonical_settlement_v3",
+        "status": "settled",
+        "recordedAt": "2026-11-28T16:02:34.018Z",
+        "winner": false,
+        "finishPosition": 3,
+        "deadHeatDivisor": 1,
+        "capturedProfitLoss": -1,
+        "finalSp": {
+          "fractional": "40/1",
+          "decimal": 41,
+          "profitLoss": -1
+        }
+      }
+    },
+    {
+      "raceId": "7983c34a-b09c-4b06-a3b8-e62b672c784b",
+      "raceDate": "2026-11-28",
+      "course": "Newcastle",
+      "scheduledOff": "2026-11-28T14:35:00.000Z",
+      "sourceCapturedAt": "2026-11-28T08:05:52.073Z",
+      "featureCutoffAt": "2026-11-28T08:05:33.295Z",
+      "capturedAt": "2026-11-28T08:06:04.829Z",
+      "modelHash": "53defc50d717aba63c80c9f3c01c4df4360b709f6f4a21509a514179e23cce90",
+      "handicap": "handicap",
+      "handicapEvidence": {
+        "source": "frozen_tissue_handicap_input",
+        "values": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "distanceFurlongs": 20.28181818181818,
+      "t2": {
+        "runnerId": "21728baf-1a3b-4776-9e28-e62e4b24f522",
+        "horseId": "b956366f-1a01-44d6-a64b-10005070b7c8",
+        "horseName": "Cave Bridge",
+        "rank": 2,
+        "capturedPrice": 4.33
+      },
+      "decision": "BET",
+      "selectionRunnerId": "21728baf-1a3b-4776-9e28-e62e4b24f522",
+      "abstentionReason": null,
+      "settlement": {
+        "version": "canonical_settlement_v3",
+        "status": "settled",
+        "recordedAt": "2026-11-28T16:02:34.018Z",
+        "winner": false,
+        "finishPosition": 2,
+        "deadHeatDivisor": 1,
+        "capturedProfitLoss": -1,
+        "finalSp": {
+          "fractional": "7/2",
+          "decimal": 4.5,
+          "profitLoss": -1
+        }
+      }
+    },
+    {
+      "raceId": "cf1b8eb0-ba25-4561-b6e1-9132709476f3",
+      "raceDate": "2026-11-28",
+      "course": "Bangor-on-Dee",
+      "scheduledOff": "2026-11-28T11:50:00.000Z",
+      "sourceCapturedAt": "2026-11-28T08:05:52.073Z",
+      "featureCutoffAt": "2026-11-28T08:05:33.295Z",
+      "capturedAt": "2026-11-28T08:06:04.830Z",
+      "modelHash": "53defc50d717aba63c80c9f3c01c4df4360b709f6f4a21509a514179e23cce90",
+      "handicap": "handicap",
+      "handicapEvidence": {
+        "source": "frozen_tissue_handicap_input",
+        "values": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "distanceFurlongs": 23.145454545454545,
+      "t2": {
+        "runnerId": "842060e2-a8ed-4a2f-aaf4-7beb0e35249e",
+        "horseId": "6ab0506f-430b-4e10-bc83-1d877062cc68",
+        "horseName": "Cahier's Den",
+        "rank": 2,
+        "capturedPrice": 2.75
+      },
+      "decision": "BET",
+      "selectionRunnerId": "842060e2-a8ed-4a2f-aaf4-7beb0e35249e",
+      "abstentionReason": null,
+      "settlement": {
+        "version": "canonical_settlement_v3",
+        "status": "settled",
+        "recordedAt": "2026-11-28T13:03:23.489Z",
+        "winner": false,
+        "finishPosition": 4,
+        "deadHeatDivisor": 1,
+        "capturedProfitLoss": -1,
+        "finalSp": {
+          "fractional": "6/4",
+          "decimal": 2.5,
+          "profitLoss": -1
+        }
+      }
+    },
+    {
+      "raceId": "0dfb5123-d9ef-4e33-bb5a-4cd4b88707c7",
+      "raceDate": "2026-11-28",
+      "course": "Bangor-on-Dee",
+      "scheduledOff": "2026-11-28T12:25:00.000Z",
+      "sourceCapturedAt": "2026-11-28T08:05:52.073Z",
+      "featureCutoffAt": "2026-11-28T08:05:33.295Z",
+      "capturedAt": "2026-11-28T08:06:04.831Z",
+      "modelHash": "53defc50d717aba63c80c9f3c01c4df4360b709f6f4a21509a514179e23cce90",
+      "handicap": "non-handicap",
+      "handicapEvidence": {
+        "source": "frozen_tissue_handicap_input",
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "distanceFurlongs": 19.55909090909091,
+      "t2": {
+        "runnerId": "7780f503-5545-4500-ac29-7e4236dfa89a",
+        "horseId": "d24945a0-4790-4669-99d3-4d87933b0966",
+        "horseName": "Pointofdifference",
+        "rank": 2,
+        "capturedPrice": 1.67
+      },
+      "decision": "BET",
+      "selectionRunnerId": "7780f503-5545-4500-ac29-7e4236dfa89a",
+      "abstentionReason": null,
+      "settlement": {
+        "version": "canonical_settlement_v3",
+        "status": "settled",
+        "recordedAt": "2026-11-28T13:03:23.489Z",
+        "winner": true,
+        "finishPosition": 1,
+        "deadHeatDivisor": 1,
+        "capturedProfitLoss": 0.6699999999999999,
+        "finalSp": {
+          "fractional": "8/15",
+          "decimal": 1.5333333333333332,
+          "profitLoss": 0.5333333333333332
+        }
+      }
+    },
+    {
+      "raceId": "0bb2a755-1031-4145-9975-ae956dc12690",
+      "raceDate": "2026-11-28",
+      "course": "Bangor-on-Dee",
+      "scheduledOff": "2026-11-28T13:33:00.000Z",
+      "sourceCapturedAt": "2026-11-28T08:05:52.073Z",
+      "featureCutoffAt": "2026-11-28T08:05:33.295Z",
+      "capturedAt": "2026-11-28T08:06:04.832Z",
+      "modelHash": "53defc50d717aba63c80c9f3c01c4df4360b709f6f4a21509a514179e23cce90",
+      "handicap": "non-handicap",
+      "handicapEvidence": {
+        "source": "frozen_tissue_handicap_input",
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "distanceFurlongs": 16.65909090909091,
+      "t2": {
+        "runnerId": "518a177a-7de3-47a5-ac4c-59ccc854ab8b",
+        "horseId": "8bc3f4a8-effe-43a4-bdd3-848e36f485ba",
+        "horseName": "Minutes To Spare",
+        "rank": 2,
+        "capturedPrice": 23
+      },
+      "decision": "NO BET",
+      "selectionRunnerId": null,
+      "abstentionReason": "confirmed_non_handicap_under_18f",
+      "settlement": {
+        "version": "canonical_settlement_v3",
+        "status": "settled",
+        "recordedAt": "2026-11-28T16:02:34.018Z",
+        "winner": false,
+        "finishPosition": 4,
+        "deadHeatDivisor": 1,
+        "capturedProfitLoss": -1,
+        "finalSp": {
+          "fractional": "25/1",
+          "decimal": 26,
+          "profitLoss": -1
+        }
+      }
+    },
+    {
+      "raceId": "8b6c3577-2274-4c29-ac28-cc8593f30c54",
+      "raceDate": "2026-11-28",
+      "course": "Bangor-on-Dee",
+      "scheduledOff": "2026-11-28T14:10:00.000Z",
+      "sourceCapturedAt": "2026-11-28T08:05:52.073Z",
+      "featureCutoffAt": "2026-11-28T08:05:33.295Z",
+      "capturedAt": "2026-11-28T08:06:04.833Z",
+      "modelHash": "53defc50d717aba63c80c9f3c01c4df4360b709f6f4a21509a514179e23cce90",
+      "handicap": "non-handicap",
+      "handicapEvidence": {
+        "source": "frozen_tissue_handicap_input",
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "distanceFurlongs": 16.65909090909091,
+      "t2": {
+        "runnerId": "f180d84c-f933-4de1-b0e7-bbd26ddd0b70",
+        "horseId": "01bfd22b-81bc-4f54-896f-eb8028acba3a",
+        "horseName": "Hang Out",
+        "rank": 2,
+        "capturedPrice": 1.67
+      },
+      "decision": "NO BET",
+      "selectionRunnerId": null,
+      "abstentionReason": "confirmed_non_handicap_under_18f",
+      "settlement": {
+        "version": "canonical_settlement_v3",
+        "status": "NR",
+        "recordedAt": "2026-11-28T16:02:34.018Z",
+        "winner": null,
+        "finishPosition": null,
+        "deadHeatDivisor": 1,
+        "capturedProfitLoss": null,
+        "finalSp": null
+      }
+    },
+    {
+      "raceId": "875e6422-d820-4f10-a3e7-872b40de6684",
+      "raceDate": "2026-11-28",
+      "course": "Doncaster",
+      "scheduledOff": "2026-11-28T11:33:00.000Z",
+      "sourceCapturedAt": "2026-11-28T08:05:52.073Z",
+      "featureCutoffAt": "2026-11-28T08:05:33.295Z",
+      "capturedAt": "2026-11-28T08:06:04.834Z",
+      "modelHash": "53defc50d717aba63c80c9f3c01c4df4360b709f6f4a21509a514179e23cce90",
+      "handicap": "handicap",
+      "handicapEvidence": {
+        "source": "frozen_tissue_handicap_input",
+        "values": [
+          1,
+          1,
+          1
+        ]
+      },
+      "distanceFurlongs": 24.381818181818183,
+      "t2": {
+        "runnerId": "a3179478-0078-4e66-9a02-ff313128eceb",
+        "horseId": "cb1c34e5-0f45-4497-a429-dfec94bd07bd",
+        "horseName": "Docpickedme",
+        "rank": 2,
+        "capturedPrice": 2.38
+      },
+      "decision": "BET",
+      "selectionRunnerId": "a3179478-0078-4e66-9a02-ff313128eceb",
+      "abstentionReason": null,
+      "settlement": {
+        "version": "canonical_settlement_v3",
+        "status": "settled",
+        "recordedAt": "2026-11-28T13:03:23.489Z",
+        "winner": true,
+        "finishPosition": 1,
+        "deadHeatDivisor": 1,
+        "capturedProfitLoss": 1.38,
+        "finalSp": {
+          "fractional": "11/8",
+          "decimal": 2.375,
+          "profitLoss": 1.375
+        }
+      }
+    },
+    {
+      "raceId": "a51f9a96-29dc-4208-8006-31bafee8a93a",
+      "raceDate": "2026-11-28",
+      "course": "Doncaster",
+      "scheduledOff": "2026-11-28T12:08:00.000Z",
+      "sourceCapturedAt": "2026-11-28T08:05:52.073Z",
+      "featureCutoffAt": "2026-11-28T08:05:33.295Z",
+      "capturedAt": "2026-11-28T08:06:04.835Z",
+      "modelHash": "53defc50d717aba63c80c9f3c01c4df4360b709f6f4a21509a514179e23cce90",
+      "handicap": "non-handicap",
+      "handicapEvidence": {
+        "source": "frozen_tissue_handicap_input",
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "distanceFurlongs": 16.581818181818182,
+      "t2": {
+        "runnerId": "2c42ed83-1899-410a-b78a-6fbcf74055c0",
+        "horseId": "eb1ebd2d-e655-4fab-9234-4e8552394f16",
+        "horseName": "Arm's Of An Angel",
+        "rank": 2,
+        "capturedPrice": 7
+      },
+      "decision": "NO BET",
+      "selectionRunnerId": null,
+      "abstentionReason": "confirmed_non_handicap_under_18f",
+      "settlement": {
+        "version": "canonical_settlement_v3",
+        "status": "settled",
+        "recordedAt": "2026-11-28T13:03:23.489Z",
+        "winner": false,
+        "finishPosition": 3,
+        "deadHeatDivisor": 1,
+        "capturedProfitLoss": -1,
+        "finalSp": {
+          "fractional": "5/1",
+          "decimal": 6,
+          "profitLoss": -1
+        }
+      }
+    },
+    {
+      "raceId": "f45443b3-be24-4809-abbf-52f130c42cd4",
+      "raceDate": "2026-11-28",
+      "course": "Doncaster",
+      "scheduledOff": "2026-11-28T13:18:00.000Z",
+      "sourceCapturedAt": "2026-11-28T08:05:52.073Z",
+      "featureCutoffAt": "2026-11-28T08:05:33.295Z",
+      "capturedAt": "2026-11-28T08:06:04.835Z",
+      "modelHash": "53defc50d717aba63c80c9f3c01c4df4360b709f6f4a21509a514179e23cce90",
+      "handicap": "non-handicap",
+      "handicapEvidence": {
+        "source": "frozen_tissue_handicap_input",
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "distanceFurlongs": 19.4,
+      "t2": {
+        "runnerId": "de33b9db-576f-4b36-9776-074671fdf9a2",
+        "horseId": "0cd2b078-459d-4a94-a4b1-010fb59210bd",
+        "horseName": "Aunt Gallie",
+        "rank": 2,
+        "capturedPrice": 67
+      },
+      "decision": "BET",
+      "selectionRunnerId": "de33b9db-576f-4b36-9776-074671fdf9a2",
+      "abstentionReason": null,
+      "settlement": {
+        "version": "canonical_settlement_v3",
+        "status": "settled",
+        "recordedAt": "2026-11-28T16:02:34.018Z",
+        "winner": false,
+        "finishPosition": 6,
+        "deadHeatDivisor": 1,
+        "capturedProfitLoss": -1,
+        "finalSp": {
+          "fractional": "125/1",
+          "decimal": 126,
+          "profitLoss": -1
+        }
+      }
+    },
+    {
+      "raceId": "98d5bf9a-c4e8-487c-b6cb-e68151834c13",
+      "raceDate": "2026-11-28",
+      "course": "Doncaster",
+      "scheduledOff": "2026-11-28T13:48:00.000Z",
+      "sourceCapturedAt": "2026-11-28T08:05:52.073Z",
+      "featureCutoffAt": "2026-11-28T08:05:33.295Z",
+      "capturedAt": "2026-11-28T08:06:04.836Z",
+      "modelHash": "53defc50d717aba63c80c9f3c01c4df4360b709f6f4a21509a514179e23cce90",
+      "handicap": "handicap",
+      "handicapEvidence": {
+        "source": "frozen_tissue_handicap_input",
+        "values": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "distanceFurlongs": 16.581818181818182,
+      "t2": {
+        "runnerId": "79bc0da7-af63-40df-9122-13a1f0194b4e",
+        "horseId": "58075c30-8c1d-43b0-af57-be67ce1546ad",
+        "horseName": "Leaumec De Mee",
+        "rank": 2,
+        "capturedPrice": 3
+      },
+      "decision": "BET",
+      "selectionRunnerId": "79bc0da7-af63-40df-9122-13a1f0194b4e",
+      "abstentionReason": null,
+      "settlement": {
+        "version": "canonical_settlement_v3",
+        "status": "settled",
+        "recordedAt": "2026-11-28T16:02:34.018Z",
+        "winner": true,
+        "finishPosition": 1,
+        "deadHeatDivisor": 1,
+        "capturedProfitLoss": 2,
+        "finalSp": {
+          "fractional": "15/8",
+          "decimal": 2.875,
+          "profitLoss": 1.875
+        }
+      }
+    },
+    {
+      "raceId": "c50f9552-332d-483f-ad65-3017aeb8c15a",
+      "raceDate": "2026-11-28",
+      "course": "Fairyhouse",
+      "scheduledOff": "2026-11-28T13:30:00.000Z",
+      "sourceCapturedAt": "2026-11-28T08:05:52.073Z",
+      "featureCutoffAt": "2026-11-28T08:05:33.295Z",
+      "capturedAt": "2026-11-28T08:06:04.837Z",
+      "modelHash": "53defc50d717aba63c80c9f3c01c4df4360b709f6f4a21509a514179e23cce90",
+      "handicap": "non-handicap",
+      "handicapEvidence": {
+        "source": "frozen_tissue_handicap_input",
+        "values": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "distanceFurlongs": 16,
+      "t2": {
+        "runnerId": "10605af5-b2d9-491c-9573-499e4f96bf57",
+        "horseId": "4accb78b-c7d6-4b01-82fc-bf0afbfe2ac8",
+        "horseName": "Huntin Boots",
+        "rank": 2,
+        "capturedPrice": 3.25
+      },
+      "decision": "NO BET",
+      "selectionRunnerId": null,
+      "abstentionReason": "confirmed_non_handicap_under_18f",
+      "settlement": {
+        "version": "canonical_settlement_v3",
+        "status": "settled",
+        "recordedAt": "2026-11-28T16:02:34.018Z",
+        "winner": true,
+        "finishPosition": 1,
+        "deadHeatDivisor": 1,
+        "capturedProfitLoss": 2.25,
+        "finalSp": {
+          "fractional": "7/2",
+          "decimal": 4.5,
+          "profitLoss": 3.5
+        }
+      }
+    },
+    {
+      "raceId": "eae04ef5-a36a-4604-baf9-fe0a4c2aedc3",
+      "raceDate": "2026-11-28",
+      "course": "Fairyhouse",
+      "scheduledOff": "2026-11-28T14:05:00.000Z",
+      "sourceCapturedAt": "2026-11-28T08:05:52.073Z",
+      "featureCutoffAt": "2026-11-28T08:05:33.295Z",
+      "capturedAt": "2026-11-28T08:06:04.838Z",
+      "modelHash": "53defc50d717aba63c80c9f3c01c4df4360b709f6f4a21509a514179e23cce90",
+      "handicap": "non-handicap",
+      "handicapEvidence": {
+        "source": "frozen_tissue_handicap_input",
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "distanceFurlongs": 20,
+      "t2": {
+        "runnerId": "c6226cc1-0cfb-4f5a-b839-e593bb5b1b76",
+        "horseId": "e4f64ef1-65ea-4188-92e2-bff299639fc9",
+        "horseName": "Lureka Du Noyer",
+        "rank": 2,
+        "capturedPrice": 4.5
+      },
+      "decision": "BET",
+      "selectionRunnerId": "c6226cc1-0cfb-4f5a-b839-e593bb5b1b76",
+      "abstentionReason": null,
+      "settlement": {
+        "version": "canonical_settlement_v3",
+        "status": "settled",
+        "recordedAt": "2026-11-28T16:02:34.018Z",
+        "winner": false,
+        "finishPosition": 2,
+        "deadHeatDivisor": 1,
+        "capturedProfitLoss": -1,
+        "finalSp": {
+          "fractional": "9/2",
+          "decimal": 5.5,
+          "profitLoss": -1
+        }
+      }
+    },
+    {
+      "raceId": "702956c6-070d-491b-adb9-bbdfb9f071b1",
+      "raceDate": "2026-11-28",
+      "course": "Fairyhouse",
+      "scheduledOff": "2026-11-28T14:40:00.000Z",
+      "sourceCapturedAt": "2026-11-28T08:05:52.073Z",
+      "featureCutoffAt": "2026-11-28T08:05:33.295Z",
+      "capturedAt": "2026-11-28T08:06:04.839Z",
+      "modelHash": "53defc50d717aba63c80c9f3c01c4df4360b709f6f4a21509a514179e23cce90",
+      "handicap": "non-handicap",
+      "handicapEvidence": {
+        "source": "frozen_tissue_handicap_input",
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "distanceFurlongs": 16,
+      "t2": {
+        "runnerId": "eab0bc85-75a6-4f40-9510-33c1252669b0",
+        "horseId": "ce7294a5-1f04-400f-af33-6448919ae2c3",
+        "horseName": "Wilton Mills Trier",
+        "rank": 2,
+        "capturedPrice": 26
+      },
+      "decision": "NO BET",
+      "selectionRunnerId": null,
+      "abstentionReason": "confirmed_non_handicap_under_18f",
+      "settlement": {
+        "version": "canonical_settlement_v3",
+        "status": "settled",
+        "recordedAt": "2026-11-28T16:02:34.018Z",
+        "winner": false,
+        "finishPosition": 4,
+        "deadHeatDivisor": 1,
+        "capturedProfitLoss": -1,
+        "finalSp": {
+          "fractional": "50/1",
+          "decimal": 51,
+          "profitLoss": -1
+        }
+      }
+    },
+    {
+      "raceId": "cb8f24ff-ba18-48e4-a386-f83e9af2ad4a",
+      "raceDate": "2026-11-28",
+      "course": "Fairyhouse",
+      "scheduledOff": "2026-11-28T15:13:00.000Z",
+      "sourceCapturedAt": "2026-11-28T08:05:52.073Z",
+      "featureCutoffAt": "2026-11-28T08:05:33.295Z",
+      "capturedAt": "2026-11-28T08:06:04.840Z",
+      "modelHash": "53defc50d717aba63c80c9f3c01c4df4360b709f6f4a21509a514179e23cce90",
+      "handicap": "handicap",
+      "handicapEvidence": {
+        "source": "frozen_tissue_handicap_input",
+        "values": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "distanceFurlongs": 20,
+      "t2": {
+        "runnerId": "9f665c84-218d-4fdc-bdcb-874f438d6ba6",
+        "horseId": "57cad89f-c25b-49b4-8130-f1bea877a935",
+        "horseName": "Fairlander",
+        "rank": 2,
+        "capturedPrice": 9
+      },
+      "decision": "BET",
+      "selectionRunnerId": "9f665c84-218d-4fdc-bdcb-874f438d6ba6",
+      "abstentionReason": null,
+      "settlement": {
+        "version": "canonical_settlement_v3",
+        "status": "settled",
+        "recordedAt": "2026-11-28T16:02:34.018Z",
+        "winner": false,
+        "finishPosition": 15,
+        "deadHeatDivisor": 1,
+        "capturedProfitLoss": -1,
+        "finalSp": {
+          "fractional": "18/1",
+          "decimal": 19,
+          "profitLoss": -1
+        }
+      }
+    }
+  ]
 }

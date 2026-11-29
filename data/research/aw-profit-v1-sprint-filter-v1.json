@@ -2,5 +2,2271 @@
   "policy": "AW_PROFIT_V1_SPRINT_FILTER_V1",
   "version": 1,
   "armedAt": "2026-11-26T16:54:02.500Z",
-  "races": []
+  "races": [
+    {
+      "raceId": "1b0dd45f-24a3-4dc0-b8b2-757c7d82ec5f",
+      "raceDate": "2026-11-27",
+      "course": "Southwell",
+      "sourceId": "950501",
+      "modelHash": "c8f75faa0aeacc88ba76f100e7d154a872bc9b2ee31a5a42d18e611e3e64f9a5",
+      "scheduledOff": "2026-11-27T14:40:00.000Z",
+      "sourceCapturedAt": "2026-11-27T08:05:21.080Z",
+      "featureCutoffAt": "2026-11-27T08:05:01.098Z",
+      "v1DecidedAt": "2026-11-27T08:05:31.954Z",
+      "capturedAt": "2026-11-27T08:05:38.867Z",
+      "awConfirmed": true,
+      "handicap": "non-handicap",
+      "distanceYards": 1336,
+      "material": "TAPETA",
+      "completeMarket": true,
+      "t2": {
+        "runnerId": "0d881131-325e-4a9a-94a5-d61c4f33b03e",
+        "horseId": "c923b7c1-7845-4a6b-ba22-7ffe9d49aae2",
+        "horseName": "Zen Diva",
+        "rank": 2,
+        "capturedPrice": 12,
+        "quotes": [
+          {
+            "bookmakerId": 4,
+            "bookmakerName": "Betfair Sportsbook",
+            "fractionalOdds": "11/1",
+            "decimalOdds": 12
+          },
+          {
+            "bookmakerId": 6,
+            "bookmakerName": "Paddy Power",
+            "fractionalOdds": "11/1",
+            "decimalOdds": 12
+          },
+          {
+            "bookmakerId": 17,
+            "bookmakerName": "Sky Bet v2",
+            "fractionalOdds": "11/1",
+            "decimalOdds": 12
+          }
+        ]
+      },
+      "v1": null,
+      "selectionRunnerId": null,
+      "reason": "v1_no_bet",
+      "outcomes": {
+        "t2": {
+          "version": "canonical_settlement_v3",
+          "status": "settled",
+          "settledAt": "2026-11-27T16:02:03.898Z",
+          "recordedAt": "2026-11-27T16:02:38.776Z",
+          "winner": false,
+          "finishPosition": 8,
+          "divisor": 1,
+          "capturedPL": -1,
+          "finalSp": {
+            "fractional": "16/1",
+            "decimal": 17,
+            "profitLoss": -1
+          }
+        },
+        "v1": null
+      }
+    },
+    {
+      "raceId": "def65e4e-7d1a-4183-8709-9eb55f506141",
+      "raceDate": "2026-11-27",
+      "course": "Southwell",
+      "sourceId": "950502",
+      "modelHash": "c8f75faa0aeacc88ba76f100e7d154a872bc9b2ee31a5a42d18e611e3e64f9a5",
+      "scheduledOff": "2026-11-27T15:15:00.000Z",
+      "sourceCapturedAt": "2026-11-27T08:05:21.080Z",
+      "featureCutoffAt": "2026-11-27T08:05:01.098Z",
+      "v1DecidedAt": "2026-11-27T08:05:31.956Z",
+      "capturedAt": "2026-11-27T08:05:38.870Z",
+      "awConfirmed": true,
+      "handicap": "non-handicap",
+      "distanceYards": 2443,
+      "material": "TAPETA",
+      "completeMarket": true,
+      "t2": {
+        "runnerId": "7ad9b7af-03c5-4aa8-acda-1b920d7901a8",
+        "horseId": "65038669-2c86-40a9-a801-85158ba438fb",
+        "horseName": "Warrant Holder",
+        "rank": 2,
+        "capturedPrice": 4,
+        "quotes": [
+          {
+            "bookmakerId": 4,
+            "bookmakerName": "Betfair Sportsbook",
+            "fractionalOdds": "3/1",
+            "decimalOdds": 4
+          },
+          {
+            "bookmakerId": 6,
+            "bookmakerName": "Paddy Power",
+            "fractionalOdds": "3/1",
+            "decimalOdds": 4
+          },
+          {
+            "bookmakerId": 17,
+            "bookmakerName": "Sky Bet v2",
+            "fractionalOdds": "3/1",
+            "decimalOdds": 4
+          }
+        ]
+      },
+      "v1": {
+        "runnerId": "41a82dfd-08b2-4522-8dbe-9e610652ecb9",
+        "horseId": "41204134-5c89-4e39-ab0b-cea78cbfb459",
+        "horseName": "Military Order",
+        "rank": 1,
+        "capturedPrice": 1.8,
+        "quotes": [
+          {
+            "bookmakerId": 4,
+            "bookmakerName": "Betfair Sportsbook",
+            "fractionalOdds": "4/5",
+            "decimalOdds": 1.8
+          },
+          {
+            "bookmakerId": 6,
+            "bookmakerName": "Paddy Power",
+            "fractionalOdds": "4/5",
+            "decimalOdds": 1.8
+          },
+          {
+            "bookmakerId": 17,
+            "bookmakerName": "Sky Bet v2",
+            "fractionalOdds": "4/5",
+            "decimalOdds": 1.8
+          }
+        ]
+      },
+      "selectionRunnerId": "41a82dfd-08b2-4522-8dbe-9e610652ecb9",
+      "reason": "v1_retained",
+      "outcomes": {
+        "t2": {
+          "version": "canonical_settlement_v3",
+          "status": "settled",
+          "settledAt": "2026-11-27T16:02:03.898Z",
+          "recordedAt": "2026-11-27T16:02:38.776Z",
+          "winner": true,
+          "finishPosition": 1,
+          "divisor": 1,
+          "capturedPL": 3,
+          "finalSp": {
+            "fractional": "7/2",
+            "decimal": 4.5,
+            "profitLoss": 3.5
+          }
+        },
+        "v1": {
+          "version": "canonical_settlement_v3",
+          "status": "settled",
+          "settledAt": "2026-11-27T16:02:03.898Z",
+          "recordedAt": "2026-11-27T16:02:38.776Z",
+          "winner": false,
+          "finishPosition": 2,
+          "divisor": 1,
+          "capturedPL": -1,
+          "finalSp": {
+            "fractional": "8/11",
+            "decimal": 1.7272727272727273,
+            "profitLoss": -1
+          }
+        }
+      }
+    },
+    {
+      "raceId": "ef28d0a0-ae8c-4739-9d41-06262a480a2e",
+      "raceDate": "2026-11-27",
+      "course": "Southwell",
+      "sourceId": "950503",
+      "modelHash": "c8f75faa0aeacc88ba76f100e7d154a872bc9b2ee31a5a42d18e611e3e64f9a5",
+      "scheduledOff": "2026-11-27T15:45:00.000Z",
+      "sourceCapturedAt": "2026-11-27T08:05:21.080Z",
+      "featureCutoffAt": "2026-11-27T08:05:01.098Z",
+      "v1DecidedAt": "2026-11-27T08:05:31.957Z",
+      "capturedAt": "2026-11-27T08:05:38.871Z",
+      "awConfirmed": true,
+      "handicap": "handicap",
+      "distanceYards": 1773,
+      "material": "TAPETA",
+      "completeMarket": true,
+      "t2": {
+        "runnerId": "fe6d69db-0d0d-482b-a545-ba3493285e56",
+        "horseId": "6ebdac7e-3415-460a-8a76-5b2ad89b6b57",
+        "horseName": "Boy Named Sioux",
+        "rank": 2,
+        "capturedPrice": 7,
+        "quotes": [
+          {
+            "bookmakerId": 4,
+            "bookmakerName": "Betfair Sportsbook",
+            "fractionalOdds": "6/1",
+            "decimalOdds": 7
+          },
+          {
+            "bookmakerId": 6,
+            "bookmakerName": "Paddy Power",
+            "fractionalOdds": "6/1",
+            "decimalOdds": 7
+          },
+          {
+            "bookmakerId": 17,
+            "bookmakerName": "Sky Bet v2",
+            "fractionalOdds": "6/1",
+            "decimalOdds": 7
+          }
+        ]
+      },
+      "v1": {
+        "runnerId": "fe6d69db-0d0d-482b-a545-ba3493285e56",
+        "horseId": "6ebdac7e-3415-460a-8a76-5b2ad89b6b57",
+        "horseName": "Boy Named Sioux",
+        "rank": 2,
+        "capturedPrice": 7,
+        "quotes": [
+          {
+            "bookmakerId": 4,
+            "bookmakerName": "Betfair Sportsbook",
+            "fractionalOdds": "6/1",
+            "decimalOdds": 7
+          },
+          {
+            "bookmakerId": 6,
+            "bookmakerName": "Paddy Power",
+            "fractionalOdds": "6/1",
+            "decimalOdds": 7
+          },
+          {
+            "bookmakerId": 17,
+            "bookmakerName": "Sky Bet v2",
+            "fractionalOdds": "6/1",
+            "decimalOdds": 7
+          }
+        ]
+      },
+      "selectionRunnerId": "fe6d69db-0d0d-482b-a545-ba3493285e56",
+      "reason": "v1_retained",
+      "outcomes": {
+        "t2": {
+          "version": "canonical_settlement_v3",
+          "status": "settled",
+          "settledAt": "2026-11-27T16:02:03.898Z",
+          "recordedAt": "2026-11-27T16:02:38.776Z",
+          "winner": false,
+          "finishPosition": 9,
+          "divisor": 1,
+          "capturedPL": -1,
+          "finalSp": {
+            "fractional": "11/2",
+            "decimal": 6.5,
+            "profitLoss": -1
+          }
+        },
+        "v1": {
+          "version": "canonical_settlement_v3",
+          "status": "settled",
+          "settledAt": "2026-11-27T16:02:03.898Z",
+          "recordedAt": "2026-11-27T16:02:38.776Z",
+          "winner": false,
+          "finishPosition": 9,
+          "divisor": 1,
+          "capturedPL": -1,
+          "finalSp": {
+            "fractional": "11/2",
+            "decimal": 6.5,
+            "profitLoss": -1
+          }
+        }
+      }
+    },
+    {
+      "raceId": "8e5bef54-173d-4bad-9f3a-e52c019e9a45",
+      "raceDate": "2026-11-27",
+      "course": "Southwell",
+      "sourceId": "950504",
+      "modelHash": "c8f75faa0aeacc88ba76f100e7d154a872bc9b2ee31a5a42d18e611e3e64f9a5",
+      "scheduledOff": "2026-11-27T16:15:00.000Z",
+      "sourceCapturedAt": "2026-11-27T08:05:21.080Z",
+      "featureCutoffAt": "2026-11-27T08:05:01.098Z",
+      "v1DecidedAt": "2026-11-27T08:05:31.958Z",
+      "capturedAt": "2026-11-27T08:05:38.872Z",
+      "awConfirmed": true,
+      "handicap": "non-handicap",
+      "distanceYards": 1773,
+      "material": "TAPETA",
+      "completeMarket": true,
+      "t2": {
+        "runnerId": "4edee1b3-7d29-4e58-b30d-78c637d152ce",
+        "horseId": "029c7e65-20dd-4833-9cdb-6a6c8f6055f2",
+        "horseName": "Kalypsa",
+        "rank": 2,
+        "capturedPrice": 4.33,
+        "quotes": [
+          {
+            "bookmakerId": 4,
+            "bookmakerName": "Betfair Sportsbook",
+            "fractionalOdds": "10/3",
+            "decimalOdds": 4.33
+          },
+          {
+            "bookmakerId": 17,
+            "bookmakerName": "Sky Bet v2",
+            "fractionalOdds": "10/3",
+            "decimalOdds": 4.33
+          },
+          {
+            "bookmakerId": 6,
+            "bookmakerName": "Paddy Power",
+            "fractionalOdds": "7/2",
+            "decimalOdds": 4.5
+          }
+        ]
+      },
+      "v1": null,
+      "selectionRunnerId": null,
+      "reason": "v1_no_bet",
+      "outcomes": {
+        "t2": {
+          "version": "canonical_settlement_v3",
+          "status": "settled",
+          "settledAt": "2026-11-27T16:30:58.652Z",
+          "recordedAt": "2026-11-27T19:02:05.921Z",
+          "winner": false,
+          "finishPosition": 4,
+          "divisor": 1,
+          "capturedPL": -1,
+          "finalSp": {
+            "fractional": "10/3",
+            "decimal": 4.333333333333334,
+            "profitLoss": -1
+          }
+        },
+        "v1": null
+      }
+    },
+    {
+      "raceId": "d1306b29-c195-4709-aac1-146a60829483",
+      "raceDate": "2026-11-27",
+      "course": "Southwell",
+      "sourceId": "950505",
+      "modelHash": "c8f75faa0aeacc88ba76f100e7d154a872bc9b2ee31a5a42d18e611e3e64f9a5",
+      "scheduledOff": "2026-11-27T16:45:00.000Z",
+      "sourceCapturedAt": "2026-11-27T08:05:21.080Z",
+      "featureCutoffAt": "2026-11-27T08:05:01.098Z",
+      "v1DecidedAt": "2026-11-27T08:05:31.959Z",
+      "capturedAt": "2026-11-27T08:05:38.873Z",
+      "awConfirmed": true,
+      "handicap": "non-handicap",
+      "distanceYards": 1773,
+      "material": "TAPETA",
+      "completeMarket": true,
+      "t2": {
+        "runnerId": "9524b0a2-509d-453a-9c39-5b0fe7a45075",
+        "horseId": "5e073f18-17ef-4c75-a79f-8da204229b1c",
+        "horseName": "Probing",
+        "rank": 2,
+        "capturedPrice": 1.53,
+        "quotes": [
+          {
+            "bookmakerId": 4,
+            "bookmakerName": "Betfair Sportsbook",
+            "fractionalOdds": "8/15",
+            "decimalOdds": 1.53
+          },
+          {
+            "bookmakerId": 6,
+            "bookmakerName": "Paddy Power",
+            "fractionalOdds": "8/15",
+            "decimalOdds": 1.53
+          },
+          {
+            "bookmakerId": 17,
+            "bookmakerName": "Sky Bet v2",
+            "fractionalOdds": "8/15",
+            "decimalOdds": 1.53
+          }
+        ]
+      },
+      "v1": null,
+      "selectionRunnerId": null,
+      "reason": "v1_no_bet",
+      "outcomes": {
+        "t2": {
+          "version": "canonical_settlement_v3",
+          "status": "settled",
+          "settledAt": "2026-11-27T19:01:36.381Z",
+          "recordedAt": "2026-11-27T19:02:05.921Z",
+          "winner": true,
+          "finishPosition": 1,
+          "divisor": 1,
+          "capturedPL": 0.53,
+          "finalSp": {
+            "fractional": "4/11",
+            "decimal": 1.3636363636363638,
+            "profitLoss": 0.36363636363636376
+          }
+        },
+        "v1": null
+      }
+    },
+    {
+      "raceId": "425af8c3-f18e-42b9-a9cc-3810f23edcae",
+      "raceDate": "2026-11-27",
+      "course": "Southwell",
+      "sourceId": "950506",
+      "modelHash": "c8f75faa0aeacc88ba76f100e7d154a872bc9b2ee31a5a42d18e611e3e64f9a5",
+      "scheduledOff": "2026-11-27T17:15:00.000Z",
+      "sourceCapturedAt": "2026-11-27T08:05:21.080Z",
+      "featureCutoffAt": "2026-11-27T08:05:01.098Z",
+      "v1DecidedAt": "2026-11-27T08:05:31.960Z",
+      "capturedAt": "2026-11-27T08:05:38.874Z",
+      "awConfirmed": true,
+      "handicap": "non-handicap",
+      "distanceYards": 1554,
+      "material": "TAPETA",
+      "completeMarket": true,
+      "t2": {
+        "runnerId": "b223d64a-60c3-4813-9250-61e4017072a4",
+        "horseId": "4c41cc5c-9904-4c0a-af3a-b62afc8359da",
+        "horseName": "Georges",
+        "rank": 2,
+        "capturedPrice": 7,
+        "quotes": [
+          {
+            "bookmakerId": 4,
+            "bookmakerName": "Betfair Sportsbook",
+            "fractionalOdds": "11/2",
+            "decimalOdds": 6.5
+          },
+          {
+            "bookmakerId": 6,
+            "bookmakerName": "Paddy Power",
+            "fractionalOdds": "6/1",
+            "decimalOdds": 7
+          },
+          {
+            "bookmakerId": 17,
+            "bookmakerName": "Sky Bet v2",
+            "fractionalOdds": "6/1",
+            "decimalOdds": 7
+          }
+        ]
+      },
+      "v1": {
+        "runnerId": "8fadceb8-565e-42e8-b06f-661b3122bde7",
+        "horseId": "e91068df-af44-4a5b-8451-feee63921bc1",
+        "horseName": "Flick Of An Eye",
+        "rank": 3,
+        "capturedPrice": 4,
+        "quotes": [
+          {
+            "bookmakerId": 4,
+            "bookmakerName": "Betfair Sportsbook",
+            "fractionalOdds": "3/1",
+            "decimalOdds": 4
+          },
+          {
+            "bookmakerId": 6,
+            "bookmakerName": "Paddy Power",
+            "fractionalOdds": "3/1",
+            "decimalOdds": 4
+          },
+          {
+            "bookmakerId": 17,
+            "bookmakerName": "Sky Bet v2",
+            "fractionalOdds": "3/1",
+            "decimalOdds": 4
+          }
+        ]
+      },
+      "selectionRunnerId": "8fadceb8-565e-42e8-b06f-661b3122bde7",
+      "reason": "v1_retained",
+      "outcomes": {
+        "t2": {
+          "version": "canonical_settlement_v3",
+          "status": "settled",
+          "settledAt": "2026-11-27T19:01:36.381Z",
+          "recordedAt": "2026-11-27T19:02:05.921Z",
+          "winner": false,
+          "finishPosition": 3,
+          "divisor": 1,
+          "capturedPL": -1,
+          "finalSp": {
+            "fractional": "9/1",
+            "decimal": 10,
+            "profitLoss": -1
+          }
+        },
+        "v1": {
+          "version": "canonical_settlement_v3",
+          "status": "settled",
+          "settledAt": "2026-11-27T19:01:36.381Z",
+          "recordedAt": "2026-11-27T19:02:05.921Z",
+          "winner": false,
+          "finishPosition": 4,
+          "divisor": 1,
+          "capturedPL": -1,
+          "finalSp": {
+            "fractional": "11/4",
+            "decimal": 3.75,
+            "profitLoss": -1
+          }
+        }
+      }
+    },
+    {
+      "raceId": "d4922175-7e52-481d-bff2-34eae0bba7fa",
+      "raceDate": "2026-11-27",
+      "course": "Southwell",
+      "sourceId": "950507",
+      "modelHash": "c8f75faa0aeacc88ba76f100e7d154a872bc9b2ee31a5a42d18e611e3e64f9a5",
+      "scheduledOff": "2026-11-27T17:45:00.000Z",
+      "sourceCapturedAt": "2026-11-27T08:05:21.080Z",
+      "featureCutoffAt": "2026-11-27T08:05:01.098Z",
+      "v1DecidedAt": "2026-11-27T08:05:31.961Z",
+      "capturedAt": "2026-11-27T08:05:38.875Z",
+      "awConfirmed": true,
+      "handicap": "non-handicap",
+      "distanceYards": 1336,
+      "material": "TAPETA",
+      "completeMarket": true,
+      "t2": {
+        "runnerId": "76db537a-8122-4dc2-a89f-500e0f8fe509",
+        "horseId": "94906951-acf4-4dbc-b05e-20cc28cc8133",
+        "horseName": "Purosangue",
+        "rank": 2,
+        "capturedPrice": 1.67,
+        "quotes": [
+          {
+            "bookmakerId": 4,
+            "bookmakerName": "Betfair Sportsbook",
+            "fractionalOdds": "4/6",
+            "decimalOdds": 1.67
+          },
+          {
+            "bookmakerId": 6,
+            "bookmakerName": "Paddy Power",
+            "fractionalOdds": "4/6",
+            "decimalOdds": 1.67
+          },
+          {
+            "bookmakerId": 17,
+            "bookmakerName": "Sky Bet v2",
+            "fractionalOdds": "4/6",
+            "decimalOdds": 1.67
+          }
+        ]
+      },
+      "v1": {
+        "runnerId": "954832fc-9db5-43cb-b2ed-8ac3691a2b83",
+        "horseId": "e3ddcbef-7858-462b-ac2f-97341b46b3eb",
+        "horseName": "Bassenthwaite",
+        "rank": 1,
+        "capturedPrice": 9,
+        "quotes": [
+          {
+            "bookmakerId": 4,
+            "bookmakerName": "Betfair Sportsbook",
+            "fractionalOdds": "15/2",
+            "decimalOdds": 8.5
+          },
+          {
+            "bookmakerId": 6,
+            "bookmakerName": "Paddy Power",
+            "fractionalOdds": "8/1",
+            "decimalOdds": 9
+          },
+          {
+            "bookmakerId": 17,
+            "bookmakerName": "Sky Bet v2",
+            "fractionalOdds": "8/1",
+            "decimalOdds": 9
+          }
+        ]
+      },
+      "selectionRunnerId": "954832fc-9db5-43cb-b2ed-8ac3691a2b83",
+      "reason": "v1_retained",
+      "outcomes": {
+        "t2": {
+          "version": "canonical_settlement_v3",
+          "status": "settled",
+          "settledAt": "2026-11-27T19:01:36.381Z",
+          "recordedAt": "2026-11-27T19:02:05.921Z",
+          "winner": false,
+          "finishPosition": 2,
+          "divisor": 1,
+          "capturedPL": -1,
+          "finalSp": {
+            "fractional": "4/9",
+            "decimal": 1.4444444444444444,
+            "profitLoss": -1
+          }
+        },
+        "v1": {
+          "version": "canonical_settlement_v3",
+          "status": "settled",
+          "settledAt": "2026-11-27T19:01:36.381Z",
+          "recordedAt": "2026-11-27T19:02:05.921Z",
+          "winner": false,
+          "finishPosition": 6,
+          "divisor": 1,
+          "capturedPL": -1,
+          "finalSp": {
+            "fractional": "16/1",
+            "decimal": 17,
+            "profitLoss": -1
+          }
+        }
+      }
+    },
+    {
+      "raceId": "0a5408c8-4078-4ac2-ad00-e0e03543cae7",
+      "raceDate": "2026-11-27",
+      "course": "Southwell",
+      "sourceId": "950508",
+      "modelHash": "c8f75faa0aeacc88ba76f100e7d154a872bc9b2ee31a5a42d18e611e3e64f9a5",
+      "scheduledOff": "2026-11-27T18:15:00.000Z",
+      "sourceCapturedAt": "2026-11-27T08:05:21.080Z",
+      "featureCutoffAt": "2026-11-27T08:05:01.098Z",
+      "v1DecidedAt": "2026-11-27T08:05:31.962Z",
+      "capturedAt": "2026-11-27T08:05:38.877Z",
+      "awConfirmed": true,
+      "handicap": "handicap",
+      "distanceYards": 3622,
+      "material": "TAPETA",
+      "completeMarket": true,
+      "t2": {
+        "runnerId": "9c0694e1-93b1-4df6-9eaf-1f8613c15eec",
+        "horseId": "849a48e2-7477-4d79-8c84-d8a021ee7908",
+        "horseName": "Saxophonic",
+        "rank": 2,
+        "capturedPrice": 2.38,
+        "quotes": [
+          {
+            "bookmakerId": 4,
+            "bookmakerName": "Betfair Sportsbook",
+            "fractionalOdds": "11/8",
+            "decimalOdds": 2.38
+          },
+          {
+            "bookmakerId": 6,
+            "bookmakerName": "Paddy Power",
+            "fractionalOdds": "11/8",
+            "decimalOdds": 2.38
+          },
+          {
+            "bookmakerId": 17,
+            "bookmakerName": "Sky Bet v2",
+            "fractionalOdds": "11/8",
+            "decimalOdds": 2.38
+          }
+        ]
+      },
+      "v1": {
+        "runnerId": "bd1da388-67ed-416d-8bd3-9448d9f8e08e",
+        "horseId": "99f3e356-5f2f-47c3-9030-a96fbd7429cb",
+        "horseName": "Zephlyn",
+        "rank": 1,
+        "capturedPrice": 8.5,
+        "quotes": [
+          {
+            "bookmakerId": 4,
+            "bookmakerName": "Betfair Sportsbook",
+            "fractionalOdds": "15/2",
+            "decimalOdds": 8.5
+          },
+          {
+            "bookmakerId": 6,
+            "bookmakerName": "Paddy Power",
+            "fractionalOdds": "15/2",
+            "decimalOdds": 8.5
+          },
+          {
+            "bookmakerId": 17,
+            "bookmakerName": "Sky Bet v2",
+            "fractionalOdds": "15/2",
+            "decimalOdds": 8.5
+          }
+        ]
+      },
+      "selectionRunnerId": "bd1da388-67ed-416d-8bd3-9448d9f8e08e",
+      "reason": "v1_retained",
+      "outcomes": {
+        "t2": {
+          "version": "canonical_settlement_v3",
+          "status": "settled",
+          "settledAt": "2026-11-27T19:01:36.381Z",
+          "recordedAt": "2026-11-27T19:02:05.921Z",
+          "winner": true,
+          "finishPosition": 1,
+          "divisor": 1,
+          "capturedPL": 1.38,
+          "finalSp": {
+            "fractional": "6/5",
+            "decimal": 2.2,
+            "profitLoss": 1.2000000000000002
+          }
+        },
+        "v1": {
+          "version": "canonical_settlement_v3",
+          "status": "settled",
+          "settledAt": "2026-11-27T19:01:36.381Z",
+          "recordedAt": "2026-11-27T19:02:05.921Z",
+          "winner": false,
+          "finishPosition": 2,
+          "divisor": 1,
+          "capturedPL": -1,
+          "finalSp": {
+            "fractional": "10/1",
+            "decimal": 11,
+            "profitLoss": -1
+          }
+        }
+      }
+    },
+    {
+      "raceId": "2b5af1f3-02c7-4431-add2-5d80a515f17c",
+      "raceDate": "2026-11-27",
+      "course": "Southwell",
+      "sourceId": "951088",
+      "modelHash": "c8f75faa0aeacc88ba76f100e7d154a872bc9b2ee31a5a42d18e611e3e64f9a5",
+      "scheduledOff": "2026-11-27T18:45:00.000Z",
+      "sourceCapturedAt": "2026-11-27T08:05:21.080Z",
+      "featureCutoffAt": "2026-11-27T08:05:01.098Z",
+      "v1DecidedAt": "2026-11-27T08:05:31.963Z",
+      "capturedAt": "2026-11-27T08:05:38.878Z",
+      "awConfirmed": true,
+      "handicap": "handicap",
+      "distanceYards": 2654,
+      "material": "TAPETA",
+      "completeMarket": true,
+      "t2": {
+        "runnerId": "79616cdc-3fc7-4f61-beed-0c0a886f6774",
+        "horseId": "2b7fe5d2-7129-437d-b1ad-cea64d1575cf",
+        "horseName": "It's A Love Thing",
+        "rank": 2,
+        "capturedPrice": 11,
+        "quotes": [
+          {
+            "bookmakerId": 6,
+            "bookmakerName": "Paddy Power",
+            "fractionalOdds": "9/1",
+            "decimalOdds": 10
+          },
+          {
+            "bookmakerId": 4,
+            "bookmakerName": "Betfair Sportsbook",
+            "fractionalOdds": "10/1",
+            "decimalOdds": 11
+          },
+          {
+            "bookmakerId": 17,
+            "bookmakerName": "Sky Bet v2",
+            "fractionalOdds": "10/1",
+            "decimalOdds": 11
+          }
+        ]
+      },
+      "v1": {
+        "runnerId": "e1b1ca81-a684-4baa-88f9-3066ca43253e",
+        "horseId": "0d3eae92-a932-4c7a-9964-117698f81dd3",
+        "horseName": "Deep Sleep",
+        "rank": 3,
+        "capturedPrice": 7.5,
+        "quotes": [
+          {
+            "bookmakerId": 4,
+            "bookmakerName": "Betfair Sportsbook",
+            "fractionalOdds": "13/2",
+            "decimalOdds": 7.5
+          },
+          {
+            "bookmakerId": 6,
+            "bookmakerName": "Paddy Power",
+            "fractionalOdds": "13/2",
+            "decimalOdds": 7.5
+          },
+          {
+            "bookmakerId": 17,
+            "bookmakerName": "Sky Bet v2",
+            "fractionalOdds": "13/2",
+            "decimalOdds": 7.5
+          }
+        ]
+      },
+      "selectionRunnerId": "e1b1ca81-a684-4baa-88f9-3066ca43253e",
+      "reason": "v1_retained",
+      "outcomes": {
+        "t2": {
+          "version": "canonical_settlement_v3",
+          "status": "settled",
+          "settledAt": "2026-11-27T19:01:36.381Z",
+          "recordedAt": "2026-11-27T19:02:05.921Z",
+          "winner": false,
+          "finishPosition": 2,
+          "divisor": 1,
+          "capturedPL": -1,
+          "finalSp": {
+            "fractional": "11/2",
+            "decimal": 6.5,
+            "profitLoss": -1
+          }
+        },
+        "v1": {
+          "version": "canonical_settlement_v3",
+          "status": "settled",
+          "settledAt": "2026-11-27T19:01:36.381Z",
+          "recordedAt": "2026-11-27T19:02:05.921Z",
+          "winner": true,
+          "finishPosition": 1,
+          "divisor": 1,
+          "capturedPL": 6.5,
+          "finalSp": {
+            "fractional": "13/2",
+            "decimal": 7.5,
+            "profitLoss": 6.5
+          }
+        }
+      }
+    },
+    {
+      "raceId": "ab950637-441d-4f0d-bc9c-2e7b079f0493",
+      "raceDate": "2026-11-27",
+      "course": "Dundalk",
+      "sourceId": "950751",
+      "modelHash": "c8f75faa0aeacc88ba76f100e7d154a872bc9b2ee31a5a42d18e611e3e64f9a5",
+      "scheduledOff": "2026-11-27T17:30:00.000Z",
+      "sourceCapturedAt": "2026-11-27T08:05:21.080Z",
+      "featureCutoffAt": "2026-11-27T08:05:01.098Z",
+      "v1DecidedAt": "2026-11-27T08:05:31.964Z",
+      "capturedAt": "2026-11-27T08:05:38.886Z",
+      "awConfirmed": true,
+      "handicap": "non-handicap",
+      "distanceYards": 1540,
+      "material": "POLYTRACK",
+      "completeMarket": true,
+      "t2": {
+        "runnerId": "d75c34f1-f7f4-4244-b26f-d206899b8bf0",
+        "horseId": "639ff843-95e5-4983-9878-46736dd4c31e",
+        "horseName": "Victorious Star",
+        "rank": 2,
+        "capturedPrice": 26,
+        "quotes": [
+          {
+            "bookmakerId": 4,
+            "bookmakerName": "Betfair Sportsbook",
+            "fractionalOdds": "25/1",
+            "decimalOdds": 26
+          },
+          {
+            "bookmakerId": 6,
+            "bookmakerName": "Paddy Power",
+            "fractionalOdds": "25/1",
+            "decimalOdds": 26
+          },
+          {
+            "bookmakerId": 17,
+            "bookmakerName": "Sky Bet v2",
+            "fractionalOdds": "25/1",
+            "decimalOdds": 26
+          }
+        ]
+      },
+      "v1": {
+        "runnerId": "fe12ff4b-52d6-4107-b2db-df088f81df1f",
+        "horseId": "55e182fe-e047-47ae-ac5f-daee4c286025",
+        "horseName": "Chicago Caray",
+        "rank": 1,
+        "capturedPrice": 2.88,
+        "quotes": [
+          {
+            "bookmakerId": 4,
+            "bookmakerName": "Betfair Sportsbook",
+            "fractionalOdds": "15/8",
+            "decimalOdds": 2.88
+          },
+          {
+            "bookmakerId": 6,
+            "bookmakerName": "Paddy Power",
+            "fractionalOdds": "15/8",
+            "decimalOdds": 2.88
+          },
+          {
+            "bookmakerId": 17,
+            "bookmakerName": "Sky Bet v2",
+            "fractionalOdds": "15/8",
+            "decimalOdds": 2.88
+          }
+        ]
+      },
+      "selectionRunnerId": "fe12ff4b-52d6-4107-b2db-df088f81df1f",
+      "reason": "v1_retained",
+      "outcomes": {
+        "t2": {
+          "version": "canonical_settlement_v3",
+          "status": "settled",
+          "settledAt": "2026-11-27T19:01:36.381Z",
+          "recordedAt": "2026-11-27T19:02:05.921Z",
+          "winner": false,
+          "finishPosition": 9,
+          "divisor": 1,
+          "capturedPL": -1,
+          "finalSp": {
+            "fractional": "125/1",
+            "decimal": 126,
+            "profitLoss": -1
+          }
+        },
+        "v1": {
+          "version": "canonical_settlement_v3",
+          "status": "settled",
+          "settledAt": "2026-11-27T19:01:36.381Z",
+          "recordedAt": "2026-11-27T19:02:05.921Z",
+          "winner": false,
+          "finishPosition": 2,
+          "divisor": 1,
+          "capturedPL": -1,
+          "finalSp": {
+            "fractional": "7/4",
+            "decimal": 2.75,
+            "profitLoss": -1
+          }
+        }
+      }
+    },
+    {
+      "raceId": "76380849-3731-4790-912a-5fa614be3d8a",
+      "raceDate": "2026-11-27",
+      "course": "Dundalk",
+      "sourceId": "950752",
+      "modelHash": "c8f75faa0aeacc88ba76f100e7d154a872bc9b2ee31a5a42d18e611e3e64f9a5",
+      "scheduledOff": "2026-11-27T18:00:00.000Z",
+      "sourceCapturedAt": "2026-11-27T08:05:21.080Z",
+      "featureCutoffAt": "2026-11-27T08:05:01.098Z",
+      "v1DecidedAt": "2026-11-27T08:05:31.965Z",
+      "capturedAt": "2026-11-27T08:05:38.888Z",
+      "awConfirmed": true,
+      "handicap": "non-handicap",
+      "distanceYards": 1320,
+      "material": "POLYTRACK",
+      "completeMarket": true,
+      "t2": {
+        "runnerId": "5e90fa95-742c-4171-b162-37a031cffaf9",
+        "horseId": "deef8b9d-b2cb-4f7a-a0d6-f2f2c841a878",
+        "horseName": "Swietenia",
+        "rank": 2,
+        "capturedPrice": 10,
+        "quotes": [
+          {
+            "bookmakerId": 4,
+            "bookmakerName": "Betfair Sportsbook",
+            "fractionalOdds": "9/1",
+            "decimalOdds": 10
+          },
+          {
+            "bookmakerId": 17,
+            "bookmakerName": "Sky Bet v2",
+            "fractionalOdds": "9/1",
+            "decimalOdds": 10
+          },
+          {
+            "bookmakerId": 6,
+            "bookmakerName": "Paddy Power",
+            "fractionalOdds": "10/1",
+            "decimalOdds": 11
+          }
+        ]
+      },
+      "v1": null,
+      "selectionRunnerId": null,
+      "reason": "v1_no_bet",
+      "outcomes": {
+        "t2": {
+          "version": "canonical_settlement_v3",
+          "status": "settled",
+          "settledAt": "2026-11-27T19:01:36.381Z",
+          "recordedAt": "2026-11-27T19:02:05.921Z",
+          "winner": false,
+          "finishPosition": 8,
+          "divisor": 1,
+          "capturedPL": -1,
+          "finalSp": {
+            "fractional": "12/1",
+            "decimal": 13,
+            "profitLoss": -1
+          }
+        },
+        "v1": null
+      }
+    },
+    {
+      "raceId": "5e3bd19b-20ba-4854-979e-32fde5ad937a",
+      "raceDate": "2026-11-27",
+      "course": "Dundalk",
+      "sourceId": "950753",
+      "modelHash": "c8f75faa0aeacc88ba76f100e7d154a872bc9b2ee31a5a42d18e611e3e64f9a5",
+      "scheduledOff": "2026-11-27T18:30:00.000Z",
+      "sourceCapturedAt": "2026-11-27T08:05:21.080Z",
+      "featureCutoffAt": "2026-11-27T08:05:01.098Z",
+      "v1DecidedAt": "2026-11-27T08:05:31.966Z",
+      "capturedAt": "2026-11-27T08:05:38.889Z",
+      "awConfirmed": true,
+      "handicap": "handicap",
+      "distanceYards": 1320,
+      "material": "POLYTRACK",
+      "completeMarket": true,
+      "t2": {
+        "runnerId": "1ab9a7d7-8a3c-486c-b76d-e7dff3fbcbb5",
+        "horseId": "50d71757-b5fe-4fe4-a838-3b8e35e65a74",
+        "horseName": "Stellar Path",
+        "rank": 2,
+        "capturedPrice": 11,
+        "quotes": [
+          {
+            "bookmakerId": 4,
+            "bookmakerName": "Betfair Sportsbook",
+            "fractionalOdds": "9/1",
+            "decimalOdds": 10
+          },
+          {
+            "bookmakerId": 6,
+            "bookmakerName": "Paddy Power",
+            "fractionalOdds": "10/1",
+            "decimalOdds": 11
+          },
+          {
+            "bookmakerId": 17,
+            "bookmakerName": "Sky Bet v2",
+            "fractionalOdds": "10/1",
+            "decimalOdds": 11
+          }
+        ]
+      },
+      "v1": {
+        "runnerId": "f5ac3a2d-d448-454e-a0ac-542be35a17be",
+        "horseId": "3391318e-862a-4d53-bba9-4de9e6152a59",
+        "horseName": "Invincible Irish",
+        "rank": 1,
+        "capturedPrice": 1.8,
+        "quotes": [
+          {
+            "bookmakerId": 4,
+            "bookmakerName": "Betfair Sportsbook",
+            "fractionalOdds": "4/5",
+            "decimalOdds": 1.8
+          },
+          {
+            "bookmakerId": 6,
+            "bookmakerName": "Paddy Power",
+            "fractionalOdds": "4/5",
+            "decimalOdds": 1.8
+          },
+          {
+            "bookmakerId": 17,
+            "bookmakerName": "Sky Bet v2",
+            "fractionalOdds": "4/5",
+            "decimalOdds": 1.8
+          }
+        ]
+      },
+      "selectionRunnerId": null,
+      "reason": "sprint_handicap_filter",
+      "outcomes": {
+        "t2": {
+          "version": "canonical_settlement_v3",
+          "status": "settled",
+          "settledAt": "2026-11-27T19:01:36.381Z",
+          "recordedAt": "2026-11-27T19:02:05.921Z",
+          "winner": false,
+          "finishPosition": 3,
+          "divisor": 1,
+          "capturedPL": -1,
+          "finalSp": {
+            "fractional": "7/1",
+            "decimal": 8,
+            "profitLoss": -1
+          }
+        },
+        "v1": {
+          "version": "canonical_settlement_v3",
+          "status": "settled",
+          "settledAt": "2026-11-27T19:01:36.381Z",
+          "recordedAt": "2026-11-27T19:02:05.921Z",
+          "winner": false,
+          "finishPosition": 2,
+          "divisor": 1,
+          "capturedPL": -1,
+          "finalSp": {
+            "fractional": "2/5",
+            "decimal": 1.4,
+            "profitLoss": -1
+          }
+        }
+      }
+    },
+    {
+      "raceId": "508d4533-09db-45d1-bb11-8e1f8fc18ee1",
+      "raceDate": "2026-11-27",
+      "course": "Dundalk",
+      "sourceId": "950754",
+      "modelHash": "c8f75faa0aeacc88ba76f100e7d154a872bc9b2ee31a5a42d18e611e3e64f9a5",
+      "scheduledOff": "2026-11-27T19:00:00.000Z",
+      "sourceCapturedAt": "2026-11-27T08:05:21.080Z",
+      "featureCutoffAt": "2026-11-27T08:05:01.098Z",
+      "v1DecidedAt": "2026-11-27T08:05:31.967Z",
+      "capturedAt": "2026-11-27T08:05:38.890Z",
+      "awConfirmed": true,
+      "handicap": "handicap",
+      "distanceYards": 1320,
+      "material": "POLYTRACK",
+      "completeMarket": true,
+      "t2": {
+        "runnerId": "f1257673-666d-4d34-ae2e-ecaba65d95ea",
+        "horseId": "c7cbea5f-7790-48e3-9d23-d7d32a958c8a",
+        "horseName": "Thaloria",
+        "rank": 2,
+        "capturedPrice": 9,
+        "quotes": [
+          {
+            "bookmakerId": 4,
+            "bookmakerName": "Betfair Sportsbook",
+            "fractionalOdds": "15/2",
+            "decimalOdds": 8.5
+          },
+          {
+            "bookmakerId": 6,
+            "bookmakerName": "Paddy Power",
+            "fractionalOdds": "8/1",
+            "decimalOdds": 9
+          },
+          {
+            "bookmakerId": 17,
+            "bookmakerName": "Sky Bet v2",
+            "fractionalOdds": "8/1",
+            "decimalOdds": 9
+          }
+        ]
+      },
+      "v1": null,
+      "selectionRunnerId": null,
+      "reason": "v1_no_bet",
+      "outcomes": {
+        "t2": {
+          "version": "canonical_settlement_v3",
+          "status": "settled",
+          "settledAt": "2026-11-27T23:01:43.712Z",
+          "recordedAt": "2026-11-27T23:02:11.583Z",
+          "winner": false,
+          "finishPosition": 13,
+          "divisor": 1,
+          "capturedPL": -1,
+          "finalSp": {
+            "fractional": "6/1",
+            "decimal": 7,
+            "profitLoss": -1
+          }
+        },
+        "v1": null
+      }
+    },
+    {
+      "raceId": "1daa35dc-b71a-4edd-b599-605b5544b66f",
+      "raceDate": "2026-11-27",
+      "course": "Dundalk",
+      "sourceId": "950755",
+      "modelHash": "c8f75faa0aeacc88ba76f100e7d154a872bc9b2ee31a5a42d18e611e3e64f9a5",
+      "scheduledOff": "2026-11-27T19:30:00.000Z",
+      "sourceCapturedAt": "2026-11-27T08:05:21.080Z",
+      "featureCutoffAt": "2026-11-27T08:05:01.098Z",
+      "v1DecidedAt": "2026-11-27T08:05:31.968Z",
+      "capturedAt": "2026-11-27T08:05:38.891Z",
+      "awConfirmed": true,
+      "handicap": "handicap",
+      "distanceYards": 3520,
+      "material": "POLYTRACK",
+      "completeMarket": true,
+      "t2": {
+        "runnerId": "2a44a082-05b2-473b-9cf4-cd0f75eda2a7",
+        "horseId": "8bc84428-0a01-4788-b91c-ff3f6e99673b",
+        "horseName": "Star Harbour",
+        "rank": 2,
+        "capturedPrice": 4.5,
+        "quotes": [
+          {
+            "bookmakerId": 17,
+            "bookmakerName": "Sky Bet v2",
+            "fractionalOdds": "10/3",
+            "decimalOdds": 4.33
+          },
+          {
+            "bookmakerId": 4,
+            "bookmakerName": "Betfair Sportsbook",
+            "fractionalOdds": "7/2",
+            "decimalOdds": 4.5
+          },
+          {
+            "bookmakerId": 6,
+            "bookmakerName": "Paddy Power",
+            "fractionalOdds": "7/2",
+            "decimalOdds": 4.5
+          }
+        ]
+      },
+      "v1": {
+        "runnerId": "d4ad5af1-13b1-4ce4-87c8-6b346ea85aa1",
+        "horseId": "53adcf73-c5a0-40ac-a519-420f6f03860f",
+        "horseName": "Not Just Any Eagle",
+        "rank": 3,
+        "capturedPrice": 3.5,
+        "quotes": [
+          {
+            "bookmakerId": 4,
+            "bookmakerName": "Betfair Sportsbook",
+            "fractionalOdds": "5/2",
+            "decimalOdds": 3.5
+          },
+          {
+            "bookmakerId": 6,
+            "bookmakerName": "Paddy Power",
+            "fractionalOdds": "5/2",
+            "decimalOdds": 3.5
+          },
+          {
+            "bookmakerId": 17,
+            "bookmakerName": "Sky Bet v2",
+            "fractionalOdds": "5/2",
+            "decimalOdds": 3.5
+          }
+        ]
+      },
+      "selectionRunnerId": "d4ad5af1-13b1-4ce4-87c8-6b346ea85aa1",
+      "reason": "v1_retained",
+      "outcomes": {
+        "t2": {
+          "version": "canonical_settlement_v3",
+          "status": "settled",
+          "settledAt": "2026-11-27T23:01:43.712Z",
+          "recordedAt": "2026-11-27T23:02:11.583Z",
+          "winner": false,
+          "finishPosition": 2,
+          "divisor": 1,
+          "capturedPL": -1,
+          "finalSp": {
+            "fractional": "11/2",
+            "decimal": 6.5,
+            "profitLoss": -1
+          }
+        },
+        "v1": {
+          "version": "canonical_settlement_v3",
+          "status": "settled",
+          "settledAt": "2026-11-27T23:01:43.712Z",
+          "recordedAt": "2026-11-27T23:02:11.583Z",
+          "winner": false,
+          "finishPosition": 9,
+          "divisor": 1,
+          "capturedPL": -1,
+          "finalSp": {
+            "fractional": "11/4",
+            "decimal": 3.75,
+            "profitLoss": -1
+          }
+        }
+      }
+    },
+    {
+      "raceId": "fbdc1860-9a74-4bb8-be1a-6580033e9cc5",
+      "raceDate": "2026-11-27",
+      "course": "Dundalk",
+      "sourceId": "950756",
+      "modelHash": "c8f75faa0aeacc88ba76f100e7d154a872bc9b2ee31a5a42d18e611e3e64f9a5",
+      "scheduledOff": "2026-11-27T20:00:00.000Z",
+      "sourceCapturedAt": "2026-11-27T08:05:21.080Z",
+      "featureCutoffAt": "2026-11-27T08:05:01.098Z",
+      "v1DecidedAt": "2026-11-27T08:05:31.969Z",
+      "capturedAt": "2026-11-27T08:05:38.892Z",
+      "awConfirmed": true,
+      "handicap": "handicap",
+      "distanceYards": 1100,
+      "material": "POLYTRACK",
+      "completeMarket": true,
+      "t2": {
+        "runnerId": "140ae655-d8bf-4d5c-9f7b-156c26a995f4",
+        "horseId": "57b00cbc-038f-4fe7-8334-8ace3df67dca",
+        "horseName": "Gaineamh Min",
+        "rank": 2,
+        "capturedPrice": 17,
+        "quotes": [
+          {
+            "bookmakerId": 4,
+            "bookmakerName": "Betfair Sportsbook",
+            "fractionalOdds": "16/1",
+            "decimalOdds": 17
+          },
+          {
+            "bookmakerId": 6,
+            "bookmakerName": "Paddy Power",
+            "fractionalOdds": "16/1",
+            "decimalOdds": 17
+          },
+          {
+            "bookmakerId": 17,
+            "bookmakerName": "Sky Bet v2",
+            "fractionalOdds": "16/1",
+            "decimalOdds": 17
+          }
+        ]
+      },
+      "v1": {
+        "runnerId": "267242b2-dbf7-4297-92cd-be52f1582c7f",
+        "horseId": "6160cea9-64de-4997-a4cc-7eb5a564e2c7",
+        "horseName": "Bye Bye Now",
+        "rank": 1,
+        "capturedPrice": 4,
+        "quotes": [
+          {
+            "bookmakerId": 4,
+            "bookmakerName": "Betfair Sportsbook",
+            "fractionalOdds": "3/1",
+            "decimalOdds": 4
+          },
+          {
+            "bookmakerId": 6,
+            "bookmakerName": "Paddy Power",
+            "fractionalOdds": "3/1",
+            "decimalOdds": 4
+          },
+          {
+            "bookmakerId": 17,
+            "bookmakerName": "Sky Bet v2",
+            "fractionalOdds": "3/1",
+            "decimalOdds": 4
+          }
+        ]
+      },
+      "selectionRunnerId": null,
+      "reason": "sprint_handicap_filter",
+      "outcomes": {
+        "t2": {
+          "version": "canonical_settlement_v3",
+          "status": "settled",
+          "settledAt": "2026-11-27T23:01:43.712Z",
+          "recordedAt": "2026-11-27T23:02:11.583Z",
+          "winner": false,
+          "finishPosition": 10,
+          "divisor": 1,
+          "capturedPL": -1,
+          "finalSp": {
+            "fractional": "33/1",
+            "decimal": 34,
+            "profitLoss": -1
+          }
+        },
+        "v1": {
+          "version": "canonical_settlement_v3",
+          "status": "settled",
+          "settledAt": "2026-11-27T23:01:43.712Z",
+          "recordedAt": "2026-11-27T23:02:11.583Z",
+          "winner": false,
+          "finishPosition": 6,
+          "divisor": 1,
+          "capturedPL": -1,
+          "finalSp": {
+            "fractional": "9/2",
+            "decimal": 5.5,
+            "profitLoss": -1
+          }
+        }
+      }
+    },
+    {
+      "raceId": "5bd25b8f-ed61-4b16-8ce0-734a995b006a",
+      "raceDate": "2026-11-27",
+      "course": "Dundalk",
+      "sourceId": "950757",
+      "modelHash": "c8f75faa0aeacc88ba76f100e7d154a872bc9b2ee31a5a42d18e611e3e64f9a5",
+      "scheduledOff": "2026-11-27T20:30:00.000Z",
+      "sourceCapturedAt": "2026-11-27T08:05:21.080Z",
+      "featureCutoffAt": "2026-11-27T08:05:01.098Z",
+      "v1DecidedAt": "2026-11-27T08:05:31.970Z",
+      "capturedAt": "2026-11-27T08:05:38.895Z",
+      "awConfirmed": true,
+      "handicap": "handicap",
+      "distanceYards": 2350,
+      "material": "POLYTRACK",
+      "completeMarket": true,
+      "t2": {
+        "runnerId": "816b4be6-ed71-43ef-b51e-5bf8c9f53b87",
+        "horseId": "f4f4073e-e6ee-4fbf-9112-6e6a31bb5041",
+        "horseName": "Flame Of Forest",
+        "rank": 2,
+        "capturedPrice": 13,
+        "quotes": [
+          {
+            "bookmakerId": 4,
+            "bookmakerName": "Betfair Sportsbook",
+            "fractionalOdds": "12/1",
+            "decimalOdds": 13
+          },
+          {
+            "bookmakerId": 6,
+            "bookmakerName": "Paddy Power",
+            "fractionalOdds": "12/1",
+            "decimalOdds": 13
+          },
+          {
+            "bookmakerId": 17,
+            "bookmakerName": "Sky Bet v2",
+            "fractionalOdds": "12/1",
+            "decimalOdds": 13
+          }
+        ]
+      },
+      "v1": null,
+      "selectionRunnerId": null,
+      "reason": "v1_no_bet",
+      "outcomes": {
+        "t2": {
+          "version": "canonical_settlement_v3",
+          "status": "settled",
+          "settledAt": "2026-11-27T23:01:43.712Z",
+          "recordedAt": "2026-11-27T23:02:11.583Z",
+          "winner": false,
+          "finishPosition": 8,
+          "divisor": 1,
+          "capturedPL": -1,
+          "finalSp": {
+            "fractional": "16/1",
+            "decimal": 17,
+            "profitLoss": -1
+          }
+        },
+        "v1": null
+      }
+    },
+    {
+      "raceId": "491e862c-9a38-4cdc-b571-9abff537dba1",
+      "raceDate": "2026-11-28",
+      "course": "Southwell",
+      "sourceId": "951161",
+      "modelHash": "c8f75faa0aeacc88ba76f100e7d154a872bc9b2ee31a5a42d18e611e3e64f9a5",
+      "scheduledOff": "2026-11-28T16:30:00.000Z",
+      "sourceCapturedAt": "2026-11-28T08:05:52.073Z",
+      "featureCutoffAt": "2026-11-28T08:05:33.295Z",
+      "v1DecidedAt": "2026-11-28T08:06:02.132Z",
+      "capturedAt": "2026-11-28T08:06:08.740Z",
+      "awConfirmed": true,
+      "handicap": "non-handicap",
+      "distanceYards": 1773,
+      "material": "TAPETA",
+      "completeMarket": true,
+      "t2": {
+        "runnerId": "1ac5a2c1-3114-40c7-b7dd-10b54a97f9af",
+        "horseId": "e698629c-9475-4b14-bfe4-507267a9bc4f",
+        "horseName": "El Nay",
+        "rank": 2,
+        "capturedPrice": 5,
+        "quotes": [
+          {
+            "bookmakerId": 4,
+            "bookmakerName": "Betfair Sportsbook",
+            "fractionalOdds": "4/1",
+            "decimalOdds": 5
+          },
+          {
+            "bookmakerId": 6,
+            "bookmakerName": "Paddy Power",
+            "fractionalOdds": "4/1",
+            "decimalOdds": 5
+          },
+          {
+            "bookmakerId": 17,
+            "bookmakerName": "Sky Bet v2",
+            "fractionalOdds": "4/1",
+            "decimalOdds": 5
+          }
+        ]
+      },
+      "v1": {
+        "runnerId": "e90397e8-288f-4485-8601-78830d68834e",
+        "horseId": "8ef28874-bc01-4cbb-a10d-d994001a497d",
+        "horseName": "Levens Hall",
+        "rank": 1,
+        "capturedPrice": 1.29,
+        "quotes": [
+          {
+            "bookmakerId": 4,
+            "bookmakerName": "Betfair Sportsbook",
+            "fractionalOdds": "2/7",
+            "decimalOdds": 1.29
+          },
+          {
+            "bookmakerId": 6,
+            "bookmakerName": "Paddy Power",
+            "fractionalOdds": "2/7",
+            "decimalOdds": 1.29
+          },
+          {
+            "bookmakerId": 17,
+            "bookmakerName": "Sky Bet v2",
+            "fractionalOdds": "2/7",
+            "decimalOdds": 1.29
+          }
+        ]
+      },
+      "selectionRunnerId": "e90397e8-288f-4485-8601-78830d68834e",
+      "reason": "v1_retained",
+      "outcomes": {
+        "t2": {
+          "version": "canonical_settlement_v3",
+          "status": "settled",
+          "settledAt": "2026-11-28T19:01:59.502Z",
+          "recordedAt": "2026-11-28T19:02:26.022Z",
+          "winner": false,
+          "finishPosition": 5,
+          "divisor": 1,
+          "capturedPL": -1,
+          "finalSp": {
+            "fractional": "6/1",
+            "decimal": 7,
+            "profitLoss": -1
+          }
+        },
+        "v1": {
+          "version": "canonical_settlement_v3",
+          "status": "settled",
+          "settledAt": "2026-11-28T19:01:59.502Z",
+          "recordedAt": "2026-11-28T19:02:26.022Z",
+          "winner": false,
+          "finishPosition": 2,
+          "divisor": 1,
+          "capturedPL": -1,
+          "finalSp": {
+            "fractional": "2/11",
+            "decimal": 1.1818181818181819,
+            "profitLoss": -1
+          }
+        }
+      }
+    },
+    {
+      "raceId": "60332035-d5cd-4529-be90-5b88956f68cb",
+      "raceDate": "2026-11-28",
+      "course": "Southwell",
+      "sourceId": "950782",
+      "modelHash": "c8f75faa0aeacc88ba76f100e7d154a872bc9b2ee31a5a42d18e611e3e64f9a5",
+      "scheduledOff": "2026-11-28T17:00:00.000Z",
+      "sourceCapturedAt": "2026-11-28T08:05:52.073Z",
+      "featureCutoffAt": "2026-11-28T08:05:33.295Z",
+      "v1DecidedAt": "2026-11-28T08:06:02.133Z",
+      "capturedAt": "2026-11-28T08:06:08.742Z",
+      "awConfirmed": true,
+      "handicap": "unknown",
+      "distanceYards": 1554,
+      "material": "TAPETA",
+      "completeMarket": true,
+      "t2": {
+        "runnerId": "6a58612f-1b85-4984-a0d0-da819c885ca3",
+        "horseId": "84996360-dd69-47fd-9c5d-d42fcc889fc4",
+        "horseName": "Marsala",
+        "rank": 2,
+        "capturedPrice": 4.5,
+        "quotes": [
+          {
+            "bookmakerId": 4,
+            "bookmakerName": "Betfair Sportsbook",
+            "fractionalOdds": "7/2",
+            "decimalOdds": 4.5
+          },
+          {
+            "bookmakerId": 17,
+            "bookmakerName": "Sky Bet v2",
+            "fractionalOdds": "7/2",
+            "decimalOdds": 4.5
+          },
+          {
+            "bookmakerId": 6,
+            "bookmakerName": "Paddy Power",
+            "fractionalOdds": "4/1",
+            "decimalOdds": 5
+          }
+        ]
+      },
+      "v1": {
+        "runnerId": "9643113c-ea8f-465c-b332-43816abc248d",
+        "horseId": "fba3e3d0-1199-4a36-8cc4-72f33f20ec09",
+        "horseName": "Arthur Carrot",
+        "rank": 1,
+        "capturedPrice": 3.5,
+        "quotes": [
+          {
+            "bookmakerId": 4,
+            "bookmakerName": "Betfair Sportsbook",
+            "fractionalOdds": "5/2",
+            "decimalOdds": 3.5
+          },
+          {
+            "bookmakerId": 6,
+            "bookmakerName": "Paddy Power",
+            "fractionalOdds": "5/2",
+            "decimalOdds": 3.5
+          },
+          {
+            "bookmakerId": 17,
+            "bookmakerName": "Sky Bet v2",
+            "fractionalOdds": "5/2",
+            "decimalOdds": 3.5
+          }
+        ]
+      },
+      "selectionRunnerId": "9643113c-ea8f-465c-b332-43816abc248d",
+      "reason": "v1_retained",
+      "outcomes": {
+        "t2": {
+          "version": "canonical_settlement_v3",
+          "status": "settled",
+          "settledAt": "2026-11-28T19:01:59.502Z",
+          "recordedAt": "2026-11-28T19:02:26.022Z",
+          "winner": false,
+          "finishPosition": 6,
+          "divisor": 1,
+          "capturedPL": -1,
+          "finalSp": {
+            "fractional": "7/2",
+            "decimal": 4.5,
+            "profitLoss": -1
+          }
+        },
+        "v1": {
+          "version": "canonical_settlement_v3",
+          "status": "settled",
+          "settledAt": "2026-11-28T19:01:59.502Z",
+          "recordedAt": "2026-11-28T19:02:26.022Z",
+          "winner": false,
+          "finishPosition": 9,
+          "divisor": 1,
+          "capturedPL": -1,
+          "finalSp": {
+            "fractional": "3/1",
+            "decimal": 4,
+            "profitLoss": -1
+          }
+        }
+      }
+    },
+    {
+      "raceId": "a54cb967-2158-4cfe-b3b0-dcda27764066",
+      "raceDate": "2026-11-28",
+      "course": "Southwell",
+      "sourceId": "950783",
+      "modelHash": "c8f75faa0aeacc88ba76f100e7d154a872bc9b2ee31a5a42d18e611e3e64f9a5",
+      "scheduledOff": "2026-11-28T17:30:00.000Z",
+      "sourceCapturedAt": "2026-11-28T08:05:52.073Z",
+      "featureCutoffAt": "2026-11-28T08:05:33.295Z",
+      "v1DecidedAt": "2026-11-28T08:06:02.134Z",
+      "capturedAt": "2026-11-28T08:06:08.743Z",
+      "awConfirmed": true,
+      "handicap": "handicap",
+      "distanceYards": 1554,
+      "material": "TAPETA",
+      "completeMarket": true,
+      "t2": {
+        "runnerId": "5fcd798b-ee29-46a2-bb25-a5267a8254aa",
+        "horseId": "08467fc6-5b40-46e6-9474-88a16a992a33",
+        "horseName": "King Of Ithaca",
+        "rank": 2,
+        "capturedPrice": 6.5,
+        "quotes": [
+          {
+            "bookmakerId": 17,
+            "bookmakerName": "Sky Bet v2",
+            "fractionalOdds": "5/1",
+            "decimalOdds": 6
+          },
+          {
+            "bookmakerId": 4,
+            "bookmakerName": "Betfair Sportsbook",
+            "fractionalOdds": "11/2",
+            "decimalOdds": 6.5
+          },
+          {
+            "bookmakerId": 6,
+            "bookmakerName": "Paddy Power",
+            "fractionalOdds": "11/2",
+            "decimalOdds": 6.5
+          }
+        ]
+      },
+      "v1": {
+        "runnerId": "710bc302-1790-4f5f-8c43-43419e835621",
+        "horseId": "906fe803-9c45-4b7e-8105-d3cdfa140d52",
+        "horseName": "Lady Mariko",
+        "rank": 1,
+        "capturedPrice": 4.5,
+        "quotes": [
+          {
+            "bookmakerId": 4,
+            "bookmakerName": "Betfair Sportsbook",
+            "fractionalOdds": "7/2",
+            "decimalOdds": 4.5
+          },
+          {
+            "bookmakerId": 6,
+            "bookmakerName": "Paddy Power",
+            "fractionalOdds": "7/2",
+            "decimalOdds": 4.5
+          },
+          {
+            "bookmakerId": 17,
+            "bookmakerName": "Sky Bet v2",
+            "fractionalOdds": "7/2",
+            "decimalOdds": 4.5
+          }
+        ]
+      },
+      "selectionRunnerId": "710bc302-1790-4f5f-8c43-43419e835621",
+      "reason": "v1_retained",
+      "outcomes": {
+        "t2": {
+          "version": "canonical_settlement_v3",
+          "status": "settled",
+          "settledAt": "2026-11-28T19:01:59.502Z",
+          "recordedAt": "2026-11-28T19:02:26.022Z",
+          "winner": false,
+          "finishPosition": 3,
+          "divisor": 1,
+          "capturedPL": -1,
+          "finalSp": {
+            "fractional": "17/2",
+            "decimal": 9.5,
+            "profitLoss": -1
+          }
+        },
+        "v1": {
+          "version": "canonical_settlement_v3",
+          "status": "settled",
+          "settledAt": "2026-11-28T19:01:59.502Z",
+          "recordedAt": "2026-11-28T19:02:26.022Z",
+          "winner": false,
+          "finishPosition": 10,
+          "divisor": 1,
+          "capturedPL": -1,
+          "finalSp": {
+            "fractional": "10/3",
+            "decimal": 4.333333333333334,
+            "profitLoss": -1
+          }
+        }
+      }
+    },
+    {
+      "raceId": "bbcde4a9-b63c-4716-87b1-baa3a642bb0e",
+      "raceDate": "2026-11-28",
+      "course": "Southwell",
+      "sourceId": "950784",
+      "modelHash": "c8f75faa0aeacc88ba76f100e7d154a872bc9b2ee31a5a42d18e611e3e64f9a5",
+      "scheduledOff": "2026-11-28T18:00:00.000Z",
+      "sourceCapturedAt": "2026-11-28T08:05:52.073Z",
+      "featureCutoffAt": "2026-11-28T08:05:33.295Z",
+      "v1DecidedAt": "2026-11-28T08:06:02.136Z",
+      "capturedAt": "2026-11-28T08:06:08.744Z",
+      "awConfirmed": true,
+      "handicap": "handicap",
+      "distanceYards": 1554,
+      "material": "TAPETA",
+      "completeMarket": true,
+      "t2": {
+        "runnerId": "1e91f030-d6e1-4118-8993-a518ef036b69",
+        "horseId": "f03628a1-a604-42fb-8e8a-f2f5d0bf0a69",
+        "horseName": "Native Honey",
+        "rank": 2,
+        "capturedPrice": 5.5,
+        "quotes": [
+          {
+            "bookmakerId": 17,
+            "bookmakerName": "Sky Bet v2",
+            "fractionalOdds": "4/1",
+            "decimalOdds": 5
+          },
+          {
+            "bookmakerId": 4,
+            "bookmakerName": "Betfair Sportsbook",
+            "fractionalOdds": "9/2",
+            "decimalOdds": 5.5
+          },
+          {
+            "bookmakerId": 6,
+            "bookmakerName": "Paddy Power",
+            "fractionalOdds": "9/2",
+            "decimalOdds": 5.5
+          }
+        ]
+      },
+      "v1": null,
+      "selectionRunnerId": null,
+      "reason": "v1_no_bet",
+      "outcomes": {
+        "t2": {
+          "version": "canonical_settlement_v3",
+          "status": "settled",
+          "settledAt": "2026-11-28T19:01:59.502Z",
+          "recordedAt": "2026-11-28T19:02:26.022Z",
+          "winner": false,
+          "finishPosition": 9,
+          "divisor": 1,
+          "capturedPL": -1,
+          "finalSp": {
+            "fractional": "13/2",
+            "decimal": 7.5,
+            "profitLoss": -1
+          }
+        },
+        "v1": null
+      }
+    },
+    {
+      "raceId": "c75dc6f1-ce4f-43b9-bbcd-9872a07c9648",
+      "raceDate": "2026-11-28",
+      "course": "Southwell",
+      "sourceId": "950785",
+      "modelHash": "c8f75faa0aeacc88ba76f100e7d154a872bc9b2ee31a5a42d18e611e3e64f9a5",
+      "scheduledOff": "2026-11-28T18:30:00.000Z",
+      "sourceCapturedAt": "2026-11-28T08:05:52.073Z",
+      "featureCutoffAt": "2026-11-28T08:05:33.295Z",
+      "v1DecidedAt": "2026-11-28T08:06:02.137Z",
+      "capturedAt": "2026-11-28T08:06:08.745Z",
+      "awConfirmed": true,
+      "handicap": "non-handicap",
+      "distanceYards": 1554,
+      "material": "TAPETA",
+      "completeMarket": true,
+      "t2": {
+        "runnerId": "e7a85c99-957b-44d5-8c4e-5873ab3cdbb8",
+        "horseId": "ba5cdf23-c423-4060-9424-d9351aacc7a0",
+        "horseName": "Mantuba",
+        "rank": 2,
+        "capturedPrice": 5,
+        "quotes": [
+          {
+            "bookmakerId": 4,
+            "bookmakerName": "Betfair Sportsbook",
+            "fractionalOdds": "4/1",
+            "decimalOdds": 5
+          },
+          {
+            "bookmakerId": 17,
+            "bookmakerName": "Sky Bet v2",
+            "fractionalOdds": "4/1",
+            "decimalOdds": 5
+          },
+          {
+            "bookmakerId": 6,
+            "bookmakerName": "Paddy Power",
+            "fractionalOdds": "9/2",
+            "decimalOdds": 5.5
+          }
+        ]
+      },
+      "v1": null,
+      "selectionRunnerId": null,
+      "reason": "v1_no_bet",
+      "outcomes": {
+        "t2": {
+          "version": "canonical_settlement_v3",
+          "status": "settled",
+          "settledAt": "2026-11-28T19:01:59.502Z",
+          "recordedAt": "2026-11-28T19:02:26.022Z",
+          "winner": false,
+          "finishPosition": 8,
+          "divisor": 1,
+          "capturedPL": -1,
+          "finalSp": {
+            "fractional": "5/1",
+            "decimal": 6,
+            "profitLoss": -1
+          }
+        },
+        "v1": null
+      }
+    },
+    {
+      "raceId": "c100ce76-6d2f-473f-98cb-60fb8383b78f",
+      "raceDate": "2026-11-28",
+      "course": "Southwell",
+      "sourceId": "950786",
+      "modelHash": "c8f75faa0aeacc88ba76f100e7d154a872bc9b2ee31a5a42d18e611e3e64f9a5",
+      "scheduledOff": "2026-11-28T19:00:00.000Z",
+      "sourceCapturedAt": "2026-11-28T08:05:52.073Z",
+      "featureCutoffAt": "2026-11-28T08:05:33.295Z",
+      "v1DecidedAt": "2026-11-28T08:06:02.138Z",
+      "capturedAt": "2026-11-28T08:06:08.746Z",
+      "awConfirmed": true,
+      "handicap": "unknown",
+      "distanceYards": 1336,
+      "material": "TAPETA",
+      "completeMarket": true,
+      "t2": {
+        "runnerId": "0acd30db-d95b-49cf-92d9-3196d012921e",
+        "horseId": "9a0d74e8-ed80-4090-8350-9760744c2c75",
+        "horseName": "Henley On Thames",
+        "rank": 2,
+        "capturedPrice": 3.5,
+        "quotes": [
+          {
+            "bookmakerId": 4,
+            "bookmakerName": "Betfair Sportsbook",
+            "fractionalOdds": "9/4",
+            "decimalOdds": 3.25
+          },
+          {
+            "bookmakerId": 6,
+            "bookmakerName": "Paddy Power",
+            "fractionalOdds": "5/2",
+            "decimalOdds": 3.5
+          },
+          {
+            "bookmakerId": 17,
+            "bookmakerName": "Sky Bet v2",
+            "fractionalOdds": "5/2",
+            "decimalOdds": 3.5
+          }
+        ]
+      },
+      "v1": {
+        "runnerId": "0acd30db-d95b-49cf-92d9-3196d012921e",
+        "horseId": "9a0d74e8-ed80-4090-8350-9760744c2c75",
+        "horseName": "Henley On Thames",
+        "rank": 2,
+        "capturedPrice": 3.5,
+        "quotes": [
+          {
+            "bookmakerId": 4,
+            "bookmakerName": "Betfair Sportsbook",
+            "fractionalOdds": "9/4",
+            "decimalOdds": 3.25
+          },
+          {
+            "bookmakerId": 6,
+            "bookmakerName": "Paddy Power",
+            "fractionalOdds": "5/2",
+            "decimalOdds": 3.5
+          },
+          {
+            "bookmakerId": 17,
+            "bookmakerName": "Sky Bet v2",
+            "fractionalOdds": "5/2",
+            "decimalOdds": 3.5
+          }
+        ]
+      },
+      "selectionRunnerId": "0acd30db-d95b-49cf-92d9-3196d012921e",
+      "reason": "v1_retained",
+      "outcomes": {
+        "t2": {
+          "version": "canonical_settlement_v3",
+          "status": "settled",
+          "settledAt": "2026-11-28T23:02:01.946Z",
+          "recordedAt": "2026-11-28T23:02:27.873Z",
+          "winner": false,
+          "finishPosition": 6,
+          "divisor": 1,
+          "capturedPL": -1,
+          "finalSp": {
+            "fractional": "15/8",
+            "decimal": 2.875,
+            "profitLoss": -1
+          }
+        },
+        "v1": {
+          "version": "canonical_settlement_v3",
+          "status": "settled",
+          "settledAt": "2026-11-28T23:02:01.946Z",
+          "recordedAt": "2026-11-28T23:02:27.873Z",
+          "winner": false,
+          "finishPosition": 6,
+          "divisor": 1,
+          "capturedPL": -1,
+          "finalSp": {
+            "fractional": "15/8",
+            "decimal": 2.875,
+            "profitLoss": -1
+          }
+        }
+      }
+    },
+    {
+      "raceId": "bd3ab3f1-6988-4843-b228-d236017d4519",
+      "raceDate": "2026-11-28",
+      "course": "Southwell",
+      "sourceId": "950787",
+      "modelHash": "c8f75faa0aeacc88ba76f100e7d154a872bc9b2ee31a5a42d18e611e3e64f9a5",
+      "scheduledOff": "2026-11-28T19:30:00.000Z",
+      "sourceCapturedAt": "2026-11-28T08:05:52.073Z",
+      "featureCutoffAt": "2026-11-28T08:05:33.295Z",
+      "v1DecidedAt": "2026-11-28T08:06:02.139Z",
+      "capturedAt": "2026-11-28T08:06:08.747Z",
+      "awConfirmed": true,
+      "handicap": "handicap",
+      "distanceYards": 1094,
+      "material": "TAPETA",
+      "completeMarket": true,
+      "t2": {
+        "runnerId": "ca794a7d-a6b9-43b6-912e-525087d916f7",
+        "horseId": "e67cea37-65ca-4a34-9a8a-43131fcd5dc2",
+        "horseName": "Dazzling Haze",
+        "rank": 2,
+        "capturedPrice": 12,
+        "quotes": [
+          {
+            "bookmakerId": 4,
+            "bookmakerName": "Betfair Sportsbook",
+            "fractionalOdds": "11/1",
+            "decimalOdds": 12
+          },
+          {
+            "bookmakerId": 6,
+            "bookmakerName": "Paddy Power",
+            "fractionalOdds": "11/1",
+            "decimalOdds": 12
+          },
+          {
+            "bookmakerId": 17,
+            "bookmakerName": "Sky Bet v2",
+            "fractionalOdds": "11/1",
+            "decimalOdds": 12
+          }
+        ]
+      },
+      "v1": {
+        "runnerId": "b7f2756e-6bc4-424c-aca8-bee4e4294efe",
+        "horseId": "14e2042b-8b20-4aa2-8dbe-ecaf4ae2a562",
+        "horseName": "Elyam",
+        "rank": 1,
+        "capturedPrice": 1.83,
+        "quotes": [
+          {
+            "bookmakerId": 4,
+            "bookmakerName": "Betfair Sportsbook",
+            "fractionalOdds": "5/6",
+            "decimalOdds": 1.83
+          },
+          {
+            "bookmakerId": 6,
+            "bookmakerName": "Paddy Power",
+            "fractionalOdds": "5/6",
+            "decimalOdds": 1.83
+          },
+          {
+            "bookmakerId": 17,
+            "bookmakerName": "Sky Bet v2",
+            "fractionalOdds": "5/6",
+            "decimalOdds": 1.83
+          }
+        ]
+      },
+      "selectionRunnerId": null,
+      "reason": "sprint_handicap_filter",
+      "outcomes": {
+        "t2": {
+          "version": "canonical_settlement_v3",
+          "status": "settled",
+          "settledAt": "2026-11-28T23:02:01.946Z",
+          "recordedAt": "2026-11-28T23:02:27.873Z",
+          "winner": false,
+          "finishPosition": 6,
+          "divisor": 1,
+          "capturedPL": -1,
+          "finalSp": {
+            "fractional": "28/1",
+            "decimal": 29,
+            "profitLoss": -1
+          }
+        },
+        "v1": {
+          "version": "canonical_settlement_v3",
+          "status": "settled",
+          "settledAt": "2026-11-28T23:02:01.946Z",
+          "recordedAt": "2026-11-28T23:02:27.873Z",
+          "winner": true,
+          "finishPosition": 1,
+          "divisor": 1,
+          "capturedPL": 0.8300000000000001,
+          "finalSp": {
+            "fractional": "10/11",
+            "decimal": 1.9090909090909092,
+            "profitLoss": 0.9090909090909092
+          }
+        }
+      }
+    },
+    {
+      "raceId": "95114cc1-b12d-49db-9094-86115afd3269",
+      "raceDate": "2026-11-28",
+      "course": "Southwell",
+      "sourceId": "950788",
+      "modelHash": "c8f75faa0aeacc88ba76f100e7d154a872bc9b2ee31a5a42d18e611e3e64f9a5",
+      "scheduledOff": "2026-11-28T20:00:00.000Z",
+      "sourceCapturedAt": "2026-11-28T08:05:52.073Z",
+      "featureCutoffAt": "2026-11-28T08:05:33.295Z",
+      "v1DecidedAt": "2026-11-28T08:06:02.140Z",
+      "capturedAt": "2026-11-28T08:06:08.749Z",
+      "awConfirmed": true,
+      "handicap": "handicap",
+      "distanceYards": 1094,
+      "material": "TAPETA",
+      "completeMarket": true,
+      "t2": {
+        "runnerId": "43ed0146-4b2b-4bd0-b776-74389df56d6a",
+        "horseId": "bef38e41-de71-4eb5-a902-20cc9cb8cf5f",
+        "horseName": "Leading Times",
+        "rank": 2,
+        "capturedPrice": 3,
+        "quotes": [
+          {
+            "bookmakerId": 4,
+            "bookmakerName": "Betfair Sportsbook",
+            "fractionalOdds": "2/1",
+            "decimalOdds": 3
+          },
+          {
+            "bookmakerId": 6,
+            "bookmakerName": "Paddy Power",
+            "fractionalOdds": "2/1",
+            "decimalOdds": 3
+          },
+          {
+            "bookmakerId": 17,
+            "bookmakerName": "Sky Bet v2",
+            "fractionalOdds": "2/1",
+            "decimalOdds": 3
+          }
+        ]
+      },
+      "v1": {
+        "runnerId": "43ed0146-4b2b-4bd0-b776-74389df56d6a",
+        "horseId": "bef38e41-de71-4eb5-a902-20cc9cb8cf5f",
+        "horseName": "Leading Times",
+        "rank": 2,
+        "capturedPrice": 3,
+        "quotes": [
+          {
+            "bookmakerId": 4,
+            "bookmakerName": "Betfair Sportsbook",
+            "fractionalOdds": "2/1",
+            "decimalOdds": 3
+          },
+          {
+            "bookmakerId": 6,
+            "bookmakerName": "Paddy Power",
+            "fractionalOdds": "2/1",
+            "decimalOdds": 3
+          },
+          {
+            "bookmakerId": 17,
+            "bookmakerName": "Sky Bet v2",
+            "fractionalOdds": "2/1",
+            "decimalOdds": 3
+          }
+        ]
+      },
+      "selectionRunnerId": null,
+      "reason": "sprint_handicap_filter",
+      "outcomes": {
+        "t2": {
+          "version": "canonical_settlement_v3",
+          "status": "settled",
+          "settledAt": "2026-11-28T23:02:01.946Z",
+          "recordedAt": "2026-11-28T23:02:27.873Z",
+          "winner": false,
+          "finishPosition": 7,
+          "divisor": 1,
+          "capturedPL": -1,
+          "finalSp": {
+            "fractional": "3/1",
+            "decimal": 4,
+            "profitLoss": -1
+          }
+        },
+        "v1": {
+          "version": "canonical_settlement_v3",
+          "status": "settled",
+          "settledAt": "2026-11-28T23:02:01.946Z",
+          "recordedAt": "2026-11-28T23:02:27.873Z",
+          "winner": false,
+          "finishPosition": 7,
+          "divisor": 1,
+          "capturedPL": -1,
+          "finalSp": {
+            "fractional": "3/1",
+            "decimal": 4,
+            "profitLoss": -1
+          }
+        }
+      }
+    },
+    {
+      "raceId": "209bbb0c-e1ab-4232-949a-06fc8e2686a8",
+      "raceDate": "2026-11-28",
+      "course": "Southwell",
+      "sourceId": "950789",
+      "modelHash": "c8f75faa0aeacc88ba76f100e7d154a872bc9b2ee31a5a42d18e611e3e64f9a5",
+      "scheduledOff": "2026-11-28T20:30:00.000Z",
+      "sourceCapturedAt": "2026-11-28T08:05:52.073Z",
+      "featureCutoffAt": "2026-11-28T08:05:33.295Z",
+      "v1DecidedAt": "2026-11-28T08:06:02.140Z",
+      "capturedAt": "2026-11-28T08:06:08.750Z",
+      "awConfirmed": true,
+      "handicap": "handicap",
+      "distanceYards": 2654,
+      "material": "TAPETA",
+      "completeMarket": true,
+      "t2": {
+        "runnerId": "698bc9e7-939f-4f7c-a9de-7b99bbd2a58d",
+        "horseId": "caf11dd1-d63c-457a-86a5-8c10d073c3e6",
+        "horseName": "Lord D'or",
+        "rank": 2,
+        "capturedPrice": 2.75,
+        "quotes": [
+          {
+            "bookmakerId": 4,
+            "bookmakerName": "Betfair Sportsbook",
+            "fractionalOdds": "7/4",
+            "decimalOdds": 2.75
+          },
+          {
+            "bookmakerId": 6,
+            "bookmakerName": "Paddy Power",
+            "fractionalOdds": "7/4",
+            "decimalOdds": 2.75
+          },
+          {
+            "bookmakerId": 17,
+            "bookmakerName": "Sky Bet v2",
+            "fractionalOdds": "7/4",
+            "decimalOdds": 2.75
+          }
+        ]
+      },
+      "v1": null,
+      "selectionRunnerId": null,
+      "reason": "v1_no_bet",
+      "outcomes": {
+        "t2": {
+          "version": "canonical_settlement_v3",
+          "status": "settled",
+          "settledAt": "2026-11-28T23:02:01.946Z",
+          "recordedAt": "2026-11-28T23:02:27.873Z",
+          "winner": false,
+          "finishPosition": 2,
+          "divisor": 1,
+          "capturedPL": -1,
+          "finalSp": {
+            "fractional": "6/5",
+            "decimal": 2.2,
+            "profitLoss": -1
+          }
+        },
+        "v1": null
+      }
+    }
+  ]
 }
