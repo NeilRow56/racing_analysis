@@ -191162,10 +191162,16 @@
           "awDRank": 1,
           "awAScore": 1.5,
           "awARank": 1,
-          "finishingPosition": null,
-          "resultStatus": null,
-          "finalSp": null,
-          "settlement": null
+          "finishingPosition": 2,
+          "resultStatus": "finished",
+          "finalSp": 1.182,
+          "settlement": {
+            "settlementVersion": "canonical_settlement_v3",
+            "stake": 1,
+            "grossReturn": 0,
+            "profitLoss": -1,
+            "settlementOddsDecimal": 1.182
+          }
         },
         {
           "runnerId": "1ac5a2c1-3114-40c7-b7dd-10b54a97f9af",
@@ -191182,10 +191188,16 @@
           "awDRank": null,
           "awAScore": null,
           "awARank": null,
-          "finishingPosition": null,
-          "resultStatus": null,
-          "finalSp": null,
-          "settlement": null
+          "finishingPosition": 5,
+          "resultStatus": "finished",
+          "finalSp": 7,
+          "settlement": {
+            "settlementVersion": "canonical_settlement_v3",
+            "stake": 1,
+            "grossReturn": 0,
+            "profitLoss": -1,
+            "settlementOddsDecimal": 7
+          }
         },
         {
           "runnerId": "850641ba-8776-416e-abf9-fb384955268e",
@@ -191202,10 +191214,16 @@
           "awDRank": 2,
           "awAScore": 3.5,
           "awARank": 2,
-          "finishingPosition": null,
-          "resultStatus": null,
-          "finalSp": null,
-          "settlement": null
+          "finishingPosition": 1,
+          "resultStatus": "finished",
+          "finalSp": 9,
+          "settlement": {
+            "settlementVersion": "canonical_settlement_v3",
+            "stake": 1,
+            "grossReturn": 9,
+            "profitLoss": 8,
+            "settlementOddsDecimal": 9
+          }
         },
         {
           "runnerId": "4082b42b-b5ea-4aaf-8267-fe1b45ebeb27",
@@ -191222,10 +191240,16 @@
           "awDRank": null,
           "awAScore": null,
           "awARank": null,
-          "finishingPosition": null,
-          "resultStatus": null,
-          "finalSp": null,
-          "settlement": null
+          "finishingPosition": 6,
+          "resultStatus": "finished",
+          "finalSp": 15,
+          "settlement": {
+            "settlementVersion": "canonical_settlement_v3",
+            "stake": 1,
+            "grossReturn": 0,
+            "profitLoss": -1,
+            "settlementOddsDecimal": 15
+          }
         },
         {
           "runnerId": "f6529abc-42e1-4769-b0ad-0d2feb61a020",
@@ -191242,10 +191266,16 @@
           "awDRank": null,
           "awAScore": null,
           "awARank": null,
-          "finishingPosition": null,
-          "resultStatus": null,
-          "finalSp": null,
-          "settlement": null
+          "finishingPosition": 8,
+          "resultStatus": "finished",
+          "finalSp": 19,
+          "settlement": {
+            "settlementVersion": "canonical_settlement_v3",
+            "stake": 1,
+            "grossReturn": 0,
+            "profitLoss": -1,
+            "settlementOddsDecimal": 19
+          }
         },
         {
           "runnerId": "bc2e7256-c363-4ca0-9e5b-bebb7b580449",
@@ -191262,10 +191292,16 @@
           "awDRank": null,
           "awAScore": null,
           "awARank": null,
-          "finishingPosition": null,
-          "resultStatus": null,
-          "finalSp": null,
-          "settlement": null
+          "finishingPosition": 3,
+          "resultStatus": "finished",
+          "finalSp": 34,
+          "settlement": {
+            "settlementVersion": "canonical_settlement_v3",
+            "stake": 1,
+            "grossReturn": 0,
+            "profitLoss": -1,
+            "settlementOddsDecimal": 34
+          }
         },
         {
           "runnerId": "1e74613e-9cfe-45d7-985a-e9c40a71dcf1",
@@ -191282,10 +191318,16 @@
           "awDRank": 2,
           "awAScore": 5.5,
           "awARank": 4,
-          "finishingPosition": null,
-          "resultStatus": null,
-          "finalSp": null,
-          "settlement": null
+          "finishingPosition": 4,
+          "resultStatus": "finished",
+          "finalSp": 81,
+          "settlement": {
+            "settlementVersion": "canonical_settlement_v3",
+            "stake": 1,
+            "grossReturn": 0,
+            "profitLoss": -1,
+            "settlementOddsDecimal": 81
+          }
         },
         {
           "runnerId": "d6c7129f-9b2f-45ef-9cca-80f94dbbc0f2",
@@ -191302,14 +191344,23 @@
           "awDRank": 4,
           "awAScore": 4.5,
           "awARank": 3,
-          "finishingPosition": null,
-          "resultStatus": null,
-          "finalSp": null,
-          "settlement": null
+          "finishingPosition": 7,
+          "resultStatus": "finished",
+          "finalSp": 101,
+          "settlement": {
+            "settlementVersion": "canonical_settlement_v3",
+            "stake": 1,
+            "grossReturn": 0,
+            "profitLoss": -1,
+            "settlementOddsDecimal": 101
+          }
         }
       ],
-      "winnerRunnerIds": [],
-      "settledAt": null
+      "winnerRunnerIds": [
+        "850641ba-8776-416e-abf9-fb384955268e"
+      ],
+      "settledAt": "2026-11-29T08:02:41.595Z",
+      "settlementVersion": "canonical_settlement_v3"
     },
     {
       "raceDate": "2026-11-28",
@@ -191352,10 +191403,16 @@
           "awDRank": 2,
           "awAScore": 2.5,
           "awARank": 3,
-          "finishingPosition": null,
-          "resultStatus": null,
-          "finalSp": null,
-          "settlement": null
+          "finishingPosition": 9,
+          "resultStatus": "finished",
+          "finalSp": 4,
+          "settlement": {
+            "settlementVersion": "canonical_settlement_v3",
+            "stake": 1,
+            "grossReturn": 0,
+            "profitLoss": -1,
+            "settlementOddsDecimal": 4
+          }
         },
         {
           "runnerId": "6a58612f-1b85-4984-a0d0-da819c885ca3",
@@ -191372,10 +191429,16 @@
           "awDRank": 3,
           "awAScore": 6,
           "awARank": 4,
-          "finishingPosition": null,
-          "resultStatus": null,
-          "finalSp": null,
-          "settlement": null
+          "finishingPosition": 6,
+          "resultStatus": "finished",
+          "finalSp": 4.5,
+          "settlement": {
+            "settlementVersion": "canonical_settlement_v3",
+            "stake": 1,
+            "grossReturn": 0,
+            "profitLoss": -1,
+            "settlementOddsDecimal": 4.5
+          }
         },
         {
           "runnerId": "613a0fd7-1d58-4740-bb99-c985a45a6ad7",
@@ -191392,10 +191455,16 @@
           "awDRank": 4,
           "awAScore": 2,
           "awARank": 1,
-          "finishingPosition": null,
-          "resultStatus": null,
-          "finalSp": null,
-          "settlement": null
+          "finishingPosition": 10,
+          "resultStatus": "finished",
+          "finalSp": 4,
+          "settlement": {
+            "settlementVersion": "canonical_settlement_v3",
+            "stake": 1,
+            "grossReturn": 0,
+            "profitLoss": -1,
+            "settlementOddsDecimal": 4
+          }
         },
         {
           "runnerId": "49145d9f-176a-48e5-9db0-23582a19b333",
@@ -191412,10 +191481,16 @@
           "awDRank": 1,
           "awAScore": 2,
           "awARank": 1,
-          "finishingPosition": null,
-          "resultStatus": null,
-          "finalSp": null,
-          "settlement": null
+          "finishingPosition": 3,
+          "resultStatus": "finished",
+          "finalSp": 7,
+          "settlement": {
+            "settlementVersion": "canonical_settlement_v3",
+            "stake": 1,
+            "grossReturn": 0,
+            "profitLoss": -1,
+            "settlementOddsDecimal": 7
+          }
         },
         {
           "runnerId": "6ede6c38-5210-499f-a2c2-e05b71bb6e3b",
@@ -191432,10 +191507,16 @@
           "awDRank": 9,
           "awAScore": 8,
           "awARank": 7,
-          "finishingPosition": null,
-          "resultStatus": null,
-          "finalSp": null,
-          "settlement": null
+          "finishingPosition": 1,
+          "resultStatus": "finished",
+          "finalSp": 11,
+          "settlement": {
+            "settlementVersion": "canonical_settlement_v3",
+            "stake": 1,
+            "grossReturn": 11,
+            "profitLoss": 10,
+            "settlementOddsDecimal": 11
+          }
         },
         {
           "runnerId": "8e283e08-c98d-4616-a2ae-f08be9af03e4",
@@ -191452,10 +191533,16 @@
           "awDRank": 5,
           "awAScore": 6.5,
           "awARank": 5,
-          "finishingPosition": null,
-          "resultStatus": null,
-          "finalSp": null,
-          "settlement": null
+          "finishingPosition": 11,
+          "resultStatus": "finished",
+          "finalSp": 19,
+          "settlement": {
+            "settlementVersion": "canonical_settlement_v3",
+            "stake": 1,
+            "grossReturn": 0,
+            "profitLoss": -1,
+            "settlementOddsDecimal": 19
+          }
         },
         {
           "runnerId": "4b412a51-b7e4-4441-b8a6-5f9fea7c4cf3",
@@ -191472,10 +191559,16 @@
           "awDRank": 11,
           "awAScore": 10.5,
           "awARank": 11,
-          "finishingPosition": null,
-          "resultStatus": null,
-          "finalSp": null,
-          "settlement": null
+          "finishingPosition": 7,
+          "resultStatus": "finished",
+          "finalSp": 23,
+          "settlement": {
+            "settlementVersion": "canonical_settlement_v3",
+            "stake": 1,
+            "grossReturn": 0,
+            "profitLoss": -1,
+            "settlementOddsDecimal": 23
+          }
         },
         {
           "runnerId": "20b1d5d4-7fe4-41e3-b213-207a7427e3ea",
@@ -191492,10 +191585,16 @@
           "awDRank": null,
           "awAScore": null,
           "awARank": null,
-          "finishingPosition": null,
-          "resultStatus": null,
-          "finalSp": null,
-          "settlement": null
+          "finishingPosition": 2,
+          "resultStatus": "finished",
+          "finalSp": 17,
+          "settlement": {
+            "settlementVersion": "canonical_settlement_v3",
+            "stake": 1,
+            "grossReturn": 0,
+            "profitLoss": -1,
+            "settlementOddsDecimal": 17
+          }
         },
         {
           "runnerId": "80574f4b-db31-4bd3-96f8-3bfa89cbdcc4",
@@ -191512,10 +191611,16 @@
           "awDRank": 6,
           "awAScore": 6.5,
           "awARank": 5,
-          "finishingPosition": null,
-          "resultStatus": null,
-          "finalSp": null,
-          "settlement": null
+          "finishingPosition": 4,
+          "resultStatus": "finished",
+          "finalSp": 21,
+          "settlement": {
+            "settlementVersion": "canonical_settlement_v3",
+            "stake": 1,
+            "grossReturn": 0,
+            "profitLoss": -1,
+            "settlementOddsDecimal": 21
+          }
         },
         {
           "runnerId": "a75118fb-6767-4478-adbc-01609e11fdd8",
@@ -191532,10 +191637,16 @@
           "awDRank": null,
           "awAScore": null,
           "awARank": null,
-          "finishingPosition": null,
-          "resultStatus": null,
-          "finalSp": null,
-          "settlement": null
+          "finishingPosition": 5,
+          "resultStatus": "finished",
+          "finalSp": 17,
+          "settlement": {
+            "settlementVersion": "canonical_settlement_v3",
+            "stake": 1,
+            "grossReturn": 0,
+            "profitLoss": -1,
+            "settlementOddsDecimal": 17
+          }
         },
         {
           "runnerId": "0fb67aee-6406-4ab2-98a7-86cdcbd9e6fd",
@@ -191552,10 +191663,16 @@
           "awDRank": 7,
           "awAScore": 8,
           "awARank": 7,
-          "finishingPosition": null,
-          "resultStatus": null,
-          "finalSp": null,
-          "settlement": null
+          "finishingPosition": 8,
+          "resultStatus": "finished",
+          "finalSp": 81,
+          "settlement": {
+            "settlementVersion": "canonical_settlement_v3",
+            "stake": 1,
+            "grossReturn": 0,
+            "profitLoss": -1,
+            "settlementOddsDecimal": 81
+          }
         },
         {
           "runnerId": "8e2b72ec-3f76-4bfa-b875-cd2a3f40b842",
@@ -191573,8 +191690,8 @@
           "awAScore": 8.5,
           "awARank": 9,
           "finishingPosition": null,
-          "resultStatus": null,
-          "finalSp": null,
+          "resultStatus": "non_runner",
+          "finalSp": 21,
           "settlement": null
         },
         {
@@ -191592,14 +191709,23 @@
           "awDRank": 8,
           "awAScore": 8.5,
           "awARank": 9,
-          "finishingPosition": null,
-          "resultStatus": null,
-          "finalSp": null,
-          "settlement": null
+          "finishingPosition": 12,
+          "resultStatus": "finished",
+          "finalSp": 51,
+          "settlement": {
+            "settlementVersion": "canonical_settlement_v3",
+            "stake": 1,
+            "grossReturn": 0,
+            "profitLoss": -1,
+            "settlementOddsDecimal": 51
+          }
         }
       ],
-      "winnerRunnerIds": [],
-      "settledAt": null
+      "winnerRunnerIds": [
+        "6ede6c38-5210-499f-a2c2-e05b71bb6e3b"
+      ],
+      "settledAt": "2026-11-29T08:02:41.595Z",
+      "settlementVersion": "canonical_settlement_v3"
     },
     {
       "raceDate": "2026-11-28",
@@ -191642,10 +191768,16 @@
           "awDRank": 6,
           "awAScore": 5,
           "awARank": 4,
-          "finishingPosition": null,
-          "resultStatus": null,
-          "finalSp": null,
-          "settlement": null
+          "finishingPosition": 1,
+          "resultStatus": "finished",
+          "finalSp": 4.333,
+          "settlement": {
+            "settlementVersion": "canonical_settlement_v3",
+            "stake": 1,
+            "grossReturn": 4.333,
+            "profitLoss": 3.333,
+            "settlementOddsDecimal": 4.333
+          }
         },
         {
           "runnerId": "710bc302-1790-4f5f-8c43-43419e835621",
@@ -191662,10 +191794,16 @@
           "awDRank": 4,
           "awAScore": 5.5,
           "awARank": 5,
-          "finishingPosition": null,
-          "resultStatus": null,
-          "finalSp": null,
-          "settlement": null
+          "finishingPosition": 10,
+          "resultStatus": "finished",
+          "finalSp": 4.333,
+          "settlement": {
+            "settlementVersion": "canonical_settlement_v3",
+            "stake": 1,
+            "grossReturn": 0,
+            "profitLoss": -1,
+            "settlementOddsDecimal": 4.333
+          }
         },
         {
           "runnerId": "0dfe20e1-9505-4f66-8185-426c99edeb88",
@@ -191682,10 +191820,16 @@
           "awDRank": 7,
           "awAScore": 8.5,
           "awARank": 9,
-          "finishingPosition": null,
-          "resultStatus": null,
-          "finalSp": null,
-          "settlement": null
+          "finishingPosition": 2,
+          "resultStatus": "finished",
+          "finalSp": 5.5,
+          "settlement": {
+            "settlementVersion": "canonical_settlement_v3",
+            "stake": 1,
+            "grossReturn": 0,
+            "profitLoss": -1,
+            "settlementOddsDecimal": 5.5
+          }
         },
         {
           "runnerId": "5fcd798b-ee29-46a2-bb25-a5267a8254aa",
@@ -191702,10 +191846,16 @@
           "awDRank": 1,
           "awAScore": 2.5,
           "awARank": 1,
-          "finishingPosition": null,
-          "resultStatus": null,
-          "finalSp": null,
-          "settlement": null
+          "finishingPosition": 3,
+          "resultStatus": "finished",
+          "finalSp": 9.5,
+          "settlement": {
+            "settlementVersion": "canonical_settlement_v3",
+            "stake": 1,
+            "grossReturn": 0,
+            "profitLoss": -1,
+            "settlementOddsDecimal": 9.5
+          }
         },
         {
           "runnerId": "b19f939d-b066-49a1-ae27-c0c84e23c7c2",
@@ -191722,10 +191872,16 @@
           "awDRank": 10,
           "awAScore": 9.5,
           "awARank": 11,
-          "finishingPosition": null,
-          "resultStatus": null,
-          "finalSp": null,
-          "settlement": null
+          "finishingPosition": 5,
+          "resultStatus": "finished",
+          "finalSp": 7,
+          "settlement": {
+            "settlementVersion": "canonical_settlement_v3",
+            "stake": 1,
+            "grossReturn": 0,
+            "profitLoss": -1,
+            "settlementOddsDecimal": 7
+          }
         },
         {
           "runnerId": "1c66a224-0ba5-46a7-98c8-190709c490c6",
@@ -191742,10 +191898,16 @@
           "awDRank": 2,
           "awAScore": 4,
           "awARank": 3,
-          "finishingPosition": null,
-          "resultStatus": null,
-          "finalSp": null,
-          "settlement": null
+          "finishingPosition": 11,
+          "resultStatus": "finished",
+          "finalSp": 13,
+          "settlement": {
+            "settlementVersion": "canonical_settlement_v3",
+            "stake": 1,
+            "grossReturn": 0,
+            "profitLoss": -1,
+            "settlementOddsDecimal": 13
+          }
         },
         {
           "runnerId": "88f5db71-54f7-405d-af65-81c1f4171694",
@@ -191762,10 +191924,16 @@
           "awDRank": 9,
           "awAScore": 6.5,
           "awARank": 7,
-          "finishingPosition": null,
-          "resultStatus": null,
-          "finalSp": null,
-          "settlement": null
+          "finishingPosition": 4,
+          "resultStatus": "finished",
+          "finalSp": 13,
+          "settlement": {
+            "settlementVersion": "canonical_settlement_v3",
+            "stake": 1,
+            "grossReturn": 0,
+            "profitLoss": -1,
+            "settlementOddsDecimal": 13
+          }
         },
         {
           "runnerId": "57613f79-155b-4974-acd0-bf9348072bac",
@@ -191782,10 +191950,16 @@
           "awDRank": 2,
           "awAScore": 5.5,
           "awARank": 5,
-          "finishingPosition": null,
-          "resultStatus": null,
-          "finalSp": null,
-          "settlement": null
+          "finishingPosition": 9,
+          "resultStatus": "finished",
+          "finalSp": 11,
+          "settlement": {
+            "settlementVersion": "canonical_settlement_v3",
+            "stake": 1,
+            "grossReturn": 0,
+            "profitLoss": -1,
+            "settlementOddsDecimal": 11
+          }
         },
         {
           "runnerId": "3ed16f3d-cb89-4659-8c6b-36fa86114590",
@@ -191802,10 +191976,16 @@
           "awDRank": null,
           "awAScore": null,
           "awARank": null,
-          "finishingPosition": null,
-          "resultStatus": null,
-          "finalSp": null,
-          "settlement": null
+          "finishingPosition": 8,
+          "resultStatus": "finished",
+          "finalSp": 26,
+          "settlement": {
+            "settlementVersion": "canonical_settlement_v3",
+            "stake": 1,
+            "grossReturn": 0,
+            "profitLoss": -1,
+            "settlementOddsDecimal": 26
+          }
         },
         {
           "runnerId": "2679ca2c-0ea5-43da-8579-4c2937e3ec9c",
@@ -191822,10 +192002,16 @@
           "awDRank": 7,
           "awAScore": 7.5,
           "awARank": 8,
-          "finishingPosition": null,
-          "resultStatus": null,
-          "finalSp": null,
-          "settlement": null
+          "finishingPosition": 7,
+          "resultStatus": "finished",
+          "finalSp": 29,
+          "settlement": {
+            "settlementVersion": "canonical_settlement_v3",
+            "stake": 1,
+            "grossReturn": 0,
+            "profitLoss": -1,
+            "settlementOddsDecimal": 29
+          }
         },
         {
           "runnerId": "a1847f3d-586f-44ae-8eaf-3c2f7794208a",
@@ -191842,10 +192028,16 @@
           "awDRank": 10,
           "awAScore": 9,
           "awARank": 10,
-          "finishingPosition": null,
-          "resultStatus": null,
-          "finalSp": null,
-          "settlement": null
+          "finishingPosition": 6,
+          "resultStatus": "finished",
+          "finalSp": 41,
+          "settlement": {
+            "settlementVersion": "canonical_settlement_v3",
+            "stake": 1,
+            "grossReturn": 0,
+            "profitLoss": -1,
+            "settlementOddsDecimal": 41
+          }
         },
         {
           "runnerId": "998f274d-527f-4942-9761-aa4fe0c20d94",
@@ -191862,14 +192054,23 @@
           "awDRank": 4,
           "awAScore": 3,
           "awARank": 2,
-          "finishingPosition": null,
-          "resultStatus": null,
-          "finalSp": null,
-          "settlement": null
+          "finishingPosition": 12,
+          "resultStatus": "finished",
+          "finalSp": 51,
+          "settlement": {
+            "settlementVersion": "canonical_settlement_v3",
+            "stake": 1,
+            "grossReturn": 0,
+            "profitLoss": -1,
+            "settlementOddsDecimal": 51
+          }
         }
       ],
-      "winnerRunnerIds": [],
-      "settledAt": null
+      "winnerRunnerIds": [
+        "0b4e5d63-5651-4e46-ae73-f96216a4b7fc"
+      ],
+      "settledAt": "2026-11-29T08:02:41.595Z",
+      "settlementVersion": "canonical_settlement_v3"
     },
     {
       "raceDate": "2026-11-28",
@@ -191912,10 +192113,16 @@
           "awDRank": 1,
           "awAScore": 1.5,
           "awARank": 1,
-          "finishingPosition": null,
-          "resultStatus": null,
-          "finalSp": null,
-          "settlement": null
+          "finishingPosition": 10,
+          "resultStatus": "finished",
+          "finalSp": 6,
+          "settlement": {
+            "settlementVersion": "canonical_settlement_v3",
+            "stake": 1,
+            "grossReturn": 0,
+            "profitLoss": -1,
+            "settlementOddsDecimal": 6
+          }
         },
         {
           "runnerId": "1e91f030-d6e1-4118-8993-a518ef036b69",
@@ -191932,10 +192139,16 @@
           "awDRank": 5,
           "awAScore": 6,
           "awARank": 6,
-          "finishingPosition": null,
-          "resultStatus": null,
-          "finalSp": null,
-          "settlement": null
+          "finishingPosition": 9,
+          "resultStatus": "finished",
+          "finalSp": 7.5,
+          "settlement": {
+            "settlementVersion": "canonical_settlement_v3",
+            "stake": 1,
+            "grossReturn": 0,
+            "profitLoss": -1,
+            "settlementOddsDecimal": 7.5
+          }
         },
         {
           "runnerId": "fe9e644c-a765-4e45-bb3b-fb3ac9b00aff",
@@ -191952,10 +192165,16 @@
           "awDRank": 3,
           "awAScore": 3,
           "awARank": 2,
-          "finishingPosition": null,
-          "resultStatus": null,
-          "finalSp": null,
-          "settlement": null
+          "finishingPosition": 7,
+          "resultStatus": "finished",
+          "finalSp": 4.5,
+          "settlement": {
+            "settlementVersion": "canonical_settlement_v3",
+            "stake": 1,
+            "grossReturn": 0,
+            "profitLoss": -1,
+            "settlementOddsDecimal": 4.5
+          }
         },
         {
           "runnerId": "3153095e-bfb9-4ead-a966-c78922f634d5",
@@ -191972,10 +192191,16 @@
           "awDRank": 6,
           "awAScore": 6.5,
           "awARank": 7,
-          "finishingPosition": null,
-          "resultStatus": null,
-          "finalSp": null,
-          "settlement": null
+          "finishingPosition": 2,
+          "resultStatus": "finished",
+          "finalSp": 5.5,
+          "settlement": {
+            "settlementVersion": "canonical_settlement_v3",
+            "stake": 1,
+            "grossReturn": 0,
+            "profitLoss": -1,
+            "settlementOddsDecimal": 5.5
+          }
         },
         {
           "runnerId": "ce8d40d0-272e-435c-abc3-696f2a70c568",
@@ -191992,10 +192217,16 @@
           "awDRank": 4,
           "awAScore": 5.5,
           "awARank": 4,
-          "finishingPosition": null,
-          "resultStatus": null,
-          "finalSp": null,
-          "settlement": null
+          "finishingPosition": 5,
+          "resultStatus": "finished",
+          "finalSp": 12,
+          "settlement": {
+            "settlementVersion": "canonical_settlement_v3",
+            "stake": 1,
+            "grossReturn": 0,
+            "profitLoss": -1,
+            "settlementOddsDecimal": 12
+          }
         },
         {
           "runnerId": "b28cedf4-7449-4136-a1ff-95f1bc1301cb",
@@ -192012,10 +192243,16 @@
           "awDRank": 8,
           "awAScore": 8,
           "awARank": 9,
-          "finishingPosition": null,
-          "resultStatus": null,
-          "finalSp": null,
-          "settlement": null
+          "finishingPosition": 1,
+          "resultStatus": "finished",
+          "finalSp": 9.5,
+          "settlement": {
+            "settlementVersion": "canonical_settlement_v3",
+            "stake": 1,
+            "grossReturn": 9.5,
+            "profitLoss": 8.5,
+            "settlementOddsDecimal": 9.5
+          }
         },
         {
           "runnerId": "9b8dab97-dd91-40f2-88b9-eadcee60ff94",
@@ -192032,10 +192269,16 @@
           "awDRank": 9,
           "awAScore": 8,
           "awARank": 9,
-          "finishingPosition": null,
-          "resultStatus": null,
-          "finalSp": null,
-          "settlement": null
+          "finishingPosition": 6,
+          "resultStatus": "finished",
+          "finalSp": 7.5,
+          "settlement": {
+            "settlementVersion": "canonical_settlement_v3",
+            "stake": 1,
+            "grossReturn": 0,
+            "profitLoss": -1,
+            "settlementOddsDecimal": 7.5
+          }
         },
         {
           "runnerId": "52542fdd-ea05-47e8-baf4-1b6d615589d8",
@@ -192052,10 +192295,16 @@
           "awDRank": 2,
           "awAScore": 4,
           "awARank": 3,
-          "finishingPosition": null,
-          "resultStatus": null,
-          "finalSp": null,
-          "settlement": null
+          "finishingPosition": 8,
+          "resultStatus": "finished",
+          "finalSp": 15,
+          "settlement": {
+            "settlementVersion": "canonical_settlement_v3",
+            "stake": 1,
+            "grossReturn": 0,
+            "profitLoss": -1,
+            "settlementOddsDecimal": 15
+          }
         },
         {
           "runnerId": "72e4a68c-cc35-47cb-bc61-b79c42b2c2ca",
@@ -192072,10 +192321,16 @@
           "awDRank": null,
           "awAScore": null,
           "awARank": null,
-          "finishingPosition": null,
-          "resultStatus": null,
-          "finalSp": null,
-          "settlement": null
+          "finishingPosition": 4,
+          "resultStatus": "finished",
+          "finalSp": 11,
+          "settlement": {
+            "settlementVersion": "canonical_settlement_v3",
+            "stake": 1,
+            "grossReturn": 0,
+            "profitLoss": -1,
+            "settlementOddsDecimal": 11
+          }
         },
         {
           "runnerId": "9891b47e-359c-49a7-97c1-691ab24df367",
@@ -192093,8 +192348,8 @@
           "awAScore": 5.5,
           "awARank": 4,
           "finishingPosition": null,
-          "resultStatus": null,
-          "finalSp": null,
+          "resultStatus": "non_runner",
+          "finalSp": 26,
           "settlement": null
         },
         {
@@ -192112,14 +192367,23 @@
           "awDRank": 9,
           "awAScore": 7.5,
           "awARank": 8,
-          "finishingPosition": null,
-          "resultStatus": null,
-          "finalSp": null,
-          "settlement": null
+          "finishingPosition": 3,
+          "resultStatus": "finished",
+          "finalSp": 81,
+          "settlement": {
+            "settlementVersion": "canonical_settlement_v3",
+            "stake": 1,
+            "grossReturn": 0,
+            "profitLoss": -1,
+            "settlementOddsDecimal": 81
+          }
         }
       ],
-      "winnerRunnerIds": [],
-      "settledAt": null
+      "winnerRunnerIds": [
+        "b28cedf4-7449-4136-a1ff-95f1bc1301cb"
+      ],
+      "settledAt": "2026-11-29T08:02:41.595Z",
+      "settlementVersion": "canonical_settlement_v3"
     },
     {
       "raceDate": "2026-11-28",
@@ -192162,10 +192426,16 @@
           "awDRank": 2,
           "awAScore": 2.5,
           "awARank": 1,
-          "finishingPosition": null,
-          "resultStatus": null,
-          "finalSp": null,
-          "settlement": null
+          "finishingPosition": 2,
+          "resultStatus": "finished",
+          "finalSp": 2.625,
+          "settlement": {
+            "settlementVersion": "canonical_settlement_v3",
+            "stake": 1,
+            "grossReturn": 0,
+            "profitLoss": -1,
+            "settlementOddsDecimal": 2.625
+          }
         },
         {
           "runnerId": "efa05a2d-2ca6-4e08-89a9-f0af9593a337",
@@ -192182,10 +192452,16 @@
           "awDRank": null,
           "awAScore": null,
           "awARank": null,
-          "finishingPosition": null,
-          "resultStatus": null,
-          "finalSp": null,
-          "settlement": null
+          "finishingPosition": 4,
+          "resultStatus": "finished",
+          "finalSp": 5,
+          "settlement": {
+            "settlementVersion": "canonical_settlement_v3",
+            "stake": 1,
+            "grossReturn": 0,
+            "profitLoss": -1,
+            "settlementOddsDecimal": 5
+          }
         },
         {
           "runnerId": "e7a85c99-957b-44d5-8c4e-5873ab3cdbb8",
@@ -192202,10 +192478,16 @@
           "awDRank": null,
           "awAScore": null,
           "awARank": null,
-          "finishingPosition": null,
-          "resultStatus": null,
-          "finalSp": null,
-          "settlement": null
+          "finishingPosition": 8,
+          "resultStatus": "finished",
+          "finalSp": 6,
+          "settlement": {
+            "settlementVersion": "canonical_settlement_v3",
+            "stake": 1,
+            "grossReturn": 0,
+            "profitLoss": -1,
+            "settlementOddsDecimal": 6
+          }
         },
         {
           "runnerId": "35653a77-f3e5-4f90-a033-7c44a2474068",
@@ -192222,10 +192504,16 @@
           "awDRank": null,
           "awAScore": null,
           "awARank": null,
-          "finishingPosition": null,
-          "resultStatus": null,
-          "finalSp": null,
-          "settlement": null
+          "finishingPosition": 6,
+          "resultStatus": "finished",
+          "finalSp": 15,
+          "settlement": {
+            "settlementVersion": "canonical_settlement_v3",
+            "stake": 1,
+            "grossReturn": 0,
+            "profitLoss": -1,
+            "settlementOddsDecimal": 15
+          }
         },
         {
           "runnerId": "89183b57-b5d5-4240-970a-75e8e53c6cde",
@@ -192242,10 +192530,16 @@
           "awDRank": null,
           "awAScore": null,
           "awARank": null,
-          "finishingPosition": null,
-          "resultStatus": null,
-          "finalSp": null,
-          "settlement": null
+          "finishingPosition": 1,
+          "resultStatus": "finished",
+          "finalSp": 4.5,
+          "settlement": {
+            "settlementVersion": "canonical_settlement_v3",
+            "stake": 1,
+            "grossReturn": 4.5,
+            "profitLoss": 3.5,
+            "settlementOddsDecimal": 4.5
+          }
         },
         {
           "runnerId": "20925c9c-1770-4893-b1f2-16139906d933",
@@ -192262,10 +192556,16 @@
           "awDRank": null,
           "awAScore": null,
           "awARank": null,
-          "finishingPosition": null,
-          "resultStatus": null,
-          "finalSp": null,
-          "settlement": null
+          "finishingPosition": 3,
+          "resultStatus": "finished",
+          "finalSp": 12,
+          "settlement": {
+            "settlementVersion": "canonical_settlement_v3",
+            "stake": 1,
+            "grossReturn": 0,
+            "profitLoss": -1,
+            "settlementOddsDecimal": 12
+          }
         },
         {
           "runnerId": "695f7637-c23a-4d4f-9c3a-20e4c78636ff",
@@ -192282,10 +192582,16 @@
           "awDRank": null,
           "awAScore": null,
           "awARank": null,
-          "finishingPosition": null,
-          "resultStatus": null,
-          "finalSp": null,
-          "settlement": null
+          "finishingPosition": 7,
+          "resultStatus": "finished",
+          "finalSp": 23,
+          "settlement": {
+            "settlementVersion": "canonical_settlement_v3",
+            "stake": 1,
+            "grossReturn": 0,
+            "profitLoss": -1,
+            "settlementOddsDecimal": 23
+          }
         },
         {
           "runnerId": "3289a842-71d8-4e7a-aa7d-5281df0c9824",
@@ -192302,14 +192608,23 @@
           "awDRank": 1,
           "awAScore": 4.5,
           "awARank": 2,
-          "finishingPosition": null,
-          "resultStatus": null,
-          "finalSp": null,
-          "settlement": null
+          "finishingPosition": 5,
+          "resultStatus": "finished",
+          "finalSp": 51,
+          "settlement": {
+            "settlementVersion": "canonical_settlement_v3",
+            "stake": 1,
+            "grossReturn": 0,
+            "profitLoss": -1,
+            "settlementOddsDecimal": 51
+          }
         }
       ],
-      "winnerRunnerIds": [],
-      "settledAt": null
+      "winnerRunnerIds": [
+        "89183b57-b5d5-4240-970a-75e8e53c6cde"
+      ],
+      "settledAt": "2026-11-29T08:02:41.595Z",
+      "settlementVersion": "canonical_settlement_v3"
     },
     {
       "raceDate": "2026-11-28",
@@ -192352,10 +192667,16 @@
           "awDRank": 4,
           "awAScore": 4,
           "awARank": 2,
-          "finishingPosition": null,
-          "resultStatus": null,
-          "finalSp": null,
-          "settlement": null
+          "finishingPosition": 6,
+          "resultStatus": "finished",
+          "finalSp": 2.875,
+          "settlement": {
+            "settlementVersion": "canonical_settlement_v3",
+            "stake": 1,
+            "grossReturn": 0,
+            "profitLoss": -1,
+            "settlementOddsDecimal": 2.875
+          }
         },
         {
           "runnerId": "8ecc60a9-a9a3-48a9-9b33-d85b7550e70f",
@@ -192372,10 +192693,16 @@
           "awDRank": 5,
           "awAScore": 3.5,
           "awARank": 1,
-          "finishingPosition": null,
-          "resultStatus": null,
-          "finalSp": null,
-          "settlement": null
+          "finishingPosition": 4,
+          "resultStatus": "finished",
+          "finalSp": 4,
+          "settlement": {
+            "settlementVersion": "canonical_settlement_v3",
+            "stake": 1,
+            "grossReturn": 0,
+            "profitLoss": -1,
+            "settlementOddsDecimal": 4
+          }
         },
         {
           "runnerId": "65915f43-79ff-4027-8649-8434ac6e4e49",
@@ -192392,10 +192719,16 @@
           "awDRank": 7,
           "awAScore": 7.5,
           "awARank": 7,
-          "finishingPosition": null,
-          "resultStatus": null,
-          "finalSp": null,
-          "settlement": null
+          "finishingPosition": 3,
+          "resultStatus": "finished",
+          "finalSp": 6,
+          "settlement": {
+            "settlementVersion": "canonical_settlement_v3",
+            "stake": 1,
+            "grossReturn": 0,
+            "profitLoss": -1,
+            "settlementOddsDecimal": 6
+          }
         },
         {
           "runnerId": "506ba5f7-6a4e-4276-a731-36fcec6bcdbf",
@@ -192412,10 +192745,16 @@
           "awDRank": 1,
           "awAScore": 4,
           "awARank": 2,
-          "finishingPosition": null,
-          "resultStatus": null,
-          "finalSp": null,
-          "settlement": null
+          "finishingPosition": 2,
+          "resultStatus": "finished",
+          "finalSp": 8.5,
+          "settlement": {
+            "settlementVersion": "canonical_settlement_v3",
+            "stake": 1,
+            "grossReturn": 0,
+            "profitLoss": -1,
+            "settlementOddsDecimal": 8.5
+          }
         },
         {
           "runnerId": "9bd08f32-0afd-463c-aa54-3c749055ecad",
@@ -192432,10 +192771,16 @@
           "awDRank": 5,
           "awAScore": 4,
           "awARank": 2,
-          "finishingPosition": null,
-          "resultStatus": null,
-          "finalSp": null,
-          "settlement": null
+          "finishingPosition": 1,
+          "resultStatus": "finished",
+          "finalSp": 7,
+          "settlement": {
+            "settlementVersion": "canonical_settlement_v3",
+            "stake": 1,
+            "grossReturn": 7,
+            "profitLoss": 6,
+            "settlementOddsDecimal": 7
+          }
         },
         {
           "runnerId": "744642c6-e9dc-4acb-90be-153f5e5eee04",
@@ -192452,10 +192797,16 @@
           "awDRank": null,
           "awAScore": null,
           "awARank": null,
-          "finishingPosition": null,
-          "resultStatus": null,
-          "finalSp": null,
-          "settlement": null
+          "finishingPosition": 7,
+          "resultStatus": "finished",
+          "finalSp": 17,
+          "settlement": {
+            "settlementVersion": "canonical_settlement_v3",
+            "stake": 1,
+            "grossReturn": 0,
+            "profitLoss": -1,
+            "settlementOddsDecimal": 17
+          }
         },
         {
           "runnerId": "f99eac62-6e8f-4a22-9ebb-8436b46f68d1",
@@ -192472,10 +192823,16 @@
           "awDRank": 1,
           "awAScore": 4.5,
           "awARank": 6,
-          "finishingPosition": null,
-          "resultStatus": null,
-          "finalSp": null,
-          "settlement": null
+          "finishingPosition": 5,
+          "resultStatus": "finished",
+          "finalSp": 26,
+          "settlement": {
+            "settlementVersion": "canonical_settlement_v3",
+            "stake": 1,
+            "grossReturn": 0,
+            "profitLoss": -1,
+            "settlementOddsDecimal": 26
+          }
         },
         {
           "runnerId": "8d5b74ee-64f1-4dab-beea-b37911e698d4",
@@ -192492,10 +192849,16 @@
           "awDRank": 3,
           "awAScore": 4,
           "awARank": 2,
-          "finishingPosition": null,
-          "resultStatus": null,
-          "finalSp": null,
-          "settlement": null
+          "finishingPosition": 9,
+          "resultStatus": "finished",
+          "finalSp": 29,
+          "settlement": {
+            "settlementVersion": "canonical_settlement_v3",
+            "stake": 1,
+            "grossReturn": 0,
+            "profitLoss": -1,
+            "settlementOddsDecimal": 29
+          }
         },
         {
           "runnerId": "37ab8941-bbcb-4ee4-ab78-c9abb6faa11e",
@@ -192512,14 +192875,23 @@
           "awDRank": null,
           "awAScore": null,
           "awARank": null,
-          "finishingPosition": null,
-          "resultStatus": null,
-          "finalSp": null,
-          "settlement": null
+          "finishingPosition": 8,
+          "resultStatus": "finished",
+          "finalSp": 51,
+          "settlement": {
+            "settlementVersion": "canonical_settlement_v3",
+            "stake": 1,
+            "grossReturn": 0,
+            "profitLoss": -1,
+            "settlementOddsDecimal": 51
+          }
         }
       ],
-      "winnerRunnerIds": [],
-      "settledAt": null
+      "winnerRunnerIds": [
+        "9bd08f32-0afd-463c-aa54-3c749055ecad"
+      ],
+      "settledAt": "2026-11-29T08:02:41.595Z",
+      "settlementVersion": "canonical_settlement_v3"
     },
     {
       "raceDate": "2026-11-28",
@@ -192562,10 +192934,16 @@
           "awDRank": 1,
           "awAScore": 1,
           "awARank": 1,
-          "finishingPosition": null,
-          "resultStatus": null,
-          "finalSp": null,
-          "settlement": null
+          "finishingPosition": 1,
+          "resultStatus": "finished",
+          "finalSp": 1.909,
+          "settlement": {
+            "settlementVersion": "canonical_settlement_v3",
+            "stake": 1,
+            "grossReturn": 1.909,
+            "profitLoss": 0.909,
+            "settlementOddsDecimal": 1.909
+          }
         },
         {
           "runnerId": "7c5bdc5e-1866-4d87-a465-0b6bbb062d47",
@@ -192582,10 +192960,16 @@
           "awDRank": null,
           "awAScore": null,
           "awARank": null,
-          "finishingPosition": null,
-          "resultStatus": null,
-          "finalSp": null,
-          "settlement": null
+          "finishingPosition": 3,
+          "resultStatus": "finished",
+          "finalSp": 4.5,
+          "settlement": {
+            "settlementVersion": "canonical_settlement_v3",
+            "stake": 1,
+            "grossReturn": 0,
+            "profitLoss": -1,
+            "settlementOddsDecimal": 4.5
+          }
         },
         {
           "runnerId": "2400a3a3-5b96-46c3-b312-825917dd4939",
@@ -192602,10 +192986,16 @@
           "awDRank": 2,
           "awAScore": 2.5,
           "awARank": 2,
-          "finishingPosition": null,
-          "resultStatus": null,
-          "finalSp": null,
-          "settlement": null
+          "finishingPosition": 4,
+          "resultStatus": "finished",
+          "finalSp": 7.5,
+          "settlement": {
+            "settlementVersion": "canonical_settlement_v3",
+            "stake": 1,
+            "grossReturn": 0,
+            "profitLoss": -1,
+            "settlementOddsDecimal": 7.5
+          }
         },
         {
           "runnerId": "f1b17008-927f-49fb-8b6d-004c06ad4d7d",
@@ -192622,10 +193012,16 @@
           "awDRank": 2,
           "awAScore": 3.5,
           "awARank": 3,
-          "finishingPosition": null,
-          "resultStatus": null,
-          "finalSp": null,
-          "settlement": null
+          "finishingPosition": 2,
+          "resultStatus": "finished",
+          "finalSp": 5.5,
+          "settlement": {
+            "settlementVersion": "canonical_settlement_v3",
+            "stake": 1,
+            "grossReturn": 0,
+            "profitLoss": -1,
+            "settlementOddsDecimal": 5.5
+          }
         },
         {
           "runnerId": "ca794a7d-a6b9-43b6-912e-525087d916f7",
@@ -192642,10 +193038,16 @@
           "awDRank": null,
           "awAScore": null,
           "awARank": null,
-          "finishingPosition": null,
-          "resultStatus": null,
-          "finalSp": null,
-          "settlement": null
+          "finishingPosition": 6,
+          "resultStatus": "finished",
+          "finalSp": 29,
+          "settlement": {
+            "settlementVersion": "canonical_settlement_v3",
+            "stake": 1,
+            "grossReturn": 0,
+            "profitLoss": -1,
+            "settlementOddsDecimal": 29
+          }
         },
         {
           "runnerId": "47d15a47-9074-4509-be47-c603d8d84aab",
@@ -192662,14 +193064,23 @@
           "awDRank": 4,
           "awAScore": 5,
           "awARank": 4,
-          "finishingPosition": null,
-          "resultStatus": null,
-          "finalSp": null,
-          "settlement": null
+          "finishingPosition": 5,
+          "resultStatus": "finished",
+          "finalSp": 126,
+          "settlement": {
+            "settlementVersion": "canonical_settlement_v3",
+            "stake": 1,
+            "grossReturn": 0,
+            "profitLoss": -1,
+            "settlementOddsDecimal": 126
+          }
         }
       ],
-      "winnerRunnerIds": [],
-      "settledAt": null
+      "winnerRunnerIds": [
+        "b7f2756e-6bc4-424c-aca8-bee4e4294efe"
+      ],
+      "settledAt": "2026-11-29T08:02:41.595Z",
+      "settlementVersion": "canonical_settlement_v3"
     },
     {
       "raceDate": "2026-11-28",
@@ -192712,10 +193123,16 @@
           "awDRank": 2,
           "awAScore": 4.5,
           "awARank": 5,
-          "finishingPosition": null,
-          "resultStatus": null,
-          "finalSp": null,
-          "settlement": null
+          "finishingPosition": 7,
+          "resultStatus": "finished",
+          "finalSp": 4,
+          "settlement": {
+            "settlementVersion": "canonical_settlement_v3",
+            "stake": 1,
+            "grossReturn": 0,
+            "profitLoss": -1,
+            "settlementOddsDecimal": 4
+          }
         },
         {
           "runnerId": "998b54c2-1d4e-4be7-885c-db17577b3bcc",
@@ -192732,10 +193149,16 @@
           "awDRank": null,
           "awAScore": null,
           "awARank": null,
-          "finishingPosition": null,
-          "resultStatus": null,
-          "finalSp": null,
-          "settlement": null
+          "finishingPosition": 2,
+          "resultStatus": "finished",
+          "finalSp": 3.5,
+          "settlement": {
+            "settlementVersion": "canonical_settlement_v3",
+            "stake": 1,
+            "grossReturn": 0,
+            "profitLoss": -1,
+            "settlementOddsDecimal": 3.5
+          }
         },
         {
           "runnerId": "1c1d1e26-48ad-4ffb-b19e-944a624262ed",
@@ -192752,10 +193175,16 @@
           "awDRank": 2,
           "awAScore": 4,
           "awARank": 4,
-          "finishingPosition": null,
-          "resultStatus": null,
-          "finalSp": null,
-          "settlement": null
+          "finishingPosition": 1,
+          "resultStatus": "finished",
+          "finalSp": 4.333,
+          "settlement": {
+            "settlementVersion": "canonical_settlement_v3",
+            "stake": 1,
+            "grossReturn": 4.333,
+            "profitLoss": 3.333,
+            "settlementOddsDecimal": 4.333
+          }
         },
         {
           "runnerId": "110cce28-5623-407f-9f10-f5c5aec3268b",
@@ -192773,8 +193202,8 @@
           "awAScore": 3,
           "awARank": 1,
           "finishingPosition": null,
-          "resultStatus": null,
-          "finalSp": null,
+          "resultStatus": "non_runner",
+          "finalSp": 9,
           "settlement": null
         },
         {
@@ -192792,10 +193221,16 @@
           "awDRank": 5,
           "awAScore": 3.5,
           "awARank": 3,
-          "finishingPosition": null,
-          "resultStatus": null,
-          "finalSp": null,
-          "settlement": null
+          "finishingPosition": 4,
+          "resultStatus": "finished",
+          "finalSp": 6.5,
+          "settlement": {
+            "settlementVersion": "canonical_settlement_v3",
+            "stake": 1,
+            "grossReturn": 0,
+            "profitLoss": -1,
+            "settlementOddsDecimal": 6.5
+          }
         },
         {
           "runnerId": "d214ffb0-0a7a-4a26-9a66-838ce62284c9",
@@ -192812,10 +193247,16 @@
           "awDRank": 1,
           "awAScore": 3,
           "awARank": 1,
-          "finishingPosition": null,
-          "resultStatus": null,
-          "finalSp": null,
-          "settlement": null
+          "finishingPosition": 6,
+          "resultStatus": "finished",
+          "finalSp": 10,
+          "settlement": {
+            "settlementVersion": "canonical_settlement_v3",
+            "stake": 1,
+            "grossReturn": 0,
+            "profitLoss": -1,
+            "settlementOddsDecimal": 10
+          }
         },
         {
           "runnerId": "bb168e3c-13c9-4a10-8df8-71f380245b29",
@@ -192832,10 +193273,16 @@
           "awDRank": 6,
           "awAScore": 6.5,
           "awARank": 6,
-          "finishingPosition": null,
-          "resultStatus": null,
-          "finalSp": null,
-          "settlement": null
+          "finishingPosition": 3,
+          "resultStatus": "finished",
+          "finalSp": 11,
+          "settlement": {
+            "settlementVersion": "canonical_settlement_v3",
+            "stake": 1,
+            "grossReturn": 0,
+            "profitLoss": -1,
+            "settlementOddsDecimal": 11
+          }
         },
         {
           "runnerId": "9851ca7d-2b7a-4aa5-b643-6e6a4b784ce7",
@@ -192852,14 +193299,23 @@
           "awDRank": 7,
           "awAScore": 7,
           "awARank": 7,
-          "finishingPosition": null,
-          "resultStatus": null,
-          "finalSp": null,
-          "settlement": null
+          "finishingPosition": 5,
+          "resultStatus": "finished",
+          "finalSp": 34,
+          "settlement": {
+            "settlementVersion": "canonical_settlement_v3",
+            "stake": 1,
+            "grossReturn": 0,
+            "profitLoss": -1,
+            "settlementOddsDecimal": 34
+          }
         }
       ],
-      "winnerRunnerIds": [],
-      "settledAt": null
+      "winnerRunnerIds": [
+        "1c1d1e26-48ad-4ffb-b19e-944a624262ed"
+      ],
+      "settledAt": "2026-11-29T08:02:41.595Z",
+      "settlementVersion": "canonical_settlement_v3"
     },
     {
       "raceDate": "2026-11-28",
@@ -192902,10 +193358,16 @@
           "awDRank": null,
           "awAScore": null,
           "awARank": null,
-          "finishingPosition": null,
-          "resultStatus": null,
-          "finalSp": null,
-          "settlement": null
+          "finishingPosition": 2,
+          "resultStatus": "finished",
+          "finalSp": 2.2,
+          "settlement": {
+            "settlementVersion": "canonical_settlement_v3",
+            "stake": 1,
+            "grossReturn": 0,
+            "profitLoss": -1,
+            "settlementOddsDecimal": 2.2
+          }
         },
         {
           "runnerId": "a0ac7b21-e7ca-4472-a1c7-9baf83ab1315",
@@ -192923,8 +193385,8 @@
           "awAScore": null,
           "awARank": null,
           "finishingPosition": null,
-          "resultStatus": null,
-          "finalSp": null,
+          "resultStatus": "non_runner",
+          "finalSp": 7,
           "settlement": null
         },
         {
@@ -192942,10 +193404,16 @@
           "awDRank": null,
           "awAScore": null,
           "awARank": null,
-          "finishingPosition": null,
-          "resultStatus": null,
-          "finalSp": null,
-          "settlement": null
+          "finishingPosition": 1,
+          "resultStatus": "finished",
+          "finalSp": 2.875,
+          "settlement": {
+            "settlementVersion": "canonical_settlement_v3",
+            "stake": 1,
+            "grossReturn": 2.875,
+            "profitLoss": 1.875,
+            "settlementOddsDecimal": 2.875
+          }
         },
         {
           "runnerId": "4b69c682-3436-4733-bd49-bcadefb0b1a6",
@@ -192962,10 +193430,16 @@
           "awDRank": null,
           "awAScore": null,
           "awARank": null,
-          "finishingPosition": null,
-          "resultStatus": null,
-          "finalSp": null,
-          "settlement": null
+          "finishingPosition": 3,
+          "resultStatus": "finished",
+          "finalSp": 6,
+          "settlement": {
+            "settlementVersion": "canonical_settlement_v3",
+            "stake": 1,
+            "grossReturn": 0,
+            "profitLoss": -1,
+            "settlementOddsDecimal": 6
+          }
         },
         {
           "runnerId": "271b4617-8722-4fa6-8ddb-e726e2fde9ee",
@@ -192983,8 +193457,8 @@
           "awAScore": null,
           "awARank": null,
           "finishingPosition": null,
-          "resultStatus": null,
-          "finalSp": null,
+          "resultStatus": "non_runner",
+          "finalSp": 11,
           "settlement": null
         },
         {
@@ -193002,10 +193476,16 @@
           "awDRank": 2,
           "awAScore": 5,
           "awARank": 2,
-          "finishingPosition": null,
-          "resultStatus": null,
-          "finalSp": null,
-          "settlement": null
+          "finishingPosition": 5,
+          "resultStatus": "finished",
+          "finalSp": 19,
+          "settlement": {
+            "settlementVersion": "canonical_settlement_v3",
+            "stake": 1,
+            "grossReturn": 0,
+            "profitLoss": -1,
+            "settlementOddsDecimal": 19
+          }
         },
         {
           "runnerId": "bdfadc5f-04ea-4363-95f7-0a4bb5756d26",
@@ -193022,10 +193502,16 @@
           "awDRank": null,
           "awAScore": null,
           "awARank": null,
-          "finishingPosition": null,
-          "resultStatus": null,
-          "finalSp": null,
-          "settlement": null
+          "finishingPosition": 4,
+          "resultStatus": "finished",
+          "finalSp": 17,
+          "settlement": {
+            "settlementVersion": "canonical_settlement_v3",
+            "stake": 1,
+            "grossReturn": 0,
+            "profitLoss": -1,
+            "settlementOddsDecimal": 17
+          }
         },
         {
           "runnerId": "ee36d7a7-19b0-4e79-ab9d-b90724ecb592",
@@ -193042,14 +193528,23 @@
           "awDRank": 1,
           "awAScore": 2.5,
           "awARank": 1,
-          "finishingPosition": null,
-          "resultStatus": null,
-          "finalSp": null,
-          "settlement": null
+          "finishingPosition": 6,
+          "resultStatus": "finished",
+          "finalSp": 21,
+          "settlement": {
+            "settlementVersion": "canonical_settlement_v3",
+            "stake": 1,
+            "grossReturn": 0,
+            "profitLoss": -1,
+            "settlementOddsDecimal": 21
+          }
         }
       ],
-      "winnerRunnerIds": [],
-      "settledAt": null
+      "winnerRunnerIds": [
+        "c49145ea-e750-4b50-84eb-deb23615addf"
+      ],
+      "settledAt": "2026-11-29T08:02:41.595Z",
+      "settlementVersion": "canonical_settlement_v3"
     }
   ]
 }

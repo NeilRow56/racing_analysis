@@ -2845,6 +2845,1383 @@
           "finalSp": null
         }
       }
+    },
+    {
+      "raceId": "90cc7e5d-cf4c-49c0-9283-c741f1c0c11f",
+      "raceDate": "2026-11-29",
+      "course": "Carlisle",
+      "family": "CHASE",
+      "scheduledOff": "2026-11-29T12:10:00.000Z",
+      "sourceCapturedAt": "2026-11-29T08:03:01.455Z",
+      "featureCutoffAt": "2026-11-29T08:02:53.593Z",
+      "capturedAt": "2026-11-29T08:03:14.907Z",
+      "modelHash": "be65702490403f6a287d11ecb19307a67b58ca975ee7bd9ece71b4e0d759aa81",
+      "handicap": "non-handicap",
+      "officialClass": 3,
+      "evidence": {
+        "handicapInputs": [
+          0,
+          0,
+          0
+        ],
+        "classInputs": [
+          3,
+          3,
+          3
+        ],
+        "officialClassText": "3",
+        "cardIdentityVerified": true,
+        "cardHandicap": "non-handicap",
+        "cardSourceId": "950795",
+        "cardStage": "DORMANT",
+        "t3Withdrawn": false
+      },
+      "t2": {
+        "runnerId": "19f06269-bf66-4ad0-876b-bdeac592533e",
+        "horseId": "6ede1f14-243e-4a5a-abba-0f0772b5d33b",
+        "horseName": "Upon Tweed",
+        "rank": 2,
+        "probability": 0.3137283033212445,
+        "quotes": [
+          {
+            "bookmakerId": 17,
+            "bookmakerName": "Sky Bet v2",
+            "fractionalOdds": "5/1",
+            "decimalOdds": 6
+          },
+          {
+            "bookmakerId": 4,
+            "bookmakerName": "Betfair Sportsbook",
+            "fractionalOdds": "11/2",
+            "decimalOdds": 6.5
+          },
+          {
+            "bookmakerId": 6,
+            "bookmakerName": "Paddy Power",
+            "fractionalOdds": "11/2",
+            "decimalOdds": 6.5
+          }
+        ],
+        "capturedPrice": 6.5,
+        "priceCapturedAt": "2026-11-29T08:03:01.455Z",
+        "priceStatus": "available"
+      },
+      "t3": {
+        "runnerId": "9038e72f-1835-49d0-976e-2f4f063791a7",
+        "horseId": "39e81ad3-28fb-45d4-bacb-e02116a9aec5",
+        "horseName": "Act Of Innocence",
+        "rank": 3,
+        "probability": 0.3100583521275214,
+        "quotes": [
+          {
+            "bookmakerId": 4,
+            "bookmakerName": "Betfair Sportsbook",
+            "fractionalOdds": "4/5",
+            "decimalOdds": 1.8
+          },
+          {
+            "bookmakerId": 6,
+            "bookmakerName": "Paddy Power",
+            "fractionalOdds": "4/5",
+            "decimalOdds": 1.8
+          },
+          {
+            "bookmakerId": 17,
+            "bookmakerName": "Sky Bet v2",
+            "fractionalOdds": "4/5",
+            "decimalOdds": 1.8
+          }
+        ],
+        "capturedPrice": 1.8,
+        "priceCapturedAt": "2026-11-29T08:03:01.455Z",
+        "priceStatus": "available"
+      },
+      "decision": "T2_RETAINED",
+      "selectionRunnerId": "19f06269-bf66-4ad0-876b-bdeac592533e",
+      "reason": "non_handicap",
+      "outcomes": {
+        "t2": {
+          "version": "canonical_settlement_v3",
+          "status": "settled",
+          "recordedAt": "2026-11-29T13:01:51.838Z",
+          "winner": false,
+          "deadHeatDivisor": 1,
+          "finishPosition": 3,
+          "capturedProfitLoss": -1,
+          "finalSp": {
+            "fractional": "15/2",
+            "decimal": 8.5,
+            "profitLoss": -1,
+            "verifiedAt": "2026-11-29T13:01:51.838Z"
+          }
+        },
+        "shadow": {
+          "version": "canonical_settlement_v3",
+          "status": "settled",
+          "recordedAt": "2026-11-29T13:01:51.838Z",
+          "winner": false,
+          "deadHeatDivisor": 1,
+          "finishPosition": 3,
+          "capturedProfitLoss": -1,
+          "finalSp": {
+            "fractional": "15/2",
+            "decimal": 8.5,
+            "profitLoss": -1,
+            "verifiedAt": "2026-11-29T13:01:51.838Z"
+          }
+        }
+      }
+    },
+    {
+      "raceId": "4b59ea7e-d285-4e90-8279-57bf1900427a",
+      "raceDate": "2026-11-29",
+      "course": "Carlisle",
+      "family": "CHASE",
+      "scheduledOff": "2026-11-29T14:10:00.000Z",
+      "sourceCapturedAt": "2026-11-29T08:03:01.455Z",
+      "featureCutoffAt": "2026-11-29T08:02:53.593Z",
+      "capturedAt": "2026-11-29T08:03:14.909Z",
+      "modelHash": "be65702490403f6a287d11ecb19307a67b58ca975ee7bd9ece71b4e0d759aa81",
+      "handicap": "handicap",
+      "officialClass": 3,
+      "evidence": {
+        "handicapInputs": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "classInputs": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "officialClassText": "3",
+        "cardIdentityVerified": true,
+        "cardHandicap": "handicap",
+        "cardSourceId": "950799",
+        "cardStage": "DORMANT",
+        "t3Withdrawn": false
+      },
+      "t2": {
+        "runnerId": "40602a0a-6671-4710-bbe7-74e10f745a3a",
+        "horseId": "64359c76-bb03-4801-97e5-2e754ed52e40",
+        "horseName": "Hawthorn Street",
+        "rank": 2,
+        "probability": 0.13150266686140802,
+        "quotes": [
+          {
+            "bookmakerId": 4,
+            "bookmakerName": "Betfair Sportsbook",
+            "fractionalOdds": "5/1",
+            "decimalOdds": 6
+          },
+          {
+            "bookmakerId": 17,
+            "bookmakerName": "Sky Bet v2",
+            "fractionalOdds": "5/1",
+            "decimalOdds": 6
+          },
+          {
+            "bookmakerId": 6,
+            "bookmakerName": "Paddy Power",
+            "fractionalOdds": "11/2",
+            "decimalOdds": 6.5
+          }
+        ],
+        "capturedPrice": 6,
+        "priceCapturedAt": "2026-11-29T08:03:01.455Z",
+        "priceStatus": "available"
+      },
+      "t3": {
+        "runnerId": "3bb3bd78-f2a2-47c6-b070-876b5aa6f524",
+        "horseId": "d31edb08-5d85-4025-935f-c7ccfae2ddb1",
+        "horseName": "Hudson De Grugy",
+        "rank": 3,
+        "probability": 0.11502055749944277,
+        "quotes": [
+          {
+            "bookmakerId": 4,
+            "bookmakerName": "Betfair Sportsbook",
+            "fractionalOdds": "11/1",
+            "decimalOdds": 12
+          },
+          {
+            "bookmakerId": 17,
+            "bookmakerName": "Sky Bet v2",
+            "fractionalOdds": "11/1",
+            "decimalOdds": 12
+          },
+          {
+            "bookmakerId": 6,
+            "bookmakerName": "Paddy Power",
+            "fractionalOdds": "12/1",
+            "decimalOdds": 13
+          }
+        ],
+        "capturedPrice": 12,
+        "priceCapturedAt": "2026-11-29T08:03:01.455Z",
+        "priceStatus": "available"
+      },
+      "decision": "T2_RETAINED",
+      "selectionRunnerId": "40602a0a-6671-4710-bbe7-74e10f745a3a",
+      "reason": "other_class",
+      "outcomes": {
+        "t2": {
+          "version": "canonical_settlement_v3",
+          "status": "settled",
+          "recordedAt": "2026-11-29T16:01:38.572Z",
+          "winner": true,
+          "deadHeatDivisor": 1,
+          "finishPosition": 1,
+          "capturedProfitLoss": 5,
+          "finalSp": {
+            "fractional": "5/1",
+            "decimal": 6,
+            "profitLoss": 5,
+            "verifiedAt": "2026-11-29T16:01:38.572Z"
+          }
+        },
+        "shadow": {
+          "version": "canonical_settlement_v3",
+          "status": "settled",
+          "recordedAt": "2026-11-29T16:01:38.572Z",
+          "winner": true,
+          "deadHeatDivisor": 1,
+          "finishPosition": 1,
+          "capturedProfitLoss": 5,
+          "finalSp": {
+            "fractional": "5/1",
+            "decimal": 6,
+            "profitLoss": 5,
+            "verifiedAt": "2026-11-29T16:01:38.572Z"
+          }
+        }
+      }
+    },
+    {
+      "raceId": "045687d6-7d5e-4c9f-9b91-45272cc73835",
+      "raceDate": "2026-11-29",
+      "course": "Carlisle",
+      "family": "CHASE",
+      "scheduledOff": "2026-11-29T14:43:00.000Z",
+      "sourceCapturedAt": "2026-11-29T08:03:01.455Z",
+      "featureCutoffAt": "2026-11-29T08:02:53.593Z",
+      "capturedAt": "2026-11-29T08:03:14.910Z",
+      "modelHash": "be65702490403f6a287d11ecb19307a67b58ca975ee7bd9ece71b4e0d759aa81",
+      "handicap": "handicap",
+      "officialClass": 5,
+      "evidence": {
+        "handicapInputs": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "classInputs": [
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "officialClassText": "5",
+        "cardIdentityVerified": true,
+        "cardHandicap": "handicap",
+        "cardSourceId": "950800",
+        "cardStage": "DORMANT",
+        "t3Withdrawn": false
+      },
+      "t2": {
+        "runnerId": "b3e0ce35-fa31-4f96-b4a8-c2feb6342e8f",
+        "horseId": "e5cfeaa4-343e-410a-94e1-0c80be763661",
+        "horseName": "Steal The Moves",
+        "rank": 2,
+        "probability": 0.14906361884416539,
+        "quotes": [
+          {
+            "bookmakerId": 4,
+            "bookmakerName": "Betfair Sportsbook",
+            "fractionalOdds": "4/1",
+            "decimalOdds": 5
+          },
+          {
+            "bookmakerId": 17,
+            "bookmakerName": "Sky Bet v2",
+            "fractionalOdds": "4/1",
+            "decimalOdds": 5
+          },
+          {
+            "bookmakerId": 6,
+            "bookmakerName": "Paddy Power",
+            "fractionalOdds": "9/2",
+            "decimalOdds": 5.5
+          }
+        ],
+        "capturedPrice": 5,
+        "priceCapturedAt": "2026-11-29T08:03:01.455Z",
+        "priceStatus": "available"
+      },
+      "t3": {
+        "runnerId": "fcbc36fb-904c-4bba-900e-b5788ae7abca",
+        "horseId": "d4685bf4-626c-46c7-a7a5-26828b51706e",
+        "horseName": "Mr Griffiths",
+        "rank": 3,
+        "probability": 0.13124787476938576,
+        "quotes": [
+          {
+            "bookmakerId": 17,
+            "bookmakerName": "Sky Bet v2",
+            "fractionalOdds": "11/2",
+            "decimalOdds": 6.5
+          },
+          {
+            "bookmakerId": 4,
+            "bookmakerName": "Betfair Sportsbook",
+            "fractionalOdds": "6/1",
+            "decimalOdds": 7
+          },
+          {
+            "bookmakerId": 6,
+            "bookmakerName": "Paddy Power",
+            "fractionalOdds": "6/1",
+            "decimalOdds": 7
+          }
+        ],
+        "capturedPrice": 7,
+        "priceCapturedAt": "2026-11-29T08:03:01.455Z",
+        "priceStatus": "available"
+      },
+      "decision": "T3_SUBSTITUTION",
+      "selectionRunnerId": "fcbc36fb-904c-4bba-900e-b5788ae7abca",
+      "reason": "class46_handicap",
+      "outcomes": {
+        "t2": {
+          "version": "canonical_settlement_v3",
+          "status": "settled",
+          "recordedAt": "2026-11-29T16:01:38.572Z",
+          "winner": true,
+          "deadHeatDivisor": 1,
+          "finishPosition": 1,
+          "capturedProfitLoss": 4,
+          "finalSp": {
+            "fractional": "4/1",
+            "decimal": 5,
+            "profitLoss": 4,
+            "verifiedAt": "2026-11-29T16:01:38.572Z"
+          }
+        },
+        "shadow": {
+          "version": "canonical_settlement_v3",
+          "status": "settled",
+          "recordedAt": "2026-11-29T16:01:38.572Z",
+          "winner": false,
+          "deadHeatDivisor": 1,
+          "finishPosition": 4,
+          "capturedProfitLoss": -1,
+          "finalSp": {
+            "fractional": "9/2",
+            "decimal": 5.5,
+            "profitLoss": -1,
+            "verifiedAt": "2026-11-29T16:01:38.572Z"
+          }
+        }
+      }
+    },
+    {
+      "raceId": "e284f728-a776-40c4-8d27-ce9dbc873381",
+      "raceDate": "2026-11-29",
+      "course": "Ffos Las",
+      "family": "CHASE",
+      "scheduledOff": "2026-11-29T13:20:00.000Z",
+      "sourceCapturedAt": "2026-11-29T08:03:01.455Z",
+      "featureCutoffAt": "2026-11-29T08:02:53.593Z",
+      "capturedAt": "2026-11-29T08:03:14.911Z",
+      "modelHash": "be65702490403f6a287d11ecb19307a67b58ca975ee7bd9ece71b4e0d759aa81",
+      "handicap": "handicap",
+      "officialClass": 4,
+      "evidence": {
+        "handicapInputs": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "classInputs": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "officialClassText": "4",
+        "cardIdentityVerified": true,
+        "cardHandicap": "handicap",
+        "cardSourceId": "951408",
+        "cardStage": "DORMANT",
+        "t3Withdrawn": false
+      },
+      "t2": {
+        "runnerId": "ba11fedc-4a65-4146-badb-5a0d553f066d",
+        "horseId": "44558e97-1879-4c8b-aa69-bdf318781710",
+        "horseName": "Jukebox Fury",
+        "rank": 2,
+        "probability": 0.12006802307171816,
+        "quotes": [
+          {
+            "bookmakerId": 4,
+            "bookmakerName": "Betfair Sportsbook",
+            "fractionalOdds": "10/1",
+            "decimalOdds": 11
+          },
+          {
+            "bookmakerId": 17,
+            "bookmakerName": "Sky Bet v2",
+            "fractionalOdds": "10/1",
+            "decimalOdds": 11
+          },
+          {
+            "bookmakerId": 6,
+            "bookmakerName": "Paddy Power",
+            "fractionalOdds": "11/1",
+            "decimalOdds": 12
+          }
+        ],
+        "capturedPrice": 11,
+        "priceCapturedAt": "2026-11-29T08:03:01.455Z",
+        "priceStatus": "available"
+      },
+      "t3": {
+        "runnerId": "d8a4b172-1f81-4cac-acf7-b352346c9836",
+        "horseId": "8289c888-3cb0-44fb-9327-52ccab837ccd",
+        "horseName": "On The Bayou",
+        "rank": 3,
+        "probability": 0.10398069552238463,
+        "quotes": [
+          {
+            "bookmakerId": 17,
+            "bookmakerName": "Sky Bet v2",
+            "fractionalOdds": "10/3",
+            "decimalOdds": 4.33
+          },
+          {
+            "bookmakerId": 4,
+            "bookmakerName": "Betfair Sportsbook",
+            "fractionalOdds": "7/2",
+            "decimalOdds": 4.5
+          },
+          {
+            "bookmakerId": 6,
+            "bookmakerName": "Paddy Power",
+            "fractionalOdds": "7/2",
+            "decimalOdds": 4.5
+          }
+        ],
+        "capturedPrice": 4.5,
+        "priceCapturedAt": "2026-11-29T08:03:01.455Z",
+        "priceStatus": "available"
+      },
+      "decision": "T3_SUBSTITUTION",
+      "selectionRunnerId": "d8a4b172-1f81-4cac-acf7-b352346c9836",
+      "reason": "class46_handicap",
+      "outcomes": {
+        "t2": {
+          "version": "canonical_settlement_v3",
+          "status": "NR",
+          "recordedAt": "2026-11-29T16:01:38.572Z",
+          "winner": null,
+          "deadHeatDivisor": 1,
+          "finishPosition": null,
+          "capturedProfitLoss": null,
+          "finalSp": null
+        },
+        "shadow": {
+          "version": "canonical_settlement_v3",
+          "status": "settled",
+          "recordedAt": "2026-11-29T16:01:38.572Z",
+          "winner": false,
+          "deadHeatDivisor": 1,
+          "finishPosition": 5,
+          "capturedProfitLoss": -1,
+          "finalSp": {
+            "fractional": "3/1",
+            "decimal": 4,
+            "profitLoss": -1,
+            "verifiedAt": "2026-11-29T16:01:38.572Z"
+          }
+        }
+      }
+    },
+    {
+      "raceId": "3c043059-64d3-41f7-bd9f-47cd00e8861d",
+      "raceDate": "2026-11-29",
+      "course": "Ffos Las",
+      "family": "CHASE",
+      "scheduledOff": "2026-11-29T13:50:00.000Z",
+      "sourceCapturedAt": "2026-11-29T08:03:01.455Z",
+      "featureCutoffAt": "2026-11-29T08:02:53.593Z",
+      "capturedAt": "2026-11-29T08:03:14.912Z",
+      "modelHash": "be65702490403f6a287d11ecb19307a67b58ca975ee7bd9ece71b4e0d759aa81",
+      "handicap": "non-handicap",
+      "officialClass": 3,
+      "evidence": {
+        "handicapInputs": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "classInputs": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "officialClassText": "3",
+        "cardIdentityVerified": true,
+        "cardHandicap": "non-handicap",
+        "cardSourceId": "951409",
+        "cardStage": "DORMANT",
+        "t3Withdrawn": false
+      },
+      "t2": {
+        "runnerId": "5a49b891-887b-4790-9915-d499caf0c4cc",
+        "horseId": "adcac81e-a493-4bf3-a907-41e80381ff1c",
+        "horseName": "Gee Force Flyer",
+        "rank": 2,
+        "probability": 0.14424001168390863,
+        "quotes": [
+          {
+            "bookmakerId": 4,
+            "bookmakerName": "Betfair Sportsbook",
+            "fractionalOdds": "10/3",
+            "decimalOdds": 4.33
+          },
+          {
+            "bookmakerId": 17,
+            "bookmakerName": "Sky Bet v2",
+            "fractionalOdds": "10/3",
+            "decimalOdds": 4.33
+          },
+          {
+            "bookmakerId": 6,
+            "bookmakerName": "Paddy Power",
+            "fractionalOdds": "7/2",
+            "decimalOdds": 4.5
+          }
+        ],
+        "capturedPrice": 4.33,
+        "priceCapturedAt": "2026-11-29T08:03:01.455Z",
+        "priceStatus": "available"
+      },
+      "t3": {
+        "runnerId": "aa2f37d3-ef4b-4ea8-804a-5801797521a4",
+        "horseId": "dafd9ae8-96a5-404c-be70-5b8b6912f065",
+        "horseName": "C'est Different",
+        "rank": 3,
+        "probability": 0.13422724188848328,
+        "quotes": [
+          {
+            "bookmakerId": 4,
+            "bookmakerName": "Betfair Sportsbook",
+            "fractionalOdds": "7/1",
+            "decimalOdds": 8
+          },
+          {
+            "bookmakerId": 6,
+            "bookmakerName": "Paddy Power",
+            "fractionalOdds": "15/2",
+            "decimalOdds": 8.5
+          },
+          {
+            "bookmakerId": 17,
+            "bookmakerName": "Sky Bet v2",
+            "fractionalOdds": "15/2",
+            "decimalOdds": 8.5
+          }
+        ],
+        "capturedPrice": 8.5,
+        "priceCapturedAt": "2026-11-29T08:03:01.455Z",
+        "priceStatus": "available"
+      },
+      "decision": "T2_RETAINED",
+      "selectionRunnerId": "5a49b891-887b-4790-9915-d499caf0c4cc",
+      "reason": "non_handicap",
+      "outcomes": {
+        "t2": {
+          "version": "canonical_settlement_v3",
+          "status": "settled",
+          "recordedAt": "2026-11-29T16:01:38.572Z",
+          "winner": false,
+          "deadHeatDivisor": 1,
+          "finishPosition": 4,
+          "capturedProfitLoss": -1,
+          "finalSp": {
+            "fractional": "9/2",
+            "decimal": 5.5,
+            "profitLoss": -1,
+            "verifiedAt": "2026-11-29T16:01:38.572Z"
+          }
+        },
+        "shadow": {
+          "version": "canonical_settlement_v3",
+          "status": "settled",
+          "recordedAt": "2026-11-29T16:01:38.572Z",
+          "winner": false,
+          "deadHeatDivisor": 1,
+          "finishPosition": 4,
+          "capturedProfitLoss": -1,
+          "finalSp": {
+            "fractional": "9/2",
+            "decimal": 5.5,
+            "profitLoss": -1,
+            "verifiedAt": "2026-11-29T16:01:38.572Z"
+          }
+        }
+      }
+    },
+    {
+      "raceId": "47222051-e0d3-4eb2-a9d1-1230e0fc23ad",
+      "raceDate": "2026-11-29",
+      "course": "Ffos Las",
+      "family": "CHASE",
+      "scheduledOff": "2026-11-29T14:20:00.000Z",
+      "sourceCapturedAt": "2026-11-29T08:03:01.455Z",
+      "featureCutoffAt": "2026-11-29T08:02:53.593Z",
+      "capturedAt": "2026-11-29T08:03:14.913Z",
+      "modelHash": "be65702490403f6a287d11ecb19307a67b58ca975ee7bd9ece71b4e0d759aa81",
+      "handicap": "handicap",
+      "officialClass": 4,
+      "evidence": {
+        "handicapInputs": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "classInputs": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "officialClassText": "4",
+        "cardIdentityVerified": true,
+        "cardHandicap": "handicap",
+        "cardSourceId": "951410",
+        "cardStage": "DORMANT",
+        "t3Withdrawn": false
+      },
+      "t2": {
+        "runnerId": "8e94d8e0-6a4b-4a2a-b17e-8c5b118fe48e",
+        "horseId": "1b70165b-2121-4ca8-a870-d894e145a1d3",
+        "horseName": "Marlacoo",
+        "rank": 2,
+        "probability": 0.16453498887543053,
+        "quotes": [
+          {
+            "bookmakerId": 4,
+            "bookmakerName": "Betfair Sportsbook",
+            "fractionalOdds": "9/2",
+            "decimalOdds": 5.5
+          },
+          {
+            "bookmakerId": 6,
+            "bookmakerName": "Paddy Power",
+            "fractionalOdds": "9/2",
+            "decimalOdds": 5.5
+          },
+          {
+            "bookmakerId": 17,
+            "bookmakerName": "Sky Bet v2",
+            "fractionalOdds": "9/2",
+            "decimalOdds": 5.5
+          }
+        ],
+        "capturedPrice": 5.5,
+        "priceCapturedAt": "2026-11-29T08:03:01.455Z",
+        "priceStatus": "available"
+      },
+      "t3": {
+        "runnerId": "34d930bd-9047-4f74-9d7c-2cb5d4a61bee",
+        "horseId": "a306d5c5-0986-454c-b04c-23218e755a7d",
+        "horseName": "Desertmore News",
+        "rank": 3,
+        "probability": 0.14939222620487463,
+        "quotes": [
+          {
+            "bookmakerId": 4,
+            "bookmakerName": "Betfair Sportsbook",
+            "fractionalOdds": "10/3",
+            "decimalOdds": 4.33
+          },
+          {
+            "bookmakerId": 6,
+            "bookmakerName": "Paddy Power",
+            "fractionalOdds": "10/3",
+            "decimalOdds": 4.33
+          },
+          {
+            "bookmakerId": 17,
+            "bookmakerName": "Sky Bet v2",
+            "fractionalOdds": "10/3",
+            "decimalOdds": 4.33
+          }
+        ],
+        "capturedPrice": 4.33,
+        "priceCapturedAt": "2026-11-29T08:03:01.455Z",
+        "priceStatus": "available"
+      },
+      "decision": "T3_SUBSTITUTION",
+      "selectionRunnerId": "34d930bd-9047-4f74-9d7c-2cb5d4a61bee",
+      "reason": "class46_handicap",
+      "outcomes": {
+        "t2": {
+          "version": "canonical_settlement_v3",
+          "status": "settled",
+          "recordedAt": "2026-11-29T16:01:38.572Z",
+          "winner": false,
+          "deadHeatDivisor": 1,
+          "finishPosition": 6,
+          "capturedProfitLoss": -1,
+          "finalSp": {
+            "fractional": "6/1",
+            "decimal": 7,
+            "profitLoss": -1,
+            "verifiedAt": "2026-11-29T16:01:38.572Z"
+          }
+        },
+        "shadow": {
+          "version": "canonical_settlement_v3",
+          "status": "settled",
+          "recordedAt": "2026-11-29T16:01:38.572Z",
+          "winner": false,
+          "deadHeatDivisor": 1,
+          "finishPosition": 5,
+          "capturedProfitLoss": -1,
+          "finalSp": {
+            "fractional": "5/2",
+            "decimal": 3.5,
+            "profitLoss": -1,
+            "verifiedAt": "2026-11-29T16:01:38.572Z"
+          }
+        }
+      }
+    },
+    {
+      "raceId": "0c156ef0-cede-4d91-8251-7f9d0040c836",
+      "raceDate": "2026-11-29",
+      "course": "Ffos Las",
+      "family": "CHASE",
+      "scheduledOff": "2026-11-29T14:55:00.000Z",
+      "sourceCapturedAt": "2026-11-29T08:03:01.455Z",
+      "featureCutoffAt": "2026-11-29T08:02:53.593Z",
+      "capturedAt": "2026-11-29T08:03:14.913Z",
+      "modelHash": "be65702490403f6a287d11ecb19307a67b58ca975ee7bd9ece71b4e0d759aa81",
+      "handicap": "handicap",
+      "officialClass": 4,
+      "evidence": {
+        "handicapInputs": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "classInputs": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "officialClassText": "4",
+        "cardIdentityVerified": true,
+        "cardHandicap": "handicap",
+        "cardSourceId": "951411",
+        "cardStage": "DORMANT",
+        "t3Withdrawn": false
+      },
+      "t2": {
+        "runnerId": "bb75278d-f4a0-4a82-a387-cb4251b3073a",
+        "horseId": "7f18fab5-9c28-41bf-ae1d-3e50b63a0f93",
+        "horseName": "Star Of Honour",
+        "rank": 2,
+        "probability": 0.13834012809642554,
+        "quotes": [
+          {
+            "bookmakerId": 6,
+            "bookmakerName": "Paddy Power",
+            "fractionalOdds": "17/2",
+            "decimalOdds": 9.5
+          },
+          {
+            "bookmakerId": 4,
+            "bookmakerName": "Betfair Sportsbook",
+            "fractionalOdds": "9/1",
+            "decimalOdds": 10
+          },
+          {
+            "bookmakerId": 17,
+            "bookmakerName": "Sky Bet v2",
+            "fractionalOdds": "9/1",
+            "decimalOdds": 10
+          }
+        ],
+        "capturedPrice": 10,
+        "priceCapturedAt": "2026-11-29T08:03:01.455Z",
+        "priceStatus": "available"
+      },
+      "t3": {
+        "runnerId": "336e2df9-8033-44d2-85ef-30faec0a1816",
+        "horseId": "ac74b56b-010c-4cf8-840f-8237762b7490",
+        "horseName": "Inishcorker",
+        "rank": 3,
+        "probability": 0.11282522703923188,
+        "quotes": [
+          {
+            "bookmakerId": 4,
+            "bookmakerName": "Betfair Sportsbook",
+            "fractionalOdds": "4/1",
+            "decimalOdds": 5
+          },
+          {
+            "bookmakerId": 6,
+            "bookmakerName": "Paddy Power",
+            "fractionalOdds": "4/1",
+            "decimalOdds": 5
+          },
+          {
+            "bookmakerId": 17,
+            "bookmakerName": "Sky Bet v2",
+            "fractionalOdds": "4/1",
+            "decimalOdds": 5
+          }
+        ],
+        "capturedPrice": 5,
+        "priceCapturedAt": "2026-11-29T08:03:01.455Z",
+        "priceStatus": "available"
+      },
+      "decision": "T3_SUBSTITUTION",
+      "selectionRunnerId": "336e2df9-8033-44d2-85ef-30faec0a1816",
+      "reason": "class46_handicap",
+      "outcomes": {
+        "t2": {
+          "version": "canonical_settlement_v3",
+          "status": "settled",
+          "recordedAt": "2026-11-29T16:01:38.572Z",
+          "winner": false,
+          "deadHeatDivisor": 1,
+          "finishPosition": 8,
+          "capturedProfitLoss": -1,
+          "finalSp": {
+            "fractional": "16/1",
+            "decimal": 17,
+            "profitLoss": -1,
+            "verifiedAt": "2026-11-29T16:01:38.572Z"
+          }
+        },
+        "shadow": {
+          "version": "canonical_settlement_v3",
+          "status": "settled",
+          "recordedAt": "2026-11-29T16:01:38.572Z",
+          "winner": false,
+          "deadHeatDivisor": 1,
+          "finishPosition": 6,
+          "capturedProfitLoss": -1,
+          "finalSp": {
+            "fractional": "11/4",
+            "decimal": 3.75,
+            "profitLoss": -1,
+            "verifiedAt": "2026-11-29T16:01:38.572Z"
+          }
+        }
+      }
+    },
+    {
+      "raceId": "8290da85-9332-4621-9e58-15c39ee527f1",
+      "raceDate": "2026-11-29",
+      "course": "Fairyhouse",
+      "family": "CHASE",
+      "scheduledOff": "2026-11-29T12:00:00.000Z",
+      "sourceCapturedAt": "2026-11-29T08:03:01.455Z",
+      "featureCutoffAt": "2026-11-29T08:02:53.593Z",
+      "capturedAt": "2026-11-29T08:03:14.914Z",
+      "modelHash": "be65702490403f6a287d11ecb19307a67b58ca975ee7bd9ece71b4e0d759aa81",
+      "handicap": "handicap",
+      "officialClass": null,
+      "evidence": {
+        "handicapInputs": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "classInputs": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "officialClassText": "",
+        "cardIdentityVerified": true,
+        "cardHandicap": "handicap",
+        "cardSourceId": "950946",
+        "cardStage": "DORMANT",
+        "t3Withdrawn": false
+      },
+      "t2": {
+        "runnerId": "4694c848-217a-4fd5-acc5-1a3a204bbe99",
+        "horseId": "78c9e655-bcdd-431c-8927-297efd3701b9",
+        "horseName": "Scalpnagoon",
+        "rank": 2,
+        "probability": 0.15410905142807366,
+        "quotes": [
+          {
+            "bookmakerId": 4,
+            "bookmakerName": "Betfair Sportsbook",
+            "fractionalOdds": "5/1",
+            "decimalOdds": 6
+          },
+          {
+            "bookmakerId": 6,
+            "bookmakerName": "Paddy Power",
+            "fractionalOdds": "5/1",
+            "decimalOdds": 6
+          },
+          {
+            "bookmakerId": 17,
+            "bookmakerName": "Sky Bet v2",
+            "fractionalOdds": "5/1",
+            "decimalOdds": 6
+          }
+        ],
+        "capturedPrice": 6,
+        "priceCapturedAt": "2026-11-29T08:03:01.455Z",
+        "priceStatus": "available"
+      },
+      "t3": {
+        "runnerId": "d8443f01-6bb5-4cad-85b8-79093b190a84",
+        "horseId": "d1c8fbb7-da09-48fa-8d87-c60c22f878e0",
+        "horseName": "Vaureal",
+        "rank": 3,
+        "probability": 0.11347756554773435,
+        "quotes": [
+          {
+            "bookmakerId": 4,
+            "bookmakerName": "Betfair Sportsbook",
+            "fractionalOdds": "7/2",
+            "decimalOdds": 4.5
+          },
+          {
+            "bookmakerId": 6,
+            "bookmakerName": "Paddy Power",
+            "fractionalOdds": "4/1",
+            "decimalOdds": 5
+          },
+          {
+            "bookmakerId": 17,
+            "bookmakerName": "Sky Bet v2",
+            "fractionalOdds": "4/1",
+            "decimalOdds": 5
+          }
+        ],
+        "capturedPrice": 5,
+        "priceCapturedAt": "2026-11-29T08:03:01.455Z",
+        "priceStatus": "available"
+      },
+      "decision": "T2_RETAINED",
+      "selectionRunnerId": "4694c848-217a-4fd5-acc5-1a3a204bbe99",
+      "reason": "unknown_class",
+      "outcomes": {
+        "t2": {
+          "version": "canonical_settlement_v3",
+          "status": "NR",
+          "recordedAt": "2026-11-29T13:01:51.838Z",
+          "winner": null,
+          "deadHeatDivisor": 1,
+          "finishPosition": null,
+          "capturedProfitLoss": null,
+          "finalSp": null
+        },
+        "shadow": {
+          "version": "canonical_settlement_v3",
+          "status": "NR",
+          "recordedAt": "2026-11-29T13:01:51.838Z",
+          "winner": null,
+          "deadHeatDivisor": 1,
+          "finishPosition": null,
+          "capturedProfitLoss": null,
+          "finalSp": null
+        }
+      }
+    },
+    {
+      "raceId": "ed509020-a681-442c-a481-3597ecef0d4d",
+      "raceDate": "2026-11-29",
+      "course": "Fairyhouse",
+      "family": "CHASE",
+      "scheduledOff": "2026-11-29T13:00:00.000Z",
+      "sourceCapturedAt": "2026-11-29T08:03:01.455Z",
+      "featureCutoffAt": "2026-11-29T08:02:53.593Z",
+      "capturedAt": "2026-11-29T08:03:14.915Z",
+      "modelHash": "be65702490403f6a287d11ecb19307a67b58ca975ee7bd9ece71b4e0d759aa81",
+      "handicap": "handicap",
+      "officialClass": 1,
+      "evidence": {
+        "handicapInputs": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "classInputs": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "officialClassText": "1",
+        "cardIdentityVerified": true,
+        "cardHandicap": "handicap",
+        "cardSourceId": "950948",
+        "cardStage": "DORMANT",
+        "t3Withdrawn": false
+      },
+      "t2": {
+        "runnerId": "f1489c35-9911-4ba4-a65b-c2a6ad02fcc9",
+        "horseId": "21a50541-8603-45cb-ab56-2bd0629085ab",
+        "horseName": "Better Days Ahead",
+        "rank": 2,
+        "probability": 0.0987441651750797,
+        "quotes": [
+          {
+            "bookmakerId": 4,
+            "bookmakerName": "Betfair Sportsbook",
+            "fractionalOdds": "11/1",
+            "decimalOdds": 12
+          },
+          {
+            "bookmakerId": 6,
+            "bookmakerName": "Paddy Power",
+            "fractionalOdds": "12/1",
+            "decimalOdds": 13
+          },
+          {
+            "bookmakerId": 17,
+            "bookmakerName": "Sky Bet v2",
+            "fractionalOdds": "12/1",
+            "decimalOdds": 13
+          }
+        ],
+        "capturedPrice": 13,
+        "priceCapturedAt": "2026-11-29T08:03:01.455Z",
+        "priceStatus": "available"
+      },
+      "t3": {
+        "runnerId": "7323c566-eac5-4478-a766-d3298a42654e",
+        "horseId": "da8cd948-2c6f-42cf-a58f-38ac3cc0ee29",
+        "horseName": "Captain Cody",
+        "rank": 3,
+        "probability": 0.09001117924368322,
+        "quotes": [
+          {
+            "bookmakerId": 6,
+            "bookmakerName": "Paddy Power",
+            "fractionalOdds": "6/1",
+            "decimalOdds": 7
+          },
+          {
+            "bookmakerId": 4,
+            "bookmakerName": "Betfair Sportsbook",
+            "fractionalOdds": "13/2",
+            "decimalOdds": 7.5
+          },
+          {
+            "bookmakerId": 17,
+            "bookmakerName": "Sky Bet v2",
+            "fractionalOdds": "13/2",
+            "decimalOdds": 7.5
+          }
+        ],
+        "capturedPrice": 7.5,
+        "priceCapturedAt": "2026-11-29T08:03:01.455Z",
+        "priceStatus": "available"
+      },
+      "decision": "T2_RETAINED",
+      "selectionRunnerId": "f1489c35-9911-4ba4-a65b-c2a6ad02fcc9",
+      "reason": "other_class",
+      "outcomes": {
+        "t2": {
+          "version": "canonical_settlement_v3",
+          "status": "NR",
+          "recordedAt": "2026-11-29T13:01:51.838Z",
+          "winner": null,
+          "deadHeatDivisor": 1,
+          "finishPosition": null,
+          "capturedProfitLoss": null,
+          "finalSp": null
+        },
+        "shadow": {
+          "version": "canonical_settlement_v3",
+          "status": "NR",
+          "recordedAt": "2026-11-29T13:01:51.838Z",
+          "winner": null,
+          "deadHeatDivisor": 1,
+          "finishPosition": null,
+          "capturedProfitLoss": null,
+          "finalSp": null
+        }
+      }
+    },
+    {
+      "raceId": "d13d8d96-109d-4b7d-97fb-6e5be713c34d",
+      "raceDate": "2026-11-29",
+      "course": "Fairyhouse",
+      "family": "CHASE",
+      "scheduledOff": "2026-11-29T14:00:00.000Z",
+      "sourceCapturedAt": "2026-11-29T08:03:01.455Z",
+      "featureCutoffAt": "2026-11-29T08:02:53.593Z",
+      "capturedAt": "2026-11-29T08:03:14.916Z",
+      "modelHash": "be65702490403f6a287d11ecb19307a67b58ca975ee7bd9ece71b4e0d759aa81",
+      "handicap": "non-handicap",
+      "officialClass": 1,
+      "evidence": {
+        "handicapInputs": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "classInputs": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "officialClassText": "1",
+        "cardIdentityVerified": true,
+        "cardHandicap": "non-handicap",
+        "cardSourceId": "948179",
+        "cardStage": "DORMANT",
+        "t3Withdrawn": false
+      },
+      "t2": {
+        "runnerId": "9086aaa7-3c9a-4931-b792-3adf8afcede3",
+        "horseId": "c0dffea6-e3c5-4d24-97a1-1cd8c68ba5a6",
+        "horseName": "Love Me Tender",
+        "rank": 2,
+        "probability": 0.1821095909829339,
+        "quotes": [
+          {
+            "bookmakerId": 4,
+            "bookmakerName": "Betfair Sportsbook",
+            "fractionalOdds": "11/8",
+            "decimalOdds": 2.38
+          },
+          {
+            "bookmakerId": 6,
+            "bookmakerName": "Paddy Power",
+            "fractionalOdds": "11/8",
+            "decimalOdds": 2.38
+          },
+          {
+            "bookmakerId": 17,
+            "bookmakerName": "Sky Bet v2",
+            "fractionalOdds": "11/8",
+            "decimalOdds": 2.38
+          }
+        ],
+        "capturedPrice": 2.38,
+        "priceCapturedAt": "2026-11-29T08:03:01.455Z",
+        "priceStatus": "available"
+      },
+      "t3": {
+        "runnerId": "d018fd0e-12fc-4658-a37d-bff55e382654",
+        "horseId": "eb962f02-7dd3-4d1d-a168-213d4ea0dbf7",
+        "horseName": "Ballyfad",
+        "rank": 3,
+        "probability": 0.12231144696641012,
+        "quotes": [
+          {
+            "bookmakerId": 17,
+            "bookmakerName": "Sky Bet v2",
+            "fractionalOdds": "3/1",
+            "decimalOdds": 4
+          },
+          {
+            "bookmakerId": 4,
+            "bookmakerName": "Betfair Sportsbook",
+            "fractionalOdds": "10/3",
+            "decimalOdds": 4.33
+          },
+          {
+            "bookmakerId": 6,
+            "bookmakerName": "Paddy Power",
+            "fractionalOdds": "10/3",
+            "decimalOdds": 4.33
+          }
+        ],
+        "capturedPrice": 4.33,
+        "priceCapturedAt": "2026-11-29T08:03:01.455Z",
+        "priceStatus": "available"
+      },
+      "decision": "T2_RETAINED",
+      "selectionRunnerId": "9086aaa7-3c9a-4931-b792-3adf8afcede3",
+      "reason": "non_handicap",
+      "outcomes": {
+        "t2": {
+          "version": "canonical_settlement_v3",
+          "status": "settled",
+          "recordedAt": "2026-11-29T16:01:38.572Z",
+          "winner": false,
+          "deadHeatDivisor": 1,
+          "finishPosition": 2,
+          "capturedProfitLoss": -1,
+          "finalSp": {
+            "fractional": "5/6",
+            "decimal": 1.8333333333333335,
+            "profitLoss": -1,
+            "verifiedAt": "2026-11-29T16:01:38.572Z"
+          }
+        },
+        "shadow": {
+          "version": "canonical_settlement_v3",
+          "status": "settled",
+          "recordedAt": "2026-11-29T16:01:38.572Z",
+          "winner": false,
+          "deadHeatDivisor": 1,
+          "finishPosition": 2,
+          "capturedProfitLoss": -1,
+          "finalSp": {
+            "fractional": "5/6",
+            "decimal": 1.8333333333333335,
+            "profitLoss": -1,
+            "verifiedAt": "2026-11-29T16:01:38.572Z"
+          }
+        }
+      }
     }
   ]
 }

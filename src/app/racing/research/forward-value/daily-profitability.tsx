@@ -1,3 +1,5 @@
+import { AW_PRICE_BAND_LABEL, awPriceBandPicks, loadAwPriceBand } from "@/lib/racing/aw-price-band-shadow";
+import { CHASE_COMMENT_LABEL, chaseCommentPicks, loadChaseComments } from "@/lib/racing/chase-comment-shadow";
 import type { buildAwProfitabilityReport } from "@/lib/racing/aw-profitability-report";
 import { loadAwSprint } from "@/lib/racing/aw-profit-sprint-filter";
 import { loadChaseClass46, shadowPick } from "@/lib/racing/chase-t3-class46-handicap";
@@ -11,15 +13,15 @@ import type { GenerationData } from "@/lib/racing/tissue-generation-forward";
 import { CaptureTime, profitMoney } from "./aw-profitability";
 
 export const readDailyShadows = () => Promise.allSettled([
-  loadAwSprint(), loadHurdleT2Filter(), loadHurdleClass4(), loadChaseClass46(),
+  loadAwSprint(), loadHurdleT2Filter(), loadHurdleClass4(), loadChaseClass46(), loadChaseComments(), loadAwPriceBand(),
 ]);
 
 export const families = { AW: "All Weather", HURDLE: "Hurdles", CHASE: "Chases" } as const;
 type Family = keyof typeof families;
-type Ticket = { horse: string; quote: number | null; result: string; status: string; sp?: string; pl?: number; capturedPL?: number | null; settledAt?: string };
+type Ticket = { horse: string; quote: number | null; result: string; status: string; sp?: string; pl?: number; capturedPL?: number | null; settledAt?: string; probability?: number };
 type Details = { handicap?: string; officialClass?: number | null; yards?: number | null };
 type Decision = {
-  horse?: string; state: "BET" | "NO BET" | "NO SELECTION";
+  horse?: string; frozenLabel?: string; state: "BET" | "NO BET" | "NO SELECTION";
   capturedAt: string; decidedAt: string; reason: string; ticket?: Ticket; reference?: Ticket; indicator?: string; details?: Details; original?: Partial<Record<number, Ticket>>;
 };
 type Entry = { policy: string; armedAt: string | null; unavailable?: boolean; missing?: string; decision?: Decision };
@@ -65,8 +67,9 @@ const chaseReason = {
   other_class: "Official class outside 4–6",
 };
 
+type DailyShadows = Awaited<ReturnType<typeof readDailyShadows>>;
 export function buildDailyProfitability(date: string, generation: GenerationData, aw: ReturnType<typeof buildAwProfitabilityReport>,
-  [sprint, short, class4, chase]: Awaited<ReturnType<typeof readDailyShadows>>, sp?: HurdleFinalSpResults) {
+  [sprint, short, class4, chase, comments, priceBand]: [DailyShadows[0], DailyShadows[1], DailyShadows[2], DailyShadows[3], DailyShadows[4]?, DailyShadows[5]?], sp?: HurdleFinalSpResults) {
   const data = <T,>(r: PromiseSettledResult<T>): T | null => r.status === "fulfilled" ? r.value : null;
   const decisions = new Map<string, Map<string, Decision>>();
   const identities = new Map<string, Identity & { family: Family }>();
@@ -99,7 +102,7 @@ export function buildDailyProfitability(date: string, generation: GenerationData
       indicator: r.pick && r.pick.runnerId !== r.reference.runnerId ? "SWITCHED" : undefined,
     });
   }
-  const register = <T extends { armedAt: string },>(family: Family, policy: string, source: PromiseSettledResult<T | null>) => {
+  const register = <T extends { armedAt: string | null },>(family: Family, policy: string, source: PromiseSettledResult<T | null>) => {
     const ledger = data(source);
     catalog[family].push({ policy, armedAt: ledger?.armedAt ?? null, unavailable: source.status === "rejected" });
     return ledger;
@@ -149,6 +152,45 @@ export function buildDailyProfitability(date: string, generation: GenerationData
     });
   }
 
+  if (comments) {
+    const commentLabel = CHASE_COMMENT_LABEL + " · SHADOW";
+    const ledger = register("CHASE", commentLabel, comments);
+    for (const row of ledger?.races ?? []) {
+      const { original, experiment } = chaseCommentPicks(row);
+      const ticket = (p: typeof original, probability: number) => {
+        const o = row.results[p.runnerId];
+        return { ...makeTicket(p.horseName, p.capturedPrice, o ? { ...o, finalSp: row.finalSp[p.runnerId] ?? null } : null,
+          o?.profitLoss, o?.settledAt), probability };
+      };
+      add("CHASE", row.source, commentLabel, ledger?.armedAt ?? null, {
+        capturedAt: row.source.capturedAt, decidedAt: row.decidedAt, state: "BET",
+        horse: experiment.horseName, ticket: ticket(experiment, row.adjusted[1]!.probability),
+        reference: ticket(original, original.probability), indicator: row.changed ? "DIFFERENT T2" : undefined,
+        original: { 2: ticket(original, original.probability) },
+        reason: "Research only. Full-field Chase T2 with 20% less comment contribution.",
+      });
+    }
+  }
+
+  if (priceBand) {
+    const label = AW_PRICE_BAND_LABEL + " · SHADOW";
+    const ledger = register("AW", label, priceBand);
+    for (const row of ledger?.races ?? []) {
+      const { t2, pick } = awPriceBandPicks(row);
+      const ticket = (p: NonNullable<typeof pick>) => {
+        const o = row.results[p.runnerId];
+        return { ...makeTicket(p.horseName, p.capturedPrice, o ? { ...o, finalSp: row.finalSp[p.runnerId] ?? null } : null,
+          o?.profitLoss, o?.settledAt), probability: p.probability };
+      };
+      add("AW", row.source, label, ledger?.armedAt ?? null, {
+        capturedAt: row.source.capturedAt, decidedAt: row.decidedAt,
+        state: pick && !row.incomplete ? "BET" : "NO SELECTION",
+        frozenLabel: row.status, horse: pick?.horseName, ticket: pick ? ticket(pick) : undefined,
+        reference: t2 ? ticket(t2) : undefined, reason: row.reason + (row.incomplete && pick ? " · " + pick.horseName : ""),
+      });
+    }
+  }
+
   const awRaces = new Map(aw.races.map(r => [r.raceId, r]));
   const races: Race[] = [...identities.entries()].map(([id, r]) => {
     const group = decisions.get(id);
@@ -194,13 +236,14 @@ export function buildDailyProfitability(date: string, generation: GenerationData
 
 const clock = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", hour: "2-digit", minute: "2-digit" });
 function Badge({ text }: { text: string }) {
-  const color = text === "NO BET" ? "bg-red-700 text-white" : text === "T3 SUBSTITUTED" ? "bg-emerald-100 text-emerald-900" : "bg-slate-100 text-slate-800";
+  const color = text === "NO BET" ? "bg-red-700 text-white" : text === "DIFFERENT T2" ? "bg-amber-100 text-amber-900" : text === "T3 SUBSTITUTED" ? "bg-emerald-100 text-emerald-900" : "bg-slate-100 text-slate-800";
   return <span className={`inline-block rounded px-1.5 py-0.5 text-[10px] font-bold ${color}`}>{text}</span>;
 }
 
 function DecisionLabel({ entry, expanded }: { entry: Entry; expanded?: boolean }) {
   const d = entry.decision;
   if (!d) return <Badge text={entry.unavailable ? "UNAVAILABLE" : "NOT CAPTURED"} />;
+  if (d.frozenLabel) return <><Badge text={d.frozenLabel} />{d.state === "BET" && <> — {d.horse}</>}</>;
   return <>{d.state === "BET" ? d.horse : <Badge text={d.state} />}{d.indicator && <> <Badge text={d.indicator} /></>}
     {d.state === "NO BET" && (expanded || d.reason.length < 35) && <> <span className="text-slate-600">{d.reason}</span></>}
   </>;
@@ -209,6 +252,7 @@ function DecisionLabel({ entry, expanded }: { entry: Entry; expanded?: boolean }
 function Evidence({ ticket, capturedAt }: { ticket: Ticket; capturedAt: string | null }) {
   return <div className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-xs text-slate-600">
     <Badge text={ticket.status} /> {ticket.result !== ticket.status && <span>{ticket.result}</span>}
+    {ticket.probability !== undefined && <span>Model {(100 * ticket.probability).toFixed(1)}%</span>}
     <span>Bookmaker {ticket.quote !== null ? <>{ticket.quote.toFixed(2)} · <CaptureTime value={capturedAt} exact /></> : "quote unavailable"}</span>
     {ticket.status === "SETTLED" && <span>Verified final SP {ticket.sp ?? "unavailable"}{ticket.pl !== undefined && <> · SP £1 P/L {profitMoney(ticket.pl)}</>}</span>}
     {ticket.capturedPL != null && <span>Captured £1 P/L {profitMoney(ticket.capturedPL)}</span>}
@@ -260,7 +304,7 @@ export function DailyProfitability({ report, date }: { report: ReturnType<typeof
                       </p>}
                       <p className="text-xs text-slate-600">Decision <CaptureTime value={e.decision.decidedAt} exact /></p>
                       {e.decision.ticket && <Evidence ticket={e.decision.ticket} capturedAt={e.decision.capturedAt} />}
-                      {e.decision.reference && (!e.decision.ticket || e.decision.indicator === "T3 SUBSTITUTED" || e.decision.indicator === "SWITCHED") && <>
+                      {e.decision.reference && (!e.decision.ticket || e.decision.indicator === "T3 SUBSTITUTED" || e.decision.indicator === "SWITCHED" || e.decision.ticket?.probability !== undefined) && <>
                         <p className="mt-1 text-xs">Benchmark {e.decision.reference.horse}</p>
                         <Evidence ticket={e.decision.reference} capturedAt={e.decision.capturedAt} />
                       </>}

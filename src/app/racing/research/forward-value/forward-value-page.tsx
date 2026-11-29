@@ -1,3 +1,5 @@
+import { AwPriceBandMonitor } from "./aw-price-band-monitor";
+import { ChaseCommentMonitor } from "./chase-comment-monitor";
 import { Suspense } from "react";
 import { profileRequest } from "@/lib/racing/performance-profile";
 import { profiledServerWork, profiledCalculation } from "./profiled-server-work";
@@ -192,6 +194,8 @@ async function prepareForwardValuePage({ searchParams }: PageProps) {
           {profiledServerWork("monitor.HurdleT2FilterResearch", () => HurdleT2FilterResearch(), <HurdleT2FilterResearch />)}
           {profiledServerWork("monitor.AwSprintResearch", () => AwSprintResearch(), <AwSprintResearch />)}
           {profiledServerWork("monitor.HurdleClass4Research", () => HurdleClass4Research(), <HurdleClass4Research />)}
+          <ChaseCommentMonitor ledger={dailyShadows[4]} />
+          <AwPriceBandMonitor ledger={dailyShadows[5]} />
           {profiledServerWork("monitor.ChaseClass46Research", () => ChaseClass46Research(), <ChaseClass46Research />)}
         </Suspense>
         <details className="mt-3 text-sm">

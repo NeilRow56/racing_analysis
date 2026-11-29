@@ -58,7 +58,7 @@ const chaseFrame = {
 const empty = emptyTissueGeneration();
 
 test("shows today's stored choices, each distinct abstention and retained or substituted Chase ranks", () => {
-  const report = buildDailyProfitability(date, empty, buildAwProfitabilityReport(date, empty, aw), [
+  const report = buildDailyProfitability(date, empty, buildAwProfitabilityReport(date, empty, [present(null), present(null), present(null)]), [
     present({ policy: AW_SPRINT_ID, version: 1, armedAt, races: [
       { ...identity("sprint", "14"), ...sprintFrame, selectionRunnerId: null, reason: "sprint_handicap_filter" },
       { ...identity("retained", "12"), ...sprintFrame, distanceYards: 1800, selectionRunnerId: third.runnerId, reason: "v1_retained" },

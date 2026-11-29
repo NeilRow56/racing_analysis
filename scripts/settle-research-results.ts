@@ -1,3 +1,5 @@
+import { syncAwPriceBand } from "@/lib/racing/aw-price-band-shadow-sync";
+import { syncChaseCommentShadow } from "@/lib/racing/chase-comment-shadow-sync";
 import { loadAllTissueValue } from "@/lib/racing/tissue-value-readers";
 import { mutateValueForward, pendingTissueValueRaceIds, settleValueForward } from "@/lib/racing/tissue-value-forward";
 import { loadOrSpeed, mutateOrSpeed, pendingOrSpeedRaceIds, settleOrSpeed } from "@/lib/racing/or-speed-forward";
@@ -47,7 +49,9 @@ export async function main(args: string[]) {
       ...await pendingFromMutationSources(),
     ])];
     const races = await loadRacesByIds(connection.db, raceIds);
-    await mutateTissueGeneration(latest => settleTissueGeneration(latest, races, now));
+    const production = await mutateTissueGeneration(latest => settleTissueGeneration(latest, races, now));
+    await syncChaseCommentShadow(production);
+    await syncAwPriceBand(production);
     await contextShadowAfterProduction(undefined, () => mutateContextWeightShadow(latest => settleContextWeightShadow(latest, races, now)));
     await contextShadowAfterProduction(undefined, () => settleHurdleV3ShadowResults(races, now), error => console.error("Hurdle V3 shadow settlement unavailable", error));
     let settledTissueValue = 0;
