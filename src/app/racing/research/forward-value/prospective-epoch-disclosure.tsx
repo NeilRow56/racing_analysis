@@ -10,7 +10,7 @@ export async function ProspectiveEpochDisclosure({ generation }: { generation?: 
     loadCurrentPositiveNeutralSummary(generation).catch(() => null),
   ]);
   return <>
-    <CurrentPositiveNeutralSummary summary={summary} />
+    <CurrentPositiveNeutralSummary summary={summary} epochId={report?.epochs.positiveNeutral.id} activatedAt={report?.activatedAt} />
     {report ? <section className="mt-5 border border-slate-300 bg-white p-4" aria-labelledby="collection-epochs-heading">
       <details className="group">
       <summary className="cursor-pointer list-none rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-slate-600 [&::-webkit-details-marker]:hidden">

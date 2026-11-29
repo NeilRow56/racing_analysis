@@ -1,5 +1,4 @@
 import type { loadCurrentPositiveNeutralSummary } from "@/lib/racing/current-positive-neutral-summary";
-import { loadEpochChain } from "@/lib/racing/prospective-epoch-integrity";
 import { TissueFamilyModels } from "./tissue-family-models";
 
 type Summary = Awaited<ReturnType<typeof loadCurrentPositiveNeutralSummary>>;
@@ -10,13 +9,13 @@ const percent = (value: number | null) => value === null ? "—" : `${(100 * val
 const decimal = (value: number | null) => value === null ? "—" : value.toFixed(2);
 const money = new Intl.NumberFormat("en-GB", { style: "currency", currency: "GBP" });
 
-export async function CurrentPositiveNeutralSummary({ summary }: { summary: Summary }) {
-  const active = (await loadEpochChain()).at(-1)?.manifest;
+export function CurrentPositiveNeutralSummary({ summary, epochId, activatedAt }: { summary: Summary; epochId?: string; activatedAt?: string | null }) {
+  const date = activatedAt && new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeZone: "Europe/London" }).format(new Date(activatedAt));
   return (
     <section className="mt-5 border border-slate-300 bg-white p-4" aria-labelledby="current-positive-neutral-heading">
       <h3 id="current-positive-neutral-heading" className="text-base font-semibold">CURRENT — Tissue Positive/Neutral Collection V2</h3>
-      <p className="mt-1 text-sm text-slate-600">T1 and T2 are the first- and second-ranked selections.</p>
-      <p className="mt-1 break-words text-xs text-slate-500">{active?.epochs.positiveNeutral.id}</p>
+      <p className="mt-1 text-sm text-slate-600">{date ? `Collection epoch activated ${date}. ` : ""}T1 and T2 are the first- and second-ranked selections.</p>
+      <p className="mt-1 break-words text-xs text-slate-500">{epochId}</p>
       <TissueFamilyModels />
       {summary ? <>
         <div className="mt-2 space-y-3">
