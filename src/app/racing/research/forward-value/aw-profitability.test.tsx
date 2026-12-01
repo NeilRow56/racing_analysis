@@ -38,7 +38,9 @@ test("Sunday shows the unchanged frozen Lingfield decisions and matched final-SP
   assert.ok(Math.abs(sameOrSummary.profit! + 22 / 3) < 1e-12);
   assert.equal(sameOr.day.filter(d => d.pick?.runnerId !== d.reference.runnerId).length, 1);
   assert.equal(marketSupport.armedAt, null);
-  const html = renderToStaticMarkup(<DailyProfitability date={date} report={buildDailyProfitability(date, generation, report, shadows)} />);
+  const daily = buildDailyProfitability(date, generation, report, shadows);
+  assert.equal(daily.races.filter(r => r.family === "AW" && r.original[2]).length, 9);
+  const html = renderToStaticMarkup(<DailyProfitability date={date} report={daily} />);
   for (const value of ["Lingfield", "CAPTURED", "SETTLED", "NO BET", "Substituted the leader", "Bookmaker", "Verified final SP 4/6"]) {
     assert.ok(html.includes(value), value);
   }

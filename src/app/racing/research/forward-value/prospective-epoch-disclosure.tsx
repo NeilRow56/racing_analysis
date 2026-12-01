@@ -22,6 +22,7 @@ export async function ProspectiveEpochDisclosure({ generation }: { generation?: 
             </span>
           </span>
         </h3>
+        {report.sourceStatus === "ACTIVE" && <p className="mt-1 text-xs text-slate-600">Successor epoch currently collecting</p>}
       </summary>
       <p className="mt-1 text-sm">{report.sourceStatus}. Activation: {report.activatedAt ?? "pending verification"}. Historical backfill: none.</p>
       <p className="mt-1 text-xs text-slate-600">Collection semantics: {report.collectionSemantics ?? "not armed"}. Settlement: {report.settlementVersion ?? "not armed"}. Each epoch, family, model, cohort and recorded settlement version is reported separately. Original monitors below retain their original ledgers. Low Form retains its original settlement route; new collection is suspended.</p>

@@ -6,7 +6,7 @@ import { loadHurdleMarketEdge, matchingMarketEdgeShadow } from "@/lib/racing/hur
 import { loadPositiveNeutral, matchingPositiveNeutralCapture } from "@/lib/racing/tissue-positive-neutral";
 import { loadJumpG4Forward } from "@/lib/racing/jump-g4-forward";
 import { EPOCHS } from "@/lib/racing/prospective-epoch-config";
-import { assertEpochSources, loadEpochManifest } from "@/lib/racing/prospective-epoch-integrity";
+import { loadEpochChain } from "@/lib/racing/prospective-epoch-integrity";
 import { CaptureTime, profitMoney, profitPercent } from "./aw-profitability";
 
 type Runner = GenerationRace["runners"][number];
@@ -16,14 +16,13 @@ type Monitor = {
   races: number; selections: Selection[]; abstentions: number; startDate?: string;
 };
 
-export async function ActiveProspectiveSummaries({ generation }: { generation: GenerationData }) {
-  const [manifest, shadow, edge, positive] = await Promise.all([
-    loadEpochManifest(), loadHurdleV3Shadow(EPOCHS.shadow.ledger),
+export async function ArchivedProspectiveSummaries({ generation }: { generation: GenerationData }) {
+  const [chain, shadow, edge, positive] = await Promise.all([
+    loadEpochChain(), loadHurdleV3Shadow(EPOCHS.shadow.ledger),
     loadHurdleMarketEdge(EPOCHS.marketEdge.ledger), loadPositiveNeutral(EPOCHS.positiveNeutral.ledger),
-  ]).catch(() => [null, null, null, null] as const);
-  const validSources = manifest ? await assertEpochSources(manifest).then(() =>
-    [shadow, edge, positive].every(d => d?.armedAt === manifest.activatedAt)).catch(() => false) : false;
-  const status = manifest ? validSources ? "ARMED" : "BLOCKED" : "UNVERIFIED";
+  ]).catch(() => [[], null, null, null] as const);
+  const manifest = chain[0]?.manifest;
+  const status = chain.length > 1 ? "CLOSED TO CAPTURE" : "UNVERIFIED";
   const activation = manifest?.activatedAt ?? null;
   const latest = (observations: { capturedAt: string; frozenAt?: string }[]) =>
     observations.map(o => o.frozenAt ?? o.capturedAt).sort().at(-1) ?? null;
@@ -39,7 +38,7 @@ export async function ActiveProspectiveSummaries({ generation }: { generation: G
   }));
   const generationByRace = Map.groupBy(generation.races, book => book.raceId);
   const monitors: Monitor[] = [
-    { name: "Chase T3", status: "ACTIVE", activation: null, startDate: CHASE_T3_VALIDATION_START, latest: latest(chase),
+    { name: "Original Chase T3", status: "CLOSED TO CAPTURE", activation: null, startDate: CHASE_T3_VALIDATION_START, latest: latest(chase),
       races: chase.length, abstentions: chase.length - chaseSelections.length, selections: chaseSelections },
     { name: "Hurdle V3 Shadow · T1 & T2", status, activation, latest: latest(shadows), races: shadows.length, abstentions: 0,
       selections: shadows.flatMap(o => o.runners.filter(r => r.official.rank <= 2).map(r =>

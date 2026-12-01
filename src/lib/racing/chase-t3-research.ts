@@ -6,6 +6,7 @@ import { normalizeCompleteMarket, valueCompetitionRanks, VALUE_MARKET_RANK_BANDS
 
 export const CHASE_T3_REVIEW_CUTOFF = "2026-11-18T16:05:44.000Z";
 export const CHASE_T3_VALIDATION_START = "2026-11-19";
+export const CHASE_T3_CAPTURE_CUTOFF = "2026-12-01T12:00:00.000Z";
 type Runner = GenerationRace["runners"][number];
 type Selection = { book: GenerationRace; runner: Runner; market: number | null; marketRank: number | null };
 
@@ -115,7 +116,8 @@ export function chaseT3Books(data: GenerationData) {
   const first = new Map<string, GenerationRace>();
   const known = new Set(chase.filter(book => book.raceDate < CHASE_T3_VALIDATION_START).map(book => book.raceId));
   for (const book of chase.filter(book => book.raceDate >= CHASE_T3_VALIDATION_START &&
-    book.capturedAt.slice(0, 10) >= CHASE_T3_VALIDATION_START && Date.parse(book.capturedAt) < Date.parse(book.scheduledOff))) {
+    book.capturedAt.slice(0, 10) >= CHASE_T3_VALIDATION_START &&
+    Date.parse(book.capturedAt) < Date.parse(CHASE_T3_CAPTURE_CUTOFF) && Date.parse(book.capturedAt) < Date.parse(book.scheduledOff))) {
     const previous = first.get(book.raceId);
     if (!known.has(book.raceId) && (!previous || Date.parse(book.capturedAt) < Date.parse(previous.capturedAt))) first.set(book.raceId, book);
   }

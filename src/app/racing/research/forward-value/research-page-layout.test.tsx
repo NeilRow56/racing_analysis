@@ -14,9 +14,10 @@ const date = "2026-11-22";
 function view(archiveLoaded = false, historyLoaded = false) {
   return renderToStaticMarkup(<ResearchPageLayout date={date} archiveLoaded={archiveLoaded} historyLoaded={historyLoaded}
     daily={<p>Daily AW totals</p>} tissue={<TissuePerformance generation={emptyTissueGeneration()} />}
-    active={<ChaseActiveResearch generation={emptyTissueGeneration()} />}
+    active={<p>Active experiments</p>}
     historical={<><DevelopmentReports />{historyLoaded && <ChaseActiveResearch generation={emptyTissueGeneration()} historicalOnly />}</>}
     secondary={<p>Secondary figures</p>}>
+    <ChaseActiveResearch generation={emptyTissueGeneration()} />
     <p>Archived records</p>
   </ResearchPageLayout>);
 }
@@ -42,6 +43,8 @@ test("historical and archived research are collapsed and independently accessibl
   assert.doesNotMatch(normal, /Archived records|Chronological validation/);
   assert.match(view(true), /<details open="" id="archived-research"/);
   assert.match(view(true), /Archived records/);
+  assert.match(view(true), /Original Chase T3 · CLOSED TO CAPTURE/);
+  assert.match(view(true), /datetime="2026-12-01T12:00:00.000Z"/i);
   assert.match(view(false, true), /<details open="" id="historical-research"/);
   assert.match(view(false, true), /Chronological validation/);
   assert.match(normal, /Winter Tissue archive/);

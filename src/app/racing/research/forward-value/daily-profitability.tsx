@@ -200,9 +200,10 @@ export function buildDailyProfitability(date: string, generation: GenerationData
     const sourceAt = book?.capturedAt ?? anchor ?? null;
     const existingAw = r.family === "AW" ? awRaces.get(r.raceId) : undefined;
     const awSource = existingAw?.decisions.find(d => d.decision)?.decision?.capturedAt;
-    const original = Array.from({ length: r.family === "CHASE" ? 3 : 2 }, (_, i) => {
+    const original = Array.from({ length: r.family === "HURDLE" ? 2 : 3 }, (_, i) => {
       const p = book?.runners.find(x => x.rank === i + 1);
-      if (existingAw?.original[i] && sourceAt && (awSource ?? latest.get(id)?.capturedAt) === sourceAt) return awTicket(existingAw.original[i]);
+      const awOriginal = i === 2 ? existingAw?.originalT3 : existingAw?.original[i];
+      if (awOriginal && sourceAt && (awSource ?? latest.get(id)?.capturedAt) === sourceAt) return awTicket(awOriginal);
       if (!p) return firstDecision?.original?.[i + 1] ?? null;
       const o = p.outcome?.settlementVersion === CANONICAL_SETTLEMENT_VERSION ? p.outcome : null;
       const field = sp?.get(r.raceId);
@@ -235,18 +236,51 @@ export function buildDailyProfitability(date: string, generation: GenerationData
 }
 
 const clock = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", hour: "2-digit", minute: "2-digit" });
-function Badge({ text }: { text: string }) {
-  const color = text === "NO BET" ? "bg-red-700 text-white" : text === "DIFFERENT T2" ? "bg-amber-100 text-amber-900" : text === "T3 SUBSTITUTED" ? "bg-emerald-100 text-emerald-900" : "bg-slate-100 text-slate-800";
+const policyNames: Record<string, { short: string; full?: string }> = {
+  "Profit V1": { short: "Profit V1", full: "AW Profit V1" },
+  "Profit V3": { short: "Profit V3", full: "AW Profit V3" },
+  "Same-OR Outsider V1": { short: "Same-OR", full: "AW Same-OR Outsider V1" },
+  "Sprint Filter V1": { short: "Sprint" },
+  "Short Non-Handicap Filter": { short: "Short Filter" },
+  "Class 4 Combined Filter": { short: "Class 4" },
+  "Class 4–6 Chase Shadow": { short: "Class 4–6" },
+  [CHASE_COMMENT_LABEL + " · SHADOW"]: { short: "Comments −20%" },
+  [AW_PRICE_BAND_LABEL + " · SHADOW"]: { short: "T1 Price Band" },
+};
+
+const badgeColors: Record<string, string> = {
+  "NO BET": "bg-red-50 text-red-800",
+  "NOT CAPTURED": "border border-dashed border-slate-300 text-slate-600",
+  "NO SELECTION": "bg-slate-100 text-slate-700",
+  "PENDING": "border border-slate-300 text-slate-700",
+  "SETTLED": "bg-slate-200 text-slate-900",
+  "PARTIALLY SETTLED": "bg-slate-100 text-slate-700",
+};
+
+function Badge({ text, changed = false }: { text: string; changed?: boolean }) {
+  const color = changed ? "bg-emerald-50 text-emerald-800" : badgeColors[text] ?? "text-slate-700";
   return <span className={`inline-block rounded px-1.5 py-0.5 text-[10px] font-bold ${color}`}>{text}</span>;
 }
 
-function DecisionLabel({ entry, expanded }: { entry: Entry; expanded?: boolean }) {
+function DecisionLabel({ entry, race, expanded }: { entry: Entry; race: Race; expanded?: boolean }) {
   const d = entry.decision;
   if (!d) return <Badge text={entry.unavailable ? "UNAVAILABLE" : "NOT CAPTURED"} />;
-  if (d.frozenLabel) return <><Badge text={d.frozenLabel} />{d.state === "BET" && <> — {d.horse}</>}</>;
-  return <>{d.state === "BET" ? d.horse : <Badge text={d.state} />}{d.indicator && <> <Badge text={d.indicator} /></>}
-    {d.state === "NO BET" && (expanded || d.reason.length < 35) && <> <span className="text-slate-600">{d.reason}</span></>}
-  </>;
+  if (d.state !== "BET") return <Badge text={d.frozenLabel ?? d.state} />;
+
+  const changed = d.indicator === "SWITCHED" || d.indicator === "T3 SUBSTITUTED" ||
+    d.indicator === "DIFFERENT T2" || d.frozenLabel === "T1 SWITCH";
+  if (expanded) {
+    const label = d.frozenLabel ?? d.indicator;
+    return <>{d.horse}{label && <> <Badge text={label} changed={changed} /></>}</>;
+  }
+
+  // Rank references point to the displayed frozen Tissue line and require a unique match.
+  const matches = race.original.flatMap((ticket, index) => ticket && ticket.horse === d.horse ? [index + 1] : []);
+  const rank = matches.length === 1 && d.indicator !== "DIFFERENT T2" ? `T${matches[0]}` : null;
+  const label = d.indicator === "DIFFERENT T2" ? "DIFFERENT T2" : changed ? "SWITCH" : "RETAINED";
+  return <span className={changed ? "font-medium text-emerald-800" : "text-slate-700"}>
+    {rank ?? d.horse} <span className="text-[10px] font-semibold">{label}</span>
+  </span>;
 }
 
 function Evidence({ ticket, capturedAt }: { ticket: Ticket; capturedAt: string | null }) {
@@ -268,52 +302,78 @@ export function DailyProfitability({ report, date }: { report: ReturnType<typeof
         <h3 className="text-sm font-semibold">{families[family]} <span className="font-normal text-slate-500">· {races.length} races</span></h3>
         <details className="mt-1 text-xs text-slate-600">
           <summary className="cursor-pointer">Policy activation</summary>
-          <ul className="mt-1 space-y-1">{report.catalog[family].map(p => <li key={p.policy}>{p.policy} · <Badge text={p.unavailable ? "UNAVAILABLE" : p.armedAt ? "ARMED" : "UNARMED"} />
+          <ul className="mt-1 space-y-1">{report.catalog[family].map(p => <li key={p.policy}>{policyNames[p.policy]?.full ?? p.policy} · <Badge text={p.unavailable ? "UNAVAILABLE" : p.armedAt ? "ARMED" : "UNARMED"} />
             {p.armedAt && <> · <CaptureTime value={p.armedAt} exact /> London time</>}</li>)}</ul>
         </details>
         {!races.length && <p className="mt-2 text-xs text-slate-600"><Badge text="NOT CAPTURED" /> No frozen races for {date}.</p>}
         <div className="mt-2 grid gap-2">{races.map(r => {
-          const placed = [...r.original, ...r.entries.map(e => e.decision?.ticket ?? e.decision?.reference)].filter(p => p != null);
+          // AW settlement has always covered the original pair and policy tickets.
+          const settlementRanks = family === "AW" ? r.original.slice(0, 2) : r.original;
+          const placed = [...settlementRanks, ...r.entries.map(e => e.decision?.ticket ?? e.decision?.reference)].filter(p => p != null);
           const pend = placed.some(p => p.status === "PENDING");
           const done = placed.some(p => p.status !== "PENDING");
-          return <details key={r.raceId} className="min-w-0 rounded-md border border-slate-200 bg-white">
-            <summary className="cursor-pointer px-3 py-2 text-sm">
-              <strong>{clock.format(new Date(r.scheduledOff))} {r.course}</strong> <span className="text-xs text-slate-600">{families[family]}</span>{" "}
-              <Badge text="CAPTURED" />{" "}<Badge text={done ? pend ? "PARTIALLY SETTLED" : "SETTLED" : placed.length ? "PENDING" : "NO SELECTION"} />
-              <span className="mt-1 grid min-w-0 grid-cols-2 gap-x-3 gap-y-1 pl-3 text-xs sm:flex sm:flex-wrap">
-                {r.original.map((p, i) => <span key={i}><strong>T{i + 1}</strong> {p?.horse ?? <Badge text="NOT CAPTURED" />}</span>)}
-                {r.entries.map(e => <span key={e.policy}><strong>{e.policy}</strong> <DecisionLabel entry={e} /></span>)}
-              </span>
-            </summary>
-            <div className="border-t border-slate-200 px-3 py-2 text-sm">
-              <p className="text-xs text-slate-600">{families[family]} · {r.course} · Off <CaptureTime value={r.scheduledOff} /> · {r.handicap} · Class {r.officialClass ?? "unknown"} · {r.yards === null ? "Distance unknown" : `${r.yards} yd`}</p>
-              {r.sourceMissing && <p className="mt-1 text-xs text-slate-600">Matching Tissue source book unavailable. Original ranks appear only where a frozen copy exists.</p>}
-              <div className="mt-2 grid gap-2 sm:grid-cols-2">
-                <div className="space-y-2">
-                  {r.original.map((p, i) => <div key={i}><strong>Original T{i + 1}</strong> · {p?.horse ?? <Badge text="NOT CAPTURED" />}
-                    {p && <Evidence ticket={p} capturedAt={r.sourceAt} />}</div>)}
-                </div>
-                <div className="space-y-2">
-                  {r.entries.map(e => <div key={e.policy}><strong>{e.policy}</strong> · <DecisionLabel entry={e} expanded />
-                    {e.decision ? <>
-                      {e.decision.state !== "NO BET" && <p className="text-xs text-slate-600">{e.decision.reason}</p>}
-                      {e.decision.details && <p className="text-xs text-slate-600">
-                        Policy evidence · {e.decision.details.handicap ?? "Handicap unknown"}
-                        {"officialClass" in e.decision.details && <> · Class {e.decision.details.officialClass ?? "unknown"}</>}
-                        {"yards" in e.decision.details && <> · {e.decision.details.yards == null ? "Distance unknown" : `${e.decision.details.yards} yd`}</>}
-                      </p>}
-                      <p className="text-xs text-slate-600">Decision <CaptureTime value={e.decision.decidedAt} exact /></p>
-                      {e.decision.ticket && <Evidence ticket={e.decision.ticket} capturedAt={e.decision.capturedAt} />}
-                      {e.decision.reference && (!e.decision.ticket || e.decision.indicator === "T3 SUBSTITUTED" || e.decision.indicator === "SWITCHED" || e.decision.ticket?.probability !== undefined) && <>
-                        <p className="mt-1 text-xs">Benchmark {e.decision.reference.horse}</p>
-                        <Evidence ticket={e.decision.reference} capturedAt={e.decision.capturedAt} />
-                      </>}
-                    </> : <p className="text-xs text-slate-600">{e.missing}</p>}
-                  </div>)}
+          const settlement = done ? pend ? "PARTIALLY SETTLED" : "SETTLED" : placed.length ? "PENDING" : "NO SELECTION";
+          const ranksByHorse = new Map<string, string[]>();
+          r.original.forEach((p, i) => {
+            if (p) ranksByHorse.set(p.horse, [...(ranksByHorse.get(p.horse) ?? []), `T${i + 1}`]);
+          });
+          return <article key={r.raceId} className="min-w-0 rounded-md border border-slate-200 bg-white wrap-anywhere">
+            <div className="px-3 pt-2">
+              <h4 className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-semibold">
+                <span>{clock.format(new Date(r.scheduledOff))} {r.course}</span>
+                <span className="text-xs font-normal text-slate-600">{families[family]}</span>
+                <Badge text={settlement} />
+              </h4>
+              <p className="mt-1 flex flex-wrap items-baseline gap-x-3 gap-y-1 rounded bg-slate-50 px-2 py-1 text-xs">
+                <strong>Original Tissue</strong>
+                {r.original.map((p, i) => {
+                  const rank = `T${i + 1}`;
+                  if (!p) return family === "HURDLE" ? null : <span key={rank}><strong>{rank}</strong> <Badge text="NOT CAPTURED" /></span>;
+                  const ranks = ranksByHorse.get(p.horse)!;
+                  return ranks[0] === rank ? <span key={rank}><strong>{ranks.join("/")}</strong> {p.horse}</span> : null;
+                })}
+                {family === "HURDLE" && !ranksByHorse.size && <Badge text="NOT CAPTURED" />}
+              </p>
+              <dl className="mt-1 grid gap-x-4 gap-y-1 py-1 text-xs sm:grid-cols-2">
+                {r.entries.map(e => <div key={e.policy} className="flex min-w-0 flex-wrap items-baseline gap-x-2">
+                  <dt className="font-semibold">{policyNames[e.policy]?.short ?? e.policy}</dt>
+                  <dd className="min-w-0"><DecisionLabel entry={e} race={r} /></dd>
+                </div>)}
+              </dl>
+            </div>
+            <details>
+              <summary className="cursor-pointer px-3 pb-2 text-xs text-slate-600">Race details</summary>
+              <div className="border-t border-slate-200 px-3 py-2 text-sm">
+                <p className="text-xs text-slate-600"><Badge text="CAPTURED" /> · {r.handicap} · Class {r.officialClass ?? "unknown"} · {r.yards === null ? "Distance unknown" : `${r.yards} yd`}</p>
+                {r.sourceAt && <p className="mt-1 text-xs text-slate-600">Tissue capture <CaptureTime value={r.sourceAt} exact /></p>}
+                {r.sourceMissing && <p className="mt-1 text-xs text-slate-600">Matching Tissue source book unavailable. Original ranks appear only where a frozen copy exists.</p>}
+                <div className="mt-2 grid gap-2 sm:grid-cols-2">
+                  <div className="space-y-2">
+                    {r.original.map((p, i) => <div key={i}><strong>Original T{i + 1}</strong> · {p?.horse ?? <Badge text="NOT CAPTURED" />}
+                      {p && <Evidence ticket={p} capturedAt={r.sourceAt} />}</div>)}
+                  </div>
+                  <div className="space-y-2">
+                    {r.entries.map(e => <div key={e.policy}><strong>{policyNames[e.policy]?.full ?? e.policy}</strong> · <DecisionLabel entry={e} race={r} expanded />
+                      {e.decision ? <>
+                        <p className="text-xs text-slate-600">{e.decision.reason}</p>
+                        {e.decision.details && <p className="text-xs text-slate-600">
+                          Policy evidence · {e.decision.details.handicap ?? "Handicap unknown"}
+                          {"officialClass" in e.decision.details && <> · Class {e.decision.details.officialClass ?? "unknown"}</>}
+                          {"yards" in e.decision.details && <> · {e.decision.details.yards == null ? "Distance unknown" : `${e.decision.details.yards} yd`}</>}
+                        </p>}
+                        <p className="text-xs text-slate-600">Capture <CaptureTime value={e.decision.capturedAt} exact /> · Decision <CaptureTime value={e.decision.decidedAt} exact /></p>
+                        {e.decision.ticket && <Evidence ticket={e.decision.ticket} capturedAt={e.decision.capturedAt} />}
+                        {e.decision.reference && (!e.decision.ticket || e.decision.indicator === "T3 SUBSTITUTED" || e.decision.indicator === "SWITCHED" || e.decision.ticket?.probability !== undefined) && <>
+                          <p className="mt-1 text-xs">Benchmark {e.decision.reference.horse}</p>
+                          <Evidence ticket={e.decision.reference} capturedAt={e.decision.capturedAt} />
+                        </>}
+                      </> : <p className="text-xs text-slate-600">{e.missing}</p>}
+                    </div>)}
+                  </div>
                 </div>
               </div>
-            </div>
-          </details>;
+            </details>
+          </article>;
         })}</div>
       </section>;
     })}

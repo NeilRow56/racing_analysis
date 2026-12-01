@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { chaseT3Research, recordedStake, stakeSensitivity } from "./chase-t3-research";
+import { CHASE_T3_CAPTURE_CUTOFF, chaseT3Books, chaseT3Research, recordedStake, stakeSensitivity } from "./chase-t3-research";
 import { CANONICAL_SETTLEMENT_VERSION } from "./research-settlement-version";
 import { emptyTissueGeneration, type GenerationRace } from "./tissue-generation-forward";
 import { GENERATION_MODEL_HASHES } from "./tissue-generation-config";
@@ -49,4 +49,21 @@ test("money is limited to valid captured corrected settlements and removal drops
   const stakes = stakeSensitivity([largest, losing, { gross: 5, profit: 4, winner: true }]);
   assert.deepEqual(stakes.afterOne, { n: 2, profit: 3, roi: 1.5 });
   assert.deepEqual(stakes.afterTwo, { n: 1, profit: -1, roi: -1 });
+});
+
+test("the capture cutoff freezes first-book membership and still admits later settlements", () => {
+  const cutoff = Date.parse(CHASE_T3_CAPTURE_CUTOFF);
+  const [before, at, after, refresh] = ["retained", "boundary", "later", "retained"].map((id, i) => ({
+    ...book(id, CHASE_T3_CAPTURE_CUTOFF.slice(0, 10)),
+    capturedAt: new Date(cutoff + i - 1).toISOString(),
+  }));
+  const outcome = { ...before.runners[2].outcome!, settledAt: new Date(cutoff + 3600_000).toISOString() };
+  before.runners[2].outcome = null;
+  refresh.runners[2].horseName = "Replacement";
+  const data = { ...emptyTissueGeneration(), races: [refresh, at, before, after] };
+  assert.deepEqual(chaseT3Books(data).prospective, [before]);
+  assert.equal(chaseT3Research(data).prospective.headline.settled, 0);
+  before.runners[2].outcome = outcome;
+  assert.deepEqual(chaseT3Books(data).prospective, [before]);
+  assert.equal(chaseT3Research(data).prospective.headline.profit, 7);
 });

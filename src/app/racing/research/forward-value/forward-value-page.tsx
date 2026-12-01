@@ -1,4 +1,5 @@
 import { AwPriceBandMonitor } from "./aw-price-band-monitor";
+import { AW_SAME_OR_POLICY } from "@/lib/racing/aw-same-or-policy";
 import { ChaseCommentMonitor } from "./chase-comment-monitor";
 import { Suspense } from "react";
 import { profileRequest } from "@/lib/racing/performance-profile";
@@ -94,7 +95,7 @@ import { buildAwProfitabilityReport, profitabilityDate, readAwCollectionStatus, 
 import { TissuePerformance } from "./tissue-performance";
 import { DevelopmentReports, trainerTargetingReportId } from "./development-reports";
 import { loadVerifiedFinalSpResults } from "@/lib/racing/hurdle-final-sp";
-import { ActiveProspectiveSummaries, JumpG4Summary } from "./active-prospective-summaries";
+import { ArchivedProspectiveSummaries, JumpG4Summary } from "./active-prospective-summaries";
 import Link from "next/link";
 
 type PageProps = {
@@ -187,10 +188,9 @@ async function prepareForwardValuePage({ searchParams }: PageProps) {
           <summary className="cursor-pointer font-medium text-emerald-800">Daily All Weather results · verified final SP</summary>
           <AwDailyProfitability report={awReport} />
         </details>
-        <AwCumulativeProfitability policies={awReport.policies} />
+        <AwCumulativeProfitability policies={awReport.policies.filter(policy => policy.id !== AW_SAME_OR_POLICY)} />
         <p className="mt-2 text-xs text-slate-600">Final-SP ROI uses settled £1 stakes. Non-runners and voids have zero stake. Winning dead heats use the official split.</p>
         <Suspense fallback={<p className="mt-3 text-sm text-slate-600">Loading other prospective monitors…</p>}>
-          <ActiveProspectiveSummaries generation={generation} />
           {profiledServerWork("monitor.HurdleT2FilterResearch", () => HurdleT2FilterResearch(), <HurdleT2FilterResearch />)}
           {profiledServerWork("monitor.AwSprintResearch", () => AwSprintResearch(), <AwSprintResearch />)}
           {profiledServerWork("monitor.HurdleClass4Research", () => HurdleClass4Research(), <HurdleClass4Research />)}
@@ -198,10 +198,6 @@ async function prepareForwardValuePage({ searchParams }: PageProps) {
           <AwPriceBandMonitor ledger={dailyShadows[5]} />
           {profiledServerWork("monitor.ChaseClass46Research", () => ChaseClass46Research(), <ChaseClass46Research />)}
         </Suspense>
-        <details className="mt-3 text-sm">
-          <summary className="cursor-pointer font-medium text-emerald-800">Chase T3 · prospective breakdowns at captured prices</summary>
-          <ChaseActiveResearch generation={generation} />
-        </details>
         <details className="mt-3 text-sm">
           <summary className="cursor-pointer font-medium text-emerald-800">Other prospective monitors · Value 1, 2027 Turf and trainer targeting</summary>
           <Link prefetch={false} className="mt-3 inline-block text-emerald-800 underline"
@@ -219,6 +215,7 @@ async function prepareForwardValuePage({ searchParams }: PageProps) {
       </>}
       secondaryOpen={secondaryOpen}
       secondary={secondaryOpen ? <>
+        <AwCumulativeProfitability policies={awReport.policies.filter(policy => policy.id === AW_SAME_OR_POLICY)} />
         <JumpG4Summary />
         {legacy?.secondary}
         {profiledServerWork("monitor.OrSpeedMonitoring", () => OrSpeedMonitoring(), <OrSpeedMonitoring />)}
@@ -226,6 +223,8 @@ async function prepareForwardValuePage({ searchParams }: PageProps) {
         href={`?date=${raceDate}&monitor=secondary#secondary-monitoring`}>Load secondary monitoring</Link>}
     >
       {archiveLoaded && <>
+        <ArchivedProspectiveSummaries generation={generation} />
+        <ChaseActiveResearch generation={generation} />
         {profiledServerWork("monitor.ProspectiveEpochResearch", () => ProspectiveEpochResearch({ generation }), <ProspectiveEpochResearch generation={generation} />)}
         {profiledServerWork("monitor.HurdleV3ShadowResearch", () => HurdleV3ShadowResearch(), <HurdleV3ShadowResearch />)}
         {profiledServerWork("monitor.HurdleV3MarketEdgeResearch", () => HurdleV3MarketEdgeResearch(), <HurdleV3MarketEdgeResearch />)}

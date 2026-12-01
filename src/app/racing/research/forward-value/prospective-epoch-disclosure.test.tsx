@@ -3,7 +3,6 @@ import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 import { renderToStaticMarkup } from "react-dom/server";
 import { collectionEpochReport } from "@/lib/racing/prospective-epoch-report";
-import { EPOCHS } from "@/lib/racing/prospective-epoch-config";
 import { POSITIVE_NEUTRAL_VERSION } from "@/lib/racing/tissue-positive-neutral-method";
 import { CurrentPositiveNeutralSummary } from "./current-positive-neutral-summary";
 import { ProspectiveEpochDisclosure } from "./prospective-epoch-disclosure";
@@ -17,9 +16,11 @@ test("epoch disclosure defaults closed, shows live counts and preserves every or
   assert.ok(summary);
   const headline = html.slice(0, html.indexOf('<details class="group">'));
   assert.match(headline, /CURRENT — Tissue Positive\/Neutral Collection V2/);
-  assert.match(headline, /activated 11 November 2026/);
+  assert.ok(report.activatedAt);
+  const activated = new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeZone: "Europe/London" }).format(new Date(report.activatedAt));
+  assert.ok(headline.includes(`activated ${activated}`));
   assert.match(headline, /first- and second-ranked selections/);
-  assert.ok(headline.includes(EPOCHS.positiveNeutral.id));
+  assert.ok(headline.includes(report.epochs.positiveNeutral.id));
   assert.ok(!headline.includes(POSITIVE_NEUTRAL_VERSION));
   for (const model of ["Turf V4", "All Weather V3", "Hurdle V2", "Chase V2"]) {
     assert.ok(headline.includes(model));
@@ -34,6 +35,7 @@ test("epoch disclosure defaults closed, shows live counts and preserves every or
   assert.doesNotMatch(html, /<details[^>]*\bopen(?:=|\s|>)/);
   assert.ok(summary.includes("Prospective collection epochs"));
   assert.ok(summary.includes(`${report.sourceStatus} — Positive/Neutral: ${report.counts.positiveNeutral} | Hurdle V3 Shadow: ${report.counts.shadow} | Market Edge: ${report.counts.marketEdge}`));
+  if (report.sourceStatus === "ACTIVE") assert.match(summary, /Successor epoch currently collecting/);
   assert.match(summary, /<svg aria-hidden="true"[^>]*group-open:rotate-90/);
   assert.match(html, /focus-visible:outline-2/);
   assert.doesNotMatch(summary, /role="button"|tabindex="-1"|aria-expanded=/);
@@ -60,7 +62,13 @@ test("page uses the disclosure without changing the pinned monitor or adding cli
   assert.equal(source.match(/collectionEpochReport\(\)/g)?.length, 1);
   assert.doesNotMatch(source, /use client|useState|useEffect|onClick|onKeyDown/);
   assert.match(page, /archiveLoaded && <>[\s\S]*?<ProspectiveEpochResearch[\s\S]*?<HurdleV3ShadowResearch[\s\S]*?<HurdleV3MarketEdgeResearch[\s\S]*?<LowFormHurdleResearch[\s\S]*?<TissuePositiveNeutralResearch/);
-  assert.match(page, /<ActiveProspectiveSummaries generation=\{generation\}/);
+  assert.match(page, /archiveLoaded && <>\s*<ArchivedProspectiveSummaries generation=\{generation\}/);
+  const active = page.split("active={<>")[1].split("historical={<>")[0];
+  assert.doesNotMatch(active, /ArchivedProspectiveSummaries|ChaseActiveResearch/);
+  for (const monitor of ["AwPriceBandMonitor", "AwSprintResearch", "HurdleT2FilterResearch", "HurdleClass4Research", "ChaseClass46Research", "ChaseCommentMonitor"]) {
+    assert.ok(active.includes(`<${monitor}`));
+  }
+  assert.match(page, /secondary=\{secondaryOpen \? <>\s*<AwCumulativeProfitability policies=\{awReport.policies.filter\(policy => policy.id === AW_SAME_OR_POLICY\)\}/);
 });
 
 test("an unavailable V2 summary is explicit", () => {

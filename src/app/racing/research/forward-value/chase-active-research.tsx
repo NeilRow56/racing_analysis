@@ -1,5 +1,6 @@
+import Link from "next/link";
 import type { ReactNode } from "react";
-import { CHASE_T3_VALIDATION_START, chaseT3Research } from "@/lib/racing/chase-t3-research";
+import { CHASE_T3_CAPTURE_CUTOFF, CHASE_T3_VALIDATION_START, chaseT3Books, chaseT3Research, recordedStake } from "@/lib/racing/chase-t3-research";
 import type { GenerationData } from "@/lib/racing/tissue-generation-forward";
 import experiment from "../../../../../data/research/chase-market-experiment-2026-11-18.json";
 
@@ -12,14 +13,14 @@ const money = (value: number | null) => value === null ? "—" : `${value < 0 ? 
 const interval = (range: readonly number[] | null, format: (value: number) => string = number) =>
   range ? range.map(value => format(value)).join(" to ") : "—";
 
-function ResearchTable({ headers, rows }: { headers: string[]; rows: { label: string; cells: ReactNode[] }[] }) {
+function ResearchTable({ headers, rows }: { headers: string[]; rows: { label: string; cells: ReactNode[]; href?: string; key?: string }[] }) {
   return <div className="mt-2 overflow-x-auto">
     <table className="w-full text-left text-xs tabular-nums">
       <thead className="border-b border-slate-200 text-slate-600">
         <tr>{headers.map(header => <th key={header} scope="col" className="px-2 py-2">{header}</th>)}</tr>
       </thead>
-      <tbody>{rows.map(({ label, cells }) => <tr key={label} className="border-b border-slate-100">
-        <th scope="row" className="whitespace-nowrap px-2 py-2 font-medium">{label}</th>
+      <tbody>{rows.map(({ label, cells, href, key }) => <tr key={key ?? label} className="border-b border-slate-100">
+        <th scope="row" className="whitespace-nowrap px-2 py-2 font-medium">{href ? <Link href={href} prefetch={false} className="underline">{label}</Link> : label}</th>
         {cells.map((cell, i) => <td key={headers[i + 1]} className="whitespace-nowrap px-2 py-2">{cell}</td>)}
       </tr>)}</tbody>
     </table>
@@ -105,9 +106,10 @@ function ExperimentComparison() {
 
 export function ChaseActiveResearch({ generation, historicalOnly = false }: { generation: GenerationData; historicalOnly?: boolean }) {
   const { historical, prospective } = chaseT3Research(generation);
+  const heading = historicalOnly ? "chase-t3-exploratory" : "chase-t3-validation";
   return <div className="mt-3 grid gap-3">
-    <section aria-labelledby="chase-t3-validation" className="rounded-lg border border-emerald-200 bg-white p-4">
-      <h3 id="chase-t3-validation" className="text-base font-semibold">CHASE V2 — T3 MARKET VALIDATION</h3>
+    <section aria-labelledby={heading} className="rounded-lg border border-emerald-200 bg-white p-4">
+      <h3 id={heading} className="text-base font-semibold">{historicalOnly ? "Original Chase T3 exploratory review" : "Original Chase T3 · CLOSED TO CAPTURE"}</h3>
       {historicalOnly ? <>
       <p className="mt-1 text-xs text-slate-600">Exploratory review through 18 November 2026 at 16:05 UTC. Returns use frozen Sporting Life median bookmaker prices.</p>
       <T3Rows rows={[["Historical exploratory · 18 November review", historical.headline]]} />
@@ -125,10 +127,26 @@ export function ChaseActiveResearch({ generation, historicalOnly = false }: { ge
       </details>
       </> : <>
         <T3Rows rows={[[prospective.headline.captured ? "Genuine prospective" : "Prospective · awaiting collection", prospective.headline]]} />
-        <p className="mt-2 text-xs text-slate-600">Monitoring from {CHASE_T3_VALIDATION_START}. Returns use frozen Sporting Life median bookmaker prices.</p>
+        <p className="mt-2 text-xs text-slate-600">Collection opened {CHASE_T3_VALIDATION_START}. Cutoff <time dateTime={CHASE_T3_CAPTURE_CUTOFF}>{CHASE_T3_CAPTURE_CUTOFF}</time>. Pending selections remain eligible for canonical settlement. Returns use frozen Sporting Life median bookmaker prices.</p>
         <details className="mt-3">
           <summary className="cursor-pointer text-sm font-medium text-emerald-900">Prospective evidence by rank, odds and date</summary>
           {prospective.headline.captured ? <RankBreakdowns report={prospective} /> : <p className="mt-2 text-sm text-slate-600">Awaiting eligible Chase captures.</p>}
+        </details>
+        <details className="mt-3">
+          <summary className="cursor-pointer text-sm font-medium text-emerald-900">Frozen prospective race records</summary>
+          <ResearchTable headers={["Race", "Frozen capture (UTC)", "Selection", "Captured decimal odds", "Result", "Canonical £1 P/L"]}
+            rows={chaseT3Books(generation).prospective.toSorted((a, b) => b.scheduledOff.localeCompare(a.scheduledOff)).flatMap(book =>
+              book.runners.filter(runner => runner.rank === 3).map(runner => {
+                const outcome = runner.outcome;
+                const result = outcome?.status === "settled" ? (outcome.winner ? "Won" : "Lost") : outcome?.status ?? "Pending";
+                return {
+                  label: `${book.raceDate} ${book.course} ${book.scheduledOff.slice(11, 16)} UTC`,
+                  cells: [book.capturedAt, runner.horseName, number(runner.capturedPrice), result,
+                    money(recordedStake(runner)?.profit ?? null)],
+                  href: `/racing/research/forward-value?date=${book.raceDate}#daily-profitability`,
+                  key: `${book.raceId}|${runner.runnerId}`,
+                };
+              }))} />
         </details>
       </>}
     </section>
@@ -140,7 +158,7 @@ export function ChaseActiveResearch({ generation, historicalOnly = false }: { ge
       <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-700">
         <li>T3 matched the market favourite’s winner count on the strict matched fields. Its above-market winner count merits a prospective check. Returns depend heavily on a few races.</li>
         <li>The form-rank experiment uses exploratory 2026 Chase evidence. A separate disagreement model and a pace or conditions model remain proposals. The frozen books lack audited sectional and comparable-condition histories.</li>
-        <li>Keep the T3 rule fixed on newly captured races. Review after 200 settled races across 30 dates with at least 80% recorded-price coverage. The first test is whether the market A/E interval clears 1.</li>
+        <li>The original review proposed checking the market A/E interval after 200 settled races across 30 dates with at least 80% recorded-price coverage.</li>
       </ul>
     </section></>}
   </div>;

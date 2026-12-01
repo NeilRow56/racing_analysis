@@ -86,8 +86,16 @@ test("shows today's stored choices, each distinct abstention and retained or sub
   assert.deepEqual(report.races.filter(r => r.family === "AW").map(r => r.raceId), ["retained", "sprint"]);
   assert.equal(report.races.find(r => r.raceId === "short")?.entries.filter(e => e.decision?.reason === "Short non-handicap").length, 2);
   const html = renderToStaticMarkup(<DailyProfitability report={report} date={date} />);
+  const cards = html.match(/<article.*?<\/article>/g) ?? [];
+  const summaries = cards.map(card => card.split("<details>")[0]);
+  assert.equal(summaries.length, 8);
+  assert.match(summaries[4] ?? "", /<dt[^>]*>Short Filter<\/dt>.*NO BET.*<dt[^>]*>Class 4<\/dt>.*NO BET/);
+  assert.doesNotMatch(summaries[4] ?? "", />T1<|Short non-handicap|Class 4 Combined Filter/);
+  assert(summaries.some(card => /<h4[^>]*>.*>PENDING<.*<\/h4>/.test(card)));
+  assert(summaries.some(card => /Class 4–6<\/dt>.*T3 <span[^>]*>SWITCH/.test(card)));
+  assert(summaries.some(card => /Class 4–6<\/dt>.*T2 <span[^>]*>RETAINED/.test(card)));
   for (const value of ["Sprint handicap", "Original V1 retained", "Short non-handicap", "Class 4 exclusion", "T3 SUBSTITUTED", "T2 RETAINED",
-    "NO SELECTION", "NO BET", "bg-red-700", "PENDING", "Won", "Lost", "VOID", "quote unavailable", "Verified final SP 4/1",
+    "NO SELECTION", "NO BET", "bg-red-50 text-red-800", "PENDING", "Won", "Lost", "VOID", "quote unavailable", "Verified final SP 4/1",
     "Matching Tissue source book unavailable"]) assert(html.includes(value), value);
 });
 
@@ -107,4 +115,60 @@ test("uses the selected date for every family, shows zero-observation activation
   const html = renderToStaticMarkup(<DailyProfitability report={noShadows} date={historical} />);
   assert(html.includes("UNARMED"));
   assert(html.includes("NO BET"));
+});
+
+
+test("renders compact policy labels and preserves frozen evidence in expandable race details", () => {
+  const heading = { ...identity("compact"), sourceAt: sourceCapturedAt, sourceMissing: false, handicap: "Handicap", officialClass: 4, yards: 1800 };
+  const first = { horse: "First Horse", quote: 4.5, status: "SETTLED", result: "Won", sp: "4/1", pl: 4 };
+  const second = { horse: "Second Horse", quote: 5.5, status: "SETTLED", result: "Lost", sp: "9/2", pl: -1 };
+  const last = { horse: "Third Horse", quote: null, status: "PENDING", result: "PENDING" };
+  const newT2 = { ...last, horse: "Experimental Horse" };
+  type Ticket = typeof first | typeof last;
+  const selection = (policy: string, ticket: Ticket = second, reference = ticket, indicator?: string) => ({
+    policy, armedAt, decision: { horse: ticket.horse, state: "BET" as const, capturedAt: sourceCapturedAt, decidedAt: capturedAt,
+      ticket, reference, reason: "Frozen benchmark evidence", indicator },
+  });
+  const priceBand = "AW T1 Price-Band Switch V1 · SHADOW";
+  const comments = "Chase T2 Reduced Comments V1 · SHADOW";
+  const awEntries = [
+    selection("Profit V1"), selection("Profit V3"), selection("Same-OR Outsider V1"), selection("Sprint Filter V1"),
+    { ...selection(priceBand), decision: { ...selection(priceBand).decision, frozenLabel: "T2 RETAINED" } },
+  ];
+  const awRace = { ...heading, family: "AW" as const, original: [first, second, last], entries: awEntries };
+  const chaseRace = { ...heading, family: "CHASE" as const, original: [first, second, last] };
+  const html = renderToStaticMarkup(<DailyProfitability date={date} report={{
+    catalog: { AW: [], HURDLE: [], CHASE: [] },
+    races: [
+      awRace,
+      { ...awRace, raceId: "switch", entries: [
+        { ...selection(priceBand, first, second), decision: { ...selection(priceBand, first, second).decision, frozenLabel: "T1 SWITCH" } },
+        { policy: "Profit V3", armedAt, missing: "No frozen policy decision for this race." },
+      ] },
+      { ...awRace, raceId: "incomplete", entries: [
+        { ...selection(priceBand), decision: { ...selection(priceBand).decision, state: "NO SELECTION", frozenLabel: "INCOMPLETE MARKET", reason: "Provisional T2 fallback · Second Horse" } },
+      ] },
+      { ...chaseRace, raceId: "experiment", entries: [selection(comments, newT2, second, "DIFFERENT T2")] },
+      { ...chaseRace, raceId: "retained", entries: [selection(comments)] },
+    ],
+  }} />);
+  const cards = html.match(/<article.*?<\/article>/g) ?? [];
+  const summaries = cards.map(card => card.split("<details>")[0] ?? "");
+  assert.equal(summaries.length, 5);
+  const retained = summaries[0]!;
+  assert.match(retained, /13:00 Same Course.*All Weather.*>SETTLED<.*Original Tissue.*>T1<.*>T2<.*>T3</);
+  for (const label of ["Profit V1", "Profit V3", "Same-OR", "Sprint", "T1 Price Band"]) {
+    assert.match(retained, new RegExp(`>${label}<\/dt><dd[^>]*><span[^>]*>T2 <span[^>]*>RETAINED`));
+  }
+  for (const horse of ["First Horse", "Second Horse", "Third Horse"]) assert.equal(retained.split(horse).length, 2);
+  assert.match(summaries[1]!, /T1 Price Band.*text-emerald-800.*T1 <span[^>]*>SWITCH.*Profit V3.*NOT CAPTURED/);
+  assert.match(summaries[2]!, /T1 Price Band.*INCOMPLETE MARKET/);
+  assert.doesNotMatch(summaries[2]!, /RETAINED|SWITCH|text-red-800|text-emerald-800/);
+  assert.match(summaries[3]!, /Comments −20%.*text-emerald-800.*Experimental Horse.*DIFFERENT T2/);
+  assert.match(summaries[4]!, /Comments −20%.*T2 <span[^>]*>RETAINED/);
+  for (const value of ["<summary", "Race details", "AW Same-OR Outsider V1", "AW T1 Price-Band Switch V1",
+    "Chase T2 Reduced Comments V1", "Frozen benchmark evidence", "Provisional T2 fallback", "Verified final SP 4/1",
+    "Verified final SP 9/2", "£1 P/L +£4.00", "£1 P/L −£1.00", "Bookmaker 4.50", "Tissue capture", "PARTIALLY SETTLED"]) {
+    assert(html.includes(value), value);
+  }
 });

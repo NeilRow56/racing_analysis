@@ -205,7 +205,7 @@ export function buildAwProfitabilityReport(
     for (const { decision } of decisions) {
       for (const pick of [decision?.reference, decision?.pick]) if (pick?.final) finals.set(pick.runnerId, pick.final);
     }
-    const original = ([1, 2] as const).map(rank => {
+    const originalAtRank = (rank: 1 | 2 | 3) => {
       const runner = book?.runners.find(r => r.rank === rank);
       if (!book || !runner) {
         const fallback = profitRace?.runners.find(r => r.rank === rank);
@@ -224,7 +224,8 @@ export function buildAwProfitabilityReport(
       return { ...bookPick(book, runner.runnerId, final),
         result: outcome?.status === "settled" ? outcome.winner ? "Won" : outcome.finishPosition ? `Finished ${outcome.finishPosition}` : "Lost"
           : outcome?.status };
-    });
-    return { ...race, original, decisions };
+    };
+    const original = ([1, 2] as const).map(originalAtRank);
+    return { ...race, original, originalT3: originalAtRank(3), decisions };
   }) };
 }

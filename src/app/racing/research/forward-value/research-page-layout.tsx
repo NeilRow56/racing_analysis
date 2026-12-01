@@ -39,7 +39,7 @@ export function ResearchPageLayout({ date, daily, tissue, active, historical, se
       </section>
 
       <section className="mt-6 border-t border-slate-200 pt-4" aria-labelledby="tissue-performance">
-        <h2 id="tissue-performance" className="text-lg font-semibold">Tissue Model Performance</h2>
+        <h2 id="tissue-performance" className="text-lg font-semibold">Frozen Tissue Model Performance</h2>
         {tissue}
       </section>
 
@@ -47,7 +47,7 @@ export function ResearchPageLayout({ date, daily, tissue, active, historical, se
         <h2 id="active-research-heading" className="text-lg font-semibold">Active prospective research</h2>
         {active}
         <details open={secondaryOpen || undefined} id="secondary-monitoring" className="mt-3">
-          <summary className="cursor-pointer text-sm font-medium text-emerald-800">Secondary monitoring · ratings and OR + Best L3 Speed</summary>
+          <summary className="cursor-pointer text-sm font-medium text-emerald-800">Secondary monitoring · Same-OR, ratings and OR + Best L3 Speed</summary>
           {secondary}
         </details>
       </section>
@@ -60,7 +60,7 @@ export function ResearchPageLayout({ date, daily, tissue, active, historical, se
       </details>
 
       <details open={archiveLoaded || undefined} id="archived-research" className="border-t border-slate-200 py-4">
-        <summary className="cursor-pointer"><h2 className="inline text-lg font-semibold">Archived and suspended research</h2></summary>
+        <summary className="cursor-pointer"><h2 className="inline text-lg font-semibold">Historical Research</h2></summary>
         <Link className="mt-3 block text-sm font-semibold text-emerald-800 underline" href="/racing/research/winter-2026">Winter Tissue archive</Link>
         {archiveLoaded ? children : <Link prefetch={false} className="mt-3 inline-block text-sm font-semibold text-emerald-800 underline"
           href={`?date=${date}&archive=1#archived-research`}>Load archived research</Link>}
