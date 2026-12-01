@@ -11,6 +11,7 @@ import { GENERATION_MODEL_HASHES } from "./tissue-generation-config";
 import { frozenNumeric } from "./tissue-generation-features";
 import { generationRaceSchema, validGenerationCapture, type GenerationRace } from "./tissue-generation-forward";
 import { GENERATION_MODEL_VERSIONS } from "./tissue-generation-model";
+import { legacyRetirementBoundary, requireActiveEpoch, withEpochRoutingLock } from "./prospective-epoch-integrity";
 import { parseSportingLifeEstimatedPrice } from "./tissue-forward";
 import { getLocalRacingDate, type TodayRace } from "./todays-racing";
 
@@ -42,11 +43,11 @@ const observationSchema = z.object({
   modelHash: z.literal(GENERATION_MODEL_HASHES.AW), marketSource: generationRaceSchema.shape.marketSource,
   completeMarket: z.boolean(), runners: z.array(runnerSchema).min(2),
   picks: z.object({ AW_TISSUE_V3: z.string(), [AW_PROFIT_V1]: z.string().nullable(),
-    [AW_PROFIT_V3]: z.string().nullable() }).strict(),
+    [AW_PROFIT_V3]: z.string().nullable().optional() }).strict(),
   outcomes: z.record(z.string(), outcomeSchema),
 }).strict();
 const ledgerSchema = z.object({
-  version: z.literal(ledgerVersion), armedAt: timestamp, races: z.array(observationSchema),
+  version: z.literal(ledgerVersion), armedAt: timestamp, profitV3ClosedAt: timestamp.optional(), races: z.array(observationSchema),
 }).strict();
 type Ledger = z.infer<typeof ledgerSchema>;
 type Observation = z.infer<typeof observationSchema>;
@@ -55,15 +56,15 @@ export type AwProfitResult = { race: TodayRace; prices: ReadonlyMap<string, Fina
 
 const byRaceId = <T extends { raceId: string }>(races: readonly T[]) => new Map(races.map(r => [r.raceId, r]));
 const ms = Date.parse;
-function picksFor(runners: readonly z.infer<typeof runnerSchema>[]): Observation["picks"] {
+function picksFor(runners: readonly z.infer<typeof runnerSchema>[], closed = false): Observation["picks"] {
   const { t1, v1, v3 } = selectAwProfitShadow(runners);
   if (!t1) throw new Error("Missing original AW Tissue rank one");
-  return { AW_TISSUE_V3: t1.runnerId, [AW_PROFIT_V1]: v1?.runnerId ?? null, [AW_PROFIT_V3]: v3?.runnerId ?? null };
+  return { AW_TISSUE_V3: t1.runnerId, [AW_PROFIT_V1]: v1?.runnerId ?? null, ...(!closed ? { [AW_PROFIT_V3]: v3?.runnerId ?? null } : {}) };
 }
-const pickIds = (r: Observation) => new Set(Object.values(r.picks).filter(id => id !== null));
+const pickIds = (r: Observation) => new Set(Object.values(r.picks).filter((id): id is string => typeof id === "string"));
 
 function validLedger(data: Ledger) {
-  return byRaceId(data.races).size === data.races.length && data.races.every(race => {
+  return (!data.profitV3ClosedAt || ms(data.armedAt) <= ms(data.profitV3ClosedAt)) && byRaceId(data.races).size === data.races.length && data.races.every(race => {
     const runners = race.runners;
     const ranks = descendingRanks(runners, r => r.latestPerformance);
     return ms(data.armedAt) <= ms(race.sourceCapturedAt) && ms(race.featureCutoffAt) <= ms(race.sourceCapturedAt) &&
@@ -73,7 +74,7 @@ function validLedger(data: Ledger) {
       runners.every((r, i) => r.rank === i + 1 && r.performanceRank === (ranks.get(r.runnerId) ?? null) &&
         r.medianBookmakerDecimal === summarizeBookmakerMarket(r.quotes).decimalPrice) &&
       race.completeMarket === runners.every(r => r.medianBookmakerDecimal !== null) &&
-      JSON.stringify(race.picks) === JSON.stringify(picksFor(runners)) &&
+      JSON.stringify(race.picks) === JSON.stringify(picksFor(runners, !!data.profitV3ClosedAt && ms(race.decidedAt) >= ms(data.profitV3ClosedAt))) &&
       Object.entries(race.outcomes).every(([id, outcome]) => pickIds(race).has(id) && ms(outcome.settledAt) >= ms(race.scheduledOff));
   });
 }
@@ -93,7 +94,7 @@ async function mutateShadow(path: string, mutate: (data: Ledger | null) => Ledge
   return mutateFrozenJson<Ledger | null>(path, () => loadAwProfitShadow(path), value => ledgerSchema.parse(value), (before, after) => {
     if (!after || !validLedger(after)) throw new Error("Invalid AW profit shadow write");
     if (!before) return;
-    if (after.armedAt !== before.armedAt || after.races.length < before.races.length) throw new Error("Cannot rewrite AW profit shadow history");
+    if (after.armedAt !== before.armedAt || (before.profitV3ClosedAt && after.profitV3ClosedAt !== before.profitV3ClosedAt) || after.races.length < before.races.length) throw new Error("Cannot rewrite AW profit shadow history");
     for (const [i, old] of before.races.entries()) {
       const { outcomes: previous, ...frozen } = old;
       const { outcomes, ...current } = after.races[i];
@@ -108,7 +109,7 @@ async function mutateShadow(path: string, mutate: (data: Ledger | null) => Ledge
 export const initAwProfitShadow = (path = AW_PROFIT_SHADOW_PATH) =>
   mutateShadow(path, data => data ?? { version: ledgerVersion, armedAt: new Date().toISOString(), races: [] });
 
-function buildObservation(book: GenerationRace, race: TodayRace, now: Date): Observation | null {
+function buildObservation(book: GenerationRace, race: TodayRace, now: Date, closed: boolean): Observation | null {
   const sourceStage = race.raceStage?.trim().toUpperCase() ?? "";
   if (book.family !== "AW" || !validGenerationCapture(book) || book.runners.some(r => r.outcome !== null) ||
     !race.sourceId || !preOff.has(sourceStage) || race.winningTime ||
@@ -132,7 +133,7 @@ function buildObservation(book: GenerationRace, race: TodayRace, now: Date): Obs
   return { raceId: book.raceId, raceDate: book.raceDate, course: book.course, sourceId: race.sourceId,
     scheduledOff: book.scheduledOff, sourceCapturedAt: book.capturedAt, featureCutoffAt: book.featureCutoffAt,
     decidedAt: now.toISOString(), sourceStage, modelVersion: GENERATION_MODEL_VERSIONS.AW, modelHash: book.modelHash,
-    marketSource: book.marketSource, completeMarket: book.completeMarket, runners, picks: picksFor(runners), outcomes: {} };
+    marketSource: book.marketSource, completeMarket: book.completeMarket, runners, picks: picksFor(runners, closed), outcomes: {} };
 }
 
 function requireArmed(data: Ledger | null) {
@@ -144,20 +145,26 @@ function requireArmed(data: Ledger | null) {
 export function captureAwProfitShadow(books: readonly GenerationRace[], cards: ReadonlyMap<string, TodayRace>,
   since: Date, path = AW_PROFIT_SHADOW_PATH, clock = () => new Date()) {
   if (!Number.isFinite(since.getTime())) throw new Error("Invalid collection start");
-  return mutateShadow(path, current => {
+  const capture = (closedAt?: string) => mutateShadow(path, current => {
     const data = requireArmed(current);
+    if (data.profitV3ClosedAt && data.profitV3ClosedAt !== closedAt) throw new Error("AW Profit V3 closure does not match the epoch chain");
     const candidates = [...books].sort((a, b) => a.capturedAt.localeCompare(b.capturedAt));
     const existing = byRaceId(data.races);
     for (const book of candidates) {
       const card = cards.get(book.raceId);
       if (!card || existing.has(book.raceId) || ms(book.capturedAt) < Math.max(since.getTime(), ms(data.armedAt))) continue;
-      const observation = buildObservation(book, card, clock());
+      const now = clock();
+      const closed = !!closedAt && now.getTime() >= ms(closedAt);
+      const observation = buildObservation(book, card, now, closed);
       if (!observation) continue;
+      if (closed) data.profitV3ClosedAt = closedAt;
       data.races.push(observation);
       existing.set(book.raceId, observation);
     }
     return data;
   });
+  if (path !== AW_PROFIT_SHADOW_PATH) return capture();
+  return withEpochRoutingLock(async () => capture(legacyRetirementBoundary((await requireActiveEpoch()).chain)));
 }
 
 export function pendingAwProfitShadow(data: Ledger) {
@@ -246,16 +253,18 @@ export function settleAwProfitShadow(results: ReadonlyMap<string, AwProfitResult
 export function summarizeAwProfitShadow(data: Ledger) {
   const policies = ["AW_TISSUE_V3", AW_PROFIT_V1, AW_PROFIT_V3] as const;
   return policies.map(policy => {
-    let bets = 0, wins = 0, pending = 0, voids = 0, abstentions = 0, profitLoss = 0;
+    let races = 0, bets = 0, wins = 0, pending = 0, voids = 0, abstentions = 0, profitLoss = 0;
     for (const race of data.races) {
       const id = race.picks[policy];
+      if (id === undefined) continue;
+      races++;
       if (id === null) { abstentions++; continue; }
       const result = race.outcomes[id];
       if (!result) pending++;
       else if (result.status !== "settled") voids++;
       else { bets++; wins += Number(result.won); profitLoss += result.profitLoss; }
     }
-    return { policy, races: data.races.length, bets, wins, pending, voids, abstentions, profitLoss,
+    return { policy, races, bets, wins, pending, voids, abstentions, profitLoss,
       roiPercent: bets ? 100 * profitLoss / bets : null };
   });
 }

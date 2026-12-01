@@ -1,4 +1,4 @@
-import { loadEpochChain } from "./prospective-epoch-integrity";
+import { loadEpochChain, retiresLegacyProgrammes } from "./prospective-epoch-integrity";
 import { loadTissueGeneration, type GenerationData, type GenerationRace } from "./tissue-generation-forward";
 import { loadPositiveNeutral, matchingPositiveNeutralCapture, type PositiveNeutralData, type PositiveNeutralSelection } from "./tissue-positive-neutral";
 import { TISSUE_VALUE_FAMILIES, type TissueValueFamilyFilter, type ValueOutcome } from "./tissue-value-metrics";
@@ -68,7 +68,7 @@ export function summarizeCurrentPositiveNeutral(data: PositiveNeutralData, gener
 
 export async function loadCurrentPositiveNeutralSummary(generation?: GenerationData) {
   const [chain, production] = await Promise.all([loadEpochChain(), generation ?? loadTissueGeneration()]);
-  const active = chain.at(-1)?.manifest;
+  const active = chain.findLast(({ manifest }) => !retiresLegacyProgrammes(manifest))?.manifest;
   if (!active) return null;
   const data = await loadPositiveNeutral(active.epochs.positiveNeutral.ledger);
   if (!data || data.armedAt !== active.activatedAt) return null;

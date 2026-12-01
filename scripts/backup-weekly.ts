@@ -13,7 +13,7 @@ import { EPOCH_MANIFEST, EPOCHS } from "../src/lib/racing/prospective-epoch-conf
 import { loadPositiveNeutral } from "../src/lib/racing/tissue-positive-neutral";
 import { loadHurdleV3Shadow } from "../src/lib/racing/hurdle-v3-shadow";
 import { loadHurdleMarketEdge } from "../src/lib/racing/hurdle-v3-market-edge";
-import { decodeEpochChain, epochManifestSchema, loadEpochChain, ORIGINAL_EPOCH_REVISION, SUCCESSOR_ROOT, type EpochRecord } from "../src/lib/racing/prospective-epoch-integrity";
+import { decodeEpochChain, epochManifestSchema, legacyRetirementBoundary, loadEpochChain, ORIGINAL_EPOCH_REVISION, retiresLegacyProgrammes, SUCCESSOR_ROOT, type EpochRecord } from "../src/lib/racing/prospective-epoch-integrity";
 import { loadAwProfitShadow } from "../src/lib/racing/aw-profit-shadow";
 import { loadAwSameOrShadow } from "../src/lib/racing/aw-same-or-shadow";
 import { AW_PROFIT_BACKUP_TRACKER, AW_PROFIT_RECOVERY_SOURCES, AW_SAME_OR_BACKUP_TRACKER,
@@ -139,6 +139,9 @@ async function researchDependencies(files: Tracker[], read: (filename: string) =
       if (manifest.version === 3 && JSON.stringify(ledger.sourceHashes) !== JSON.stringify(manifest.ledgerSourceHashes[key as keyof typeof manifest.epochs])) {
         throw new Error(`Successor ledger pins changed: ${binding.ledger}`);
       }
+      if (retiresLegacyProgrammes(manifest) && ledger.observations.length) {
+        throw new Error(`Retired epoch contains captures: ${binding.ledger}`);
+      }
       const upper = chain[index + 1]?.manifest.activatedAt;
       const known = captures.get(key) ?? new Set<string>();
       captures.set(key, known);
@@ -160,6 +163,12 @@ async function researchDependencies(files: Tracker[], read: (filename: string) =
       AW_SAME_OR_RECOVERY_SOURCES.forEach(source => sources.add(source));
     }
     const data = JSON.parse((await read(file.filename)).toString("utf8")) as Record<string, unknown>;
+    if (file.filename === AW_PROFIT_BACKUP_TRACKER[0] && chain.length) {
+      const closedAt = legacyRetirementBoundary(chain);
+      const races = data.races as { decidedAt: string }[];
+      if ((data.profitV3ClosedAt !== undefined || closedAt && races.some(r => Date.parse(r.decidedAt) >= Date.parse(closedAt))) &&
+          data.profitV3ClosedAt !== closedAt) throw new Error("AW Profit V3 closure does not match the archived epoch chain");
+    }
     if (!legacy && file.filename === EPOCH_MANIFEST.replace("data/research/", "")) {
       const manifest = epochManifestSchema.parse(data);
       const seen = new Set<string>();

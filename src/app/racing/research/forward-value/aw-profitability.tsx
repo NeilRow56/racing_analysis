@@ -20,7 +20,7 @@ function Chip({ children }: { children: ReactNode }) {
 }
 
 function policyStatus(policy: Policy) {
-  return policy.unavailable ? "UNAVAILABLE" : policy.armedAt ? "ARMED" : "UNARMED";
+  return policy.unavailable ? "UNAVAILABLE" : policy.closedAt ? "CLOSED TO CAPTURE" : policy.armedAt ? "ARMED" : "UNARMED";
 }
 
 const raceCard = "rounded-md border border-slate-200 bg-white";

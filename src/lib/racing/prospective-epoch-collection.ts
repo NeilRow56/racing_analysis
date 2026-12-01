@@ -1,5 +1,5 @@
 import type { createDbConnection } from "@/db";
-import { assertPinnedCollectionEntry, loadEpochChain, requireActiveEpoch, withEpochRoutingLock } from "./prospective-epoch-integrity";
+import { assertPinnedCollectionEntry, loadEpochChain, requireActiveEpoch, retiresLegacyProgrammes, withEpochRoutingLock } from "./prospective-epoch-integrity";
 import { appendPositiveNeutral, loadPositiveNeutral, mutatePositiveNeutral } from "./tissue-positive-neutral";
 import { appendHurdleV3Shadows, assertHurdleV3ShadowPins, buildHurdleV3Shadow, loadHurdleV3Shadow, mutateHurdleV3Shadow, settleHurdleV3Shadows, type HurdleV3ShadowObservation } from "./hurdle-v3-shadow";
 import { appendHurdleMarketEdges, loadHurdleMarketEdge, mutateHurdleMarketEdge } from "./hurdle-v3-market-edge";
@@ -11,6 +11,7 @@ import type { TodayMeeting, TodayRace } from "./todays-racing";
 export async function prepareEpochShadow(connection: ReturnType<typeof createDbConnection>, meetings: TodayMeeting[], cutoff: Date): Promise<Map<string, HurdleV3ShadowInput>> {
   try {
     const { chain, entry } = await requireActiveEpoch();
+    if (retiresLegacyProgrammes(entry.manifest)) return new Map();
     const data = await loadHurdleV3Shadow(entry.manifest.epochs.shadow.ledger);
     if (!data || data.armedAt !== entry.manifest.activatedAt || cutoff.toISOString() < data.armedAt) return new Map();
     await assertHurdleV3ShadowPins(data);
@@ -43,6 +44,7 @@ export async function collectEpochPositiveNeutral(fresh: readonly GenerationRace
   if (!fresh.length || !(await loadEpochChain()).length) return;
   return withEpochRoutingLock(async () => {
     const { chain, entry } = await requireActiveEpoch();
+    if (retiresLegacyProgrammes(entry.manifest)) return;
     const known = await knownRaces(chain, "positiveNeutral");
     return mutatePositiveNeutral(data => {
       assertPinnedCollectionEntry(entry, data.armedAt);
@@ -56,6 +58,7 @@ export async function collectEpochShadow(accepted: GenerationRace[], inputs: Rea
   if (!accepted.length || !(await loadEpochChain()).length) return;
   return withEpochRoutingLock(async () => {
     const { chain, entry } = await requireActiveEpoch();
+    if (retiresLegacyProgrammes(entry.manifest)) return;
     const known = await knownRaces(chain, "shadow");
     const knownEdges = await knownRaces(chain, "marketEdge");
     const model = await loadHurdleV3Challenger();

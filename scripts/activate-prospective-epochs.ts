@@ -5,7 +5,7 @@ import { relative, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import ts from "typescript";
 import { COLLECTION_SEMANTICS, EPOCH_MANIFEST, EPOCH_ROOT, EPOCHS } from "@/lib/racing/prospective-epoch-config";
-import { assertEpochSources, decodeEpochChain, epochManifestSchema, loadEpochChain, loadEpochManifest, ORIGINAL_EPOCH_REVISION, sha256, successorManifestPath, successorManifestSchema, withEpochRoutingLock } from "@/lib/racing/prospective-epoch-integrity";
+import { assertEpochSources, decodeEpochChain, epochManifestSchema, loadEpochChain, loadEpochManifest, LEGACY_RETIREMENT, ORIGINAL_EPOCH_REVISION, RETIREMENT_ROOTS, retiresLegacyProgrammes, sha256, successorManifestPath, successorManifestSchema, withEpochRoutingLock } from "@/lib/racing/prospective-epoch-integrity";
 import { initializePositiveNeutral, loadPositiveNeutral, POSITIVE_NEUTRAL_PATH } from "@/lib/racing/tissue-positive-neutral";
 import { HURDLE_V3_SHADOW_PATH, initializeHurdleV3Shadow, loadHurdleV3Shadow } from "@/lib/racing/hurdle-v3-shadow";
 import { initializeHurdleMarketEdge, loadHurdleMarketEdge, MARKET_EDGE_PATH } from "@/lib/racing/hurdle-v3-market-edge";
@@ -79,7 +79,7 @@ async function readGit(revision: string, path: string) {
   return (await git("git", ["show", `${revision}:${path}`], { encoding: "buffer", maxBuffer: 32 * 1024 * 1024 })).stdout;
 }
 
-export async function activateSuccessor(id: string, reason: string, approvedRevision: string) {
+export async function activateSuccessor(id: string, reason: string, approvedRevision: string, retireLegacy = false) {
   if (!/^epoch-[a-z0-9][a-z0-9-]{0,62}$/.test(id) || !reason.trim() || !/^[a-f0-9]{40}$/.test(approvedRevision)) {
     throw new Error("Successor requires an epoch ID, reason and full reviewed Git revision");
   }
@@ -119,7 +119,9 @@ export async function activateSuccessor(id: string, reason: string, approvedRevi
       if (sha256(await readFile(path)) !== hash) throw new Error(`Original evidence changed: ${path}`);
     }
     const models = await verifyFrozenEpochModels();
-    const provenance = await buildDependencyProvenance(base.roots, ["data/research/chase-t2-comment-reduced-v1-model.json"]);
+    const retirement = retireLegacy || retiresLegacyProgrammes(previous.manifest);
+    const roots = retirement ? [...base.roots, ...RETIREMENT_ROOTS] : base.roots;
+    const provenance = await buildDependencyProvenance(roots, ["data/research/chase-t2-comment-reduced-v1-model.json"]);
     const path = successorManifestPath(id);
     const directory = path.slice(0, path.lastIndexOf("/"));
     const binding = (name: string) => ({ id: `${id}/${name}`, ledger: `${directory}/${name}.json` });
@@ -132,7 +134,8 @@ export async function activateSuccessor(id: string, reason: string, approvedRevi
       const positive = await initializePositiveNeutral(epochs.positiveNeutral.ledger, now);
       const shadow = await initializeHurdleV3Shadow(epochs.shadow.ledger, now);
       const edge = await initializeHurdleMarketEdge(epochs.marketEdge.ledger, now);
-      const manifest = successorManifestSchema.parse({ ...base, ...provenance, version: 3, id,
+      const manifest = successorManifestSchema.parse({ ...base, ...provenance, roots, version: 3, id,
+        ...(retirement ? { retirement: LEGACY_RETIREMENT } : {}),
         predecessor: { id: previous.id, sha256: previous.sha256 }, sourceRevision: approvedRevision, reason,
         activatedAt: now.toISOString(), epochs, shadowEpoch: epochs.shadow.id, models,
         ledgerSourceHashes: { positiveNeutral: positive.sourceHashes, shadow: shadow.sourceHashes, marketEdge: edge.sourceHashes } });
@@ -157,12 +160,12 @@ export async function activateSuccessor(id: string, reason: string, approvedRevi
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
-  if (process.argv[2] === "successor" && process.argv.length === 6) {
-    const manifest = await activateSuccessor(process.argv[3], process.argv[5], process.argv[4]);
+  if (process.argv[2] === "successor" && (process.argv.length === 6 || process.argv.length === 7 && process.argv[6] === "--retire-legacy")) {
+    const manifest = await activateSuccessor(process.argv[3], process.argv[5], process.argv[4], process.argv[6] === "--retire-legacy");
     console.log(JSON.stringify(manifest, null, 2));
   } else {
     if (process.argv[2] !== "activate" || process.argv.length !== 3) {
-      throw new Error("Usage: bun scripts/activate-prospective-epochs.ts activate | successor ID REVISION REASON");
+      throw new Error("Usage: bun scripts/activate-prospective-epochs.ts activate | successor ID REVISION REASON [--retire-legacy]");
     }
     const manifest = await activateProspectiveEpochs();
     console.log(JSON.stringify({ activatedAt: manifest.activatedAt, epochs: EPOCHS, sources: Object.keys(manifest.sourceHashes).length, historicalBackfill: false }, null, 2));

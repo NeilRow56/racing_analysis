@@ -375,3 +375,20 @@ describe("local scheduling without operational execution", () => {
     }
   });
 });
+
+test("retirement excuses only prospective dependency gaps and flags forbidden captures", () => {
+  const armedAt = "2026-11-29T19:59:15.694Z";
+  const book = { raceId: "hurdle", family: "HURDLE", raceDate: "2026-11-30", capturedAt: "2026-11-30T08:00:00.000Z",
+    scheduledOff: "2026-11-30T14:00:00.000Z", completeMarket: true, runners: [{ outcome: null }] };
+  const now = new Date("2026-11-30T09:00:00.000Z");
+  const snapshot = { generation: [book], shadow: [], edge: [], positive: [] };
+  assert.equal(evidenceStatus(snapshot, now, armedAt).gaps.productionWithoutShadow.length, 1);
+  assert.equal(evidenceStatus(snapshot, now, armedAt).gaps.productionWithoutPositiveNeutral.length, 1);
+  const closed = evidenceStatus(snapshot, now, armedAt, true);
+  assert.equal(closed.production.captured, 1);
+  assert.deepEqual(closed.gaps.productionWithoutShadow, []);
+  assert.deepEqual(closed.gaps.productionWithoutPositiveNeutral, []);
+  const unexpected = evidenceStatus({ ...snapshot, edge: [book] }, now, armedAt, true);
+  assert.equal(unexpected.gaps.retiredEpochCaptures.length, 1);
+  assert.equal(unexpected.gaps.edgeWithoutShadow.length, 1);
+});

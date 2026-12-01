@@ -15,12 +15,12 @@ test("epoch disclosure defaults closed, shows live counts and preserves every or
   const summary = html.match(/<summary\b[^>]*>([\s\S]*?)<\/summary>/)?.[1];
   assert.ok(summary);
   const headline = html.slice(0, html.indexOf('<details class="group">'));
-  assert.match(headline, /CURRENT — Tissue Positive\/Neutral Collection V2/);
-  assert.ok(report.activatedAt);
-  const activated = new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeZone: "Europe/London" }).format(new Date(report.activatedAt));
+  assert.ok(headline.includes(`${report.legacyClosedAt ? "CLOSED TO CAPTURE" : "CURRENT"} — Tissue Positive/Neutral Collection V2`));
+  assert.ok(report.lastCollecting?.activatedAt);
+  const activated = new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeZone: "Europe/London" }).format(new Date(report.lastCollecting.activatedAt));
   assert.ok(headline.includes(`activated ${activated}`));
   assert.match(headline, /first- and second-ranked selections/);
-  assert.ok(headline.includes(report.epochs.positiveNeutral.id));
+  assert.ok(headline.includes(report.lastCollecting.epochs.positiveNeutral.id));
   assert.ok(!headline.includes(POSITIVE_NEUTRAL_VERSION));
   for (const model of ["Turf V4", "All Weather V3", "Hurdle V2", "Chase V2"]) {
     assert.ok(headline.includes(model));
@@ -35,7 +35,8 @@ test("epoch disclosure defaults closed, shows live counts and preserves every or
   assert.doesNotMatch(html, /<details[^>]*\bopen(?:=|\s|>)/);
   assert.ok(summary.includes("Prospective collection epochs"));
   assert.ok(summary.includes(`${report.sourceStatus} — Positive/Neutral: ${report.counts.positiveNeutral} | Hurdle V3 Shadow: ${report.counts.shadow} | Market Edge: ${report.counts.marketEdge}`));
-  if (report.sourceStatus === "ACTIVE") assert.match(summary, /Successor epoch currently collecting/);
+  if (report.legacyClosedAt) assert.match(summary, /CLOSED TO CAPTURE/);
+  else if (report.sourceStatus === "ACTIVE") assert.match(summary, /Successor epoch currently collecting/);
   assert.match(summary, /<svg aria-hidden="true"[^>]*group-open:rotate-90/);
   assert.match(html, /focus-visible:outline-2/);
   assert.doesNotMatch(summary, /role="button"|tabindex="-1"|aria-expanded=/);

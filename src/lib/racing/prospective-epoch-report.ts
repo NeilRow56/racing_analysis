@@ -1,5 +1,5 @@
 import { EPOCHS } from "./prospective-epoch-config";
-import { loadEpochChain, requireActiveEpoch } from "./prospective-epoch-integrity";
+import { loadEpochChain, requireActiveEpoch, legacyRetirementBoundary, retiresLegacyProgrammes } from "./prospective-epoch-integrity";
 import { loadPositiveNeutral, matchingPositiveNeutralCapture, type PositiveNeutralData } from "./tissue-positive-neutral";
 import { loadHurdleV3Shadow, type HurdleV3ShadowData } from "./hurdle-v3-shadow";
 import { loadHurdleMarketEdge, matchingMarketEdgeShadow, type HurdleMarketEdgeData } from "./hurdle-v3-market-edge";
@@ -57,6 +57,7 @@ export async function collectionEpochReport() {
     return { manifest, positive, shadow, edge };
   }));
   const active = entries.at(-1);
+  const lastCollecting = entries.findLast(({ manifest }) => !retiresLegacyProgrammes(manifest))?.manifest;
   let sourceStatus = "NOT ARMED";
   if (active) {
     try {
@@ -68,7 +69,9 @@ export async function collectionEpochReport() {
     } catch (error) { sourceStatus = `BLOCKED: ${error instanceof Error ? error.message : String(error)}`; }
   }
   return {
-    activatedAt: active?.manifest.activatedAt ?? null, sourceStatus,
+    activatedAt: active?.manifest.activatedAt ?? null,
+    lastCollecting: lastCollecting ? { activatedAt: lastCollecting.activatedAt, epochs: lastCollecting.epochs } : null,
+    legacyClosedAt: legacyRetirementBoundary(chain) ?? null, sourceStatus,
     collectionSemantics: active?.manifest.collectionSemantics ?? null, settlementVersion: active?.manifest.settlementVersion ?? null,
     historicalBackfill: false, epochs: active?.manifest.epochs ?? EPOCHS,
     counts: { positiveNeutral: active?.positive?.observations.length ?? 0, shadow: active?.shadow?.observations.length ?? 0, marketEdge: active?.edge?.observations.length ?? 0 },

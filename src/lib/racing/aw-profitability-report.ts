@@ -5,6 +5,7 @@ import { z } from "zod";
 import { AW_MARKET_SUPPORT_POLICY, loadAwMarketSupport } from "./aw-market-support-shadow";
 import { AW_PROFIT_V1, AW_PROFIT_V3 } from "./aw-profit-policy";
 import { loadAwProfitShadow } from "./aw-profit-shadow";
+import { legacyRetirementBoundary, loadEpochChain } from "./prospective-epoch-integrity";
 import { AW_SAME_OR_POLICY } from "./aw-same-or-policy";
 import { loadAwSameOrShadow } from "./aw-same-or-shadow";
 import { verifyFrozenFinalSp, type HurdleFinalSpResults } from "./hurdle-final-sp";
@@ -17,11 +18,11 @@ export async function readAwProfitabilityLedgers() {
   return Promise.allSettled([loadAwProfitShadow(), loadAwSameOrShadow(), loadAwMarketSupport()] as const);
 }
 
-type CollectionStatus = { start?: string; end?: string; status?: string; reason?: string; sameOrWarning?: boolean };
+type CollectionStatus = { start?: string; end?: string; status?: string; reason?: string; sameOrWarning?: boolean; profitV3ClosedAt?: string };
 const journalEvent = z.object({ id: z.string(), at: z.iso.datetime(), role: z.string(), date: z.iso.date(), status: z.string(), reason: z.string().optional() });
 export async function readAwCollectionStatus(date: string, root = join(homedir(), "Library/Logs/RacingAnalysis")): Promise<CollectionStatus> {
   const read = (file: string) => readFile(join(root, file), "utf8").catch(() => "");
-  const [journal, sameOrWarning] = await Promise.all([read("executions.jsonl"), read("last-aw-same-or-warning.json")]);
+  const [journal, sameOrWarning, chain] = await Promise.all([read("executions.jsonl"), read("last-aw-same-or-warning.json"), loadEpochChain().catch(() => [])]);
   const parse = (line: string) => {
     try { return journalEvent.safeParse(JSON.parse(line)).data; } catch { return undefined; }
   };
@@ -37,7 +38,7 @@ export async function readAwCollectionStatus(date: string, root = join(homedir()
     const warning = JSON.parse(sameOrWarning);
     warned = !!start && warning.id === start.id && warning.role === "collection" && warning.date === date;
   } catch { /* Optional warning marker. */ }
-  return { start: start?.at, end: finish?.at, status: latest?.status, reason: latest?.reason, sameOrWarning: warned };
+  return { start: start?.at, end: finish?.at, status: latest?.status, reason: latest?.reason, sameOrWarning: warned, profitV3ClosedAt: legacyRetirementBoundary(chain) };
 }
 
 const racingDate = z.iso.date();
@@ -55,7 +56,7 @@ type Pick = {
 type Race = { raceId: string; raceDate: string; course: string; scheduledOff: string };
 type Decision = Race & { capturedAt: string; decidedAt: string; pick: Pick | null; reference: Pick; reason: string };
 type Policy = {
-  id: string; name: string; armedAt: string | null; unavailable: boolean;
+  id: string; name: string; armedAt: string | null; closedAt?: string; unavailable: boolean;
   decisions: Decision[]; eligible: number | null; noCapture: string;
 };
 
@@ -111,13 +112,14 @@ export function buildAwProfitabilityReport(
   const books = new Map(dayBooks.map(book => [`${book.raceId}|${book.capturedAt}`, book]));
   const policies: Policy[] = [];
 
-  function addPolicy(id: string, name: string, armedAt: string | null | undefined, unavailable: boolean, decisions: Decision[]) {
+  function addPolicy(id: string, name: string, armedAt: string | null | undefined, unavailable: boolean, decisions: Decision[], closedAt?: string) {
     const observed = decisions.filter(d => d.raceDate === date);
     const scheduled = !id.startsWith(AW_MARKET_SUPPORT_POLICY);
     const eligible = armedAt ? new Set([
       ...dayBooks.filter(b => Date.parse(b.capturedAt) >= Date.parse(armedAt) &&
         (!scheduled || !collection.start || Date.parse(b.capturedAt) >= Date.parse(collection.start)) &&
-        (!scheduled || !collection.end || Date.parse(b.capturedAt) <= Date.parse(collection.end))).map(b => b.raceId),
+        (!scheduled || !collection.end || Date.parse(b.capturedAt) <= Date.parse(collection.end)) &&
+        (!closedAt || Date.parse(b.capturedAt) < Date.parse(closedAt))).map(b => b.raceId),
       ...observed.map(d => d.raceId),
     ]).size : null;
     const today = getLocalRacingDate(now);
@@ -126,6 +128,7 @@ export function buildAwProfitabilityReport(
     else if (!armedAt) noCapture = "Policy is unarmed.";
     else if (date < getLocalRacingDate(new Date(armedAt))) noCapture = "Date precedes activation.";
     else if (date > today) noCapture = "Collection date is in the future.";
+    else if (closedAt && date >= getLocalRacingDate(new Date(closedAt))) noCapture = `Closed to capture at ${closedAt}.`;
     else if (scheduled && id === AW_SAME_OR_POLICY && collection.sameOrWarning) noCapture = "Same-OR collector reported a warning. Check the morning collection log.";
     else if (scheduled && id !== AW_SAME_OR_POLICY && collection.reason === "aw_profit_shadow_warning_review_logs_no_replay") noCapture =
       "AW Profit collector reported a warning. Check the morning collection log.";
@@ -137,12 +140,12 @@ export function buildAwProfitabilityReport(
     else if (scheduled && collection.status === "started") noCapture = "The morning collection started. A completion record is pending.";
     else if (eligible) noCapture = "Pre-off source book exists. No frozen policy decision was recorded.";
     else if (date === today && !collection.end) noCapture = "Awaiting an eligible AW source book.";
-    policies.push({ id, name, armedAt: armedAt ?? null, unavailable, decisions, eligible, noCapture });
+    policies.push({ id, name, armedAt: armedAt ?? null, closedAt, unavailable, decisions, eligible, noCapture });
   }
 
   for (const id of [AW_PROFIT_V1, AW_PROFIT_V3]) {
     addPolicy(id, id === AW_PROFIT_V1 ? "AW Profit V1" : "AW Profit V3", profit?.armedAt, profitResult.status === "rejected",
-      profit?.races.map(r => {
+      profit?.races.filter(r => r.picks[id] !== undefined).map(r => {
         const runners = r.runners.map(x => ({ ...x, price: x.medianBookmakerDecimal }));
         const pick = (runnerId: string) => freezePick(runners, runnerId, r.completeMarket, r.outcomes[runnerId]);
         const selection = r.picks[id];
@@ -159,7 +162,7 @@ export function buildAwProfitabilityReport(
         }
         return { raceId: r.raceId, raceDate: r.raceDate, course: r.course, scheduledOff: r.scheduledOff,
           capturedAt: r.sourceCapturedAt, decidedAt: r.decidedAt, pick: selection ? pick(selection) : null, reference, reason };
-      }) ?? []);
+      }) ?? [], id === AW_PROFIT_V3 ? profit?.profitV3ClosedAt ?? collection.profitV3ClosedAt : undefined);
   }
   addPolicy(AW_SAME_OR_POLICY, "AW Same-OR Outsider V1", sameOr?.armedAt, sameOrResult.status === "rejected",
     sameOr?.observations.map(({ book, decidedAt, decision, outcomes }) => ({

@@ -70,6 +70,8 @@ const successorEpoch = z.object({ id: z.string(), ledger: z.string() }).strict()
 export const ORIGINAL_EPOCH_ID = "original-2026-11-11";
 export const ORIGINAL_EPOCH_REVISION = "e1b142d7a0a476bf39570bcdae00ad1d4e68a521";
 export const SUCCESSOR_ROOT = "data/research/prospective-epoch-successors";
+export const LEGACY_RETIREMENT = "legacy_programmes_stage2";
+export const RETIREMENT_ROOTS = ["scripts/local-automation.ts", "scripts/track-aw-profit-shadow.ts"] as const;
 const originalManifestSha256 = "67ff6f99c5a90975a82bbe149c17dc2649d4df1a260fb209be80dc9114d7ec59";
 export const successorManifestSchema = epochManifestSchema.extend({
   version: z.literal(3),
@@ -77,6 +79,7 @@ export const successorManifestSchema = epochManifestSchema.extend({
   predecessor: z.object({ id: z.union([z.literal(ORIGINAL_EPOCH_ID), successorId]), sha256: hash }).strict(),
   sourceRevision: revision,
   reason: z.string().trim().min(1),
+  retirement: z.literal(LEGACY_RETIREMENT).optional(),
   epochs: z.object({ positiveNeutral: successorEpoch, shadow: successorEpoch, marketEdge: successorEpoch }).strict(),
   shadowEpoch: z.string(),
   ledgerSourceHashes: z.object({ positiveNeutral: z.record(z.string(), hash), shadow: z.record(z.string(), hash),
@@ -95,6 +98,9 @@ export const successorManifestSchema = epochManifestSchema.extend({
 export type SuccessorManifest = z.infer<typeof successorManifestSchema>;
 export type CollectionManifest = EpochManifest | SuccessorManifest;
 export type EpochRecord = { id: string; path: string; sha256: string; manifest: CollectionManifest };
+export const retiresLegacyProgrammes = (manifest: CollectionManifest) => manifest.version === 3 && manifest.retirement === LEGACY_RETIREMENT;
+export const legacyRetirementBoundary = (chain: readonly EpochRecord[]) =>
+  chain.find(({ manifest }) => retiresLegacyProgrammes(manifest))?.manifest.activatedAt;
 export const successorManifestPath = (id: string) => `${SUCCESSOR_ROOT}/${id}/activation.json`;
 
 export function decodeEpochChain(original: Buffer, successors: { path: string; bytes: Buffer }[]): EpochRecord[] {
@@ -114,9 +120,11 @@ export function decodeEpochChain(original: Buffer, successors: { path: string; b
     const m = entry.manifest;
     if (chain.some(e => e.id === entry.id) || m.predecessor.id !== previous.id || m.predecessor.sha256 !== previous.sha256 ||
         Date.parse(m.activatedAt) <= Date.parse(previous.manifest.activatedAt)) throw new Error("Invalid successor chain");
+    if (retiresLegacyProgrammes(previous.manifest) && !retiresLegacyProgrammes(m)) throw new Error("Successor cannot reopen retired programmes");
+    const roots = retiresLegacyProgrammes(m) ? [...parent.roots, ...RETIREMENT_ROOTS] : parent.roots;
     if (JSON.stringify(m.models) !== JSON.stringify(parent.models) || JSON.stringify(m.rules) !== JSON.stringify(parent.rules) ||
         JSON.stringify(m.originalEvidenceHashes) !== JSON.stringify(parent.originalEvidenceHashes) ||
-        JSON.stringify(m.roots) !== JSON.stringify(parent.roots)) throw new Error("Successor changed original research model, rules, or roots");
+        JSON.stringify(m.roots) !== JSON.stringify(roots)) throw new Error("Successor changed original research model, rules, or roots");
     assertCompleteProvenance(m);
     chain.push(entry);
   }

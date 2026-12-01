@@ -10,7 +10,8 @@ export async function ProspectiveEpochDisclosure({ generation }: { generation?: 
     loadCurrentPositiveNeutralSummary(generation).catch(() => null),
   ]);
   return <>
-    <CurrentPositiveNeutralSummary summary={summary} epochId={report?.epochs.positiveNeutral.id} activatedAt={report?.activatedAt} />
+    <CurrentPositiveNeutralSummary summary={summary} epochId={report?.lastCollecting?.epochs.positiveNeutral.id}
+      activatedAt={report?.lastCollecting?.activatedAt} closedAt={report?.legacyClosedAt} />
     {report ? <section className="mt-5 border border-slate-300 bg-white p-4" aria-labelledby="collection-epochs-heading">
       <details className="group">
       <summary className="cursor-pointer list-none rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-slate-600 [&::-webkit-details-marker]:hidden">
@@ -22,7 +23,8 @@ export async function ProspectiveEpochDisclosure({ generation }: { generation?: 
             </span>
           </span>
         </h3>
-        {report.sourceStatus === "ACTIVE" && <p className="mt-1 text-xs text-slate-600">Successor epoch currently collecting</p>}
+        {report.legacyClosedAt ? <p className="mt-1 text-xs text-slate-600">CLOSED TO CAPTURE · <time dateTime={report.legacyClosedAt}>{report.legacyClosedAt}</time></p>
+          : report.sourceStatus === "ACTIVE" && <p className="mt-1 text-xs text-slate-600">Successor epoch currently collecting</p>}
       </summary>
       <p className="mt-1 text-sm">{report.sourceStatus}. Activation: {report.activatedAt ?? "pending verification"}. Historical backfill: none.</p>
       <p className="mt-1 text-xs text-slate-600">Collection semantics: {report.collectionSemantics ?? "not armed"}. Settlement: {report.settlementVersion ?? "not armed"}. Each epoch, family, model, cohort and recorded settlement version is reported separately. Original monitors below retain their original ledgers. Low Form retains its original settlement route; new collection is suspended.</p>

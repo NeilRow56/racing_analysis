@@ -7,7 +7,7 @@ import { homedir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import postgres from "postgres";
-import { loadEpochChain, requireActiveEpoch } from "../src/lib/racing/prospective-epoch-integrity";
+import { loadEpochChain, requireActiveEpoch, retiresLegacyProgrammes } from "../src/lib/racing/prospective-epoch-integrity";
 import { atomicOperationalJson, maintainLogs, RETENTION, type RetentionReport } from "./local-automation-retention";
 
 export const ROOT = "/Users/neilrowland/racing-analysis";
@@ -317,7 +317,7 @@ export async function runScheduled(role: Role, deps: Dependencies): Promise<numb
 
 type Book = { raceId: string; raceDate: string; capturedAt: string; completeMarket: boolean; scheduledOff: string; runners: { outcome: unknown; quotes?: unknown[] }[] };
 type Snapshot = { generation: Book[]; shadow: { raceId: string; capturedAt: string; production: Book }[]; edge: { raceId: string; capturedAt: string; completeMarket: boolean }[]; positive: { raceId: string; capturedAt: string }[] };
-export function evidenceStatus(snapshot: Snapshot, now: Date, armedAt: string) {
+export function evidenceStatus(snapshot: Snapshot, now: Date, armedAt: string, retired = false) {
   const key = (b: { raceId: string; capturedAt: string }) => `${b.raceId}|${b.capturedAt}`;
   // Only HURDLE coverage is compared with Hurdle Shadow/Edge. Positive/Neutral spans all families.
   const sources = new Map(snapshot.generation.map(b => [key(b), b]));
@@ -342,9 +342,11 @@ export function evidenceStatus(snapshot: Snapshot, now: Date, armedAt: string) {
       incompleteMarkets: snapshot.edge.filter(b => !b.completeMarket).map(key),
       pending: snapshot.edge.filter(b => paired.get(key(b))?.production.runners.some(r => r.outcome === null)).length,
       resolvedCompleteBooks: snapshot.edge.filter(b => b.completeMarket && paired.get(key(b))?.production.runners.every(r => r.outcome !== null)).length },
-    gaps: { productionWithoutShadow: shadowMissing, productionWithoutPositiveNeutral: current.filter(b => !positive.has(key(b))).map(key),
+    gaps: { retiredEpochCaptures: retired ? [...snapshot.shadow, ...snapshot.edge, ...snapshot.positive].map(key) : [],
+      productionWithoutShadow: retired ? [] : shadowMissing, productionWithoutPositiveNeutral: retired ? [] : current.filter(b => !positive.has(key(b))).map(key),
       shadowWithoutMarketEdge: snapshot.shadow.filter(b => !edges.has(key(b))).map(key),
       shadowWithoutProduction: snapshot.shadow.filter(b => !sources.has(key(b))).map(key), edgeWithoutShadow: snapshot.edge.filter(b => !paired.has(key(b))).map(key) },
+    retired,
     note: "Exact capture identities; production force-refresh books may legitimately lack a second first-per-race research observation. Gaps require review, never replay." };
 }
 
@@ -401,7 +403,7 @@ export async function statusReport(logRoot = LOG_ROOT, root = ROOT, now = new Da
       read<{ observations: Snapshot["edge"] }>(active.epochs.marketEdge.ledger),
       read<{ observations: Snapshot["positive"] }>(active.epochs.positiveNeutral.ledger),
     ]);
-    evidence = evidenceStatus({ generation: generation.races, shadow: shadow.observations, edge: edge.observations, positive: positive.observations }, now, active.activatedAt);
+    evidence = evidenceStatus({ generation: generation.races, shadow: shadow.observations, edge: edge.observations, positive: positive.observations }, now, active.activatedAt, retiresLegacyProgrammes(active));
   } catch { evidence = { unavailable: true, reason: "ledger_read_or_shape_failure_no_changes_attempted" }; }
   let lock: unknown = null;
   try { lock = JSON.parse(await readFile(join(logRoot, "workflow.lock"), "utf8")); } catch (error) { if ((error as NodeJS.ErrnoException).code !== "ENOENT") lock = "unreadable"; }
@@ -485,6 +487,7 @@ export function formatStatus(report: Awaited<ReturnType<typeof statusReport>>) {
     lines.push("  Unknown / unverifiable — frozen evidence could not be read", "", "DATA QUALITY", "  WARNING: Ledger read or shape failure; no evidence changed");
   } else {
     const e = report.evidence;
+    if (e.retired) lines.push("  Hurdle V3 Shadow, Market Edge and Positive/Neutral V2 are closed to capture. Historical settlement remains enabled.");
     for (const [name, cohort] of [["Positive/Neutral V2", e.positiveNeutral], ["Hurdle V3 Shadow V2", e.shadow], ["Hurdle V3 Market Edge V2", e.marketEdge]] as const) {
       lines.push(`  ${name}: Captured ${cohort.captured} | Resolved ${cohort.resolved} | Pending ${cohort.pending}`,
         `    Complete frozen market ${cohort.completeMarkets} | Incomplete frozen market ${cohort.incompleteMarkets.length} | Resolved complete ${cohort.resolvedCompleteBooks}`,
