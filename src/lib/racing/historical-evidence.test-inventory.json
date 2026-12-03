@@ -1,0 +1,259 @@
+{
+  "scope": "Test-only exact-byte checkpoints. Provide extracted archive members in RACING_EVIDENCE_CHECKPOINT_DIR, under archive stem and ledger basename. No interval is approved by byte identity alone.",
+  "ledgers": [
+    {
+      "path": "data/research/aw-tissue-v2-value-forward-v1.json",
+      "kind": "value-book",
+      "originalSha256": "3564333d38d360716f3377f2be12cf3bd2b1a08b9d87f804d1095dc085ef9cbf",
+      "originalStatus": "unresolved",
+      "checkpoints": [
+        {
+          "timestamp": "2026-10-25T13:52:35.201Z",
+          "sha256": "e6adc4941f8142df61ae934165f8e3a0c66ee63a0b2aded88e8a3373f3c740e9",
+          "archive": "racing-analysis-weekly-2026-10-25_135235.tar.gz",
+          "member": "racing-analysis-weekly-2026-10-25_135235/research/aw-tissue-v2-value-forward-v1.json",
+          "corroboration": "Git 007295603e95e2b8306fd52cc9e9f5c8f5242b07",
+          "records": 41,
+          "boundary": "Before the November 11 epoch",
+          "revision": "007295603e95e2b8306fd52cc9e9f5c8f5242b07"
+        },
+        {
+          "timestamp": "2026-11-12T14:02:23.231Z",
+          "sha256": "fbe89ef31f1a47bdd71f3ebc3abd279f0367c00e443bfe8ea56d554082517729",
+          "archive": "racing-analysis-weekly-2026-11-12_140223.tar.gz",
+          "member": "racing-analysis-weekly-2026-11-12_140223/research/aw-tissue-v2-value-forward-v1.json",
+          "corroboration": "Git e449541, docs/backup-ledger-reconciliation-2026-11-12.json",
+          "records": 200,
+          "boundary": "November 12 checkpoint; does not establish original November 11 bytes"
+        },
+        {
+          "timestamp": "2026-12-02T19:36:43.584Z",
+          "sha256": "88cbb7e891cc698e98da752729dbc29ca536d5570ee2373cc7d1f9cc578fb025",
+          "archive": "racing-analysis-weekly-2026-12-02_193643.tar.gz",
+          "member": "racing-analysis-weekly-2026-12-02_193643/research/aw-tissue-v2-value-forward-v1.json",
+          "corroboration": "Independent Google Drive restore; archive SHA-256 b90a4bacb53f4d0b36613f2b9d3ed3d125542e5cfed4dc042c79a8c792b7dfde",
+          "records": 450,
+          "boundary": "Stage 2 era independent recovery checkpoint; policy ledgers are not Stage 2 bindings"
+        }
+      ]
+    },
+    {
+      "path": "data/research/chase-jump-tissue-v1-value-forward-v1.json",
+      "kind": "value-book",
+      "originalSha256": "67f7e6ead02db7c4f7d0f2462d8c50e7996f661ecfb91a79ade04bab296bda4b",
+      "originalStatus": "unresolved",
+      "checkpoints": [
+        {
+          "timestamp": "2026-10-25T13:52:35.201Z",
+          "sha256": "0fa022b1c8fa6f147ceb540af9e17c5a96e45376986e2f2cb624b07188cf76ca",
+          "archive": "racing-analysis-weekly-2026-10-25_135235.tar.gz",
+          "member": "racing-analysis-weekly-2026-10-25_135235/research/chase-jump-tissue-v1-value-forward-v1.json",
+          "corroboration": "Git 007295603e95e2b8306fd52cc9e9f5c8f5242b07",
+          "records": 34,
+          "boundary": "Before the November 11 epoch",
+          "revision": "007295603e95e2b8306fd52cc9e9f5c8f5242b07"
+        },
+        {
+          "timestamp": "2026-11-12T14:02:23.231Z",
+          "sha256": "ca2f3cf5a73a43fd0f68bf3b3ba140609ff78b610852ab4fd4faebbbb464e3a3",
+          "archive": "racing-analysis-weekly-2026-11-12_140223.tar.gz",
+          "member": "racing-analysis-weekly-2026-11-12_140223/research/chase-jump-tissue-v1-value-forward-v1.json",
+          "corroboration": "Git e449541, docs/backup-ledger-reconciliation-2026-11-12.json",
+          "records": 152,
+          "boundary": "November 12 checkpoint; does not establish original November 11 bytes"
+        },
+        {
+          "timestamp": "2026-12-02T19:36:43.584Z",
+          "sha256": "70f7ca0bf0d024b90df18bcb2254f989fcb065dedd75ca9f32085f09dd025f5b",
+          "archive": "racing-analysis-weekly-2026-12-02_193643.tar.gz",
+          "member": "racing-analysis-weekly-2026-12-02_193643/research/chase-jump-tissue-v1-value-forward-v1.json",
+          "corroboration": "Independent Google Drive restore; archive SHA-256 b90a4bacb53f4d0b36613f2b9d3ed3d125542e5cfed4dc042c79a8c792b7dfde",
+          "records": 273,
+          "boundary": "Stage 2 era independent recovery checkpoint; policy ledgers are not Stage 2 bindings"
+        }
+      ]
+    },
+    {
+      "path": "data/research/forward-value-v1.json",
+      "kind": "forward-value",
+      "originalSha256": "b4d68d593d3f4c3b365c8edecaf139dcebf1607ac89dae1364ba655abe7e7036",
+      "originalStatus": "unresolved",
+      "checkpoints": [
+        {
+          "timestamp": "2026-10-18T07:17:51.558Z",
+          "sha256": "0a614c0cee775058ecd9dc69680eeeccd97bbdb0ee58fcdb06f4b7564a0e8897",
+          "archive": "racing-analysis-weekly-2026-10-18_071751.tar.gz",
+          "member": "racing-analysis-weekly-2026-10-18_071751/research/forward-value-v1.json",
+          "corroboration": "Git 4fa5724564072d22421523f709a9cceae22f199f",
+          "records": 869,
+          "boundary": "Before the November 11 epoch",
+          "revision": "4fa5724564072d22421523f709a9cceae22f199f"
+        },
+        {
+          "timestamp": "2026-11-12T14:02:23.231Z",
+          "sha256": "4a823aa7f1bf9535e5fbe1c66541d7e53c709f8ef90bb121ad913ddd871d5c32",
+          "archive": "racing-analysis-weekly-2026-11-12_140223.tar.gz",
+          "member": "racing-analysis-weekly-2026-11-12_140223/research/forward-value-v1.json",
+          "corroboration": "Git e449541, docs/backup-ledger-reconciliation-2026-11-12.json",
+          "records": 1725,
+          "boundary": "November 12 checkpoint; does not establish original November 11 bytes"
+        },
+        {
+          "timestamp": "2026-12-02T19:36:43.584Z",
+          "sha256": "6895e38b6a234b68948899a4b6ef39687d5bb92765b733a6764fd6de36f539d2",
+          "archive": "racing-analysis-weekly-2026-12-02_193643.tar.gz",
+          "member": "racing-analysis-weekly-2026-12-02_193643/research/forward-value-v1.json",
+          "corroboration": "Independent Google Drive restore; archive SHA-256 b90a4bacb53f4d0b36613f2b9d3ed3d125542e5cfed4dc042c79a8c792b7dfde",
+          "records": 2323,
+          "boundary": "Stage 2 era independent recovery checkpoint; policy ledgers are not Stage 2 bindings"
+        }
+      ]
+    },
+    {
+      "path": "data/research/hurdle-jump-tissue-v1-value-forward-v1.json",
+      "kind": "value-book",
+      "originalSha256": "e16471229d9427e80acb6c505d61e599a9ab1cc5ca35bfab9341b9a88d3bb2cf",
+      "originalStatus": "unresolved",
+      "checkpoints": [
+        {
+          "timestamp": "2026-10-25T13:52:35.201Z",
+          "sha256": "06813e2aac439428a94d1f09c64f9c8bd3f7769e45ef712b2a0c27294d4874de",
+          "archive": "racing-analysis-weekly-2026-10-25_135235.tar.gz",
+          "member": "racing-analysis-weekly-2026-10-25_135235/research/hurdle-jump-tissue-v1-value-forward-v1.json",
+          "corroboration": "Git 007295603e95e2b8306fd52cc9e9f5c8f5242b07",
+          "records": 55,
+          "boundary": "Before the November 11 epoch",
+          "revision": "007295603e95e2b8306fd52cc9e9f5c8f5242b07"
+        },
+        {
+          "timestamp": "2026-11-12T14:02:23.231Z",
+          "sha256": "b06203051d6942112d386671a100cebee217acd0b7774c00682225b59c062ba8",
+          "archive": "racing-analysis-weekly-2026-11-12_140223.tar.gz",
+          "member": "racing-analysis-weekly-2026-11-12_140223/research/hurdle-jump-tissue-v1-value-forward-v1.json",
+          "corroboration": "Git e449541, docs/backup-ledger-reconciliation-2026-11-12.json",
+          "records": 244,
+          "boundary": "November 12 checkpoint; does not establish original November 11 bytes"
+        },
+        {
+          "timestamp": "2026-12-02T19:36:43.584Z",
+          "sha256": "d269bddc3e326e38d3fb4dd1f4663a509d899767ccd6a893525727563a4cdfec",
+          "archive": "racing-analysis-weekly-2026-12-02_193643.tar.gz",
+          "member": "racing-analysis-weekly-2026-12-02_193643/research/hurdle-jump-tissue-v1-value-forward-v1.json",
+          "corroboration": "Independent Google Drive restore; archive SHA-256 b90a4bacb53f4d0b36613f2b9d3ed3d125542e5cfed4dc042c79a8c792b7dfde",
+          "records": 452,
+          "boundary": "Stage 2 era independent recovery checkpoint; policy ledgers are not Stage 2 bindings"
+        }
+      ]
+    },
+    {
+      "path": "data/research/jump-g4-forward-v1.json",
+      "kind": "g4",
+      "originalSha256": "60002997f7104caa839b7cf6ccb1ba10a3646a897006662f706ce3ef6a314796",
+      "originalStatus": "unresolved",
+      "checkpoints": [
+        {
+          "timestamp": "2026-10-18T07:17:51.558Z",
+          "sha256": "c3c151933fe32c0f926ae66798b5e5c7e3fd5e7f31d4ddfaef8ba9fd58d32afc",
+          "archive": "racing-analysis-weekly-2026-10-18_071751.tar.gz",
+          "member": "racing-analysis-weekly-2026-10-18_071751/research/jump-g4-forward-v1.json",
+          "corroboration": "Git 4fa5724564072d22421523f709a9cceae22f199f",
+          "records": 41,
+          "boundary": "Before the November 11 epoch",
+          "revision": "4fa5724564072d22421523f709a9cceae22f199f"
+        },
+        {
+          "timestamp": "2026-11-12T14:02:23.231Z",
+          "sha256": "e3b6086a48e3e67912a6c19436839352083de670f005dad17e1554be98af659f",
+          "archive": "racing-analysis-weekly-2026-11-12_140223.tar.gz",
+          "member": "racing-analysis-weekly-2026-11-12_140223/research/jump-g4-forward-v1.json",
+          "corroboration": "Git e449541, docs/backup-ledger-reconciliation-2026-11-12.json",
+          "records": 144,
+          "boundary": "November 12 checkpoint; does not establish original November 11 bytes"
+        },
+        {
+          "timestamp": "2026-12-02T19:36:43.584Z",
+          "sha256": "9ed8a57d09801b8b145aab7f6d5f9991e01daaa187ffe375e9aaccfa3157e893",
+          "archive": "racing-analysis-weekly-2026-12-02_193643.tar.gz",
+          "member": "racing-analysis-weekly-2026-12-02_193643/research/jump-g4-forward-v1.json",
+          "corroboration": "Independent Google Drive restore; archive SHA-256 b90a4bacb53f4d0b36613f2b9d3ed3d125542e5cfed4dc042c79a8c792b7dfde",
+          "records": 222,
+          "boundary": "Stage 2 era independent recovery checkpoint; policy ledgers are not Stage 2 bindings"
+        }
+      ]
+    },
+    {
+      "path": "data/research/or-best-l3-speed-forward-v1.json",
+      "kind": "or-speed",
+      "originalSha256": "b977456dc8bfd52148f467198c0b4b3032465b20f2f31d31e3fe08515e71f175",
+      "originalStatus": "unresolved",
+      "checkpoints": [
+        {
+          "timestamp": "2026-11-12T14:02:23.231Z",
+          "sha256": "06c7e0e29bc5b5eb09f5e01300f7fc67c3220eef5087278a1b7cfbd7fd6c70b5",
+          "archive": "racing-analysis-weekly-2026-11-12_140223.tar.gz",
+          "member": "racing-analysis-weekly-2026-11-12_140223/research/or-best-l3-speed-forward-v1.json",
+          "corroboration": "Git e449541, docs/backup-ledger-reconciliation-2026-11-12.json",
+          "records": 487,
+          "boundary": "November 12 checkpoint; does not establish original November 11 bytes"
+        },
+        {
+          "timestamp": "2026-12-02T19:36:43.584Z",
+          "sha256": "c17f633f9b5b764a9b1a0d8a9e8b5123de4d10eba614fce5ad439d769d4f6ae6",
+          "archive": "racing-analysis-weekly-2026-12-02_193643.tar.gz",
+          "member": "racing-analysis-weekly-2026-12-02_193643/research/or-best-l3-speed-forward-v1.json",
+          "corroboration": "Independent Google Drive restore; archive SHA-256 b90a4bacb53f4d0b36613f2b9d3ed3d125542e5cfed4dc042c79a8c792b7dfde",
+          "records": 854,
+          "boundary": "Stage 2 era independent recovery checkpoint; policy ledgers are not Stage 2 bindings"
+        }
+      ]
+    },
+    {
+      "path": "data/research/aw-rating-forward-v1.json",
+      "kind": "aw-rating",
+      "originalSha256": "759867f1e18f322b9e0997d77941a71ef862a7df93f4ed159b38dc43b8be3aaa",
+      "originalStatus": "authenticated",
+      "checkpoints": [
+        {
+          "timestamp": "2026-11-12T07:01:16Z",
+          "sha256": "759867f1e18f322b9e0997d77941a71ef862a7df93f4ed159b38dc43b8be3aaa",
+          "revision": "6f02bea3e1090eb89004b6a4eee50583396dd25e",
+          "corroboration": "Exact original digest in preservation-before.json",
+          "records": 448,
+          "boundary": "Authenticated original bytes retained in Git; timestamp is Git commit time"
+        },
+        {
+          "timestamp": "2026-11-12T14:02:23.231Z",
+          "sha256": "d0a65f55a6f5707c0ce149af42c54cf3eef8768c79134e3cdf47d722d7dc49fe",
+          "archive": "racing-analysis-weekly-2026-11-12_140223.tar.gz",
+          "member": "racing-analysis-weekly-2026-11-12_140223/research/aw-rating-forward-v1.json",
+          "corroboration": "Git e449541, docs/backup-ledger-reconciliation-2026-11-12.json",
+          "records": 448,
+          "boundary": "November 12 checkpoint; does not establish original November 11 bytes"
+        },
+        {
+          "timestamp": "2026-12-02T19:36:43.584Z",
+          "sha256": "0b0ef8f538d0230dbb4ecdfac2ad848258ed6f6016955d3d4c19b323412e7cb9",
+          "archive": "racing-analysis-weekly-2026-12-02_193643.tar.gz",
+          "member": "racing-analysis-weekly-2026-12-02_193643/research/aw-rating-forward-v1.json",
+          "corroboration": "Independent Google Drive restore; archive SHA-256 b90a4bacb53f4d0b36613f2b9d3ed3d125542e5cfed4dc042c79a8c792b7dfde",
+          "records": 706,
+          "boundary": "Stage 2 era independent recovery checkpoint; policy ledgers are not Stage 2 bindings"
+        }
+      ]
+    }
+  ],
+  "verifiedEpochs": [
+    [
+      "original-2026-11-11",
+      "67ff6f99c5a90975a82bbe149c17dc2649d4df1a260fb209be80dc9114d7ec59"
+    ],
+    [
+      "epoch-production-2026-11-29",
+      "1b5f242ad7a44638366e2599b11c3b99ed37f8a822007bfbd711f64842130640"
+    ],
+    [
+      "epoch-production-stage2-2026-12-01",
+      "126933beb6dfcf2059667c9a4085ff38e64c796a917d46db60623ba6067389a1"
+    ]
+  ]
+}

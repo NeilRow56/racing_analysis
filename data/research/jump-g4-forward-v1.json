@@ -13024,8 +13024,16 @@
         "priceVersionSource": "sporting_life_median_bookmaker_at_capture_v1",
         "bookmakerQuoteCount": 3
       },
-      "outcome": null,
-      "settledAt": null
+      "outcome": {
+        "settlementVersion": "canonical_settlement_v3",
+        "finishingPosition": 7,
+        "resultStatus": "finished",
+        "won": false,
+        "deadHeatDivisor": 1,
+        "finalSp": 19,
+        "profitLoss": -1
+      },
+      "settledAt": "2026-12-01T13:02:45.831Z"
     },
     {
       "raceId": "31b37e6b-2332-4e5d-a7bf-f77c5db8b49c",
@@ -13077,8 +13085,260 @@
         "priceVersionSource": "sporting_life_median_bookmaker_at_capture_v1",
         "bookmakerQuoteCount": 3
       },
-      "outcome": null,
-      "settledAt": null
+      "outcome": {
+        "settlementVersion": "canonical_settlement_v3",
+        "finishingPosition": 4,
+        "resultStatus": "finished",
+        "won": false,
+        "deadHeatDivisor": 1,
+        "finalSp": 67,
+        "profitLoss": -1
+      },
+      "settledAt": "2026-12-01T16:02:09.776Z"
+    },
+    {
+      "raceId": "33bd6eec-a89a-42ac-bfb1-d72b595e663e",
+      "sourceId": "951304",
+      "raceDate": "2026-12-02",
+      "scheduledOff": "2026-12-02T12:20:00.000Z",
+      "scheduledTime": "12:20",
+      "course": "Catterick",
+      "raceName": "racingtv.com Conditional Jockeys' Handicap Hurdle",
+      "subtype": "Hurdle",
+      "subtypeCode": "hurdle",
+      "handicapStatus": "handicap",
+      "fieldSize": 6,
+      "runnerId": "840084df-4224-46e3-b7b1-a750ab76ef52",
+      "horseId": "fd3ed169-8071-45d9-8a9c-16aa05b3dff1",
+      "horseName": "East Eagle",
+      "recordedAt": "2026-12-02T08:04:25.386Z",
+      "recordedPreRace": true,
+      "components": {
+        "averageL3JumpSpeed": 126.18587201620421,
+        "averageL3JumpSpeedRank": 1,
+        "latestJumpSpeed": 142.55010419557058,
+        "previousJumpSpeed": 120.50982140489182,
+        "latestMinusPrevious": 22.04028279067876,
+        "previousClass": 4,
+        "currentClass": 5,
+        "classDropAmount": 1
+      },
+      "context": {
+        "officialRating": 98,
+        "officialRatingRank": 1,
+        "officialRatingTop3": true,
+        "officialRatingGapToBest": 0,
+        "officialRatingRelativeToFieldMean": 10.5,
+        "trainerPriorRate": 6.315789473684211,
+        "jockeyPriorRate": 13.763066202090593,
+        "daysSinceRun": 11,
+        "priorUsableJumpSpeedCount": 23,
+        "jprARank": 3,
+        "jprBRank": 1,
+        "jumpTissueRank": null,
+        "jumpTissueProbability": null
+      },
+      "market": {
+        "medianBookmakerDecimal": 3,
+        "impliedProbability": 0.3333333333333333,
+        "marketRank": 1,
+        "priceCapturedAt": "2026-12-02T08:04:25.386Z",
+        "priceVersionSource": "sporting_life_median_bookmaker_at_capture_v1",
+        "bookmakerQuoteCount": 3
+      },
+      "outcome": {
+        "settlementVersion": "canonical_settlement_v3",
+        "finishingPosition": 4,
+        "resultStatus": "finished",
+        "won": false,
+        "deadHeatDivisor": 1,
+        "finalSp": 3.25,
+        "profitLoss": -1
+      },
+      "settledAt": "2026-12-02T13:02:56.076Z"
+    },
+    {
+      "raceId": "e2c3804f-a123-4309-b751-1c11ab8b5a47",
+      "sourceId": "951886",
+      "raceDate": "2026-12-02",
+      "scheduledOff": "2026-12-02T14:20:00.000Z",
+      "scheduledTime": "14:20",
+      "course": "Catterick",
+      "raceName": "Book Now For New Year's Day Handicap Hurdle",
+      "subtype": "Hurdle",
+      "subtypeCode": "hurdle",
+      "handicapStatus": "handicap",
+      "fieldSize": 8,
+      "runnerId": "e46d30f0-9a72-4bf1-9368-036ec3e1914e",
+      "horseId": "f1ab1ac4-9ba2-47bf-aff8-b3944f668b94",
+      "horseName": "Lightening Company",
+      "recordedAt": "2026-12-02T08:04:25.386Z",
+      "recordedPreRace": true,
+      "components": {
+        "averageL3JumpSpeed": 112.63342248729276,
+        "averageL3JumpSpeedRank": 1,
+        "latestJumpSpeed": 120.40458525403876,
+        "previousJumpSpeed": 104.86225972054675,
+        "latestMinusPrevious": 15.542325533492019,
+        "previousClass": 4,
+        "currentClass": 5,
+        "classDropAmount": 1
+      },
+      "context": {
+        "officialRating": 104,
+        "officialRatingRank": 2,
+        "officialRatingTop3": true,
+        "officialRatingGapToBest": 1,
+        "officialRatingRelativeToFieldMean": 7.875,
+        "trainerPriorRate": 13.733333333333334,
+        "jockeyPriorRate": 17.53393665158371,
+        "daysSinceRun": 76,
+        "priorUsableJumpSpeedCount": 7,
+        "jprARank": 1,
+        "jprBRank": 1,
+        "jumpTissueRank": null,
+        "jumpTissueProbability": null
+      },
+      "market": {
+        "medianBookmakerDecimal": 7.5,
+        "impliedProbability": 0.13333333333333333,
+        "marketRank": 4,
+        "priceCapturedAt": "2026-12-02T08:04:25.386Z",
+        "priceVersionSource": "sporting_life_median_bookmaker_at_capture_v1",
+        "bookmakerQuoteCount": 3
+      },
+      "outcome": {
+        "settlementVersion": "canonical_settlement_v3",
+        "finishingPosition": 7,
+        "resultStatus": "finished",
+        "won": false,
+        "deadHeatDivisor": 1,
+        "finalSp": 9,
+        "profitLoss": -1
+      },
+      "settledAt": "2026-12-02T16:02:12.207Z"
+    },
+    {
+      "raceId": "a695d752-3247-4313-990d-0f6f4d434e90",
+      "sourceId": "951332",
+      "raceDate": "2026-12-02",
+      "scheduledOff": "2026-12-02T13:35:00.000Z",
+      "scheduledTime": "13:35",
+      "course": "Haydock",
+      "raceName": "FDL Packaging Group Novices' Hurdle (GBB Race)",
+      "subtype": "Hurdle",
+      "subtypeCode": "hurdle",
+      "handicapStatus": "non_handicap",
+      "fieldSize": 9,
+      "runnerId": "5aa32c58-bda7-4343-a9fc-1db144cd4d72",
+      "horseId": "b6f28516-2bc6-4570-b001-20b9a94778f5",
+      "horseName": "Venezuelan",
+      "recordedAt": "2026-12-02T08:04:25.386Z",
+      "recordedPreRace": true,
+      "components": {
+        "averageL3JumpSpeed": 110.33289450041869,
+        "averageL3JumpSpeedRank": 1,
+        "latestJumpSpeed": 124.47698136363636,
+        "previousJumpSpeed": 96.18880763720102,
+        "latestMinusPrevious": 28.288173726435332,
+        "previousClass": 3,
+        "currentClass": 4,
+        "classDropAmount": 1
+      },
+      "context": {
+        "officialRating": null,
+        "officialRatingRank": null,
+        "officialRatingTop3": null,
+        "officialRatingGapToBest": null,
+        "officialRatingRelativeToFieldMean": null,
+        "trainerPriorRate": 11.521739130434783,
+        "jockeyPriorRate": 7.632093933463796,
+        "daysSinceRun": 32,
+        "priorUsableJumpSpeedCount": 2,
+        "jprARank": 3,
+        "jprBRank": null,
+        "jumpTissueRank": null,
+        "jumpTissueProbability": null
+      },
+      "market": {
+        "medianBookmakerDecimal": 41,
+        "impliedProbability": 0.024390243902439025,
+        "marketRank": 4,
+        "priceCapturedAt": "2026-12-02T08:04:25.386Z",
+        "priceVersionSource": "sporting_life_median_bookmaker_at_capture_v1",
+        "bookmakerQuoteCount": 3
+      },
+      "outcome": {
+        "settlementVersion": "canonical_settlement_v3",
+        "finishingPosition": 4,
+        "resultStatus": "finished",
+        "won": false,
+        "deadHeatDivisor": 1,
+        "finalSp": 13,
+        "profitLoss": -1
+      },
+      "settledAt": "2026-12-02T16:02:12.207Z"
+    },
+    {
+      "raceId": "21b4bc35-5061-4bfa-b920-b96787022416",
+      "sourceId": "951334",
+      "raceDate": "2026-12-02",
+      "scheduledOff": "2026-12-02T14:05:00.000Z",
+      "scheduledTime": "14:05",
+      "course": "Haydock",
+      "raceName": "CopyBet Proudly Backs UK Horse Racing Veterans' Handicap Chase",
+      "subtype": "Chase",
+      "subtypeCode": "chase",
+      "handicapStatus": "handicap",
+      "fieldSize": 8,
+      "runnerId": "f7627461-639a-4ced-8c22-0a1c866cb96b",
+      "horseId": "e6999f98-cbb2-451d-b559-350060757de1",
+      "horseName": "Your Darling",
+      "recordedAt": "2026-12-02T08:04:25.386Z",
+      "recordedPreRace": true,
+      "components": {
+        "averageL3JumpSpeed": 114.6454940433682,
+        "averageL3JumpSpeedRank": 2,
+        "latestJumpSpeed": 117.47573899478458,
+        "previousJumpSpeed": 111.81524909195183,
+        "latestMinusPrevious": 5.660489902832751,
+        "previousClass": 1,
+        "currentClass": 2,
+        "classDropAmount": 1
+      },
+      "context": {
+        "officialRating": 145,
+        "officialRatingRank": 2,
+        "officialRatingTop3": true,
+        "officialRatingGapToBest": 4,
+        "officialRatingRelativeToFieldMean": 4,
+        "trainerPriorRate": 20.266666666666666,
+        "jockeyPriorRate": 20.74652777777778,
+        "daysSinceRun": 31,
+        "priorUsableJumpSpeedCount": 6,
+        "jprARank": 1,
+        "jprBRank": 2,
+        "jumpTissueRank": null,
+        "jumpTissueProbability": null
+      },
+      "market": {
+        "medianBookmakerDecimal": 4.5,
+        "impliedProbability": 0.2222222222222222,
+        "marketRank": 1,
+        "priceCapturedAt": "2026-12-02T08:04:25.386Z",
+        "priceVersionSource": "sporting_life_median_bookmaker_at_capture_v1",
+        "bookmakerQuoteCount": 3
+      },
+      "outcome": {
+        "settlementVersion": "canonical_settlement_v3",
+        "finishingPosition": 4,
+        "resultStatus": "finished",
+        "won": false,
+        "deadHeatDivisor": 1,
+        "finalSp": 4,
+        "profitLoss": -1
+      },
+      "settledAt": "2026-12-02T16:02:12.207Z"
     }
   ]
 }

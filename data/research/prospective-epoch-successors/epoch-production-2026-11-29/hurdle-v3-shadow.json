@@ -22431,7 +22431,17 @@
                 "decimalOdds": 1.44
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": true,
+              "finishPosition": 1,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 1.44,
+              "profitLoss": 0.43999999999999995,
+              "settledAt": "2026-12-01T13:02:45.831Z"
+            }
           },
           {
             "runnerId": "f5ad6e37-c832-4e5d-8481-c12dffa07e1d",
@@ -22550,7 +22560,17 @@
                 "decimalOdds": 5
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 4,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T13:02:45.831Z"
+            }
           },
           {
             "runnerId": "747e06e7-0df9-4e20-b6ee-a350cb3d6475",
@@ -22669,7 +22689,17 @@
                 "decimalOdds": 6
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 5,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T13:02:45.831Z"
+            }
           },
           {
             "runnerId": "2aae8425-2347-4fff-9984-e2aed980ed3b",
@@ -22788,7 +22818,17 @@
                 "decimalOdds": 17
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 3,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T13:02:45.831Z"
+            }
           },
           {
             "runnerId": "bde50f7f-75af-4fb0-9291-432306a37298",
@@ -22907,7 +22947,17 @@
                 "decimalOdds": 126
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 2,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T13:02:45.831Z"
+            }
           }
         ]
       },
@@ -23753,7 +23803,17 @@
                 "decimalOdds": 1.91
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": true,
+              "finishPosition": 1,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 1.91,
+              "profitLoss": 0.9099999999999999,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           },
           {
             "runnerId": "ab1c8bb1-6044-405c-96fd-0c01cd1b7f20",
@@ -23872,7 +23932,17 @@
                 "decimalOdds": 2.2
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 3,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           },
           {
             "runnerId": "dca29b81-e0c8-4c94-9a47-601f75f44063",
@@ -23991,7 +24061,17 @@
                 "decimalOdds": 10
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "NR",
+              "winner": null,
+              "finishPosition": null,
+              "resultStatus": "non_runner",
+              "deadHeatDivisor": 1,
+              "grossReturn": null,
+              "profitLoss": null,
+              "settledAt": "2026-12-01T13:02:45.831Z"
+            }
           },
           {
             "runnerId": "2f7b6e63-6b47-410f-b37d-2773d5bfabb3",
@@ -24110,7 +24190,17 @@
                 "decimalOdds": 26
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 2,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           },
           {
             "runnerId": "323d816c-40dd-4475-b0e7-e9bb07e2a200",
@@ -24229,7 +24319,17 @@
                 "decimalOdds": 81
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 4,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           }
         ]
       },
@@ -25023,7 +25123,17 @@
                 "decimalOdds": 4.5
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 3,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           },
           {
             "runnerId": "5935cb01-0457-451a-8331-23dffa6b9573",
@@ -25142,7 +25252,17 @@
                 "decimalOdds": 5
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "NR",
+              "winner": null,
+              "finishPosition": null,
+              "resultStatus": "non_runner",
+              "deadHeatDivisor": 1,
+              "grossReturn": null,
+              "profitLoss": null,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           },
           {
             "runnerId": "42269820-2f64-4421-aff0-0a0caae7ce5e",
@@ -25261,7 +25381,17 @@
                 "decimalOdds": 5.5
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 4,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           },
           {
             "runnerId": "1beaf5df-0301-4ee8-8e73-e8821fd6abfe",
@@ -25380,7 +25510,17 @@
                 "decimalOdds": 8
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 2,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           },
           {
             "runnerId": "0ff61e8a-c420-438a-b9e5-da7421115b59",
@@ -25499,7 +25639,17 @@
                 "decimalOdds": 8
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 5,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           },
           {
             "runnerId": "705d60e3-29fe-41ab-956c-ef90fd962d0d",
@@ -25618,7 +25768,17 @@
                 "decimalOdds": 9
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 7,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           },
           {
             "runnerId": "7953dec1-f64b-4295-9a1c-c49ccdb3458b",
@@ -25737,7 +25897,17 @@
                 "decimalOdds": 10
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 6,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           },
           {
             "runnerId": "a991e4a3-3bf4-4f8f-8635-1bd47333412d",
@@ -25856,7 +26026,17 @@
                 "decimalOdds": 11
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": true,
+              "finishPosition": 1,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 11,
+              "profitLoss": 10,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           },
           {
             "runnerId": "ee645172-2f0f-477c-ac4a-46c7ea42f7d2",
@@ -25975,7 +26155,17 @@
                 "decimalOdds": 29
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": null,
+              "resultStatus": "pulled_up",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           }
         ]
       },
@@ -28101,7 +28291,17 @@
                 "decimalOdds": 2.38
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": true,
+              "finishPosition": 1,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 2.38,
+              "profitLoss": 1.38,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           },
           {
             "runnerId": "f9a97d74-acae-4b68-bd6d-90aa04003c3e",
@@ -28220,7 +28420,17 @@
                 "decimalOdds": 4.5
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 9,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           },
           {
             "runnerId": "495f0730-f88d-462a-af3e-2708b3721e35",
@@ -28339,7 +28549,17 @@
                 "decimalOdds": 6
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 4,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           },
           {
             "runnerId": "03054ef2-446b-4227-9070-608bb9764c7e",
@@ -28458,7 +28678,17 @@
                 "decimalOdds": 6
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 2,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           },
           {
             "runnerId": "ef81fb98-1131-4fac-9e83-b2f457de24fb",
@@ -28577,7 +28807,17 @@
                 "decimalOdds": 12
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 3,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           },
           {
             "runnerId": "e7b81193-840b-4373-a013-c6ffe9fed648",
@@ -28696,7 +28936,17 @@
                 "decimalOdds": 13
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": null,
+              "resultStatus": "pulled_up",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           },
           {
             "runnerId": "39ba6229-348e-4c96-8855-66f29c0215fc",
@@ -28815,7 +29065,17 @@
                 "decimalOdds": 41
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 5,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           },
           {
             "runnerId": "9c76e027-723e-4bf6-a1b3-cd7449446652",
@@ -28934,7 +29194,17 @@
                 "decimalOdds": 67
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 6,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           },
           {
             "runnerId": "336cd705-7919-4db0-a358-467ff85342d9",
@@ -29053,7 +29323,17 @@
                 "decimalOdds": 67
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": null,
+              "resultStatus": "pulled_up",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           },
           {
             "runnerId": "0db4e8dc-d63d-4e89-bfe4-f839cd73840e",
@@ -29172,7 +29452,17 @@
                 "decimalOdds": 91
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 7,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           },
           {
             "runnerId": "0c127c24-b177-4f78-a4c3-d9a957a0fde3",
@@ -29291,7 +29581,17 @@
                 "decimalOdds": 101
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": null,
+              "resultStatus": "pulled_up",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           },
           {
             "runnerId": "22153ad5-b1a5-4c88-b5c0-382df8f53c65",
@@ -29410,7 +29710,17 @@
                 "decimalOdds": 201
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 8,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           },
           {
             "runnerId": "e9caf013-344a-4518-bf44-07beba430e49",
@@ -29529,7 +29839,17 @@
                 "decimalOdds": 201
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": null,
+              "resultStatus": "pulled_up",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           }
         ]
       },
@@ -31155,7 +31475,17 @@
                 "decimalOdds": 2.25
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": true,
+              "finishPosition": 1,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 2.25,
+              "profitLoss": 1.25,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           },
           {
             "runnerId": "47fe0962-8b4d-4c08-bd9a-3cce817d34a2",
@@ -31274,7 +31604,17 @@
                 "decimalOdds": 5.5
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 5,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           },
           {
             "runnerId": "c5ef4d39-3836-42c0-903c-94425cde4a16",
@@ -31393,7 +31733,17 @@
                 "decimalOdds": 7.5
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": null,
+              "resultStatus": "pulled_up",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           },
           {
             "runnerId": "d88a4be3-5d5d-4634-8379-f8c5d4d586de",
@@ -31512,7 +31862,17 @@
                 "decimalOdds": 10
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": null,
+              "resultStatus": "pulled_up",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           },
           {
             "runnerId": "174da9a5-10f3-4e5d-9a7d-6b43117b3f4e",
@@ -31631,7 +31991,17 @@
                 "decimalOdds": 11
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 3,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           },
           {
             "runnerId": "44e268e5-5b2f-43e8-98c5-2484b4045538",
@@ -31750,7 +32120,17 @@
                 "decimalOdds": 13
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 2,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           },
           {
             "runnerId": "e0108135-6943-4532-94fe-85d9b260905d",
@@ -31869,7 +32249,17 @@
                 "decimalOdds": 15
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 6,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           },
           {
             "runnerId": "4596f8ca-6ed1-405b-bb4a-d2da9c95fda1",
@@ -31988,7 +32378,17 @@
                 "decimalOdds": 15
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "NR",
+              "winner": null,
+              "finishPosition": null,
+              "resultStatus": "non_runner",
+              "deadHeatDivisor": 1,
+              "grossReturn": null,
+              "profitLoss": null,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           },
           {
             "runnerId": "2b0b399a-0a0f-4687-9370-4e63d0ebc933",
@@ -32107,7 +32507,17 @@
                 "decimalOdds": 51
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 4,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           }
         ]
       },
@@ -34129,7 +34539,17 @@
                 "decimalOdds": 2.88
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 2,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           },
           {
             "runnerId": "c9c1ede2-0826-409c-bde7-9875f18b1458",
@@ -34248,7 +34668,17 @@
                 "decimalOdds": 3.5
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": true,
+              "finishPosition": 1,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 3.5,
+              "profitLoss": 2.5,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           },
           {
             "runnerId": "e9e5ef68-e9e1-4506-a965-8692c201175f",
@@ -34367,7 +34797,17 @@
                 "decimalOdds": 6
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": null,
+              "resultStatus": "pulled_up",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           },
           {
             "runnerId": "dc87543a-5b17-4abf-ba6a-b00824e26761",
@@ -34486,7 +34926,17 @@
                 "decimalOdds": 9.5
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 4,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           },
           {
             "runnerId": "62053adb-430a-4305-867d-5880ebe9cc7f",
@@ -34605,7 +35055,17 @@
                 "decimalOdds": 12
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 3,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           },
           {
             "runnerId": "16e42dba-ed53-4b0f-93b6-99adcae47d91",
@@ -34724,7 +35184,17 @@
                 "decimalOdds": 12
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": null,
+              "resultStatus": "pulled_up",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           },
           {
             "runnerId": "a25adb87-5a9a-4cb3-9d50-2ae900184174",
@@ -34843,7 +35313,17 @@
                 "decimalOdds": 29
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 6,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           },
           {
             "runnerId": "f41ed6e2-4998-4ab3-bd90-0503c9b34060",
@@ -34962,7 +35442,17 @@
                 "decimalOdds": 34
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "NR",
+              "winner": null,
+              "finishPosition": null,
+              "resultStatus": "non_runner",
+              "deadHeatDivisor": 1,
+              "grossReturn": null,
+              "profitLoss": null,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           },
           {
             "runnerId": "666850d0-869c-4dc6-ae17-35ffcfec7f24",
@@ -35081,7 +35571,17 @@
                 "decimalOdds": 41
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 5,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           },
           {
             "runnerId": "25ff0dde-763a-4d59-b5bd-3012daf197cc",
@@ -35200,7 +35700,17 @@
                 "decimalOdds": 126
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 7,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           }
         ]
       },
@@ -37311,7 +37821,17 @@
                 "decimalOdds": 3
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": true,
+              "finishPosition": 1,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 3,
+              "profitLoss": 2,
+              "settledAt": "2026-12-01T13:02:45.831Z"
+            }
           },
           {
             "runnerId": "8ec42870-a992-44ce-93b8-900f3f87ff00",
@@ -37430,7 +37950,17 @@
                 "decimalOdds": 4.5
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 12,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T13:02:45.831Z"
+            }
           },
           {
             "runnerId": "90446c7a-9666-4ce2-9c3b-852af3db378a",
@@ -37549,7 +38079,17 @@
                 "decimalOdds": 5.5
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 5,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T13:02:45.831Z"
+            }
           },
           {
             "runnerId": "706a7a1a-0e95-4c43-87cc-2e766f5a0a23",
@@ -37668,7 +38208,17 @@
                 "decimalOdds": 6.5
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 6,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T13:02:45.831Z"
+            }
           },
           {
             "runnerId": "b2c0c813-411f-458c-bd65-061ace5ed93d",
@@ -37787,7 +38337,17 @@
                 "decimalOdds": 7.5
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 2,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T13:02:45.831Z"
+            }
           },
           {
             "runnerId": "1a781cb9-bdf9-46f3-af93-8c87d1798be6",
@@ -37906,7 +38466,17 @@
                 "decimalOdds": 9
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 7,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T13:02:45.831Z"
+            }
           },
           {
             "runnerId": "dec664b9-0798-4402-ae71-3f52512b0a93",
@@ -38025,7 +38595,17 @@
                 "decimalOdds": 21
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 4,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T13:02:45.831Z"
+            }
           },
           {
             "runnerId": "1dbc1280-b36c-4c46-87cc-bcb87fa81be8",
@@ -38144,7 +38724,17 @@
                 "decimalOdds": 34
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 10,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T13:02:45.831Z"
+            }
           },
           {
             "runnerId": "39465aa6-52f2-47e4-b1ea-d52ad22a509d",
@@ -38263,7 +38853,17 @@
                 "decimalOdds": 51
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 3,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T13:02:45.831Z"
+            }
           },
           {
             "runnerId": "e32f2778-5a1f-4bff-8346-9ddb2ed55005",
@@ -38382,7 +38982,17 @@
                 "decimalOdds": 51
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 13,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T13:02:45.831Z"
+            }
           },
           {
             "runnerId": "7e2f0abc-3712-49a4-89c9-0275a173b99e",
@@ -38501,7 +39111,17 @@
                 "decimalOdds": 67
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 11,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T13:02:45.831Z"
+            }
           },
           {
             "runnerId": "8f0f5abb-a90e-4450-999a-5f1a0bd3b7b7",
@@ -38620,7 +39240,17 @@
                 "decimalOdds": 67
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": null,
+              "resultStatus": "pulled_up",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T13:02:45.831Z"
+            }
           },
           {
             "runnerId": "fceb57c8-ba1d-4e4f-a697-2cc291dbc27a",
@@ -38739,7 +39369,17 @@
                 "decimalOdds": 81
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 8,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T13:02:45.831Z"
+            }
           },
           {
             "runnerId": "7792508b-1a0e-44ea-b467-d575f851312d",
@@ -38858,7 +39498,17 @@
                 "decimalOdds": 81
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 9,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T13:02:45.831Z"
+            }
           }
         ]
       },
@@ -40805,7 +41455,17 @@
                 "decimalOdds": 5
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 10,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T13:02:45.831Z"
+            }
           },
           {
             "runnerId": "96633837-64cc-4b43-a100-62851e76790b",
@@ -40924,7 +41584,17 @@
                 "decimalOdds": 6.5
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 3,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T13:02:45.831Z"
+            }
           },
           {
             "runnerId": "0f0dc3d2-14b5-4d4f-8fd9-e6d59bafb7a7",
@@ -41043,7 +41713,17 @@
                 "decimalOdds": 6.5
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 4,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T13:02:45.831Z"
+            }
           },
           {
             "runnerId": "6ab1daf3-4d4b-48be-b6d6-63483f81f061",
@@ -41162,7 +41842,17 @@
                 "decimalOdds": 7
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": true,
+              "finishPosition": 1,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 7,
+              "profitLoss": 6,
+              "settledAt": "2026-12-01T13:02:45.831Z"
+            }
           },
           {
             "runnerId": "b7ba9abd-8ceb-4471-9388-da69e69efae3",
@@ -41281,7 +41971,17 @@
                 "decimalOdds": 8
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": null,
+              "resultStatus": "pulled_up",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T13:02:45.831Z"
+            }
           },
           {
             "runnerId": "df56d9f0-b7b9-4668-bae1-7c1b2689b6ba",
@@ -41400,7 +42100,17 @@
                 "decimalOdds": 8.5
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 2,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T13:02:45.831Z"
+            }
           },
           {
             "runnerId": "796bf439-8686-4824-a007-5294631cb8b0",
@@ -41519,7 +42229,17 @@
                 "decimalOdds": 10
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 7,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T13:02:45.831Z"
+            }
           },
           {
             "runnerId": "fb502d1e-99cd-48eb-9e27-d0dde6034f17",
@@ -41638,7 +42358,17 @@
                 "decimalOdds": 11
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "NR",
+              "winner": null,
+              "finishPosition": null,
+              "resultStatus": "non_runner",
+              "deadHeatDivisor": 1,
+              "grossReturn": null,
+              "profitLoss": null,
+              "settledAt": "2026-12-01T13:02:45.831Z"
+            }
           },
           {
             "runnerId": "efda7940-3f1b-4c0c-a826-60bf0cd12503",
@@ -41757,7 +42487,17 @@
                 "decimalOdds": 12
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 11,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T13:02:45.831Z"
+            }
           },
           {
             "runnerId": "2b72980f-fada-4d27-8b5d-1aa868184409",
@@ -41876,7 +42616,17 @@
                 "decimalOdds": 15
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 6,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T13:02:45.831Z"
+            }
           },
           {
             "runnerId": "721b6422-6bad-4f06-9bfd-35faa9d40947",
@@ -41995,7 +42745,17 @@
                 "decimalOdds": 19
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "NR",
+              "winner": null,
+              "finishPosition": null,
+              "resultStatus": "non_runner",
+              "deadHeatDivisor": 1,
+              "grossReturn": null,
+              "profitLoss": null,
+              "settledAt": "2026-12-01T13:02:45.831Z"
+            }
           },
           {
             "runnerId": "37b9bc3e-dc88-4790-bb0c-05c0050bbd15",
@@ -42114,7 +42874,17 @@
                 "decimalOdds": 21
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 5,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T13:02:45.831Z"
+            }
           },
           {
             "runnerId": "7c9566bd-19ee-4539-addb-f56350c8371b",
@@ -42233,7 +43003,17 @@
                 "decimalOdds": 26
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 8,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T13:02:45.831Z"
+            }
           },
           {
             "runnerId": "740decf8-cd3c-449a-ba96-0f832cc1fb75",
@@ -42352,7 +43132,17 @@
                 "decimalOdds": 26
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 13,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T13:02:45.831Z"
+            }
           },
           {
             "runnerId": "20108c7d-f1a0-4270-8da1-2fdebac2c7c7",
@@ -42471,7 +43261,17 @@
                 "decimalOdds": 26
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 12,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T13:02:45.831Z"
+            }
           },
           {
             "runnerId": "4be957e9-264a-4fc0-b359-2db921ec407f",
@@ -42590,7 +43390,17 @@
                 "decimalOdds": 26
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 9,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T13:02:45.831Z"
+            }
           },
           {
             "runnerId": "070d6ada-2b2b-4735-a8d2-bb43b761dc83",
@@ -42709,7 +43519,17 @@
                 "decimalOdds": 34
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": null,
+              "resultStatus": "pulled_up",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T13:02:45.831Z"
+            }
           },
           {
             "runnerId": "1a0e0eb4-f6f5-40e3-992a-07ee1276c6be",
@@ -42828,7 +43648,17 @@
                 "decimalOdds": 34
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "NR",
+              "winner": null,
+              "finishPosition": null,
+              "resultStatus": "non_runner",
+              "deadHeatDivisor": 1,
+              "grossReturn": null,
+              "profitLoss": null,
+              "settledAt": "2026-12-01T13:02:45.831Z"
+            }
           },
           {
             "runnerId": "6d032256-b1e9-43cf-8165-4627a95968d5",
@@ -42947,7 +43777,17 @@
                 "decimalOdds": 51
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 14,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T13:02:45.831Z"
+            }
           }
         ]
       },
@@ -46621,7 +47461,17 @@
                 "decimalOdds": 1.83
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 4,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T16:02:09.776Z"
+            }
           },
           {
             "runnerId": "324abd4e-bde1-49a6-a0b8-2f7dc32541a2",
@@ -46740,7 +47590,17 @@
                 "decimalOdds": 3.5
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "NR",
+              "winner": null,
+              "finishPosition": null,
+              "resultStatus": "non_runner",
+              "deadHeatDivisor": 1,
+              "grossReturn": null,
+              "profitLoss": null,
+              "settledAt": "2026-12-01T13:02:45.831Z"
+            }
           },
           {
             "runnerId": "55b09adb-45e8-4596-8db3-8f5c2106a769",
@@ -46859,7 +47719,17 @@
                 "decimalOdds": 6
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": true,
+              "finishPosition": 1,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 6,
+              "profitLoss": 5,
+              "settledAt": "2026-12-01T16:02:09.776Z"
+            }
           },
           {
             "runnerId": "4a8273fb-c38f-4bc0-982b-043014148c5e",
@@ -46978,7 +47848,17 @@
                 "decimalOdds": 13
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 5,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T16:02:09.776Z"
+            }
           },
           {
             "runnerId": "26d12953-7fb4-4e8e-b661-8191f4c36105",
@@ -47097,7 +47977,17 @@
                 "decimalOdds": 26
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 3,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T16:02:09.776Z"
+            }
           },
           {
             "runnerId": "d33bda13-cf26-4bce-861c-de6a3e4a27a8",
@@ -47216,7 +48106,17 @@
                 "decimalOdds": 34
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 6,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T16:02:09.776Z"
+            }
           },
           {
             "runnerId": "623a63fc-bb33-4b26-845d-937c32b19ec7",
@@ -47335,7 +48235,17 @@
                 "decimalOdds": 51
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 2,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T16:02:09.776Z"
+            }
           }
         ]
       },
@@ -48841,7 +49751,17 @@
                 "decimalOdds": 2.5
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": true,
+              "finishPosition": 1,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 2.5,
+              "profitLoss": 1.5,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           },
           {
             "runnerId": "563a580a-2ff9-49d0-ba47-3f30b545e5e5",
@@ -48960,7 +49880,17 @@
                 "decimalOdds": 3.5
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": null,
+              "resultStatus": "fell",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           },
           {
             "runnerId": "f2ae7c93-5db1-41a8-89ee-6378161fa369",
@@ -49079,7 +50009,17 @@
                 "decimalOdds": 5.5
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 7,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           },
           {
             "runnerId": "15883906-1055-4aea-adc1-d75cf143e1ce",
@@ -49198,7 +50138,17 @@
                 "decimalOdds": 7.5
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": null,
+              "resultStatus": "pulled_up",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           },
           {
             "runnerId": "ff12b912-5928-4e9d-bd42-c8a95a72a01a",
@@ -49317,7 +50267,17 @@
                 "decimalOdds": 10
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 3,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           },
           {
             "runnerId": "e7c0fcd8-dfa1-4faa-b964-ae31d1b26387",
@@ -49436,7 +50396,17 @@
                 "decimalOdds": 15
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 4,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           },
           {
             "runnerId": "0771c6d5-5409-43c0-ad2e-603261c217e2",
@@ -49555,7 +50525,17 @@
                 "decimalOdds": 23
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": null,
+              "resultStatus": "fell",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           },
           {
             "runnerId": "5ad2da57-fba8-414f-a68a-98b3356780c3",
@@ -49674,7 +50654,17 @@
                 "decimalOdds": 26
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": null,
+              "resultStatus": "pulled_up",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           },
           {
             "runnerId": "eff1c916-e9f7-43d5-9556-ea07ff1037cf",
@@ -49793,7 +50783,17 @@
                 "decimalOdds": 34
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": null,
+              "resultStatus": "pulled_up",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           },
           {
             "runnerId": "73e0d3fa-69fb-4a88-add9-e0f903bd29fc",
@@ -49912,7 +50912,17 @@
                 "decimalOdds": 34
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": null,
+              "resultStatus": "pulled_up",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           },
           {
             "runnerId": "1f7fcbe2-d9a5-4d7a-ae6a-63b1d36ab2fc",
@@ -50031,7 +51041,17 @@
                 "decimalOdds": 51
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 6,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           },
           {
             "runnerId": "30e4328f-e7da-4324-ba66-247c518aa10f",
@@ -50150,7 +51170,17 @@
                 "decimalOdds": 51
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 2,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           },
           {
             "runnerId": "5b843048-d2da-474a-b3f2-f36b45b6ad41",
@@ -50269,7 +51299,17 @@
                 "decimalOdds": 51
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "NR",
+              "winner": null,
+              "finishPosition": null,
+              "resultStatus": "non_runner",
+              "deadHeatDivisor": 1,
+              "grossReturn": null,
+              "profitLoss": null,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           },
           {
             "runnerId": "15dc370d-7e0b-4a01-8854-8c170d643366",
@@ -50388,7 +51428,17 @@
                 "decimalOdds": 101
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 8,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           },
           {
             "runnerId": "4884af7e-11bc-4ace-b67b-96ce71a131ff",
@@ -50507,7 +51557,17 @@
                 "decimalOdds": 101
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 5,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           },
           {
             "runnerId": "880646bf-cca7-4427-93ce-5842547940d1",
@@ -50626,7 +51686,17 @@
                 "decimalOdds": 101
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "NR",
+              "winner": null,
+              "finishPosition": null,
+              "resultStatus": "non_runner",
+              "deadHeatDivisor": 1,
+              "grossReturn": null,
+              "profitLoss": null,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           },
           {
             "runnerId": "276fbc44-680f-4452-96f1-13b6aeb2f0f6",
@@ -50745,7 +51815,17 @@
                 "decimalOdds": 101
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": null,
+              "resultStatus": "pulled_up",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           },
           {
             "runnerId": "54fb215a-963b-4034-affa-f45a9ced1ff6",
@@ -50864,7 +51944,17 @@
                 "decimalOdds": 126
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": null,
+              "resultStatus": "pulled_up",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           },
           {
             "runnerId": "3a4154a3-aea8-48cd-b20f-cb69fff41116",
@@ -50983,7 +52073,17 @@
                 "decimalOdds": 201
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 9,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           },
           {
             "runnerId": "a04bf18f-dfba-4d6e-8b66-d94ba9fe2bc3",
@@ -51102,7 +52202,17 @@
                 "decimalOdds": 201
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "NR",
+              "winner": null,
+              "finishPosition": null,
+              "resultStatus": "non_runner",
+              "deadHeatDivisor": 1,
+              "grossReturn": null,
+              "profitLoss": null,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           },
           {
             "runnerId": "fe762f13-8da8-40b3-b143-a23c468f2b0c",
@@ -51221,7 +52331,17 @@
                 "decimalOdds": 251
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 10,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           }
         ]
       },
@@ -53885,7 +55005,17 @@
                 "decimalOdds": 5
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 2,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           },
           {
             "runnerId": "5b60dca1-b20d-4702-b351-ab2c603162f0",
@@ -54004,7 +55134,17 @@
                 "decimalOdds": 6.5
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 10,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           },
           {
             "runnerId": "1b2bb047-525c-43cb-82d3-c14377c2e093",
@@ -54123,7 +55263,17 @@
                 "decimalOdds": 7
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 9,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           },
           {
             "runnerId": "0baeb027-a606-4c07-b018-592afd2ec235",
@@ -54242,7 +55392,17 @@
                 "decimalOdds": 7.5
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 8,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           },
           {
             "runnerId": "f6e26fda-1e00-41b3-a9bf-cc6625a48f6d",
@@ -54361,7 +55521,17 @@
                 "decimalOdds": 8
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": true,
+              "finishPosition": 1,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 8,
+              "profitLoss": 7,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           },
           {
             "runnerId": "90809bd6-d1d9-4556-9f64-8e41cd00a4c8",
@@ -54480,7 +55650,17 @@
                 "decimalOdds": 9
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 11,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           },
           {
             "runnerId": "d755b9da-fac7-40dd-ac06-cd6a03b3fdb9",
@@ -54599,7 +55779,17 @@
                 "decimalOdds": 9
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 7,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           },
           {
             "runnerId": "17a4760b-0228-4428-a2b6-98a15d636a85",
@@ -54718,7 +55908,17 @@
                 "decimalOdds": 10
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "NR",
+              "winner": null,
+              "finishPosition": null,
+              "resultStatus": "non_runner",
+              "deadHeatDivisor": 1,
+              "grossReturn": null,
+              "profitLoss": null,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           },
           {
             "runnerId": "e09c3b48-49a9-45cf-ab91-849b2a205275",
@@ -54837,7 +56037,17 @@
                 "decimalOdds": 13
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "NR",
+              "winner": null,
+              "finishPosition": null,
+              "resultStatus": "non_runner",
+              "deadHeatDivisor": 1,
+              "grossReturn": null,
+              "profitLoss": null,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           },
           {
             "runnerId": "a28a59c5-80e1-4524-94d8-9486b733c0b2",
@@ -54956,7 +56166,17 @@
                 "decimalOdds": 17
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 12,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           },
           {
             "runnerId": "2c4d42c4-05fa-4f74-aa9f-326d8961e806",
@@ -55075,7 +56295,17 @@
                 "decimalOdds": 17
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 14,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           },
           {
             "runnerId": "9e215e15-90b2-44c0-a06f-ed2b96c185d1",
@@ -55194,7 +56424,17 @@
                 "decimalOdds": 23
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 4,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           },
           {
             "runnerId": "d1039f00-75e7-43b9-bbf1-307e1ac1ab71",
@@ -55313,7 +56553,17 @@
                 "decimalOdds": 23
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 5,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           },
           {
             "runnerId": "3d186fd5-19df-4aeb-a416-f8b2430a1b80",
@@ -55432,7 +56682,17 @@
                 "decimalOdds": 34
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 13,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           },
           {
             "runnerId": "783f8562-d498-47ef-a99f-309004d9b65d",
@@ -55551,7 +56811,17 @@
                 "decimalOdds": 34
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 6,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           },
           {
             "runnerId": "85aad72a-5e31-4728-9a62-64493fc5a857",
@@ -55670,7 +56940,17 @@
                 "decimalOdds": 67
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 15,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           },
           {
             "runnerId": "a4b5fa37-3794-4827-8367-80d6527c7795",
@@ -55789,7 +57069,17 @@
                 "decimalOdds": 67
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 3,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           }
         ]
       },
@@ -58847,7 +60137,17 @@
                 "decimalOdds": 4.5
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 3,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           },
           {
             "runnerId": "db2e520a-b7a1-4c97-8fde-2b8aa1950c5c",
@@ -58966,7 +60266,17 @@
                 "decimalOdds": 5.5
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 12,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           },
           {
             "runnerId": "2ab9bbf3-1249-4fbd-aa75-4324b1ca4f86",
@@ -59085,7 +60395,17 @@
                 "decimalOdds": 6.5
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 2,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           },
           {
             "runnerId": "82a7af03-a3a1-4499-b60b-932ac2090019",
@@ -59204,7 +60524,17 @@
                 "decimalOdds": 7
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 7,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           },
           {
             "runnerId": "1d2a0556-1cef-4150-9dca-42e041427b53",
@@ -59323,7 +60653,17 @@
                 "decimalOdds": 7
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": true,
+              "finishPosition": 1,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 7,
+              "profitLoss": 6,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           },
           {
             "runnerId": "73d5604b-7858-4652-bb3c-f87f262029f7",
@@ -59442,7 +60782,17 @@
                 "decimalOdds": 9
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 9,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           },
           {
             "runnerId": "0dc3ec96-1f9d-4db1-b068-ec9aa4213bbb",
@@ -59561,7 +60911,17 @@
                 "decimalOdds": 15
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": null,
+              "resultStatus": "pulled_up",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           },
           {
             "runnerId": "e6d57923-2011-4366-8779-5f371a714a61",
@@ -59680,7 +61040,17 @@
                 "decimalOdds": 17
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 10,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           },
           {
             "runnerId": "01f38778-84d1-4cf2-bf1e-179064be7e42",
@@ -59799,7 +61169,17 @@
                 "decimalOdds": 17
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 11,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           },
           {
             "runnerId": "36c3d286-838f-4f32-96fb-38545166a8af",
@@ -59918,7 +61298,17 @@
                 "decimalOdds": 17
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 4,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           },
           {
             "runnerId": "00609a3a-0bf7-4702-b2ab-044a2d421ca4",
@@ -60037,7 +61427,17 @@
                 "decimalOdds": 21
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 13,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           },
           {
             "runnerId": "73e989ba-c61a-42c8-beb4-079640e108e5",
@@ -60156,7 +61556,17 @@
                 "decimalOdds": 23
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": null,
+              "resultStatus": "pulled_up",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           },
           {
             "runnerId": "045052f6-6dd3-48eb-b44b-4161c268b350",
@@ -60275,7 +61685,17 @@
                 "decimalOdds": 23
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": null,
+              "resultStatus": "fell",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           },
           {
             "runnerId": "cdd719b2-347c-48e1-90c8-c32b327b15c0",
@@ -60394,7 +61814,17 @@
                 "decimalOdds": 26
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 8,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           },
           {
             "runnerId": "a54c5eee-f89f-4b54-bec7-e08db287f964",
@@ -60513,7 +61943,17 @@
                 "decimalOdds": 34
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 5,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           },
           {
             "runnerId": "c27990e5-8573-4764-8b7c-2a723c7a772a",
@@ -60632,7 +62072,17 @@
                 "decimalOdds": 51
               }
             ],
-            "outcome": null
+            "outcome": {
+              "settlementVersion": "canonical_settlement_v3",
+              "status": "settled",
+              "winner": false,
+              "finishPosition": 6,
+              "resultStatus": "finished",
+              "deadHeatDivisor": 1,
+              "grossReturn": 0,
+              "profitLoss": -1,
+              "settledAt": "2026-12-01T15:56:37.996Z"
+            }
           }
         ]
       },

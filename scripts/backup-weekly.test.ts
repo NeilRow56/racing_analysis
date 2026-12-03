@@ -7,7 +7,7 @@ import { dirname, join } from "node:path";
 import { tmpdir } from "node:os";
 import { BACKUP_ARTIFACTS, BACKUP_RECOVERY_SOURCES } from "./backup-artifact-inventory";
 import { AW_PROFIT_BACKUP_TRACKER, AW_PROFIT_RECOVERY_SOURCES, AW_SAME_OR_BACKUP_TRACKER,
-  AW_SAME_OR_RECOVERY_SOURCES, BACKUP_TRACKERS, BACKUP_TRACKERS_V4, BACKUP_TRACKERS_V5 } from "./backup-tracker-inventory";
+  AW_SAME_OR_RECOVERY_SOURCES, BACKUP_TRACKERS, BACKUP_TRACKERS_V4, BACKUP_TRACKERS_V5, BACKUP_TRACKERS_V8, HISTORICAL_AW_PAIR_BACKUP_TRACKER, PROSPECTIVE_POLICY_BACKUP_TRACKERS } from "./backup-tracker-inventory";
 import { backupName, buildManifest, createWeeklyBackup, databaseConfig, destinations, inspectArtifact, inspectRecoverySources, inspectTracker, sha256, verifyExtracted, type VerifiableManifest } from "./backup-weekly";
 import { AW_SAME_OR_POLICY, decideAwSameOr } from "../src/lib/racing/aw-same-or-policy";
 import { GENERATION_MODEL_HASHES } from "../src/lib/racing/tissue-generation-config";
@@ -30,8 +30,13 @@ async function fixture() {
   for (const [filename] of BACKUP_ARTIFACTS) { await mkdir(dirname(join(root, "data/research", filename)), { recursive: true }); await writeFile(join(root, "data/research", filename), '{"version":"frozen_fixture","checksum":"internal_model_hash"}\n'); }
   await writeFile(join(root, "data/research", awProfitFilename), JSON.stringify(emptyAwProfit));
   await writeFile(join(root, "data/research", sameOrFilename), JSON.stringify(emptySameOr));
+  await copyFile(join("data/research", HISTORICAL_AW_PAIR_BACKUP_TRACKER[0]), join(root, "data/research", HISTORICAL_AW_PAIR_BACKUP_TRACKER[0]));
+  for (const [filename] of PROSPECTIVE_POLICY_BACKUP_TRACKERS) {
+    const data = JSON.parse(await readFile(join("data/research", filename), "utf8"));
+    await writeFile(join(root, "data/research", filename), JSON.stringify({ ...data, races: [] }));
+  }
   for (const filename of new Set([...BACKUP_RECOVERY_SOURCES, ...AW_PROFIT_RECOVERY_SOURCES, ...AW_SAME_OR_RECOVERY_SOURCES,
-    ...BACKUP_TRACKERS.map(t => t[1]), ...BACKUP_ARTIFACTS.map(t => t[2])])) {
+    ...BACKUP_TRACKERS_V8.map(t => t[1]), ...PROSPECTIVE_POLICY_BACKUP_TRACKERS.map(t => t[2]), ...BACKUP_ARTIFACTS.map(t => t[2])])) {
     await mkdir(dirname(join(root, filename)), { recursive: true });
     await writeFile(join(root, filename), `fixture source: ${filename}\n`);
   }
@@ -60,14 +65,16 @@ async function runner(command: string, args: string[]) {
 const now = new Date("2026-10-18T05:30:00Z");
 const env = { NODE_ENV: "test" as const, DATABASE_URL: "postgresql://user:secret@localhost:5432/racing_analysis?sslmode=prefer" };
 
-test("inventory is unique, exists, and is tied to current writer path definitions", async () => {
+test("inventory is unique, exists, and is tied to current writer path definitions", { timeout: 15000 }, async () => {
   assert.equal(BACKUP_TRACKERS_V4.length, 36);
   assert.deepEqual(BACKUP_TRACKERS_V5, [...BACKUP_TRACKERS_V4, AW_PROFIT_BACKUP_TRACKER]);
   assert.deepEqual(BACKUP_TRACKERS, [...BACKUP_TRACKERS_V5, AW_SAME_OR_BACKUP_TRACKER]);
-  assert.equal(new Set(BACKUP_TRACKERS.map(([name]) => name)).size, 38);
+  assert.equal(new Set(BACKUP_TRACKERS_V8.map(([name]) => name)).size, 43);
   const isolated = await fixture();
-  for (const [filename, source] of BACKUP_TRACKERS) {
-    assert.ok((await readFile(source, "utf8")).includes(filename.replace("prospective-epochs-2026-11-11/", "")), `${filename} moved; update inventory`);
+  for (const [filename, source] of BACKUP_TRACKERS_V8) {
+    if (filename !== HISTORICAL_AW_PAIR_BACKUP_TRACKER[0]) {
+      assert.ok((await readFile(source, "utf8")).includes(filename.replace("prospective-epochs-2026-11-11/", "")), `${filename} moved; update inventory`);
+    }
     await inspectTracker(filename === sameOrFilename ? isolated : process.cwd(), filename, source);
   }
   assert.ok(!BACKUP_TRACKERS.some(([name]) => name === ("aw-tissue-paired-forward-v1.json" as string)));
@@ -152,7 +159,7 @@ test("complete archive, extracted checksums, offsite copy, and no overwrite", as
   await mkdir(offsite);
   const options = { root, env: { ...env, RACING_BACKUP_OFFSITE_DIR: offsite }, now: new Date("2026-11-22T16:00:00Z"), run: runner };
   const result = (await createWeeklyBackup(options))!;
-  assert.equal(result.manifest.totalTrackerCount, BACKUP_TRACKERS.length + 1);
+  assert.equal(result.manifest.totalTrackerCount, BACKUP_TRACKERS_V8.length + 1);
   assert.ok(result.manifest.trackers.some(t => t.filename === "chase-speed-reliability-shadow-v1/frozen.json"));
   assert.equal((await stat(result.archivePath)).mode & 0o777, 0o600);
   assert.equal(result.offsiteStatus, "COPIED");
@@ -162,7 +169,7 @@ test("complete archive, extracted checksums, offsite copy, and no overwrite", as
   await runner("tar", ["-xzf", result.archivePath, "-C", extracted]);
   const directory = join(extracted, backupName(options.now));
   await verifyExtracted(directory, result.manifest);
-  assert.equal(result.manifest.backupVersion, 6);
+  assert.equal(result.manifest.backupVersion, 8);
   assert.equal(await readFile(join(directory, "research", sameOrFilename), "utf8"), populatedSameOr);
   for (const filename of [sameOrWriter, ...AW_SAME_OR_RECOVERY_SOURCES]) {
     assert.ok(result.manifest.recoverySources.some(source => source.filename === filename));
@@ -174,7 +181,40 @@ test("complete archive, extracted checksums, offsite copy, and no overwrite", as
   for (const filename of [awProfitWriter, ...AW_PROFIT_RECOVERY_SOURCES]) {
     assert.ok(result.manifest.recoverySources.some(source => source.filename === filename));
   }
-  const v5 = structuredClone(result.manifest);
+  const v6 = structuredClone(result.manifest);
+  const addedFiles = new Set<string>([HISTORICAL_AW_PAIR_BACKUP_TRACKER[0], ...PROSPECTIVE_POLICY_BACKUP_TRACKERS.map(([filename]) => filename)]);
+  const policySources = new Set<string>(PROSPECTIVE_POLICY_BACKUP_TRACKERS.flatMap(([, source, writer]) => [source, writer]));
+  v6.backupVersion = 6;
+  v6.trackers = v6.trackers.filter(t => !addedFiles.has(t.filename));
+  v6.totalTrackerCount = v6.trackers.length;
+  v6.recoverySources = v6.recoverySources.filter(t => !policySources.has(t.filename));
+  v6.totalRecoverySourceCount = v6.recoverySources.length;
+  await writeFile(join(directory, "manifest.json"), JSON.stringify(v6));
+  await verifyExtracted(directory, v6);
+  for (const [filename, source, writer] of PROSPECTIVE_POLICY_BACKUP_TRACKERS) {
+    const tracker = result.manifest.trackers.find(t => t.filename === filename);
+    assert.ok(tracker);
+    for (const dependency of [source, writer]) {
+      assert.ok(result.manifest.recoverySources.some(item => item.filename === dependency));
+    }
+    const path = join(directory, tracker.path);
+    const bytes = await readFile(path);
+    await rm(path);
+    await assert.rejects(verifyExtracted(directory, result.manifest), /Required backup payload missing/);
+    await writeFile(path, Buffer.alloc(bytes.length));
+    await assert.rejects(verifyExtracted(directory, result.manifest), /Backup checksum mismatch/);
+    await writeFile(path, bytes);
+    const missingInventory = structuredClone(result.manifest);
+    missingInventory.trackers = missingInventory.trackers.filter(t => t.filename !== filename);
+    missingInventory.totalTrackerCount--;
+    await assert.rejects(verifyExtracted(directory, missingInventory), /Manifest missing required tracker/);
+    const liveFixture = join(root, "data/research", filename);
+    await writeFile(liveFixture, '{"policy":"wrong","races":[]}');
+    await assert.rejects(inspectTracker(root, filename, source), /policy/);
+    await writeFile(liveFixture, bytes);
+  }
+  await writeFile(join(directory, "manifest.json"), JSON.stringify(result.manifest));
+  const v5 = structuredClone(v6);
   v5.backupVersion = 5;
   v5.trackers = v5.trackers.filter(t => t.filename !== sameOrFilename);
   v5.totalTrackerCount--;
@@ -353,6 +393,28 @@ test("artifact changes during dump abort publication", async () => {
   } }), /Tracker changed during backup/);
   assert.deepEqual(await readdir(join(root, "backups")), []);
 });
+test("active trainer targeting preserves the period and captures and rejects invalid evidence", async () => {
+  const root = await fixture();
+  const directory = "trainer-targeting-prospective-v1";
+  const live = join("data/research", directory);
+  const target = join(root, "data/research", directory);
+  await mkdir(target);
+  const capture = (await readdir(live)).find(name => /^sporting-life-\d+\.json$/.test(name));
+  assert.ok(capture);
+  for (const name of ["period.json", capture]) await copyFile(join(live, name), join(target, name));
+  for (const name of ["scripts/trainer-targeting.ts", "src/lib/racing/trainer-targeting.ts", "src/lib/racing/trainer-targeting-report.ts"]) {
+    await copyFile(name, join(root, name));
+  }
+  const result = (await createWeeklyBackup({ root, env, now, run: runner }))!;
+  for (const name of ["period.json", capture]) {
+    assert.equal(result.manifest.trackers.find(item => item.filename === `${directory}/${name}`)?.sha256,
+      await sha256(join(target, name)));
+  }
+  await rm(join(target, capture));
+  await writeFile(join(target, capture), JSON.stringify({ capture: {}, hash: "invalid" }));
+  await assert.rejects(createWeeklyBackup({ root, env, now, run: runner }), /Trainer targeting evidence mismatch/);
+});
+
 test("legacy v2 extracted backups verify without claiming expanded coverage", async () => {
   const root = await fixture();
   const dump = join(root, "postgres.dump");

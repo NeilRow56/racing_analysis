@@ -2604,7 +2604,20 @@
       "decision": "BET",
       "selectionRunnerId": "f5ad6e37-c832-4e5d-8481-c12dffa07e1d",
       "abstentionReason": null,
-      "settlement": null
+      "settlement": {
+        "version": "canonical_settlement_v3",
+        "status": "settled",
+        "recordedAt": "2026-12-01T13:03:16.385Z",
+        "winner": false,
+        "finishPosition": 4,
+        "deadHeatDivisor": 1,
+        "capturedProfitLoss": -1,
+        "finalSp": {
+          "fractional": "13/2",
+          "decimal": 7.5,
+          "profitLoss": -1
+        }
+      }
     },
     {
       "raceId": "90bb98f3-3d4b-4da0-8c3a-280638d0791f",
@@ -2637,7 +2650,20 @@
       "decision": "NO BET",
       "selectionRunnerId": null,
       "abstentionReason": "confirmed_non_handicap_under_18f",
-      "settlement": null
+      "settlement": {
+        "version": "canonical_settlement_v3",
+        "status": "settled",
+        "recordedAt": "2026-12-01T16:02:40.713Z",
+        "winner": false,
+        "finishPosition": 3,
+        "deadHeatDivisor": 1,
+        "capturedProfitLoss": -1,
+        "finalSp": {
+          "fractional": "1/1",
+          "decimal": 2,
+          "profitLoss": -1
+        }
+      }
     },
     {
       "raceId": "dce8a548-2e11-44a4-9e49-b3b67a8a4b2b",
@@ -2674,7 +2700,20 @@
       "decision": "BET",
       "selectionRunnerId": "a991e4a3-3bf4-4f8f-8635-1bd47333412d",
       "abstentionReason": null,
-      "settlement": null
+      "settlement": {
+        "version": "canonical_settlement_v3",
+        "status": "settled",
+        "recordedAt": "2026-12-01T16:02:40.713Z",
+        "winner": true,
+        "finishPosition": 1,
+        "deadHeatDivisor": 1,
+        "capturedProfitLoss": 10,
+        "finalSp": {
+          "fractional": "10/1",
+          "decimal": 11,
+          "profitLoss": 10
+        }
+      }
     },
     {
       "raceId": "fb726916-5cb2-4701-a43a-915e28c8ef50",
@@ -2715,7 +2754,20 @@
       "decision": "NO BET",
       "selectionRunnerId": null,
       "abstentionReason": "confirmed_non_handicap_under_18f",
-      "settlement": null
+      "settlement": {
+        "version": "canonical_settlement_v3",
+        "status": "settled",
+        "recordedAt": "2026-12-01T16:02:40.713Z",
+        "winner": true,
+        "finishPosition": 1,
+        "deadHeatDivisor": 1,
+        "capturedProfitLoss": 1.38,
+        "finalSp": {
+          "fractional": "5/6",
+          "decimal": 1.8333333333333335,
+          "profitLoss": 0.8333333333333335
+        }
+      }
     },
     {
       "raceId": "31b37e6b-2332-4e5d-a7bf-f77c5db8b49c",
@@ -2752,7 +2804,20 @@
       "decision": "BET",
       "selectionRunnerId": "47fe0962-8b4d-4c08-bd9a-3cce817d34a2",
       "abstentionReason": null,
-      "settlement": null
+      "settlement": {
+        "version": "canonical_settlement_v3",
+        "status": "settled",
+        "recordedAt": "2026-12-01T16:02:40.713Z",
+        "winner": false,
+        "finishPosition": 5,
+        "deadHeatDivisor": 1,
+        "capturedProfitLoss": -1,
+        "finalSp": {
+          "fractional": "5/1",
+          "decimal": 6,
+          "profitLoss": -1
+        }
+      }
     },
     {
       "raceId": "7c788028-9f94-46d2-b28f-8920a7074312",
@@ -2790,7 +2855,20 @@
       "decision": "BET",
       "selectionRunnerId": "27c77ead-1824-4fe4-bfc7-332364cbcbd0",
       "abstentionReason": null,
-      "settlement": null
+      "settlement": {
+        "version": "canonical_settlement_v3",
+        "status": "settled",
+        "recordedAt": "2026-12-01T16:02:40.713Z",
+        "winner": false,
+        "finishPosition": 2,
+        "deadHeatDivisor": 1,
+        "capturedProfitLoss": -1,
+        "finalSp": {
+          "fractional": "2/1",
+          "decimal": 3,
+          "profitLoss": -1
+        }
+      }
     },
     {
       "raceId": "68b4881e-85b1-4e6b-8d1c-e0114acf3e45",
@@ -2832,7 +2910,20 @@
       "decision": "NO BET",
       "selectionRunnerId": null,
       "abstentionReason": "confirmed_non_handicap_under_18f",
-      "settlement": null
+      "settlement": {
+        "version": "canonical_settlement_v3",
+        "status": "settled",
+        "recordedAt": "2026-12-01T13:03:16.385Z",
+        "winner": false,
+        "finishPosition": 3,
+        "deadHeatDivisor": 1,
+        "capturedProfitLoss": -1,
+        "finalSp": {
+          "fractional": "66/1",
+          "decimal": 67,
+          "profitLoss": -1
+        }
+      }
     },
     {
       "raceId": "6f45e622-ac8f-4ccf-918e-8cd5b1b94120",
@@ -2879,7 +2970,20 @@
       "decision": "BET",
       "selectionRunnerId": "9cf7a3c9-57e5-42bb-bb1c-925a35f559cb",
       "abstentionReason": null,
-      "settlement": null
+      "settlement": {
+        "version": "canonical_settlement_v3",
+        "status": "settled",
+        "recordedAt": "2026-12-01T13:03:16.385Z",
+        "winner": false,
+        "finishPosition": 10,
+        "deadHeatDivisor": 1,
+        "capturedProfitLoss": -1,
+        "finalSp": {
+          "fractional": "4/1",
+          "decimal": 5,
+          "profitLoss": -1
+        }
+      }
     },
     {
       "raceId": "0e132862-a126-4dae-a954-144e2777ea7c",
@@ -2914,7 +3018,20 @@
       "decision": "BET",
       "selectionRunnerId": "55b09adb-45e8-4596-8db3-8f5c2106a769",
       "abstentionReason": null,
-      "settlement": null
+      "settlement": {
+        "version": "canonical_settlement_v3",
+        "status": "settled",
+        "recordedAt": "2026-12-01T16:02:40.713Z",
+        "winner": true,
+        "finishPosition": 1,
+        "deadHeatDivisor": 1,
+        "capturedProfitLoss": 5,
+        "finalSp": {
+          "fractional": "7/2",
+          "decimal": 4.5,
+          "profitLoss": 3.5
+        }
+      }
     },
     {
       "raceId": "68a3ca04-0d94-4aa9-b9ee-d22987703047",
@@ -2963,7 +3080,20 @@
       "decision": "BET",
       "selectionRunnerId": "ff12b912-5928-4e9d-bd42-c8a95a72a01a",
       "abstentionReason": null,
-      "settlement": null
+      "settlement": {
+        "version": "canonical_settlement_v3",
+        "status": "settled",
+        "recordedAt": "2026-12-01T16:02:40.713Z",
+        "winner": false,
+        "finishPosition": 3,
+        "deadHeatDivisor": 1,
+        "capturedProfitLoss": -1,
+        "finalSp": {
+          "fractional": "9/1",
+          "decimal": 10,
+          "profitLoss": -1
+        }
+      }
     },
     {
       "raceId": "1c1436ee-dd2e-47f4-a5e1-d82652f7432e",
@@ -3008,7 +3138,20 @@
       "decision": "BET",
       "selectionRunnerId": "9e215e15-90b2-44c0-a06f-ed2b96c185d1",
       "abstentionReason": null,
-      "settlement": null
+      "settlement": {
+        "version": "canonical_settlement_v3",
+        "status": "settled",
+        "recordedAt": "2026-12-01T16:02:40.713Z",
+        "winner": false,
+        "finishPosition": 4,
+        "deadHeatDivisor": 1,
+        "capturedProfitLoss": -1,
+        "finalSp": {
+          "fractional": "25/1",
+          "decimal": 26,
+          "profitLoss": -1
+        }
+      }
     },
     {
       "raceId": "22d86f05-8627-4c48-b03d-569a42001afd",
@@ -3052,7 +3195,406 @@
       "decision": "BET",
       "selectionRunnerId": "82a7af03-a3a1-4499-b60b-932ac2090019",
       "abstentionReason": null,
-      "settlement": null
+      "settlement": {
+        "version": "canonical_settlement_v3",
+        "status": "settled",
+        "recordedAt": "2026-12-01T16:02:40.713Z",
+        "winner": false,
+        "finishPosition": 7,
+        "deadHeatDivisor": 1,
+        "capturedProfitLoss": -1,
+        "finalSp": {
+          "fractional": "11/4",
+          "decimal": 3.75,
+          "profitLoss": -1
+        }
+      }
+    },
+    {
+      "raceId": "33bd6eec-a89a-42ac-bfb1-d72b595e663e",
+      "raceDate": "2026-12-02",
+      "course": "Catterick",
+      "scheduledOff": "2026-12-02T12:20:00.000Z",
+      "sourceCapturedAt": "2026-12-02T08:05:29.400Z",
+      "featureCutoffAt": "2026-12-02T08:05:09.813Z",
+      "capturedAt": "2026-12-02T08:05:41.749Z",
+      "modelHash": "53defc50d717aba63c80c9f3c01c4df4360b709f6f4a21509a514179e23cce90",
+      "handicap": "handicap",
+      "handicapEvidence": {
+        "source": "frozen_tissue_handicap_input",
+        "values": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "distanceFurlongs": 25.322727272727274,
+      "t2": {
+        "runnerId": "a2cdd8c0-57e8-4006-bd68-b5bc1698912b",
+        "horseId": "d3e69ee1-410a-4184-be00-ec858c8a65cb",
+        "horseName": "Monsieur Le Fuzz",
+        "rank": 2,
+        "capturedPrice": 3.75
+      },
+      "decision": "BET",
+      "selectionRunnerId": "a2cdd8c0-57e8-4006-bd68-b5bc1698912b",
+      "abstentionReason": null,
+      "settlement": {
+        "version": "canonical_settlement_v3",
+        "status": "settled",
+        "recordedAt": "2026-12-02T13:03:29.086Z",
+        "winner": false,
+        "finishPosition": 5,
+        "deadHeatDivisor": 1,
+        "capturedProfitLoss": -1,
+        "finalSp": {
+          "fractional": "7/4",
+          "decimal": 2.75,
+          "profitLoss": -1
+        }
+      }
+    },
+    {
+      "raceId": "dee5aa5d-414a-4de6-a9e7-8a40899c3b35",
+      "raceDate": "2026-12-02",
+      "course": "Catterick",
+      "scheduledOff": "2026-12-02T12:50:00.000Z",
+      "sourceCapturedAt": "2026-12-02T08:05:29.400Z",
+      "featureCutoffAt": "2026-12-02T08:05:09.813Z",
+      "capturedAt": "2026-12-02T08:05:41.750Z",
+      "modelHash": "53defc50d717aba63c80c9f3c01c4df4360b709f6f4a21509a514179e23cce90",
+      "handicap": "non-handicap",
+      "handicapEvidence": {
+        "source": "frozen_tissue_handicap_input",
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "distanceFurlongs": 15.709090909090909,
+      "t2": {
+        "runnerId": "1b13c0dc-5e17-4793-a84e-ed0f7a29a4a8",
+        "horseId": "d67da8d1-11a1-47cb-8f03-c48c6dd86b15",
+        "horseName": "Princess Of Ballea",
+        "rank": 2,
+        "capturedPrice": 4.33
+      },
+      "decision": "NO BET",
+      "selectionRunnerId": null,
+      "abstentionReason": "confirmed_non_handicap_under_18f",
+      "settlement": {
+        "version": "canonical_settlement_v3",
+        "status": "settled",
+        "recordedAt": "2026-12-02T16:02:48.481Z",
+        "winner": false,
+        "finishPosition": 5,
+        "deadHeatDivisor": 1,
+        "capturedProfitLoss": -1,
+        "finalSp": {
+          "fractional": "3/1",
+          "decimal": 4,
+          "profitLoss": -1
+        }
+      }
+    },
+    {
+      "raceId": "8033749b-644e-48e5-bf8e-29dc01bda6f1",
+      "raceDate": "2026-12-02",
+      "course": "Catterick",
+      "scheduledOff": "2026-12-02T13:20:00.000Z",
+      "sourceCapturedAt": "2026-12-02T08:05:29.400Z",
+      "featureCutoffAt": "2026-12-02T08:05:09.813Z",
+      "capturedAt": "2026-12-02T08:05:41.751Z",
+      "modelHash": "53defc50d717aba63c80c9f3c01c4df4360b709f6f4a21509a514179e23cce90",
+      "handicap": "handicap",
+      "handicapEvidence": {
+        "source": "frozen_tissue_handicap_input",
+        "values": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "distanceFurlongs": 15.709090909090909,
+      "t2": {
+        "runnerId": "ffd24b45-48bc-404c-92f7-c2f478e51b4c",
+        "horseId": "5186b2da-5df0-4a9f-85e9-b7053a3d4057",
+        "horseName": "Our Peggy",
+        "rank": 2,
+        "capturedPrice": 2.25
+      },
+      "decision": "BET",
+      "selectionRunnerId": "ffd24b45-48bc-404c-92f7-c2f478e51b4c",
+      "abstentionReason": null,
+      "settlement": {
+        "version": "canonical_settlement_v3",
+        "status": "settled",
+        "recordedAt": "2026-12-02T16:02:48.481Z",
+        "winner": true,
+        "finishPosition": 1,
+        "deadHeatDivisor": 1,
+        "capturedProfitLoss": 1.25,
+        "finalSp": {
+          "fractional": "5/6",
+          "decimal": 1.8333333333333335,
+          "profitLoss": 0.8333333333333335
+        }
+      }
+    },
+    {
+      "raceId": "e2c3804f-a123-4309-b751-1c11ab8b5a47",
+      "raceDate": "2026-12-02",
+      "course": "Catterick",
+      "scheduledOff": "2026-12-02T14:20:00.000Z",
+      "sourceCapturedAt": "2026-12-02T08:05:29.400Z",
+      "featureCutoffAt": "2026-12-02T08:05:09.813Z",
+      "capturedAt": "2026-12-02T08:05:41.751Z",
+      "modelHash": "53defc50d717aba63c80c9f3c01c4df4360b709f6f4a21509a514179e23cce90",
+      "handicap": "handicap",
+      "handicapEvidence": {
+        "source": "frozen_tissue_handicap_input",
+        "values": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "distanceFurlongs": 15.709090909090909,
+      "t2": {
+        "runnerId": "1b4c291b-5f55-4771-a297-03f117f3604b",
+        "horseId": "44e7ca86-5a88-41b4-9310-1434e86098e7",
+        "horseName": "Littletown Lad",
+        "rank": 2,
+        "capturedPrice": 3
+      },
+      "decision": "BET",
+      "selectionRunnerId": "1b4c291b-5f55-4771-a297-03f117f3604b",
+      "abstentionReason": null,
+      "settlement": {
+        "version": "canonical_settlement_v3",
+        "status": "settled",
+        "recordedAt": "2026-12-02T16:02:48.481Z",
+        "winner": false,
+        "finishPosition": 3,
+        "deadHeatDivisor": 1,
+        "capturedProfitLoss": -1,
+        "finalSp": {
+          "fractional": "5/2",
+          "decimal": 3.5,
+          "profitLoss": -1
+        }
+      }
+    },
+    {
+      "raceId": "591da8d0-2048-4b84-a6d8-946cea5f0e67",
+      "raceDate": "2026-12-02",
+      "course": "Haydock",
+      "scheduledOff": "2026-12-02T12:05:00.000Z",
+      "sourceCapturedAt": "2026-12-02T08:05:29.400Z",
+      "featureCutoffAt": "2026-12-02T08:05:09.813Z",
+      "capturedAt": "2026-12-02T08:05:41.752Z",
+      "modelHash": "53defc50d717aba63c80c9f3c01c4df4360b709f6f4a21509a514179e23cce90",
+      "handicap": "handicap",
+      "handicapEvidence": {
+        "source": "frozen_tissue_handicap_input",
+        "values": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "distanceFurlongs": 24.263636363636362,
+      "t2": {
+        "runnerId": "0573997c-8113-4c57-ade7-5a9e12501ce9",
+        "horseId": "95f9c86e-d135-4dc7-a2f4-a6c818987199",
+        "horseName": "Crack Ops",
+        "rank": 2,
+        "capturedPrice": 8
+      },
+      "decision": "BET",
+      "selectionRunnerId": "0573997c-8113-4c57-ade7-5a9e12501ce9",
+      "abstentionReason": null,
+      "settlement": {
+        "version": "canonical_settlement_v3",
+        "status": "settled",
+        "recordedAt": "2026-12-02T13:03:29.086Z",
+        "winner": false,
+        "finishPosition": 2,
+        "deadHeatDivisor": 1,
+        "capturedProfitLoss": -1,
+        "finalSp": {
+          "fractional": "6/1",
+          "decimal": 7,
+          "profitLoss": -1
+        }
+      }
+    },
+    {
+      "raceId": "49df92c2-d991-475f-8ac0-a204381a5704",
+      "raceDate": "2026-12-02",
+      "course": "Haydock",
+      "scheduledOff": "2026-12-02T13:05:00.000Z",
+      "sourceCapturedAt": "2026-12-02T08:05:29.400Z",
+      "featureCutoffAt": "2026-12-02T08:05:09.813Z",
+      "capturedAt": "2026-12-02T08:05:41.753Z",
+      "modelHash": "53defc50d717aba63c80c9f3c01c4df4360b709f6f4a21509a514179e23cce90",
+      "handicap": "non-handicap",
+      "handicapEvidence": {
+        "source": "frozen_tissue_handicap_input",
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "distanceFurlongs": 24.263636363636362,
+      "t2": {
+        "runnerId": "eb857ead-26d0-435a-a5ee-935f3f487353",
+        "horseId": "5a18056d-ef09-4206-8a10-514631590ea4",
+        "horseName": "Solid Performer",
+        "rank": 2,
+        "capturedPrice": 5
+      },
+      "decision": "BET",
+      "selectionRunnerId": "eb857ead-26d0-435a-a5ee-935f3f487353",
+      "abstentionReason": null,
+      "settlement": {
+        "version": "canonical_settlement_v3",
+        "status": "settled",
+        "recordedAt": "2026-12-02T16:02:48.481Z",
+        "winner": true,
+        "finishPosition": 1,
+        "deadHeatDivisor": 1,
+        "capturedProfitLoss": 4,
+        "finalSp": {
+          "fractional": "2/1",
+          "decimal": 3,
+          "profitLoss": 2
+        }
+      }
+    },
+    {
+      "raceId": "a695d752-3247-4313-990d-0f6f4d434e90",
+      "raceDate": "2026-12-02",
+      "course": "Haydock",
+      "scheduledOff": "2026-12-02T13:35:00.000Z",
+      "sourceCapturedAt": "2026-12-02T08:05:29.400Z",
+      "featureCutoffAt": "2026-12-02T08:05:09.813Z",
+      "capturedAt": "2026-12-02T08:05:41.754Z",
+      "modelHash": "53defc50d717aba63c80c9f3c01c4df4360b709f6f4a21509a514179e23cce90",
+      "handicap": "non-handicap",
+      "handicapEvidence": {
+        "source": "frozen_tissue_handicap_input",
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "distanceFurlongs": 18.868181818181817,
+      "t2": {
+        "runnerId": "a2225bfc-47d9-421b-b121-038db5656563",
+        "horseId": "b2445256-b558-4d24-b690-812cded44605",
+        "horseName": "Maxi Twist",
+        "rank": 2,
+        "capturedPrice": 11
+      },
+      "decision": "BET",
+      "selectionRunnerId": "a2225bfc-47d9-421b-b121-038db5656563",
+      "abstentionReason": null,
+      "settlement": {
+        "version": "canonical_settlement_v3",
+        "status": "settled",
+        "recordedAt": "2026-12-02T16:02:48.481Z",
+        "winner": false,
+        "finishPosition": 2,
+        "deadHeatDivisor": 1,
+        "capturedProfitLoss": -1,
+        "finalSp": {
+          "fractional": "11/4",
+          "decimal": 3.75,
+          "profitLoss": -1
+        }
+      }
+    },
+    {
+      "raceId": "e733173a-da6f-46ad-ad45-49123d553f8d",
+      "raceDate": "2026-12-02",
+      "course": "Haydock",
+      "scheduledOff": "2026-12-02T14:40:00.000Z",
+      "sourceCapturedAt": "2026-12-02T08:05:29.400Z",
+      "featureCutoffAt": "2026-12-02T08:05:09.813Z",
+      "capturedAt": "2026-12-02T08:05:41.755Z",
+      "modelHash": "53defc50d717aba63c80c9f3c01c4df4360b709f6f4a21509a514179e23cce90",
+      "handicap": "handicap",
+      "handicapEvidence": {
+        "source": "frozen_tissue_handicap_input",
+        "values": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "distanceFurlongs": 18.868181818181817,
+      "t2": {
+        "runnerId": "8f1fa88e-be2b-47be-860b-4707e5435ddb",
+        "horseId": "7f8ec1d6-3686-46eb-9b3f-2b7817f4facb",
+        "horseName": "All Well And Good",
+        "rank": 2,
+        "capturedPrice": 6.5
+      },
+      "decision": "BET",
+      "selectionRunnerId": "8f1fa88e-be2b-47be-860b-4707e5435ddb",
+      "abstentionReason": null,
+      "settlement": {
+        "version": "canonical_settlement_v3",
+        "status": "settled",
+        "recordedAt": "2026-12-02T16:02:48.481Z",
+        "winner": false,
+        "finishPosition": 5,
+        "deadHeatDivisor": 1,
+        "capturedProfitLoss": -1,
+        "finalSp": {
+          "fractional": "5/1",
+          "decimal": 6,
+          "profitLoss": -1
+        }
+      }
     }
   ]
 }

@@ -15,9 +15,15 @@ import { loadHurdleV3Shadow } from "../src/lib/racing/hurdle-v3-shadow";
 import { loadHurdleMarketEdge } from "../src/lib/racing/hurdle-v3-market-edge";
 import { decodeEpochChain, epochManifestSchema, legacyRetirementBoundary, loadEpochChain, ORIGINAL_EPOCH_REVISION, retiresLegacyProgrammes, SUCCESSOR_ROOT, type EpochRecord } from "../src/lib/racing/prospective-epoch-integrity";
 import { loadAwProfitShadow } from "../src/lib/racing/aw-profit-shadow";
+import { loadAwSprint } from "../src/lib/racing/aw-profit-sprint-filter";
+import { loadChaseClass46 } from "../src/lib/racing/chase-t3-class46-handicap";
+import { loadHurdleClass4 } from "../src/lib/racing/hurdle-t2-class4-filter";
+import { loadHurdleT2Filter } from "../src/lib/racing/hurdle-t2-nonhandicap-filter";
+import { readTrainerCaptures } from "./trainer-targeting";
+import { evidenceHash, observationPeriod, type ObservationPeriod } from "../src/lib/racing/trainer-targeting";
 import { loadAwSameOrShadow } from "../src/lib/racing/aw-same-or-shadow";
 import { AW_PROFIT_BACKUP_TRACKER, AW_PROFIT_RECOVERY_SOURCES, AW_SAME_OR_BACKUP_TRACKER,
-  AW_SAME_OR_RECOVERY_SOURCES, BACKUP_TRACKERS, BACKUP_TRACKERS_V4, BACKUP_TRACKERS_V5 } from "./backup-tracker-inventory";
+  AW_SAME_OR_RECOVERY_SOURCES, BACKUP_TRACKERS, BACKUP_TRACKERS_V4, BACKUP_TRACKERS_V5, BACKUP_TRACKERS_V8, PROSPECTIVE_POLICY_BACKUP_TRACKERS } from "./backup-tracker-inventory";
 
 const PROJECT_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 export type Tracker = { filename: string; source: string; bytes: number; sha256: string; identifiers: Record<string, string | number> };
@@ -76,7 +82,48 @@ export async function sha256(path: string) {
   return hash.digest("hex");
 }
 
+const trainerDirectory = "trainer-targeting-prospective-v1";
+const trainerSource = "scripts/trainer-targeting.ts";
+
+async function trainerTrackerNames(researchRoot: string) {
+  try {
+    return (await readdir(join(researchRoot, trainerDirectory)))
+      .filter(name => name === "period.json" || /^sporting-life-\d+\.json$/.test(name))
+      .sort();
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === "ENOENT") return [];
+    throw error;
+  }
+}
+
+async function verifyTrainerTrackers(researchRoot: string, filenames: readonly string[]) {
+  const names = filenames.filter(name => name.startsWith(trainerDirectory + "/"))
+    .map(name => name.slice(trainerDirectory.length + 1)).sort();
+  if (JSON.stringify(names) !== JSON.stringify(await trainerTrackerNames(researchRoot))) {
+    throw new Error("Trainer targeting inventory changed or does not match its payloads");
+  }
+  if (!names.length) return;
+  if (!names.includes("period.json")) throw new Error("Trainer targeting period is missing");
+  const root = join(researchRoot, trainerDirectory);
+  const period: ObservationPeriod = JSON.parse(await readFile(join(root, "period.json"), "utf8"));
+  if (evidenceHash(period) !== evidenceHash(observationPeriod(new Date(period.activatedAt), period.from))) {
+    throw new Error("Trainer targeting period or protocol mismatch");
+  }
+  for await (const capture of readTrainerCaptures(root, period)) {
+    if (!capture.raceId) throw new Error("Missing trainer targeting race identity");
+  }
+}
+
+const prospectivePolicyValidators = new Map<string, (path: string) => Promise<unknown>>([
+  [PROSPECTIVE_POLICY_BACKUP_TRACKERS[0][0], loadAwSprint],
+  [PROSPECTIVE_POLICY_BACKUP_TRACKERS[1][0], loadChaseClass46],
+  [PROSPECTIVE_POLICY_BACKUP_TRACKERS[2][0], loadHurdleClass4],
+  [PROSPECTIVE_POLICY_BACKUP_TRACKERS[3][0], loadHurdleT2Filter],
+]);
+
 async function validateActiveLedger(path: string, filename: string) {
+  const validatePolicy = prospectivePolicyValidators.get(filename);
+  if (validatePolicy && !await validatePolicy(path)) throw new Error(`Required tracker missing or unreadable: ${filename}`);
   const successor = filename.startsWith(SUCCESSOR_ROOT.replace("data/research/", "") + "/");
   if (successor && filename.endsWith("/positive-neutral.json") && !await loadPositiveNeutral(path)) throw new Error("Missing successor Positive/Neutral ledger");
   if (successor && filename.endsWith("/hurdle-v3-shadow.json") && !await loadHurdleV3Shadow(path)) throw new Error("Missing successor Shadow ledger");
@@ -122,6 +169,17 @@ function safeRelativePath(filename: string) {
 // retain their existing informational status (not collection authorisation).
 async function researchDependencies(files: Tracker[], read: (filename: string) => Promise<Buffer>, legacy = false, chain: EpochRecord[] = []) {
   const sources = new Set<string>([...(legacy ? BACKUP_RECOVERY_SOURCES.slice(0, 7) : BACKUP_RECOVERY_SOURCES), ...files.map(file => file.source)]);
+  for (const [filename, source, writer] of PROSPECTIVE_POLICY_BACKUP_TRACKERS) {
+    const tracker = files.find(file => file.filename === filename);
+    if (!tracker) continue;
+    if (tracker.source !== source) throw new Error(`Unexpected tracker source: ${filename}`);
+    sources.add(writer);
+  }
+  if (files.some(file => file.filename.startsWith(trainerDirectory + "/"))) {
+    sources.add(trainerSource);
+    sources.add("src/lib/racing/trainer-targeting.ts");
+    sources.add("src/lib/racing/trainer-targeting-report.ts");
+  }
   const pins: { owner: string; filename: string; sha256: string; requiredMatch: boolean; historicalRevision?: string }[] = [];
   const epochOwners = new Map<string, { historicalRevision?: string }>();
   const captures = new Map<string, Set<string>>();
@@ -243,7 +301,7 @@ export async function inspectRecoverySources(root: string, files: Tracker[], cha
 
 export function buildManifest(input: { createdAt: string; name: string; database: string; dump: { bytes: number; sha256: string }; trackers: Tracker[]; artifacts?: Artifact[]; recoverySources?: RecoverySource[]; historicalSources?: HistoricalSource[]; references?: Awaited<ReturnType<typeof inspectRecoverySources>>["references"]; commit: string; branch: string; pgDumpVersion: string; epochIds?: string[]; sourceBundle?: { bytes: number; sha256: string } }) {
   return {
-    backupVersion: input.epochIds ? 7 : 6,
+    backupVersion: 8,
     ...(input.epochIds ? { epochIds: input.epochIds, sourceBundle: input.sourceBundle } : {}), project: "racing-analysis", createdAt: input.createdAt,
     gitCommitSha: input.commit, gitBranch: input.branch,
     database: { name: input.database, filename: "postgres.dump", ...input.dump, format: "postgres-custom", verification: "PASS" },
@@ -297,18 +355,23 @@ type WeeklyManifest = ReturnType<typeof buildManifest>;
 export type VerifiableManifest = Omit<WeeklyManifest, "artifacts" | "recoverySources" | "dependencyReferences" | "totalArtifactCount" | "totalRecoverySourceCount" | "historicalSources"> & Partial<Pick<WeeklyManifest, "artifacts" | "recoverySources" | "dependencyReferences" | "totalArtifactCount" | "totalRecoverySourceCount" | "historicalSources">>;
 
 export async function verifyExtracted(directory: string, manifest: VerifiableManifest) {
-  if (![2, 3, 4, 5, 6, 7].includes(manifest.backupVersion)) throw new Error(`Unsupported backup version: ${manifest.backupVersion}`);
+  if (![2, 3, 4, 5, 6, 7, 8].includes(manifest.backupVersion)) throw new Error(`Unsupported backup version: ${manifest.backupVersion}`);
   if (manifest.backupVersion >= 3) {
     if (!Array.isArray(manifest.artifacts) || !Array.isArray(manifest.recoverySources) || !Array.isArray(manifest.dependencyReferences)) throw new Error("Incomplete v3 research manifest");
     if (manifest.totalTrackerCount !== manifest.trackers.length || manifest.totalArtifactCount !== manifest.artifacts.length || manifest.totalRecoverySourceCount !== manifest.recoverySources.length) throw new Error("Manifest payload count mismatch");
     const requiredTrackers = manifest.backupVersion === 3 ? BACKUP_TRACKERS_V4.slice(0, 31)
       : manifest.backupVersion === 4 ? BACKUP_TRACKERS_V4
-      : manifest.backupVersion === 5 ? BACKUP_TRACKERS_V5 : BACKUP_TRACKERS;
+      : manifest.backupVersion === 5 ? BACKUP_TRACKERS_V5
+      : manifest.backupVersion === 8 ? BACKUP_TRACKERS_V8 : BACKUP_TRACKERS;
     for (const [filename] of requiredTrackers) if (!manifest.trackers.some(file => file.filename === filename)) throw new Error(`Manifest missing required tracker: ${filename}`);
     for (const [filename, role, source] of (manifest.backupVersion === 3 ? BACKUP_ARTIFACTS.slice(0, 18) : BACKUP_ARTIFACTS)) if (!manifest.artifacts.some(file => file.filename === filename && file.role === role && file.source === source)) throw new Error(`Manifest missing required artifact: ${filename}`);
   }
   if (manifest.backupVersion >= 4 && !Array.isArray(manifest.historicalSources)) throw new Error("Incomplete historical manifest");
-  if (manifest.backupVersion === 7 && !manifest.sourceBundle) throw new Error("Missing v7 source bundle");
+  const hasSuccessors = manifest.backupVersion === 7 || (manifest.backupVersion === 8 &&
+    (manifest.epochIds !== undefined || manifest.trackers.some(file => file.filename.startsWith(
+      SUCCESSOR_ROOT.replace("data/research/", "") + "/"))));
+  if (hasSuccessors && !manifest.sourceBundle) throw new Error("Missing successor source bundle");
+  if (!hasSuccessors && manifest.sourceBundle) throw new Error("Source bundle requires successor epoch inventory");
   const payloads = [{ path: "postgres.dump", ...manifest.database }, ...manifest.sourceBundle ? [{ path: "source.bundle", ...manifest.sourceBundle }] : [], ...manifest.trackers, ...(manifest.artifacts ?? []), ...(manifest.recoverySources ?? []), ...(manifest.historicalSources ?? [])];
   const paths = new Set<string>();
   for (const item of payloads) {
@@ -326,14 +389,15 @@ export async function verifyExtracted(directory: string, manifest: VerifiableMan
     for (const file of research) if (file.path !== `research/${safeRelativePath(file.filename)}`) throw new Error(`Invalid research payload path: ${file.path}`);
     for (const file of manifest.recoverySources!) if (file.path !== `recovery/${safeRelativePath(file.filename)}`) throw new Error(`Invalid recovery payload path: ${file.path}`);
     if (manifest.backupVersion >= 4) for (const file of research) await validateActiveLedger(join(directory, file.path), file.filename);
+    if (manifest.backupVersion === 8) await verifyTrainerTrackers(join(directory, "research"), manifest.trackers.map(file => file.filename));
     const read = (filename: string) => readFile(join(directory, "research", filename));
-    const chain = manifest.backupVersion === 7 ? decodeEpochChain(await read(EPOCH_MANIFEST.replace("data/research/", "")),
+    const chain = hasSuccessors ? decodeEpochChain(await read(EPOCH_MANIFEST.replace("data/research/", "")),
       await Promise.all(research.filter(f => f.filename.startsWith(SUCCESSOR_ROOT.replace("data/research/", "") + "/") && f.filename.endsWith("/activation.json"))
         .map(async f => ({ path: f.source, bytes: await read(f.filename) })))) : [];
-    if (manifest.backupVersion === 7 && (chain.length < 2 || JSON.stringify(chain.map(e => e.id)) !== JSON.stringify(manifest.epochIds))) {
+    if (hasSuccessors && (chain.length < 2 || JSON.stringify(chain.map(e => e.id)) !== JSON.stringify(manifest.epochIds))) {
       throw new Error("Archive epoch inventory mismatch");
     }
-    if (manifest.backupVersion === 7) {
+    if (hasSuccessors) {
       const active = chain.at(-1)!.manifest;
       const heads = await gitFile("git", ["bundle", "list-heads", join(directory, "source.bundle")]);
       if (active.version !== 3 || manifest.gitCommitSha !== active.sourceRevision ||
@@ -390,7 +454,10 @@ export async function createWeeklyBackup(options: { dryRun?: boolean; root?: str
     if (active.version !== 3 || active.sourceRevision !== commit) throw new Error("Backup source revision does not match active epoch");
 
   }
-  const trackers = await Promise.all([...BACKUP_TRACKERS, ...shadowTrackers, ...extraTrackers,
+  const researchRoot = join(root, "data/research");
+  const trainerTrackers = (await trainerTrackerNames(researchRoot)).map(name => [`${trainerDirectory}/${name}`, trainerSource] as const);
+  await verifyTrainerTrackers(researchRoot, trainerTrackers.map(([filename]) => filename));
+  const trackers = await Promise.all([...BACKUP_TRACKERS_V8, ...shadowTrackers, ...extraTrackers, ...trainerTrackers,
     ...(successors.length ? [
       ["aw-t1-price-band-switch-v1.json", "src/lib/racing/aw-price-band-shadow.ts"],
       ["chase-t2-comment-reduced-v1.json", "src/lib/racing/chase-comment-shadow.ts"],
@@ -419,7 +486,7 @@ export async function createWeeklyBackup(options: { dryRun?: boolean; root?: str
   try {
     await mkdir(join(directory, "research"), { recursive: true });
     const dumpPath = join(directory, "postgres.dump");
-    console.log("Creating read-only PostgreSQL custom-format dump...");
+    console.log(`Starting read-only PostgreSQL dump at ${new Date().toISOString()}...`);
     await run("pg_dump", ["-Fc", "--no-password", "--file", dumpPath], config.env);
     if (!(await stat(dumpPath)).size) throw new Error("PostgreSQL dump is empty");
     await run("pg_restore", ["--list", dumpPath]);
@@ -430,6 +497,7 @@ export async function createWeeklyBackup(options: { dryRun?: boolean; root?: str
       await copyFile(join(root, "data/research", tracker.filename), target, constants.COPYFILE_EXCL);
       if (await sha256(target) !== tracker.sha256) throw new Error(`Tracker changed during backup: ${tracker.filename}; retry while writers are idle.`);
     }
+    await verifyTrainerTrackers(researchRoot, trainerTrackers.map(([filename]) => filename));
     for (const source of recoverySources) {
       const target = join(directory, "recovery", source.filename);
       await mkdir(dirname(target), { recursive: true });

@@ -1,5 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { execFileSync } from "node:child_process";
+import { basename } from "node:path";
+import inventory from "./historical-evidence.test-inventory.json";
+import { authenticatedLedger, evidenceDigest, inspectContinuity, requireSourceReconciliation, type LedgerKind } from "./historical-evidence.test-support";
 import { createHash } from "node:crypto";
 import { mkdtemp, readFile, writeFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -84,30 +88,132 @@ test("Shadow and Positive/Neutral capture pins fail closed; Shadow settlement re
 test("research evidence remains byte-exact except verified outcome-only live updates", { timeout: 60000 }, async () => {
   const before: Record<string, string> = JSON.parse(await readFile(`${evidence}/preservation-before.json`, "utf8"));
   const review: { changed: { path: string; originalEvidence?: string; verifiedOutcomeOnlyChange?: boolean }[] } = JSON.parse(await readFile(`${evidence}/preservation-after.json`, "utf8"));
+  const failures: string[] = [];
   for (const [path, expected] of Object.entries(before)) {
-    const current = await readFile(path);
-    if (digest(current) === expected) continue;
-    const change = review.changed.find(row => row.path === path);
-    assert.ok(change?.verifiedOutcomeOnlyChange && change.originalEvidence, path);
-    const original = await readFile(change.originalEvidence);
-    assert.equal(digest(original), expected, "Recovered original bytes must match the untouched initial hash");
-    // Permit only appended outcomes where the original was pending. Every other
-    // value, including already-recorded outcomes, is compared exactly.
-    function originalProjection(old: unknown, next: unknown): unknown {
-      if (Array.isArray(old)) {
-        assert.ok(Array.isArray(next)); assert.equal(next.length, old.length);
-        return old.map((value, i) => originalProjection(value, next[i]));
-      }
-      if (old !== null && typeof old === "object") {
-        assert.ok(next !== null && typeof next === "object");
-        const current = next as Record<string, unknown>;
-        assert.deepEqual(Object.keys(current), Object.keys(old));
-        return Object.fromEntries(Object.entries(old).map(([key, value]) => [key,
-          key === "outcome" && value === null ? null : originalProjection(value, current[key])]));
-      }
-      assert.deepEqual(next, old, path); return next;
+    const boundary = inventory.ledgers.find(ledger => ledger.path === path);
+    if (boundary) {
+      assert.equal(boundary.originalSha256, expected, `${path}: altered historical baseline digest`);
+      continue; // The checkpoint tests below enforce the append-and-settle contract.
     }
-    const baseline: unknown = JSON.parse(original.toString());
-    assert.deepEqual(originalProjection(baseline, JSON.parse(current.toString())), baseline, path);
+    try {
+      const current = await readFile(path);
+      if (digest(current) === expected) continue;
+      const change = review.changed.find(row => row.path === path);
+      assert.ok(change?.verifiedOutcomeOnlyChange && change.originalEvidence, path);
+      const original = await readFile(change.originalEvidence);
+      assert.equal(digest(original), expected, "Recovered original bytes must match the untouched initial hash");
+      // Permit only appended outcomes where the original was pending. Every other
+      // value, including already-recorded outcomes, is compared exactly.
+      function originalProjection(old: unknown, next: unknown): unknown {
+        if (Array.isArray(old)) {
+          assert.ok(Array.isArray(next)); assert.equal(next.length, old.length);
+          return old.map((value, i) => originalProjection(value, next[i]));
+        }
+        if (old !== null && typeof old === "object") {
+          assert.ok(next !== null && typeof next === "object");
+          const current = next as Record<string, unknown>;
+          assert.deepEqual(Object.keys(current), Object.keys(old));
+          return Object.fromEntries(Object.entries(old).map(([key, value]) => [key,
+            key === "outcome" && value === null ? null : originalProjection(value, current[key])]));
+        }
+        assert.deepEqual(next, old, path); return next;
+      }
+      const baseline: unknown = JSON.parse(original.toString());
+      assert.deepEqual(originalProjection(baseline, JSON.parse(current.toString())), baseline, path);
+    } catch (error) {
+      failures.push(`${path}: ${error instanceof Error ? error.message.split("\n")[0] : String(error)}`);
+    }
   }
+  assert.deepEqual(failures, [], "Evidence without a reviewed checkpoint retains its original preservation contract");
+});
+
+for (const boundary of inventory.ledgers) {
+  test(`authenticated checkpoint continuity: ${boundary.path}`, async () => {
+    const failures: string[] = [];
+    let previous: ReturnType<typeof authenticatedLedger> | undefined;
+    let last = "";
+    for (const point of boundary.checkpoints) {
+      let bytes: Buffer;
+      if (point.revision) {
+        bytes = execFileSync("git", ["show", `${point.revision}:${boundary.path}`], { maxBuffer: 64 * 1024 * 1024 });
+      } else {
+        const directory = process.env.RACING_EVIDENCE_CHECKPOINT_DIR;
+        assert.ok(directory && point.archive, `Missing checkpoint evidence: provide ${point.member} in RACING_EVIDENCE_CHECKPOINT_DIR`);
+        bytes = await readFile(join(directory, point.archive.replace(/\.tar\.gz$/, ""), basename(boundary.path)));
+      }
+      const next = authenticatedLedger(bytes, point.sha256, point.timestamp);
+      const records = next.races ?? next.observations;
+      assert.ok(Array.isArray(records));
+      assert.equal(records.length, point.records, `${point.timestamp}: checkpoint record count`);
+      if (previous) {
+        const changes = inspectContinuity(boundary.kind as LedgerKind, previous, next);
+        try {
+          // Archive hashes authenticate endpoints. No independent, per-change
+          // source reconciliation has been admitted for these intervals.
+          requireSourceReconciliation(changes, () => undefined);
+        } catch (error) {
+          failures.push(`${last} → ${point.timestamp}: ${(error as Error).message.split("\n")[0]}`);
+        }
+      }
+      previous = next;
+      last = point.timestamp;
+    }
+    assert.ok(previous);
+    const current = JSON.parse(await readFile(boundary.path, "utf8"));
+    const changes = inspectContinuity(boundary.kind as LedgerKind, previous, current);
+    try { requireSourceReconciliation(changes, () => undefined); }
+    catch (error) { failures.push(`${last} → working tree: ${(error as Error).message.split("\n")[0]}`); }
+    assert.deepEqual(failures, [], boundary.originalStatus === "unresolved"
+      ? "PARTIAL — exact November 11 baseline unavailable; intervals await source evidence"
+      : "PARTIAL — authenticated original exists; intervals await source evidence");
+  });
+}
+
+
+test("checkpoint preservation rejects frozen edits, invalid evidence, and unproven transitions", () => {
+  const capture = {
+    raceId: "race-1", modelHash: "model-1", capturedAt: "2026-12-02T10:00:00Z",
+    selection: "runner-1", runners: [{ runnerId: "runner-1", rank: 1, quotes: [3], outcome: null as object | null }],
+  };
+  const baseline = { policy: "frozen-policy", epoch: "epoch-1", races: [capture] };
+  const mutate = (change: (draft: typeof baseline) => void) => {
+    const draft = structuredClone(baseline);
+    change(draft);
+    return draft;
+  };
+  for (const change of [
+    (d: typeof baseline) => { d.races[0].selection = "runner-2"; },
+    (d: typeof baseline) => { d.races[0].runners[0].rank = 2; },
+    (d: typeof baseline) => { d.races[0].runners[0].quotes[0] = 4; },
+    (d: typeof baseline) => { d.races[0].capturedAt = "2026-12-02T10:01:00Z"; },
+    (d: typeof baseline) => { d.races[0].modelHash = "another-model"; },
+    (d: typeof baseline) => { d.races[0].runners[0].runnerId = "another-runner"; },
+  ]) assert.throws(() => inspectContinuity("value-book", baseline, mutate(change)), /changed frozen/);
+  assert.throws(() => inspectContinuity("value-book", baseline, { ...baseline, races: [] }), /Deleted or reordered/);
+  assert.throws(() => inspectContinuity("value-book", baseline, { ...baseline, races: [capture, capture] }), /Duplicate/);
+  assert.throws(() => inspectContinuity("value-book", baseline, { ...baseline, epoch: "wrong" }), /epoch metadata/);
+
+  const bytes = Buffer.from(JSON.stringify(baseline));
+  assert.deepEqual(authenticatedLedger(bytes, evidenceDigest(bytes), "fixture"), baseline);
+  assert.throws(() => authenticatedLedger(undefined, evidenceDigest(bytes), "fixture"), /missing checkpoint evidence/);
+  assert.throws(() => authenticatedLedger(Buffer.from("{}"), evidenceDigest(bytes), "fixture"), /checkpoint SHA-256 mismatch/);
+
+  const append = { ...capture, raceId: "race-2" };
+  const changes = inspectContinuity("value-book", baseline, { ...baseline, races: [capture, append] });
+  const proof = { kind: "append" as const, capturedAt: append.capturedAt,
+    actualOff: "2026-12-02T15:00:00Z", recordDigest: evidenceDigest(JSON.stringify(append)) };
+  assert.throws(() => requireSourceReconciliation(changes, () => undefined), /1 appends/);
+  assert.throws(() => requireSourceReconciliation(changes, () => ({ ...proof, actualOff: "2026-12-02T09:59:00Z" })), /1 appends/);
+  assert.throws(() => requireSourceReconciliation(changes, () => ({ ...proof, recordDigest: "0".repeat(64) })), /1 appends/);
+  requireSourceReconciliation(changes, () => proof);
+
+  const settled = mutate(d => { d.races[0].runners[0].outcome = { settlementVersion: "canonical_settlement_v3", winner: true }; });
+  const transition = inspectContinuity("value-book", baseline, settled);
+  assert.throws(() => requireSourceReconciliation(transition, () => undefined), /1 settlement transitions/);
+  requireSourceReconciliation(transition, () => ({
+    kind: "settlement", settlementVersion: "canonical_settlement_v3", recordDigest: evidenceDigest(JSON.stringify(settled.races[0])),
+  }));
+  assert.throws(() => inspectContinuity("value-book", settled, mutate(d => {
+    d.races[0].runners[0].outcome = { settlementVersion: "canonical_settlement_v3", winner: false };
+  })), /changed completed/);
 });

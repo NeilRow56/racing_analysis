@@ -1,5 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import inventory from "./historical-evidence.test-inventory.json";
 import { renderToStaticMarkup } from "react-dom/server";
 import { applicableCurrentPrices, type CurrentPriceOverlay } from "./current-price-overlay";
 import { summarizeTodayMarketPrice, type TodayRace, type TodayRunner, type TodayMeeting } from "./todays-racing";
@@ -105,18 +106,46 @@ test("rejects expired, future, started, unknown and mismatched overlays", () => 
   }
 });
 
-test("price feature preserves the original 141 source pins, collection graph and frozen models", { timeout: 30000 }, async () => {
-  const { assertEpochSources, loadEpochManifest } = await import("./prospective-epoch-integrity");
+const checkpointEpochs = inventory.verifiedEpochs;
+
+function assertCheckpointEpochs(chain: readonly { id: string; sha256: string }[]) {
+  assert.deepEqual(chain.map(({ id, sha256 }) => [id, sha256]), checkpointEpochs, "Missing or altered checkpoint epoch");
+}
+
+function assertSourcePin(path: string, expected: string, actual: string) {
+  assert.equal(actual, expected, `Source pin mismatch: ${path}`);
+}
+
+test("checkpoint provenance rejects missing epochs and altered source pins", () => {
+  const chain = checkpointEpochs.map(([id, sha256]) => ({ id, sha256 }));
+  assertCheckpointEpochs(chain);
+  assert.throws(() => assertCheckpointEpochs([chain[0], chain[2]]), /Missing or altered checkpoint epoch/);
+  assert.throws(() => assertCheckpointEpochs([{ ...chain[0], sha256: "0".repeat(64) }, ...chain.slice(1)]), /Missing or altered checkpoint epoch/);
+  for (const source of ["historical path", "active dependency"]) {
+    assert.throws(() => assertSourcePin(source, "a".repeat(64), "b".repeat(64)), /Source pin mismatch/);
+  }
+});
+
+test("price feature preserves historical source pins and the active Stage 2 graph and frozen models", { timeout: 30000 }, async () => {
+  const { execFileSync } = await import("node:child_process");
+  const { requireActiveEpoch, ORIGINAL_EPOCH_REVISION, sha256 } = await import("./prospective-epoch-integrity");
   const { buildDependencyProvenance, verifyFrozenEpochModels } = await import("../../../scripts/activate-prospective-epochs");
-  const manifest = await loadEpochManifest();
-  assert.ok(manifest);
-  assert.equal(Object.keys(manifest.sourceHashes).length, 141);
-  await assertEpochSources(manifest);
-  const current = await buildDependencyProvenance();
-  assert.deepEqual(current.sourceHashes, manifest.sourceHashes);
-  assert.deepEqual(current.dependencyGraph, manifest.dependencyGraph);
-  assert.deepEqual(await verifyFrozenEpochModels(), manifest.models);
+  const { chain, entry } = await requireActiveEpoch();
+  assertCheckpointEpochs(chain);
+  assert.equal(Object.keys(chain[0].manifest.sourceHashes).length, 141);
+  const models = await verifyFrozenEpochModels();
+  for (const { manifest } of chain) {
+    const revision = manifest.version === 3 ? manifest.sourceRevision : ORIGINAL_EPOCH_REVISION;
+    for (const [path, expected] of Object.entries(manifest.sourceHashes)) {
+      assertSourcePin(path, expected, sha256(execFileSync("git", ["show", `${revision}:${path}`], { maxBuffer: 64 * 1024 * 1024 })));
+    }
+    assert.deepEqual(models, manifest.models);
+  }
+  const current = await buildDependencyProvenance(entry.manifest.roots, ["data/research/chase-t2-comment-reduced-v1-model.json"]);
+  assert.deepEqual(current.sourceHashes, entry.manifest.sourceHashes);
+  assert.deepEqual(current.dependencyGraph, entry.manifest.dependencyGraph);
   for (const isolated of ["scripts/refresh-today-prices.ts", "src/db/current-prices-schema.ts", "src/lib/racing/current-price-overlay.ts"]) {
+    for (const { manifest } of chain) assert.equal(manifest.sourceHashes[isolated], undefined, isolated);
     assert.equal(current.sourceHashes[isolated], undefined, isolated);
   }
 });
