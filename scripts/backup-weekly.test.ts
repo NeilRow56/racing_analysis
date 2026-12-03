@@ -13,6 +13,8 @@ import { AW_SAME_OR_POLICY, decideAwSameOr } from "../src/lib/racing/aw-same-or-
 import { GENERATION_MODEL_HASHES } from "../src/lib/racing/tissue-generation-config";
 import { loadTissueGeneration } from "../src/lib/racing/tissue-generation-forward";
 import { loadTissueGenerationModels } from "../src/lib/racing/tissue-generation-model";
+import { evidenceHash, makeTrainerCapture, observationPeriod } from "../src/lib/racing/trainer-targeting";
+import trainerFixtures from "./fixtures/trainer-targeting-cards.json";
 
 const [awProfitFilename, awProfitWriter] = AW_PROFIT_BACKUP_TRACKER;
 const emptyAwProfit = { version: "aw_profit_shadow_v1", armedAt: "2026-11-21T13:12:53.086Z", races: [] };
@@ -396,12 +398,21 @@ test("artifact changes during dump abort publication", async () => {
 test("active trainer targeting preserves the period and captures and rejects invalid evidence", async () => {
   const root = await fixture();
   const directory = "trainer-targeting-prospective-v1";
-  const live = join("data/research", directory);
   const target = join(root, "data/research", directory);
   await mkdir(target);
-  const capture = (await readdir(live)).find(name => /^sporting-life-\d+\.json$/.test(name));
-  assert.ok(capture);
-  for (const name of ["period.json", capture]) await copyFile(join(live, name), join(target, name));
+  const period = observationPeriod(new Date("2026-10-30T07:00:00Z"));
+  const payload = trainerFixtures.newmarketCard;
+  const summary = payload.props.pageProps.race.race_summary;
+  const raceId = String(summary.race_summary_reference.id);
+  const capturedAt = new Date(`${summary.date}T08:30:00Z`);
+  const evidence = makeTrainerCapture({
+    raceId, sourceImportId: "fixture-import", sourceUrl: "https://www.sportinglife.com/fixture",
+    importedAt: capturedAt.toISOString(), payload,
+  }, period, summary.date, capturedAt);
+  assert.ok(evidence);
+  const capture = `sporting-life-${raceId}.json`;
+  await writeFile(join(target, "period.json"), JSON.stringify(period));
+  await writeFile(join(target, capture), JSON.stringify({ capture: evidence, hash: evidenceHash(evidence) }));
   for (const name of ["scripts/trainer-targeting.ts", "src/lib/racing/trainer-targeting.ts", "src/lib/racing/trainer-targeting-report.ts"]) {
     await copyFile(name, join(root, name));
   }
@@ -448,7 +459,8 @@ test("archive membership omission prevents publication", async () => {
 // only the existing Git object database is read to recover original sources.
 test("isolated full evidence archive preserves historical and active epochs and rejects corruption", { timeout: 60000 }, async () => {
   const root = await fixture();
-  await writeFile(join(root, ".git"), `gitdir: ${join(process.cwd(), ".git")}\n`);
+  const { stdout: gitDirectory } = await exec("git", ["rev-parse", "--absolute-git-dir"]);
+  await writeFile(join(root, ".git"), `gitdir: ${gitDirectory.trim()}\n`);
   const research = [...await Promise.all(BACKUP_TRACKERS_V5.map(([f, s]) => inspectTracker(process.cwd(), f, s))),
     ...await Promise.all(BACKUP_ARTIFACTS.map(([f, r, s]) => inspectArtifact(process.cwd(), f, r, s)))];
   // A v6 fixture represents the source revision in force before the successor.
