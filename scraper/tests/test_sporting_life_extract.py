@@ -12,9 +12,6 @@ from sporting_life.extract import (
 )
 
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
-
-
 class FullResultPayloadTest(unittest.TestCase):
     def test_normal_result_page_exposes_race_payload(self) -> None:
         payload = {
@@ -89,10 +86,9 @@ class CountryFilterTest(unittest.TestCase):
 class ResultDiscoveryTest(unittest.TestCase):
     def test_galway_2026_09_08_fixture_is_discovered(self) -> None:
         fixture = (
-            REPO_ROOT
-            / "data"
-            / "raw"
-            / "sporting-life"
+            Path(__file__).resolve().parent
+            / "fixtures"
+            / "sporting_life"
             / "2026-09-08-results-index-2026-09-08-next-data.json"
         )
         payload = json.loads(fixture.read_text(encoding="utf-8"))
@@ -112,10 +108,9 @@ class ResultDiscoveryTest(unittest.TestCase):
 
     def test_existing_uk_discovery_remains_unchanged_for_2026_09_08(self) -> None:
         fixture = (
-            REPO_ROOT
-            / "data"
-            / "raw"
-            / "sporting-life"
+            Path(__file__).resolve().parent
+            / "fixtures"
+            / "sporting_life"
             / "2026-09-08-results-index-2026-09-08-next-data.json"
         )
         payload = json.loads(fixture.read_text(encoding="utf-8"))
@@ -134,10 +129,9 @@ class ResultDiscoveryTest(unittest.TestCase):
 
     def test_downpatrick_2026_09_18_fixture_is_discovered(self) -> None:
         fixture = (
-            REPO_ROOT
-            / "data"
-            / "raw"
-            / "sporting-life"
+            Path(__file__).resolve().parent
+            / "fixtures"
+            / "sporting_life"
             / "2026-09-18-results-index-2026-09-18-next-data.json"
         )
         payload = json.loads(fixture.read_text(encoding="utf-8"))
