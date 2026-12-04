@@ -135,10 +135,9 @@ class RacecardExtractionTest(unittest.TestCase):
 
     def test_downpatrick_2026_09_18_racecard_fixture_is_discovered(self) -> None:
         fixture = (
-            REPO_ROOT
-            / "data"
-            / "raw"
-            / "sporting-life"
+            Path(__file__).resolve().parent
+            / "fixtures"
+            / "sporting_life"
             / "2026-09-18-racecards-index-2026-09-18-racecard-index-next-data.json"
         )
         payload = json.loads(fixture.read_text(encoding="utf-8"))
