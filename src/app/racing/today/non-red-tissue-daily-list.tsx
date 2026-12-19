@@ -4,16 +4,19 @@ import { useState } from "react";
 import type { TissueDailyWatchRow } from "@/lib/racing/tissue-daily-watch-list";
 import { TISSUE_SPEED_RANK_WATCH_TOOLTIP } from "@/lib/racing/tissue-speed-rank-watch";
 import { TissueValueAgreementBadge } from "./tissue-value-agreement-badge";
+import { TissueRaceTypeBadge, TissueRaceTypeLegend } from "../tissue-race-type-badge";
+import type { TissueRaceType } from "@/lib/racing/tissue-race-type-report";
 
 type ListProps = {
   date: string;
   rows: Array<TissueDailyWatchRow & { speedWatch?: boolean }>;
   clipboardText: string;
+  raceTypes?: Readonly<Partial<Record<string, TissueRaceType>>>;
 };
 export function TissueDailyWatchList(props: ListProps) {
   return <NonRedTissueDailyList {...props} legacy={false} />;
 }
-export function NonRedTissueDailyList({ date, rows, clipboardText, legacy = true }: ListProps & { legacy?: boolean }) {
+export function NonRedTissueDailyList({ date, rows, clipboardText, raceTypes, legacy = true }: ListProps & { legacy?: boolean }) {
   const [copyStatus, setCopyStatus] = useState("");
   const raceCount = new Set(rows.map(row => row.raceId)).size;
   const hasSettledResult = rows.some(row => row.result?.settled);
@@ -53,9 +56,11 @@ export function NonRedTissueDailyList({ date, rows, clipboardText, legacy = true
       ) : (
         <details className="mt-3" open={copyStatus.startsWith("Copy failed")}>
           <summary className="cursor-pointer text-slate-600">Show daily list</summary>
+          <TissueRaceTypeLegend />
           <div className="mt-2 select-text space-y-1">
             {rows.map(row => <p key={`${row.raceId}|${row.runnerId}`}>
               {row.course} {row.time} {row.horseName} — T{row.tissueRank}
+              {" "}<TissueRaceTypeBadge type={raceTypes?.[row.raceId]} />
               {row.agreement ? <> — <TissueValueAgreementBadge /></> : null}
               {legacy && row.speedWatch ? <span className="ml-1 inline-flex rounded-sm border border-red-200 bg-red-50 px-1 py-0.5 text-[10px] text-slate-900"
                 aria-label="Pale-red Speed watch" title={TISSUE_SPEED_RANK_WATCH_TOOLTIP}>Speed watch</span> : null}

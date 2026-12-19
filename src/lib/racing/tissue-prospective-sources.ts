@@ -37,6 +37,7 @@ export function buildProspectiveTissueSources(input: {
   turf: TissueForwardData; aw: AwTissueForwardData; jump: JumpTissueForwardData; cohorts: ValueCohortSnapshot[];
 }) {
   const observations: ProspectiveTissueObservation[] = [], priceObservations: ProspectiveTissueObservation[] = [];
+  const rankThreeObservations: ProspectiveTissueObservation[] = [];
   const quarantined: Array<{ family: string; sourceId: string; raceId: string; reason: string }> = [];
   const unresolvedResults: string[] = [];
   const results = new Map<string, ValueOutcome | null>();
@@ -65,11 +66,11 @@ export function buildProspectiveTissueSources(input: {
   }
   const seen = new Set<string>();
   const add = (family: ProspectiveTissueObservation["family"], raceId: string, runnerId: string, tissueRank: number | null, probability: number | null, outcome: ValueOutcome | null, bestL3SpeedRank: number | null, going: ProspectiveGoing, capturedAt: string, inputReliability: TissueInputReliability) => {
-    if (tissueRank !== 1 && tissueRank !== 2) return;
+    if (tissueRank !== 1 && tissueRank !== 2 && tissueRank !== 3) return;
     const key = `${family}|${raceId}|${runnerId}`;
     if (seen.has(key)) throw new Error("Duplicate primary prospective Tissue observation");
     seen.add(key);
-    observations.push({ ...prospectiveGoingFields(going), family, raceId, runnerId, capturedAt, inputReliability, tissueRank, probability: probability!, capturedPrice: null, outcome, bestL3SpeedRank });
+    (tissueRank === 3 ? rankThreeObservations : observations).push({ ...prospectiveGoingFields(going), family, raceId, runnerId, capturedAt, inputReliability, tissueRank, probability: probability!, capturedPrice: null, outcome, bestL3SpeedRank });
   };
   const validBook = (rows: Array<{ runnerId: string; probability: number | null }>) => rows.length >= 2 &&
     new Set(rows.map(r => r.runnerId)).size === rows.length && rows.every(r => r.probability !== null && Number.isFinite(r.probability) && r.probability > 0 && r.probability <= 1) &&
@@ -80,19 +81,22 @@ export function buildProspectiveTissueSources(input: {
     if (race.raceDate < TISSUE_PROSPECTIVE_START || race.recordedPreRace !== true || race.recordedAt < TISSUE_V3_EPOCH ||
       race.recordedAt >= off || race.tissueModelVersion !== TISSUE_V3_MODEL_VERSION || race.liveSemanticsVersion !== TISSUE_V3_LIVE_SEMANTICS_VERSION || !validBook(race.runners)) continue;
     const speedRanks = frozenBestL3SpeedRanks("TURF", TURF_VALUE_CONFIG.featureNames, race.runners);
-    for (const runner of race.runners.filter(r => r.tissueRank === 1 || r.tissueRank === 2)) {
+    for (const runner of race.runners.filter(r => r.tissueRank === 1 || r.tissueRank === 2 || r.tissueRank === 3)) {
       let outcome: ValueOutcome | null = null;
       if (race.settledAt) {
         const stored = results.get(`TURF|${race.raceId}|${runner.runnerId}`);
         if (stored) {
-          if (stored.finishPosition !== runner.finishingPosition) throw new Error("Turf prospective result evidence disagrees with family book");
+          if (stored.finishPosition !== runner.finishingPosition) {
+            if (runner.tissueRank === 3) continue;
+            throw new Error("Turf prospective result evidence disagrees with family book");
+          }
           // Join result status only: retain the primary book's own ranks/probabilities.
           outcome = modelOutcome(stored, race.settledAt);
         } else if (race.settlementVersion === "canonical_settlement_v3" || runner.finishingPosition !== null && Number.isInteger(runner.finishingPosition) && runner.finishingPosition > 0) {
           outcome = modelOutcome({ settlementVersion: race.settlementVersion, finishPosition: runner.finishingPosition, resultStatus: runner.resultStatus ?? "finished", winner: runner.finishingPosition === 1,
             deadHeatDivisor: runner.finishingPosition === 1 ? Math.max(1, race.winners.length) : 1 }, race.settledAt);
         }
-        if (!outcome) unresolvedResults.push(`${race.raceId}|${runner.runnerId}`);
+        if (!outcome && runner.tissueRank !== 3) unresolvedResults.push(`${race.raceId}|${runner.runnerId}`);
       }
       add("TURF", race.raceId, runner.runnerId, runner.tissueRank, runner.probability, outcome, speedRanks.get(runner.runnerId) ?? null, race, race.recordedAt,
         getTissueInputReliability({ family: "TURF", featureNames: TURF_VALUE_CONFIG.featureNames, modelInputs: runner.modelInputs }));
@@ -114,5 +118,5 @@ export function buildProspectiveTissueSources(input: {
         getTissueInputReliability({ family, featureNames: isAw ? AW_VALUE_CONFIG.featureNames : HURDLE_VALUE_CONFIG.featureNames, modelInputs: runner.modelInputs }));
     }
   }
-  return { observations, priceObservations, quarantined, unresolvedResults };
+  return { observations, rankThreeObservations, priceObservations, quarantined, unresolvedResults };
 }

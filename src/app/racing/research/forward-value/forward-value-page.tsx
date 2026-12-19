@@ -95,6 +95,8 @@ import { buildAwProfitabilityReport, profitabilityDate, readAwCollectionStatus, 
 import { TissuePerformance } from "./tissue-performance";
 import { DevelopmentReports, trainerTargetingReportId } from "./development-reports";
 import { loadVerifiedFinalSpResults } from "@/lib/racing/hurdle-final-sp";
+import { generationRaceTypeObservations, loadTissueRaceTypes } from "@/lib/racing/tissue-race-type-report";
+import { TissueRaceTypeReport } from "./tissue-race-type-performance";
 import { ArchivedProspectiveSummaries, JumpG4Summary } from "./active-prospective-summaries";
 import Link from "next/link";
 
@@ -176,13 +178,21 @@ async function prepareForwardValuePage({ searchParams }: PageProps) {
     archiveLoaded || historyLoaded || secondaryOpen ? prepareLegacyResearch(raceDate, params, fileIdentity) : null,
   ]);
   const awReport = buildAwProfitabilityReport(raceDate, generation, awLedgers, new Date(), collection, verifiedOriginalSp);
+  const dailyReport = buildDailyProfitability(raceDate, generation, awReport, dailyShadows, verifiedOriginalSp);
+  const types = await loadTissueRaceTypes(dailyReport.races.map(r => r.raceId)).catch(() => new Map());
+  const ranked = generationRaceTypeObservations(generation);
   return (
     <ResearchPageLayout
       date={raceDate}
       archiveLoaded={archiveLoaded}
       historyLoaded={historyLoaded}
-      daily={<DailyProfitability date={raceDate} report={buildDailyProfitability(raceDate, generation, awReport, dailyShadows, verifiedOriginalSp)} />}
-      tissue={<TissuePerformance generation={generation} />}
+      daily={<DailyProfitability date={raceDate} report={dailyReport} raceTypes={types} />}
+      tissue={<>
+        <TissuePerformance generation={generation} />
+        <Suspense fallback={<p className="mt-2 text-xs text-slate-600">Loading Tissue race-type results…</p>}>
+          <TissueRaceTypeReport observations={ranked} />
+        </Suspense>
+      </>}
       active={<>
         <details className="mt-3 text-sm">
           <summary className="cursor-pointer font-medium text-emerald-800">Daily All Weather results · verified final SP</summary>
@@ -270,6 +280,7 @@ async function prepareLegacyResearch(raceDate: string, params: Awaited<PageProps
   const { prospectiveTissue, chaseSpeed, reportingScope, dashboard, filters, summary, disagreementDiagnostics, observations, probabilityGapDiagnostics } = await researchStage("derived reporting (cached)", () =>
     cachedReporting(`${fileIdentity}|${raceDate}|${databaseIdentity}|${filtersKey}`, async () => buildResearchReport(files, { currentCardStatuses, canonicalResultRaceIds, currentPrices }, raceDate, params)));
   const warning = databaseWarning && <p className="mt-3 text-sm text-amber-800">Local race database unavailable. Showing saved report data.</p>;
+  const { observations: archiveRanks, rankThreeObservations, priceObservations: archivePrices } = prospectiveTissue;
   return {
     secondary: <>{warning}<SecondaryResearchMonitoring dashboard={dashboard} weight={weightData} /></>,
     historical: <>{warning}
@@ -283,6 +294,9 @@ async function prepareLegacyResearch(raceDate: string, params: Awaited<PageProps
       <TissueValueMonitoring cohorts={valueCohorts} date={raceDate} includeArchive />
       <p className="mt-3 text-sm font-semibold">Retired Tissue generation and absorbed research · historical reference</p>
       <TissueProspectiveSummary {...prospectiveTissue} />
+      <Suspense fallback={<p className="mt-2 text-xs text-slate-600">Loading archived Tissue race-type results…</p>}>
+        <TissueRaceTypeReport observations={[...archiveRanks, ...rankThreeObservations]} priceObservations={archivePrices} />
+      </Suspense>
       <TissueInputReliabilityWatch {...prospectiveTissue} />
       <TissueSpeedRankWatch {...prospectiveTissue} />
       <ChaseSpeedReliabilityShadow {...chaseSpeed} />

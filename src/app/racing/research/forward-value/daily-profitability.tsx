@@ -1,3 +1,5 @@
+import { TissueRaceTypeBadge, TissueRaceTypeLegend } from "../../tissue-race-type-badge";
+import type { TissueRaceType } from "@/lib/racing/tissue-race-type-report";
 import { AW_PRICE_BAND_LABEL, awPriceBandPicks, loadAwPriceBand } from "@/lib/racing/aw-price-band-shadow";
 import { CHASE_COMMENT_LABEL, chaseCommentPicks, loadChaseComments } from "@/lib/racing/chase-comment-shadow";
 import type { buildAwProfitabilityReport } from "@/lib/racing/aw-profitability-report";
@@ -294,8 +296,11 @@ function Evidence({ ticket, capturedAt }: { ticket: Ticket; capturedAt: string |
   </div>;
 }
 
-export function DailyProfitability({ report, date }: { report: ReturnType<typeof buildDailyProfitability>; date: string }) {
+export function DailyProfitability({ report, date, raceTypes }: {
+  report: ReturnType<typeof buildDailyProfitability>; date: string; raceTypes?: ReadonlyMap<string, TissueRaceType>;
+}) {
   return <div className="mt-3 space-y-4">
+    <TissueRaceTypeLegend />
     {(Object.keys(families) as Family[]).map(family => {
       const races = report.races.filter(r => r.family === family);
       return <section key={family} aria-label={families[family]}>
@@ -322,6 +327,7 @@ export function DailyProfitability({ report, date }: { report: ReturnType<typeof
               <h4 className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-semibold">
                 <span>{clock.format(new Date(r.scheduledOff))} {r.course}</span>
                 <span className="text-xs font-normal text-slate-600">{families[family]}</span>
+                <TissueRaceTypeBadge type={raceTypes?.get(r.raceId)} />
                 <Badge text={settlement} />
               </h4>
               <p className="mt-1 flex flex-wrap items-baseline gap-x-3 gap-y-1 rounded bg-slate-50 px-2 py-1 text-xs">
