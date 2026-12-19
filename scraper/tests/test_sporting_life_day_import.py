@@ -19,6 +19,33 @@ from sporting_life.importing import FULL_RESULT_SOURCE_TYPE  # noqa: E402
 
 
 class SportingLifeDayImportResumeTest(unittest.TestCase):
+    def test_pending_recovery_fetches_only_requested_verified_race(self) -> None:
+        url = f"{BASE_URL}/racing/results/2026-09-08/galway/937399/galway-maiden"
+        index = index_payload([
+            index_meeting("121246", "323", "Goodwood", "ENG", "England", "937225"),
+            index_meeting("121265", "334", "Galway", "Eire", "Eire", "937399"),
+        ])
+        for stage in ("RESULT", "WEIGHEDIN"):
+            with self.subTest(stage=stage), tempfile.TemporaryDirectory() as tmp_dir:
+                payload = full_result_payload("121265", "334", "Galway", "Eire", "937399")
+                payload["props"]["pageProps"]["race"]["race_summary"]["race_stage"] = stage
+                client = FakeSportingLifeClient({
+                    f"{BASE_URL}/racing/results/2026-09-08": next_data_html(index),
+                    url: next_data_html(payload),
+                })
+                with patch.object(day_importer, "RAW_OUTPUT_DIR", Path(tmp_dir)), patch.object(
+                    day_importer.psycopg, "connect", return_value=FakeConnection(existing_full_result_ids=set()),
+                ), patch.object(day_importer, "import_results_index") as import_index:
+                    result = day_importer.import_sporting_life_day(
+                        race_date=date(2026, 9, 8),
+                        database_url="postgresql://example.test/db",
+                        client=client,
+                        pending_race_ids=frozenset({"937399"}),
+                    )
+                import_index.assert_not_called()
+                self.assertEqual(client.full_result_urls, [url])
+                self.assertEqual(len(result.imported_links), int(stage == "WEIGHEDIN"))
+
     def test_completed_uk_race_skips_while_new_eire_race_imports(self) -> None:
         client = FakeSportingLifeClient(
             {

@@ -163,6 +163,19 @@ describe("research workflow wrapper", () => {
     assert.ok(!currentWorkflowSteps("morning", "2026-11-07", now).some(s => s.script === "today:status-refresh"));
   });
 
+  test("a failed result import still invokes bounded recovery without masking the failure", async () => {
+    const calls: string[][] = [];
+    const result = await runWorkflow({ mode: "after", date: "2026-12-10" }, async step => {
+      calls.push([step.script, ...(step.args ?? [])]);
+      return step.script === "sl:import-day" ? 1 : 0;
+    });
+    assert.equal(result.exitCode, 1);
+    assert.deepEqual(calls, [
+      ["sl:import-day", "2026-12-10", "--request-delay-seconds", "2"],
+      ["research:settle", "2026-12-10", "--recover-pending", "--import-failed"],
+    ]);
+  });
+
   test("runs the after workflow as result import plus settlement only", async () => {
     const calls: string[] = [];
 
@@ -174,7 +187,7 @@ describe("research workflow wrapper", () => {
     assert.equal(result.exitCode, 0);
     assert.deepEqual(calls, [
       "sl:import-day 2026-10-09 --request-delay-seconds 2",
-      "research:settle 2026-10-09",
+      "research:settle 2026-10-09 --recover-pending",
       "rank-one:results 2026-10-09",
       "tissue-value:results 2026-10-09",
       "hurdle-recency:results 2026-10-09",
@@ -195,7 +208,7 @@ describe("research workflow wrapper", () => {
     assert.deepEqual(commandLinesFor("live"), [
       "sl:import-day 2026-10-09 --request-delay-seconds 2",
       "today:status-refresh 2026-10-09",
-      "research:settle 2026-10-09",
+      "research:settle 2026-10-09 --recover-pending",
       "rank-one:results 2026-10-09",
       "tissue-value:results 2026-10-09",
       "hurdle-recency:results 2026-10-09",
