@@ -53,3 +53,45 @@ data/research/backtest-cache/
 
 # Local project backups (database dumps and user-generated data)
 /backups/
+
+# Private release receipts, runtime copies and rollback packages
+/release-materials/
+
+# Generated research exports and private evidence preserved in the local research backup
+/data/research/16-rule-current-card-feasibility/*.ndjson
+/data/research/16-rule-pre-race-adapter-stage-1/*.ndjson.gz
+/data/research/distance-aptitude-controlled-experiment/*.ndjson.gz
+/data/research/historical-16-rule-challenger-feasibility-v1/*.ndjson.gz
+/data/research/independent-specialist-model-discovery/*.ndjson.gz
+/data/research/phase-2-equal-weight-pairs-2026-12-19/*.csv.gz
+/data/research/specialist-live-data-readiness/*.ndjson
+/data/research/specialist-model-development-phase-1/*.ndjson.gz
+/data/research/specialist-model-development-phase-2/*.ndjson.gz
+/data/research/specialist-selection-engine-development/*.ndjson
+/data/research/unrestricted-historical-profitability-discovery-v1/*.ndjson.gz
+/docs/*.ndjson.gz
+/docs/*.ndjson.gz.sha256
+/docs/next-generation-racing-research/*.ndjson.gz
+/data/research/hurdle-market-offset-experiment-v1/MONITOR-RELEASE.md
+/data/research/independent-specialist-model-discovery/performance.csv
+/data/research/independent-specialist-model-discovery/performance.json
+/data/research/independent-t2-v1/evidence.json
+/data/research/independent-tissue-value-v1/development-lock.json
+/data/research/independent-tissue-value-v1/evidence.json
+/data/research/original-specialist-four/recovery.json
+/data/research/phase-1-independent-features-2026-12-19/feature-results.csv
+/data/research/phase-2-equal-weight-pairs-2026-12-19/annual.csv
+/data/research/phase-2-focused-review-2026-12-19/combination-selections.csv
+/data/research/phase-2-turf-roster-parity-2026-12-19/nominations.csv
+/data/research/phase-2-turf-roster-parity-2026-12-19/race-comparison.csv
+/data/research/specialist-forensic-audit-2026-12-19/r0382-prospective-audit.csv
+/data/research/specialist-model-development-phase-1/performance.csv
+/data/research/specialist-model-development-phase-1/performance.json
+/data/research/specialist-model-development-phase-2/performance.csv
+/data/research/specialist-model-development-phase-2/performance.json
+/data/research/specialist-operational-implementation/monday-aw-n-preview.json
+/data/research/specialist-operational-implementation/monday-card-preview.json
+/data/research/specialist-operational-implementation/monday-index.json
+/data/research/specialist-r0402-r0462-recovery/evidence.json
+/data/research/specialist-selection-engine-development/observed-decisions.json
+/data/research/tissue-probability-v5/evidence.json
