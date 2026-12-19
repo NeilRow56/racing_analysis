@@ -61,23 +61,58 @@ export function verifiedResult(book, record, checkedAt) {
       Math.abs(total(results.map(r => r.credit)) - 1) < 1e-10, runners: results };
 }
 
-function statistics(rows) {
-  return Object.fromEntries(families.map(family => {
+const probabilitySources = ["original", "adjusted", "market"];
+const probabilityTolerance = 1e-10;
+const logLossFloor = 1e-15;
+
+function matchedPopulation({ book, result }) {
+  const ids = new Set(book.runners.map(r => r.id));
+  if (!result.evaluable || ids.size !== book.runners.length ||
+      result.runners.length !== ids.size || new Set(result.runners.map(r => r.id)).size !== ids.size ||
+      result.runners.some(r => !ids.has(r.id) || !["win", "loss", "NR"].includes(r.state))) return null;
+  const outcomes = new Map(result.runners.filter(r => r.state !== "NR").map(r => [r.id, r.credit]));
+  const starters = book.runners.filter(r => outcomes.has(r.id));
+  const credits = starters.map(r => outcomes.get(r.id));
+  if (starters.length < 2 || credits.some(y => !Number.isFinite(y) || y < 0 || y > 1) ||
+      Math.abs(total(credits) - 1) > probabilityTolerance) return null;
+  return { starters, credits };
+}
+
+export function statistics(rows) {
+  const accuracy = Object.fromEntries(families.map(family => {
     const verified = rows.filter(row => row.book.family === family && row.result);
-    const matched = verified.filter(row => row.result.evaluable && row.book.marketStatus === "CAPTURED");
-    const metrics = Object.fromEntries(["original", "adjusted", "market"].map(kind => {
+    const excluded = { results: 0, probabilities: 0 };
+    const matched = [];
+    for (const row of verified) {
+      const population = matchedPopulation(row);
+      if (!population) {
+        excluded.results++;
+        continue;
+      }
+      const { starters, credits } = population;
+      const complete = row.book.marketStatus === "CAPTURED" && probabilitySources.every(kind => {
+        const captured = row.book.runners.map(r => r[kind]);
+        return captured.every(p => Number.isFinite(p) && p >= 0 && p <= 1) &&
+          Math.abs(total(captured) - 1) <= probabilityTolerance && total(starters.map(r => r[kind])) > 0;
+      });
+      if (!complete) {
+        excluded.probabilities++;
+        continue;
+      }
+      matched.push({ starters, credits });
+    }
+    const runners = total(matched.map(({ starters }) => starters.length));
+    const metrics = Object.fromEntries(probabilitySources.map(kind => {
       const bands = {};
       let brier = 0;
       let logLoss = 0;
-      let runners = 0;
-      for (const {book, result} of matched) {
-        const outcomes = new Map(result.runners.filter(r => ["win", "loss"].includes(r.state)).map(r => [r.id, r]));
-        const field = book.runners.filter(r => outcomes.has(r.id));
-        normalize(field.map(r => r[kind])).forEach((p, i) => {
-          const y = outcomes.get(field[i].id).credit;
+      let winnerProbability = 0;
+      for (const { starters, credits } of matched) {
+        normalize(starters.map(r => r[kind])).forEach((p, i) => {
+          const y = credits[i];
+          winnerProbability += y * p;
           brier += (p - y) ** 2;
-          logLoss -= y * Math.log(p);
-          runners++;
+          logLoss -= y * Math.log(Math.max(p, logLossFloor));
           const key = p < .05 ? "<5%" : p < .1 ? "5–10%" : p < .2 ? "10–20%" : p < .35 ? "20–35%" : "35%+";
           const band = bands[key] ??= { runners: 0, expected: 0, actual: 0 };
           band.runners++;
@@ -86,7 +121,8 @@ function statistics(rows) {
         });
       }
       return [kind, { races: matched.length, runners, brier: matched.length ? brier / matched.length : null,
-        logLoss: matched.length ? logLoss / matched.length : null, bands }];
+        logLoss: matched.length ? logLoss / matched.length : null,
+        winnerProbability: matched.length ? winnerProbability / matched.length : null, bands }];
     }));
     const ranks = Object.fromEntries([1, 2].map(rank => {
       const picks = verified.flatMap(({book, result}) => book.runners.filter(r => r.rank === rank)
@@ -97,8 +133,29 @@ function statistics(rows) {
       };
       return [rank, { sp: score("spPL"), capture: score("capturedPL") }];
     }));
-    return [family, { verified: verified.length, comparable: matched.length, preserved: matched.length, metrics, ranks }];
+    return [family, { verified: verified.length, comparable: matched.length, preserved: matched.length, runners, excluded, metrics, ranks }];
   }));
+  const groups = Object.values(accuracy);
+  const comparable = total(groups.map(group => group.comparable));
+  const mean = (source, metric) => comparable ? total(groups.map(group =>
+    (group.metrics[source][metric] ?? 0) * group.comparable)) / comparable : null;
+  return {
+    ...accuracy,
+    overall: {
+      verified: total(groups.map(group => group.verified)),
+      comparable,
+      runners: total(groups.map(group => group.runners)),
+      excluded: {
+        results: total(groups.map(group => group.excluded.results)),
+        probabilities: total(groups.map(group => group.excluded.probabilities)),
+      },
+      metrics: Object.fromEntries(probabilitySources.map(source => [source, {
+        brier: mean(source, "brier"),
+        logLoss: mean(source, "logLoss"),
+        winnerProbability: mean(source, "winnerProbability"),
+      }])),
+    },
+  };
 }
 
 function validateDb(db) {
