@@ -21,10 +21,21 @@ type GoingComparison = { races: number; agreement: number; falsePasses: number; 
 type GoingShadow = { relevant?: number; missingGoing?: number; categories?: Record<string, number>;
   compared?: Record<string, GoingComparison>; comparable?: number; unavailable?: number; failedGoing?: number;
   officialNominations?: number; additional?: number; pending?: number; resolved?: number; results?: Performance; error?: string };
+type PaperReturn = { pl: number; roi: number | null; drawdown: number; averageWinningOdds: number | null };
+type PaperView = {
+  error?: string;
+  races?: Race[];
+  missed?: { race: string; course: string; off: string; reason: string }[];
+  performance?: Record<string, {
+    label: string; nominations: number; pending: number; unavailable: number; bets: number; wins: number; strike: number | null;
+    captured: PaperReturn; sp: PaperReturn;
+  }>;
+};
 type FourView = { armed: string[]; date: string; updatedAt?: string; sourceStatus: string; settlement: string; decisions: Race[]; previews: Race[];
   upcoming: Race[]; pricePolicy?: { id: string; effectiveAt: string }; decisionPolicy?: DecisionPolicy; morningResults?: Results;
   comparison?: Record<string, RuleComparison>; coverage?: Coverage;
-  geography?: Record<string, GeographyRow[]>; speedAvailability?: SpeedRow[]; goingShadow?: GoingShadow } & Results;
+  geography?: Record<string, GeographyRow[]>; speedAvailability?: SpeedRow[]; goingShadow?: GoingShadow;
+  retired?: string[]; paperResearch?: PaperView } & Results;
 // Frozen discovery shortlist counts, except R0651 from the capped Specialist 25/1 audit.
 const historical = {
   R0402: { wins: 110, bets: 665 },
@@ -40,6 +51,40 @@ const dateKey = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/London", ye
 const money = new Intl.NumberFormat("en-GB", { style: "currency", currency: "GBP", signDisplay: "exceptZero" });
 const time = (value: string) => local.format(new Date(value));
 const percent = (value: number | null) => value === null ? "—" : (value * 100).toFixed(1) + "%";
+
+const paperEvidence = [
+  ["P2-CHASE-FORM-BEST", "Chase form + Best-L3 Speed", "Retrospective SP band +£34.00 in 2025 and +£28.00 in 2026. Verified morning-price sample −£6.00 from six."],
+  ["P2-HURDLE-SPEED-TRAINER", "Hurdle Speed + trainer", "Retrospective SP band +£13.82 and +£13.20. Verified morning-price sample −£0.25 from 16."],
+  ["P2-IRE-CHASE-FORM-TRAINER", "Irish handicap chase form + trainer", "SP +£13.33 and +£56.05. Removing the largest winner reversed the 2025 result."],
+  ["P2-IRE-CHASE-FORM-BEST", "Irish non-handicap chase form + Best-L3 Speed", "SP +£11.70 and +£2.56. Returns in both years depended on their largest winners."],
+  ["P2-MARCH-GB-HURDLE-SPEED-OR", "March GB hurdle Speed + prior OR", "SP +£31.48 and +£56.54. March was identified retrospectively."],
+  ["P2-TURF-FORM-WINS", "Turf form + historical win rate", "Actual morning roster replay +£6.50 at captured prices and −£2.50 at SP from 104 settled bets."],
+] as const;
+
+function PhaseTwoPaperResults({ view, date }: { view?: PaperView; date: string }) {
+  const rows = view?.races?.filter(race => dateKey.format(new Date(race.off)) === date) ?? [];
+  return <div className="mt-5 border-t border-slate-200 pt-4">
+    <h3 className="font-semibold">Phase 2 prospective paper research</h3>
+    <p>{view ? "Independent paper nominations at verified morning prices." : "Prepared for approval. No paper collection recorded."}</p>
+    <ul className="my-2 divide-y divide-slate-100">
+      {paperEvidence.map(([id, label, evidence]) => {
+        const results = view?.performance?.[id];
+        return <li className="py-2" key={id}>
+          <strong>{label}</strong>
+          <p>{evidence}</p>
+          {results ? <>
+            <p>{results.bets} bets · {results.wins} wins · {percent(results.strike)} strike · {results.pending} pending · {results.unavailable} unavailable</p>
+            {([["Captured", results.captured], ["SP", results.sp]] as const).map(([basis, item]) =>
+              <p key={basis}>{basis} · {money.format(item.pl)} · {percent(item.roi)} ROI · Average winning odds {item.averageWinningOdds?.toFixed(2) ?? "—"} · Drawdown {money.format(item.drawdown)}</p>)}
+          </> : <p>No prospective results recorded.</p>}
+        </li>;
+      })}
+    </ul>
+    {view?.error && <p role="status">{view.error}</p>}
+    {view?.missed?.map(race => <p key={race.race}>{time(race.off).slice(0, 5)} {race.course} · {race.reason}</p>)}
+    {rows.length > 0 && <RaceRows races={rows} />}
+  </div>;
+}
 
 function RaceRows({ races }: { races: Race[] }) {
   return <ul className="my-2 divide-y divide-slate-100">
@@ -233,7 +278,7 @@ export async function SpecialistFour() {
           R0382: "Handicap chases", R0585: "Non-handicap chases, class unknown",
           R0576: "Class 4 handicap hurdles, 12+ runners", R0651: "Non-handicap chases, 2m 6f+",
         }).map(([id, category]) => <li key={id}>
-          <strong>{id}</strong> · {category} · {view?.armed.includes(id) ? "ACTIVE" : "INACTIVE"}
+          <strong>{id}</strong> · {category} · {view?.retired?.includes(id) ? "RETIRED · archived results retained" : view?.armed.includes(id) ? "ACTIVE" : "INACTIVE"}
           {" · "}{id === "R0651" ? "25/1 eligibility cap · verified Speed input required" : "Uncapped"}
         </li>)}
       </ul>
@@ -266,6 +311,7 @@ export async function SpecialistFour() {
           <PolicyResults title="Morning decisions" results={view.morningResults} />
         </>}
       </>}
+      <PhaseTwoPaperResults view={view?.paperResearch} date={dateKey.format(now)} />
     </div>
   </section>;
 }

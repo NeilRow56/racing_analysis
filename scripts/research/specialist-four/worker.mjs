@@ -10,7 +10,8 @@ import { projectTissueEvidence } from "../specialist-system/workflow.mjs";
 import { latestPreOffCaptures } from "../../../src/lib/racing/frozen-capture-selection.ts";
 import { officialEvidence, settleRunner } from "../specialist-system/settlement.mjs";
 import { getLocalRacingDate } from "../../../src/lib/racing/todays-racing.ts";
-import { cutoffFor, evaluate, historyDays, ruleGate, ruleIds, pricePolicyId, shortPriceLimit, version } from "./profile.mjs";
+import { activeSpecialistRules, cutoffFor, evaluate, historyDays, retiredRuleIds, ruleGate, ruleIds, pricePolicyId, shortPriceLimit, version } from "./profile.mjs";
+import { monitorPaper, paperRulesSha256, paperTables, paperVersion } from "./phase-two-paper.mjs";
 
 import { readMorningRuns, morningCard, morningPolicyId, morningSpeedBook, openMorningSnapshots, morningDeadline, morningCoverage, morningSnapshotTable, morningResearchTable } from "./morning.mjs";
 
@@ -26,9 +27,9 @@ async function readJson(path, fallback) {
     throw error;
   }
 }
-export function historyFor(card, remaining) {
+export function historyFor(card, remaining, includePaperTrainers = false) {
   const horses = unique(card.runners.map(r => r.horse));
-  const trainers = ["HURDLE/H", "CHASE/N"].includes(card.population) ? unique(card.runners.map(r => r.trainer)) : [];
+  const trainers = includePaperTrainers || ["HURDLE/H", "CHASE/N"].includes(card.population) ? unique(card.runners.map(r => r.trainer)) : [];
   const sourceCutoff = iso();
   const budget = Math.min(9000, remaining);
   assert(budget >= 2000, "insufficient time for bounded history query");
@@ -64,7 +65,7 @@ function verifiedLedger(path) {
     const hasSnapshots = db.query("SELECT name FROM sqlite_schema WHERE type='table' AND name=?").get(morningSnapshotTable) &&
       db.query("SELECT 1 AS present FROM morning_snapshots LIMIT 1").get();
     const tables = hasSnapshots ? [...schemaTables, morningSnapshotTable] : [...schemaTables];
-    for (const table of [morningResearchTable, ...shadowTables]) {
+    for (const table of [morningResearchTable, ...shadowTables, ...paperTables]) {
       if (db.query("SELECT name FROM sqlite_schema WHERE type='table' AND name=?").get(table) &&
           db.query(`SELECT 1 FROM ${table} LIMIT 1`).get()) tables.push(table);
     }
@@ -154,11 +155,16 @@ export function ruleComparison(decisions, individual) {
   }]));
 }
 
-function viewRows(rows, individual) {
+function viewRows(rows, individual, official = []) {
   const results = new Map(individual.map(r => [JSON.stringify([r.race, r.rule]), r]));
-  return rows.map(row => ({ id: row.id, off: row.off, course: row.course, generatedAt: row.generatedAt, capturedAt: row.capturedAt, decisionPolicy: row.decisionPolicy,
-    rules: row.rules.map(r => ({ ...r, horse: row.roster.find(x => x.id === r.runner)?.name ?? null,
-      result: r.status === "SELECTED" ? results.get(JSON.stringify([row.id, r.id])) ?? null : null })) }));
+  const resultsByRace = new Map(official.map(record => [record.result.id, record.result.runners]));
+  return rows.map(row => ({ id: row.id, off: row.off, course: row.course, population: row.population, generatedAt: row.generatedAt, capturedAt: row.capturedAt, decisionPolicy: row.decisionPolicy,
+    rules: row.rules.map(r => {
+      const result = r.status === "SELECTED" ? results.get(JSON.stringify([row.id, r.id])) : null;
+      const position = resultsByRace.get(row.id)?.find(x => x[0] === r.runner)?.[6] ?? null;
+      return { ...r, horse: row.roster.find(x => x.id === r.runner)?.name ?? null,
+        result: result ? { ...result, finishingPosition: position } : null };
+    }) }));
 }
 
 function speedForSnapshot(tissue, raw, run) {
@@ -168,6 +174,11 @@ function speedForSnapshot(tissue, raw, run) {
 
 function stageBActive(config, run) {
   return config.stageB?.id === shadowPolicy && Date.parse(config.stageB.effectiveAt) <= Date.parse(run.startedAt);
+}
+
+function activeSnapshot(item, frozen, config) {
+  return item.eligible && ruleGate(item.raw, frozen, item.scope.retrievedAt).rules
+    .some(({ rule }) => config.armed.includes(rule.id.split("|")[0]));
 }
 
 export async function evaluateMorning({ store, ledger, frozen, config, date, known, previous },
@@ -238,7 +249,7 @@ export async function evaluateMorning({ store, ledger, frozen, config, date, kno
     } catch (error) { sourceError = error.message; }
   }
 
-  const snapshots = store.read(date);
+  const snapshots = store.read(date).map(item => ({ ...item, eligible: activeSnapshot(item, frozen, config) }));
   const ready = snapshots.filter(row => row.eligible && !known.has(row.raw.id) && Date.now() < morningDeadline(row))
     .sort((a, b) => (attempts[a.raw.id]?.at ?? 0) - (attempts[b.raw.id]?.at ?? 0) ||
       morningDeadline(a) - morningDeadline(b)).slice(0, 3);
@@ -330,20 +341,24 @@ export async function main([command, root, dest]) {
   assert(root && dest, "tick ROOT BACKUP | backup ROOT BACKUP | restore ARCHIVE NEW-ROOT");
   if (command === "restore") { console.log(JSON.stringify(await restore(root, dest))); return; }
   assert(["tick", "backup"].includes(command));
-  const config = await readJson(join(root, "activation.json"));
+  const storedConfig = await readJson(join(root, "activation.json"));
+  const config = { ...storedConfig, armed: activeSpecialistRules(storedConfig.armed) };
   const configHash = sha(await readFile(join(root, "activation.json")));
   const frozen = await frozenRules();
   assert(config.version === version && config.candidateSha256 === frozen.checksum && config.armed.length &&
-    new Set(config.armed).size === config.armed.length && config.armed.every(r => ruleIds.includes(r)) &&
+    new Set(storedConfig.armed).size === storedConfig.armed.length && storedConfig.armed.every(r => ruleIds.includes(r)) &&
     Number.isFinite(Date.parse(config.activatedAt)) && Date.parse(config.activatedAt) <= Date.now());
   if (command === "tick") assert(config.pricePolicy?.id === pricePolicyId &&
     Date.parse(config.pricePolicy.effectiveAt) <= Date.now(), "Uncapped price policy is not effective");
   const policy = config.decisionPolicy;
   if (policy) assert([morningPolicyId, "specialist-verified-morning-v1"].includes(policy.id) && Number.isFinite(Date.parse(policy.effectiveAt)) &&
     Date.parse(policy.effectiveAt) >= Date.parse(config.activatedAt) &&
-    config.armed.length === 6 && !config.armed.includes("R0546"), "Invalid Specialist morning activation");
+    config.armed.length === 5 && !config.armed.includes("R0546"), "Invalid Specialist morning activation");
   if (config.stageB) assert(config.stageB.id === shadowPolicy && policy?.id === morningPolicyId &&
     Date.parse(config.stageB.effectiveAt) >= Date.parse(policy.effectiveAt), "Invalid Specialist shadow activation");
+  if (config.paperResearch) assert(config.paperResearch.id === paperVersion && config.paperResearch.rulesSha256 === paperRulesSha256 &&
+    policy?.id === morningPolicyId && Date.parse(config.paperResearch.effectiveAt) >= Date.parse(policy.effectiveAt),
+  "Invalid Phase 2 paper activation");
   const morningActive = policy && Date.parse(policy.effectiveAt) <= Date.now();
   const ledger = openLedger(join(root, "ledger.sqlite"), "DEVELOPMENT", { systemVersion: version });
   const date = getLocalRacingDate();
@@ -461,7 +476,10 @@ export async function main([command, root, dest]) {
       try { research = store?.research(); }
       catch (error) { console.error("Specialist morning research evidence unavailable:", error.message); }
       view = { date, updatedAt: iso(), sourceStatus, settlement, settlementCheckedAt,
-        armed: config.armed, decisionPolicy: policy, pricePolicy: config.pricePolicy, decisions: viewRows(ordered.filter(r => getLocalRacingDate(new Date(r.off)) === date), individual),
+        armed: config.armed, retired: retiredRuleIds, decisionPolicy: policy, pricePolicy: config.pricePolicy, decisions: viewRows(ordered.filter(r => getLocalRacingDate(new Date(r.off)) === date), individual, resultEvidence),
+        schedule: viewRows(ordered.filter(row => row.nominations?.length), individual, resultEvidence).map(row => ({
+          ...row, rules: row.rules.filter(rule => rule.status === "SELECTED"),
+        })),
         previews: [...previous.values()].filter(r => Date.parse(r.off) - 600000 > Date.now() && !known.has(r.id)),
         upcoming: morningActive ? [] : cards.filter(r => !known.has(r.id) && ruleGate(r, frozen, iso()).rules.length)
           .map(r => ({ id: r.id, off: r.scheduled, course: r.course })),
@@ -473,6 +491,14 @@ export async function main([command, root, dest]) {
       };
       view.goingShadow = shadowMonitoring({ path: join(root, "ledger.sqlite"), store, config, frozen, date,
         ordered, evidence: resultEvidence, research, prior: old.goingShadow });
+      view.paperResearch = await monitorPaper({
+        path: join(root, "ledger.sqlite"), store, policy: config.paperResearch, date,
+        official: resultEvidence, prior: old.paperResearch,
+        specialistPending: !!store?.read(date).some(row => !known.has(row.raw.id) && Date.now() < morningDeadline(row) && activeSnapshot(row, frozen, config)),
+        readHistory: historyFor,
+        readResults: ids => localSql("./export-history.sql", { purpose: "settlement", target_date: date, cutoff: iso(),
+          race_ids: ids.join(","), horses: "", trainers: "", jockeys: "" }, { timeoutMs: 2400 }),
+      });
     }
   } finally { store?.close(); ledger.close(); }
   const state = verifiedLedger(join(root, "ledger.sqlite"));
