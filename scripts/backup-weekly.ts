@@ -6,7 +6,7 @@ import { homedir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { CHASE_SPEED_SNAPSHOT_DIRECTORY } from "../src/lib/racing/chase-speed-reliability-capture";
-import { BACKUP_ARTIFACTS, BACKUP_RECOVERY_SOURCES } from "./backup-artifact-inventory";
+import { AW_STUDY_REGISTRATION, BACKUP_ARTIFACTS, BACKUP_RECOVERY_SOURCES } from "./backup-artifact-inventory";
 import { promisify } from "node:util";
 import { HISTORICAL_DEPENDENCIES } from "./backup-historical-dependencies";
 import { EPOCH_MANIFEST, EPOCHS } from "../src/lib/racing/prospective-epoch-config";
@@ -15,9 +15,15 @@ import { loadHurdleV3Shadow } from "../src/lib/racing/hurdle-v3-shadow";
 import { loadHurdleMarketEdge } from "../src/lib/racing/hurdle-v3-market-edge";
 import { decodeEpochChain, epochManifestSchema, legacyRetirementBoundary, loadEpochChain, ORIGINAL_EPOCH_REVISION, retiresLegacyProgrammes, SUCCESSOR_ROOT, type EpochRecord } from "../src/lib/racing/prospective-epoch-integrity";
 import { loadAwProfitShadow } from "../src/lib/racing/aw-profit-shadow";
+import { loadAwSprint } from "../src/lib/racing/aw-profit-sprint-filter";
+import { loadChaseClass46 } from "../src/lib/racing/chase-t3-class46-handicap";
+import { loadHurdleClass4 } from "../src/lib/racing/hurdle-t2-class4-filter";
+import { loadHurdleT2Filter } from "../src/lib/racing/hurdle-t2-nonhandicap-filter";
+import { readTrainerCaptures } from "./trainer-targeting";
+import { evidenceHash, observationPeriod, type ObservationPeriod } from "../src/lib/racing/trainer-targeting";
 import { loadAwSameOrShadow } from "../src/lib/racing/aw-same-or-shadow";
 import { AW_PROFIT_BACKUP_TRACKER, AW_PROFIT_RECOVERY_SOURCES, AW_SAME_OR_BACKUP_TRACKER,
-  AW_SAME_OR_RECOVERY_SOURCES, BACKUP_TRACKERS, BACKUP_TRACKERS_V4, BACKUP_TRACKERS_V5 } from "./backup-tracker-inventory";
+  AW_SAME_OR_RECOVERY_SOURCES, BACKUP_TRACKERS, BACKUP_TRACKERS_V4, BACKUP_TRACKERS_V5, BACKUP_TRACKERS_V8, PROSPECTIVE_POLICY_BACKUP_TRACKERS } from "./backup-tracker-inventory";
 
 const PROJECT_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 export type Tracker = { filename: string; source: string; bytes: number; sha256: string; identifiers: Record<string, string | number> };
@@ -76,7 +82,48 @@ export async function sha256(path: string) {
   return hash.digest("hex");
 }
 
+const trainerDirectory = "trainer-targeting-prospective-v1";
+const trainerSource = "scripts/trainer-targeting.ts";
+
+async function trainerTrackerNames(researchRoot: string) {
+  try {
+    return (await readdir(join(researchRoot, trainerDirectory)))
+      .filter(name => name === "period.json" || /^sporting-life-\d+\.json$/.test(name))
+      .sort();
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === "ENOENT") return [];
+    throw error;
+  }
+}
+
+async function verifyTrainerTrackers(researchRoot: string, filenames: readonly string[]) {
+  const names = filenames.filter(name => name.startsWith(trainerDirectory + "/"))
+    .map(name => name.slice(trainerDirectory.length + 1)).sort();
+  if (JSON.stringify(names) !== JSON.stringify(await trainerTrackerNames(researchRoot))) {
+    throw new Error("Trainer targeting inventory changed or does not match its payloads");
+  }
+  if (!names.length) return;
+  if (!names.includes("period.json")) throw new Error("Trainer targeting period is missing");
+  const root = join(researchRoot, trainerDirectory);
+  const period: ObservationPeriod = JSON.parse(await readFile(join(root, "period.json"), "utf8"));
+  if (evidenceHash(period) !== evidenceHash(observationPeriod(new Date(period.activatedAt), period.from))) {
+    throw new Error("Trainer targeting period or protocol mismatch");
+  }
+  for await (const capture of readTrainerCaptures(root, period)) {
+    if (!capture.raceId) throw new Error("Missing trainer targeting race identity");
+  }
+}
+
+const prospectivePolicyValidators = new Map<string, (path: string) => Promise<unknown>>([
+  [PROSPECTIVE_POLICY_BACKUP_TRACKERS[0][0], loadAwSprint],
+  [PROSPECTIVE_POLICY_BACKUP_TRACKERS[1][0], loadChaseClass46],
+  [PROSPECTIVE_POLICY_BACKUP_TRACKERS[2][0], loadHurdleClass4],
+  [PROSPECTIVE_POLICY_BACKUP_TRACKERS[3][0], loadHurdleT2Filter],
+]);
+
 async function validateActiveLedger(path: string, filename: string) {
+  const validatePolicy = prospectivePolicyValidators.get(filename);
+  if (validatePolicy && !await validatePolicy(path)) throw new Error(`Required tracker missing or unreadable: ${filename}`);
   const successor = filename.startsWith(SUCCESSOR_ROOT.replace("data/research/", "") + "/");
   if (successor && filename.endsWith("/positive-neutral.json") && !await loadPositiveNeutral(path)) throw new Error("Missing successor Positive/Neutral ledger");
   if (successor && filename.endsWith("/hurdle-v3-shadow.json") && !await loadHurdleV3Shadow(path)) throw new Error("Missing successor Shadow ledger");
@@ -122,6 +169,17 @@ function safeRelativePath(filename: string) {
 // retain their existing informational status (not collection authorisation).
 async function researchDependencies(files: Tracker[], read: (filename: string) => Promise<Buffer>, legacy = false, chain: EpochRecord[] = []) {
   const sources = new Set<string>([...(legacy ? BACKUP_RECOVERY_SOURCES.slice(0, 7) : BACKUP_RECOVERY_SOURCES), ...files.map(file => file.source)]);
+  for (const [filename, source, writer] of PROSPECTIVE_POLICY_BACKUP_TRACKERS) {
+    const tracker = files.find(file => file.filename === filename);
+    if (!tracker) continue;
+    if (tracker.source !== source) throw new Error(`Unexpected tracker source: ${filename}`);
+    sources.add(writer);
+  }
+  if (files.some(file => file.filename.startsWith(trainerDirectory + "/"))) {
+    sources.add(trainerSource);
+    sources.add("src/lib/racing/trainer-targeting.ts");
+    sources.add("src/lib/racing/trainer-targeting-report.ts");
+  }
   const pins: { owner: string; filename: string; sha256: string; requiredMatch: boolean; historicalRevision?: string }[] = [];
   const epochOwners = new Map<string, { historicalRevision?: string }>();
   const captures = new Map<string, Set<string>>();
@@ -241,9 +299,31 @@ export async function inspectRecoverySources(root: string, files: Tracker[], cha
   return { recoverySources, references, historicalSources: [...new Map(historicalSources.map(item => [item.filename, item])).values()], historicalBytes };
 }
 
+async function inspectStudyRegistration(root: string): Promise<RecoverySource[]> {
+  const inventoried = new Set<string>(AW_STUDY_REGISTRATION.map(([filename]) => filename));
+  const protocols = new Set((await readdir(join(root, "docs")))
+    .filter(name => /-prospective-protocol-.*\.md(?:\.sha256)?$/.test(name))
+    .map(name => `docs/${name.replace(/\.sha256$/, "")}`));
+  for (const protocol of [...protocols].sort()) {
+    for (const filename of [protocol, `${protocol}.sha256`]) {
+      if (!inventoried.has(filename)) throw new Error(`Study registration missing from backup inventory: ${filename}`);
+    }
+  }
+  const registration = [];
+  for (const [filename, expected] of AW_STUDY_REGISTRATION) {
+    const bytes = await readFile(join(root, filename)).catch(() => {
+      throw new Error(`Required study registration missing or unreadable: ${filename}`);
+    });
+    const sha256 = digest(bytes);
+    if (sha256 !== expected) throw new Error(`Study registration checksum mismatch: ${filename}`);
+    registration.push({ filename, bytes: bytes.length, sha256 });
+  }
+  return registration;
+}
+
 export function buildManifest(input: { createdAt: string; name: string; database: string; dump: { bytes: number; sha256: string }; trackers: Tracker[]; artifacts?: Artifact[]; recoverySources?: RecoverySource[]; historicalSources?: HistoricalSource[]; references?: Awaited<ReturnType<typeof inspectRecoverySources>>["references"]; commit: string; branch: string; pgDumpVersion: string; epochIds?: string[]; sourceBundle?: { bytes: number; sha256: string } }) {
   return {
-    backupVersion: input.epochIds ? 7 : 6,
+    backupVersion: 8,
     ...(input.epochIds ? { epochIds: input.epochIds, sourceBundle: input.sourceBundle } : {}), project: "racing-analysis", createdAt: input.createdAt,
     gitCommitSha: input.commit, gitBranch: input.branch,
     database: { name: input.database, filename: "postgres.dump", ...input.dump, format: "postgres-custom", verification: "PASS" },
@@ -297,18 +377,30 @@ type WeeklyManifest = ReturnType<typeof buildManifest>;
 export type VerifiableManifest = Omit<WeeklyManifest, "artifacts" | "recoverySources" | "dependencyReferences" | "totalArtifactCount" | "totalRecoverySourceCount" | "historicalSources"> & Partial<Pick<WeeklyManifest, "artifacts" | "recoverySources" | "dependencyReferences" | "totalArtifactCount" | "totalRecoverySourceCount" | "historicalSources">>;
 
 export async function verifyExtracted(directory: string, manifest: VerifiableManifest) {
-  if (![2, 3, 4, 5, 6, 7].includes(manifest.backupVersion)) throw new Error(`Unsupported backup version: ${manifest.backupVersion}`);
+  if (![2, 3, 4, 5, 6, 7, 8].includes(manifest.backupVersion)) throw new Error(`Unsupported backup version: ${manifest.backupVersion}`);
   if (manifest.backupVersion >= 3) {
     if (!Array.isArray(manifest.artifacts) || !Array.isArray(manifest.recoverySources) || !Array.isArray(manifest.dependencyReferences)) throw new Error("Incomplete v3 research manifest");
     if (manifest.totalTrackerCount !== manifest.trackers.length || manifest.totalArtifactCount !== manifest.artifacts.length || manifest.totalRecoverySourceCount !== manifest.recoverySources.length) throw new Error("Manifest payload count mismatch");
     const requiredTrackers = manifest.backupVersion === 3 ? BACKUP_TRACKERS_V4.slice(0, 31)
       : manifest.backupVersion === 4 ? BACKUP_TRACKERS_V4
-      : manifest.backupVersion === 5 ? BACKUP_TRACKERS_V5 : BACKUP_TRACKERS;
+      : manifest.backupVersion === 5 ? BACKUP_TRACKERS_V5
+      : manifest.backupVersion === 8 ? BACKUP_TRACKERS_V8 : BACKUP_TRACKERS;
     for (const [filename] of requiredTrackers) if (!manifest.trackers.some(file => file.filename === filename)) throw new Error(`Manifest missing required tracker: ${filename}`);
     for (const [filename, role, source] of (manifest.backupVersion === 3 ? BACKUP_ARTIFACTS.slice(0, 18) : BACKUP_ARTIFACTS)) if (!manifest.artifacts.some(file => file.filename === filename && file.role === role && file.source === source)) throw new Error(`Manifest missing required artifact: ${filename}`);
   }
   if (manifest.backupVersion >= 4 && !Array.isArray(manifest.historicalSources)) throw new Error("Incomplete historical manifest");
-  if (manifest.backupVersion === 7 && !manifest.sourceBundle) throw new Error("Missing v7 source bundle");
+  if (manifest.backupVersion === 8) {
+    for (const [filename, expected] of AW_STUDY_REGISTRATION) {
+      const entry = manifest.recoverySources!.find(file => file.filename === filename);
+      if (!entry) throw new Error(`Manifest missing required study registration: ${filename}`);
+      if (entry.sha256 !== expected) throw new Error(`Study registration checksum mismatch: ${filename}`);
+    }
+  }
+  const hasSuccessors = manifest.backupVersion === 7 || (manifest.backupVersion === 8 &&
+    (manifest.epochIds !== undefined || manifest.trackers.some(file => file.filename.startsWith(
+      SUCCESSOR_ROOT.replace("data/research/", "") + "/"))));
+  if (hasSuccessors && !manifest.sourceBundle) throw new Error("Missing successor source bundle");
+  if (!hasSuccessors && manifest.sourceBundle) throw new Error("Source bundle requires successor epoch inventory");
   const payloads = [{ path: "postgres.dump", ...manifest.database }, ...manifest.sourceBundle ? [{ path: "source.bundle", ...manifest.sourceBundle }] : [], ...manifest.trackers, ...(manifest.artifacts ?? []), ...(manifest.recoverySources ?? []), ...(manifest.historicalSources ?? [])];
   const paths = new Set<string>();
   for (const item of payloads) {
@@ -326,14 +418,15 @@ export async function verifyExtracted(directory: string, manifest: VerifiableMan
     for (const file of research) if (file.path !== `research/${safeRelativePath(file.filename)}`) throw new Error(`Invalid research payload path: ${file.path}`);
     for (const file of manifest.recoverySources!) if (file.path !== `recovery/${safeRelativePath(file.filename)}`) throw new Error(`Invalid recovery payload path: ${file.path}`);
     if (manifest.backupVersion >= 4) for (const file of research) await validateActiveLedger(join(directory, file.path), file.filename);
+    if (manifest.backupVersion === 8) await verifyTrainerTrackers(join(directory, "research"), manifest.trackers.map(file => file.filename));
     const read = (filename: string) => readFile(join(directory, "research", filename));
-    const chain = manifest.backupVersion === 7 ? decodeEpochChain(await read(EPOCH_MANIFEST.replace("data/research/", "")),
+    const chain = hasSuccessors ? decodeEpochChain(await read(EPOCH_MANIFEST.replace("data/research/", "")),
       await Promise.all(research.filter(f => f.filename.startsWith(SUCCESSOR_ROOT.replace("data/research/", "") + "/") && f.filename.endsWith("/activation.json"))
         .map(async f => ({ path: f.source, bytes: await read(f.filename) })))) : [];
-    if (manifest.backupVersion === 7 && (chain.length < 2 || JSON.stringify(chain.map(e => e.id)) !== JSON.stringify(manifest.epochIds))) {
+    if (hasSuccessors && (chain.length < 2 || JSON.stringify(chain.map(e => e.id)) !== JSON.stringify(manifest.epochIds))) {
       throw new Error("Archive epoch inventory mismatch");
     }
-    if (manifest.backupVersion === 7) {
+    if (hasSuccessors) {
       const active = chain.at(-1)!.manifest;
       const heads = await gitFile("git", ["bundle", "list-heads", join(directory, "source.bundle")]);
       if (active.version !== 3 || manifest.gitCommitSha !== active.sourceRevision ||
@@ -362,7 +455,29 @@ export async function verifyExtracted(directory: string, manifest: VerifiableMan
   if (JSON.stringify(JSON.parse(await readFile(join(directory, "manifest.json"), "utf8"))) !== JSON.stringify(manifest)) throw new Error("Archived manifest mismatch");
 }
 
-export async function createWeeklyBackup(options: { dryRun?: boolean; root?: string; env?: NodeJS.ProcessEnv; now?: Date; run?: Command } = {}) {
+type WeeklyBackupOptions = { dryRun?: boolean; root?: string; env?: NodeJS.ProcessEnv; now?: Date; run?: Command };
+
+async function withWeeklyWriter<T>(root: string, write: () => Promise<T>) {
+  // Lock by checkout so alternate archive destinations cannot bypass serialization.
+  const lockRoot = join(root, "backups");
+  const lock = join(lockRoot, ".weekly-writer.lock");
+  await mkdir(lockRoot, { recursive: true, mode: 0o700 });
+  try {
+    await mkdir(lock, { mode: 0o700 });
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== "EEXIST") throw error;
+    throw new Error("Weekly backup already active or interrupted; review backups/.weekly-writer.lock.");
+  }
+  try {
+    await writeFile(join(lock, "owner.json"), JSON.stringify({ pid: process.pid, startedAt: new Date().toISOString() }),
+      { flag: "wx", mode: 0o600 });
+    return await write();
+  } finally {
+    await rm(lock, { recursive: true });
+  }
+}
+
+export async function createWeeklyBackup(options: WeeklyBackupOptions = {}) {
   const root = options.root ?? PROJECT_ROOT;
   const env = options.env ?? process.env;
   const run = options.run ?? commandOutput;
@@ -390,13 +505,17 @@ export async function createWeeklyBackup(options: { dryRun?: boolean; root?: str
     if (active.version !== 3 || active.sourceRevision !== commit) throw new Error("Backup source revision does not match active epoch");
 
   }
-  const trackers = await Promise.all([...BACKUP_TRACKERS, ...shadowTrackers, ...extraTrackers,
+  const researchRoot = join(root, "data/research");
+  const trainerTrackers = (await trainerTrackerNames(researchRoot)).map(name => [`${trainerDirectory}/${name}`, trainerSource] as const);
+  await verifyTrainerTrackers(researchRoot, trainerTrackers.map(([filename]) => filename));
+  const trackers = await Promise.all([...BACKUP_TRACKERS_V8, ...shadowTrackers, ...extraTrackers, ...trainerTrackers,
     ...(successors.length ? [
       ["aw-t1-price-band-switch-v1.json", "src/lib/racing/aw-price-band-shadow.ts"],
       ["chase-t2-comment-reduced-v1.json", "src/lib/racing/chase-comment-shadow.ts"],
     ] as const : [])].map(([filename, source]) => inspectTracker(root, filename, source)));
   const artifacts = await Promise.all([...BACKUP_ARTIFACTS, ...(successors.length ? [["chase-t2-comment-reduced-v1-model.json", "model", "src/lib/racing/chase-comment-shadow.ts"]] as const : [])].map(([filename, role, source]) => inspectArtifact(root, filename, role, source)));
   const { recoverySources, references, historicalSources, historicalBytes } = await inspectRecoverySources(root, [...trackers, ...artifacts], successors.length ? chain : []);
+  recoverySources.push(...await inspectStudyRegistration(root));
   for (const reference of references.filter(pin => !pin.matches)) console.warn(`Historical provenance reference differs from current bytes: ${reference.owner} -> ${reference.filename}; both hashes retained in manifest; ledger originals additionally preserved under historical/.`);
   console.log(`Required artifacts: ${artifacts.length}\nRecovery sources: ${recoverySources.length}`);
   console.log(`Database: ${config.database}\nLocal destination: ${destination.local}\nOffsite destination: ${destination.offsite ?? "NOT CONFIGURED"}\nTrackers (${trackers.length}):\n${trackers.map((t) => t.filename).join("\n")}`);
@@ -406,97 +525,108 @@ export async function createWeeklyBackup(options: { dryRun?: boolean; root?: str
   }
   if (options.dryRun) { console.log("DRY RUN PASS: prerequisites and JSON/checksums validated; no dump/archive created. Database connectivity is checked by pg_dump on a real run."); return; }
 
-  const now = options.now ?? new Date();
-  const name = backupName(now);
-  const archiveFilename = `${name}.tar.gz`;
-  await mkdir(destination.local, { recursive: true, mode: 0o700 });
-  const staging = await mkdtemp(join(destination.local, ".weekly-incomplete-"));
-  const directory = join(staging, name);
-  const archivePath = join(destination.local, archiveFilename);
-  let manifest: ReturnType<typeof buildManifest>;
-  let archiveHash: string;
-  let archiveBytes: number;
-  try {
-    await mkdir(join(directory, "research"), { recursive: true });
-    const dumpPath = join(directory, "postgres.dump");
-    console.log("Creating read-only PostgreSQL custom-format dump...");
-    await run("pg_dump", ["-Fc", "--no-password", "--file", dumpPath], config.env);
-    if (!(await stat(dumpPath)).size) throw new Error("PostgreSQL dump is empty");
-    await run("pg_restore", ["--list", dumpPath]);
-    console.log("PostgreSQL dump verification: PASS. Copying required trackers...");
-    for (const tracker of [...trackers, ...artifacts]) {
-      const target = join(directory, "research", tracker.filename);
-      await mkdir(dirname(target), { recursive: true });
-      await copyFile(join(root, "data/research", tracker.filename), target, constants.COPYFILE_EXCL);
-      if (await sha256(target) !== tracker.sha256) throw new Error(`Tracker changed during backup: ${tracker.filename}; retry while writers are idle.`);
-    }
-    for (const source of recoverySources) {
-      const target = join(directory, "recovery", source.filename);
-      await mkdir(dirname(target), { recursive: true });
-      await copyFile(join(root, source.filename), target, constants.COPYFILE_EXCL);
-      if (await sha256(target) !== source.sha256) throw new Error(`Recovery source changed during backup: ${source.filename}`);
-    }
-    for (const [path, bytes] of historicalBytes) {
-      await mkdir(dirname(join(directory, path)), { recursive: true });
-      await writeFile(join(directory, path), bytes, { flag: "wx" });
-    }
-    let sourceBundle: { bytes: number; sha256: string } | undefined;
-    if (successors.length) {
-      const bundle = join(directory, "source.bundle");
-      await gitFile("git", ["-C", root, "bundle", "create", bundle, "HEAD"]);
-      sourceBundle = { bytes: (await stat(bundle)).size, sha256: await sha256(bundle) };
-    }
-    manifest = buildManifest({ createdAt: now.toISOString(), name, database: config.database, dump: { bytes: (await stat(dumpPath)).size, sha256: await sha256(dumpPath) }, trackers, artifacts, recoverySources, historicalSources, references, commit, branch, pgDumpVersion, epochIds: successors.length ? chain.map(e => e.id) : undefined, sourceBundle });
-    await writeFile(join(directory, "manifest.json"), `${JSON.stringify(manifest, null, 2)}\n`, { flag: "wx", mode: 0o600 });
-    const partial = join(staging, archiveFilename);
-    console.log("Creating archive and verifying extracted checksums...");
-    await run("tar", ["-czf", partial, "-C", staging, name]);
-    const listing = (await run("tar", ["-tzf", partial])).split("\n");
-    for (const file of ["postgres.dump", "manifest.json", ...[...trackers, ...artifacts].map((t) => `research/${t.filename}`), ...recoverySources.map(s => `recovery/${s.filename}`), ...historicalBytes.keys()]) {
-      if (!listing.includes(`${name}/${file}`)) throw new Error(`Archive missing ${file}`);
-    }
-    const verification = join(staging, "verify");
-    await mkdir(verification);
-    await run("tar", ["-xzf", partial, "-C", verification]);
-    await verifyExtracted(join(verification, name), manifest);
-    await chmod(partial, 0o600);
-    archiveHash = await sha256(partial);
-    archiveBytes = (await stat(partial)).size;
-    // Hard-link on the same filesystem publishes atomically and fails if the
-    // name already exists, even with concurrent backups. Never use rename here.
-    await link(partial, archivePath);
-  } finally {
-    await rm(staging, { recursive: true, force: true });
-  }
-
-  let offsiteStatus = "NOT CONFIGURED";
-  if (destination.offsite) {
-    let offsiteStaging: string | undefined;
+  return withWeeklyWriter(root, async () => {
+    const now = options.now ?? new Date();
+    const name = backupName(now);
+    const archiveFilename = `${name}.tar.gz`;
+    await mkdir(destination.local, { recursive: true, mode: 0o700 });
+    const staging = await mkdtemp(join(destination.local, ".weekly-incomplete-"));
+    const directory = join(staging, name);
+    const archivePath = join(destination.local, archiveFilename);
+    let manifest: ReturnType<typeof buildManifest>;
+    let archiveHash: string;
+    let archiveBytes: number;
     try {
-      // Require an existing folder: never create a fake local Drive mount.
-      offsiteStaging = await mkdtemp(join(destination.offsite, ".weekly-incomplete-"));
-      const partial = join(offsiteStaging, archiveFilename);
-      await copyFile(archivePath, partial, constants.COPYFILE_EXCL);
-      if (await sha256(partial) !== archiveHash) throw new Error("Offsite checksum mismatch");
+      await mkdir(join(directory, "research"), { recursive: true });
+      const dumpPath = join(directory, "postgres.dump");
+      console.log(`Starting read-only PostgreSQL dump at ${new Date().toISOString()}...`);
+      await run("pg_dump", ["-Fc", "--no-password", "--file", dumpPath], config.env);
+      if (!(await stat(dumpPath)).size) throw new Error("PostgreSQL dump is empty");
+      await run("pg_restore", ["--list", dumpPath]);
+      console.log("PostgreSQL dump verification: PASS. Copying required trackers...");
+      for (const tracker of [...trackers, ...artifacts]) {
+        const target = join(directory, "research", tracker.filename);
+        await mkdir(dirname(target), { recursive: true });
+        await copyFile(join(root, "data/research", tracker.filename), target, constants.COPYFILE_EXCL);
+        if (await sha256(target) !== tracker.sha256) throw new Error(`Tracker changed during backup: ${tracker.filename}; retry while writers are idle.`);
+      }
+      await verifyTrainerTrackers(researchRoot, trainerTrackers.map(([filename]) => filename));
+      for (const source of recoverySources) {
+        const target = join(directory, "recovery", source.filename);
+        await mkdir(dirname(target), { recursive: true });
+        await copyFile(join(root, source.filename), target, constants.COPYFILE_EXCL);
+        if (await sha256(target) !== source.sha256) throw new Error(`Recovery source changed during backup: ${source.filename}`);
+      }
+      for (const [path, bytes] of historicalBytes) {
+        await mkdir(dirname(join(directory, path)), { recursive: true });
+        await writeFile(join(directory, path), bytes, { flag: "wx" });
+      }
+      let sourceBundle: { bytes: number; sha256: string } | undefined;
+      if (successors.length) {
+        const bundle = join(directory, "source.bundle");
+        await gitFile("git", ["-C", root, "bundle", "create", bundle, "HEAD"]);
+        sourceBundle = { bytes: (await stat(bundle)).size, sha256: await sha256(bundle) };
+      }
+      manifest = buildManifest({ createdAt: now.toISOString(), name, database: config.database, dump: { bytes: (await stat(dumpPath)).size, sha256: await sha256(dumpPath) }, trackers, artifacts, recoverySources, historicalSources, references, commit, branch, pgDumpVersion, epochIds: successors.length ? chain.map(e => e.id) : undefined, sourceBundle });
+      await writeFile(join(directory, "manifest.json"), `${JSON.stringify(manifest, null, 2)}\n`, { flag: "wx", mode: 0o600 });
+      const partial = join(staging, archiveFilename);
+      console.log("Creating archive and verifying extracted checksums...");
+      await run("tar", ["-czf", partial, "-C", staging, name]);
+      const listing = (await run("tar", ["-tzf", partial])).split("\n");
+      for (const file of ["postgres.dump", "manifest.json", ...[...trackers, ...artifacts].map((t) => `research/${t.filename}`), ...recoverySources.map(s => `recovery/${s.filename}`), ...historicalBytes.keys()]) {
+        if (!listing.includes(`${name}/${file}`)) throw new Error(`Archive missing ${file}`);
+      }
+      const verification = join(staging, "verify");
+      await mkdir(verification);
+      await run("tar", ["-xzf", partial, "-C", verification]);
+      await verifyExtracted(join(verification, name), manifest);
       await chmod(partial, 0o600);
-      await link(partial, join(destination.offsite, archiveFilename));
-      offsiteStatus = "COPIED";
-    } catch (error) {
-      offsiteStatus = "FAILED";
-      console.warn(`Offsite copy failed (${(error as NodeJS.ErrnoException).code ?? "verification or filesystem error"}); local archive retained.`);
+      archiveHash = await sha256(partial);
+      archiveBytes = (await stat(partial)).size;
+      // Hard-link on the same filesystem publishes atomically and fails if the
+      // name already exists, even with concurrent backups. Never use rename here.
+      await link(partial, archivePath);
     } finally {
-      if (offsiteStaging) await rm(offsiteStaging, { recursive: true, force: true }).catch(() => console.warn("Could not clean offsite temporary directory."));
+      await rm(staging, { recursive: true, force: true });
     }
-  }
-  console.log(`BACKUP COMPLETE\n\nDatabase:\n${config.database}\n\nPostgres dump:\n${archiveFilename}/${name}/postgres.dump (inside archive)\n${manifest.database.bytes} bytes\nverification: PASS\n\nResearch trackers:\n${trackers.length}\nvalidation: PASS\n\nResearch artifacts:\n${artifacts.length}\nRecovery sources:\n${recoverySources.length}\nvalidation: PASS\n\nArchive:\n${archivePath}\n${archiveBytes} bytes\nSHA-256: ${archiveHash}\nverification: PASS\n\nOff-device copy:\n${offsiteStatus}\n\nGit commit:\n${commit}`);
-  if (offsiteStatus !== "COPIED") console.log("Backup complete locally; copy/upload this archive to Google Drive.");
-  return { archivePath, archiveHash, manifest, offsiteStatus };
+
+    let offsiteStatus = "NOT CONFIGURED";
+    if (destination.offsite) {
+      let offsiteStaging: string | undefined;
+      try {
+        // Require an existing folder: never create a fake local Drive mount.
+        offsiteStaging = await mkdtemp(join(destination.offsite, ".weekly-incomplete-"));
+        const partial = join(offsiteStaging, archiveFilename);
+        await copyFile(archivePath, partial, constants.COPYFILE_EXCL);
+        if (await sha256(partial) !== archiveHash) throw new Error("Offsite checksum mismatch");
+        await chmod(partial, 0o600);
+        await link(partial, join(destination.offsite, archiveFilename));
+        offsiteStatus = "COPIED";
+      } catch (error) {
+        offsiteStatus = "FAILED";
+        console.warn(`Offsite copy failed (${(error as NodeJS.ErrnoException).code ?? "verification or filesystem error"}); local archive retained.`);
+      } finally {
+        if (offsiteStaging) await rm(offsiteStaging, { recursive: true, force: true }).catch(() => console.warn("Could not clean offsite temporary directory."));
+      }
+    }
+    console.log(`BACKUP COMPLETE\n\nDatabase:\n${config.database}\n\nPostgres dump:\n${archiveFilename}/${name}/postgres.dump (inside archive)\n${manifest.database.bytes} bytes\nverification: PASS\n\nResearch trackers:\n${trackers.length}\nvalidation: PASS\n\nResearch artifacts:\n${artifacts.length}\nRecovery sources:\n${recoverySources.length}\nvalidation: PASS\n\nArchive:\n${archivePath}\n${archiveBytes} bytes\nSHA-256: ${archiveHash}\nverification: PASS\n\nOff-device copy:\n${offsiteStatus}\n\nGit commit:\n${commit}`);
+    if (offsiteStatus !== "COPIED") console.log("Backup complete locally; copy/upload this archive to Google Drive.");
+    return { archivePath, archiveHash, manifest, offsiteStatus };
+  });
 }
 
 const isMain = process.argv[1] !== undefined && import.meta.url === pathToFileURL(resolve(process.argv[1])).href;
 if (isMain) {
   try {
-    if (process.argv.slice(2).some((arg) => arg !== "--dry-run")) throw new Error("Usage: bun run backup:weekly [--dry-run]");
-    await createWeeklyBackup({ dryRun: process.argv.includes("--dry-run") });
+    const args = process.argv.slice(2);
+    if (args.length === 1 && args[0] === "--check-registration") {
+      await inspectStudyRegistration(PROJECT_ROOT);
+      console.log("Registration coverage: PASS");
+    } else {
+      if (args.length > 1 || (args.length === 1 && args[0] !== "--dry-run")) {
+        throw new Error("Usage: bun run backup:weekly [--dry-run | --check-registration]");
+      }
+      await createWeeklyBackup({ dryRun: args.length === 1 });
+    }
   } catch (error) { console.error(`BACKUP FAILED: ${(error as Error).message}`); process.exitCode = 1; }
 }

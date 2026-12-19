@@ -2,7 +2,7 @@
  * Keep this list in sync when introducing or retiring a prospective writer.
  * V1 Turf remains included because tissue:v1:sync is still supported.
  * Immutable artifacts are listed separately in backup-artifact-inventory.ts.
- * Diagnostics and superseded aw-tissue-paired-forward-v1.json remain excluded.
+ * Diagnostic outputs remain excluded.
  */
 export const BACKUP_TRACKERS_V4 = [
   ["tpr-vs-timewise-forward.json", "scripts/diagnose-tpr-vs-timewise-forward.ts"],
@@ -58,3 +58,15 @@ export const AW_SAME_OR_RECOVERY_SOURCES = [
   "scripts/local-automation.ts",
 ] as const;
 export const BACKUP_TRACKERS = [...BACKUP_TRACKERS_V5, AW_SAME_OR_BACKUP_TRACKER] as const;
+
+export const PROSPECTIVE_POLICY_BACKUP_TRACKERS = [
+  ["aw-profit-v1-sprint-filter-v1.json", "src/lib/racing/aw-profit-sprint-filter.ts", "scripts/track-aw-profit-sprint-filter.ts"],
+  ["chase-t3-class46-handicap-v1.json", "src/lib/racing/chase-t3-class46-handicap.ts", "scripts/track-chase-t3-class46-handicap.ts"],
+  ["hurdle-t2-class4-filter-v1.json", "src/lib/racing/hurdle-t2-class4-filter.ts", "scripts/track-hurdle-t2-class4-filter.ts"],
+  ["hurdle-t2-nonhandicap-filter-v1.json", "src/lib/racing/hurdle-t2-nonhandicap-filter.ts", "scripts/track-hurdle-t2-nonhandicap-filter.ts"],
+] as const;
+
+// The superseded paired ledger still contains pending historical observations.
+export const HISTORICAL_AW_PAIR_BACKUP_TRACKER = ["aw-tissue-paired-forward-v1.json", "src/lib/racing/aw-tissue-paired-forward.ts"] as const;
+
+export const BACKUP_TRACKERS_V8 = [...BACKUP_TRACKERS, ...PROSPECTIVE_POLICY_BACKUP_TRACKERS, HISTORICAL_AW_PAIR_BACKUP_TRACKER] as const;
