@@ -1,0 +1,446 @@
+{
+  "id": "HURDLE_MARKET_OFFSET_EXPERIMENT_V1",
+  "status": "research-only",
+  "frozenAtUtc": "2026-12-17T18:04:10Z",
+  "evaluationCutoffUtc": "2026-12-18T00:00:00Z",
+  "coefficients": {
+    "speed": 0.09832233193915055,
+    "tissue": -0.15167766806084945
+  },
+  "predictors": {
+    "speed": {
+      "field": "best_l3_jump_speed",
+      "missingField": "best_l3_jump_speed_missing",
+      "definition": "Among observed speeds in the full captured field, (number strictly slower minus number strictly faster) divided by observed count minus one. Zero for missing or fewer than two observed speeds. Tied speeds remain tied."
+    },
+    "tissue": {
+      "definition": "Clip log(max(original Hurdle V2 probability, probabilityFloor) / normalized captured market probability) / log(logRatioDivisor) to [-1,1].",
+      "probabilityFloor": 1e-15,
+      "logRatioDivisor": 4
+    }
+  },
+  "forecast": "Normalize market probability times exp(speed coefficient times Speed score plus Tissue coefficient times Tissue score) over the full field.",
+  "bounds": {
+    "predictorMagnitude": 1,
+    "coefficientL1Budget": 0.25,
+    "absoluteLogAdjustment": 0.25
+  },
+  "fit": {
+    "loss": "Mean race log loss + (0.10 / 2) times the sum of squared coefficients",
+    "sourceWindowUtc": [
+      "2026-11-21",
+      "2026-12-04"
+    ],
+    "races": 84,
+    "runners": 733,
+    "raceCaptures": [
+      {
+        "raceId": "0885df10-3047-4d9d-8e75-669da9d930a7",
+        "capturedAt": "2026-11-21T08:06:01.447Z"
+      },
+      {
+        "raceId": "621cdb2f-bae6-4358-9227-f854608b1a31",
+        "capturedAt": "2026-11-21T08:06:01.447Z"
+      },
+      {
+        "raceId": "793201f9-99ab-478c-b488-19c4c3d39646",
+        "capturedAt": "2026-11-21T08:06:01.447Z"
+      },
+      {
+        "raceId": "d7e0da33-2ee9-4d70-b65a-f46d52ff46fa",
+        "capturedAt": "2026-11-21T08:06:01.447Z"
+      },
+      {
+        "raceId": "cb12e32d-8735-4a5c-9280-c117f7041bed",
+        "capturedAt": "2026-11-21T08:06:01.447Z"
+      },
+      {
+        "raceId": "543b648c-471e-41d1-8937-a105e7331dc5",
+        "capturedAt": "2026-11-21T08:06:01.447Z"
+      },
+      {
+        "raceId": "651ab2cc-f660-4297-9cd3-02087f6ef924",
+        "capturedAt": "2026-11-22T08:05:16.692Z"
+      },
+      {
+        "raceId": "ceaa4f9a-ba46-40a8-8402-e9037b2bb6a7",
+        "capturedAt": "2026-11-22T08:05:16.692Z"
+      },
+      {
+        "raceId": "750267b1-c6db-4884-96b9-4f4fbed0dde9",
+        "capturedAt": "2026-11-22T08:05:16.692Z"
+      },
+      {
+        "raceId": "8c57c854-6586-4675-bdba-6c8c48885421",
+        "capturedAt": "2026-11-22T08:05:16.692Z"
+      },
+      {
+        "raceId": "6abf1e23-6ae2-40bc-afa0-291e52d46e7e",
+        "capturedAt": "2026-11-23T08:05:21.336Z"
+      },
+      {
+        "raceId": "c971ff0b-7a7d-462c-acef-80367299e9b9",
+        "capturedAt": "2026-11-23T08:05:21.336Z"
+      },
+      {
+        "raceId": "faaaeeb4-859d-4b95-aa98-bec323fb548c",
+        "capturedAt": "2026-11-23T08:05:21.336Z"
+      },
+      {
+        "raceId": "dc850674-5d3f-4abb-91f6-28dfceba9414",
+        "capturedAt": "2026-11-23T08:05:21.336Z"
+      },
+      {
+        "raceId": "585b52c2-cb60-4478-9f4e-0d748e62feaf",
+        "capturedAt": "2026-11-23T08:05:21.336Z"
+      },
+      {
+        "raceId": "9f1234bb-6638-422a-b2ef-9a9969efc7c6",
+        "capturedAt": "2026-11-24T08:06:27.834Z"
+      },
+      {
+        "raceId": "74334aba-0fc2-41b4-a5c2-8c02559f5ed7",
+        "capturedAt": "2026-11-24T08:06:27.834Z"
+      },
+      {
+        "raceId": "7e738148-e1d1-4773-b062-20821380715e",
+        "capturedAt": "2026-11-24T08:06:27.834Z"
+      },
+      {
+        "raceId": "bf1b55d5-bb9c-4aa1-a90b-c61ba0eb2468",
+        "capturedAt": "2026-11-24T08:06:27.834Z"
+      },
+      {
+        "raceId": "bac135d5-f76b-4404-b8c4-bc542dc9bc3c",
+        "capturedAt": "2026-11-24T08:06:27.834Z"
+      },
+      {
+        "raceId": "fe2f01b9-ef90-41ac-bde4-7dbbbb0106ce",
+        "capturedAt": "2026-11-24T08:06:27.834Z"
+      },
+      {
+        "raceId": "30c068cf-33c7-41d0-8390-33e71ddf7f17",
+        "capturedAt": "2026-11-24T08:06:27.834Z"
+      },
+      {
+        "raceId": "3ad14b1b-e350-4e33-89d3-45dc7c8c2c36",
+        "capturedAt": "2026-11-25T08:05:29.488Z"
+      },
+      {
+        "raceId": "0958d4d6-92b9-4197-8b33-ffa20ed2e80d",
+        "capturedAt": "2026-11-25T08:05:29.488Z"
+      },
+      {
+        "raceId": "d604a37c-56dc-487d-a7f1-811151da88c7",
+        "capturedAt": "2026-11-25T08:05:29.488Z"
+      },
+      {
+        "raceId": "f0bb37fa-7bd7-4152-9999-f22feacf3523",
+        "capturedAt": "2026-11-25T08:05:29.488Z"
+      },
+      {
+        "raceId": "0b5c2999-eb8e-4c8a-9c2a-5c828d6cf524",
+        "capturedAt": "2026-11-26T08:04:59.121Z"
+      },
+      {
+        "raceId": "8e67162a-0b51-4ea4-8582-e4a330f9428e",
+        "capturedAt": "2026-11-26T08:04:59.121Z"
+      },
+      {
+        "raceId": "42b5c546-4cce-48bc-b56b-81c801714bd1",
+        "capturedAt": "2026-11-26T08:04:59.121Z"
+      },
+      {
+        "raceId": "c9bcbf3d-7b2d-4075-84e9-e471a222460f",
+        "capturedAt": "2026-11-26T08:04:59.121Z"
+      },
+      {
+        "raceId": "1879aa39-66f8-4479-9931-61d9e1d9592d",
+        "capturedAt": "2026-11-26T08:04:59.121Z"
+      },
+      {
+        "raceId": "8b9d766c-4f92-4897-8ad3-4120583eef6f",
+        "capturedAt": "2026-11-26T08:04:59.121Z"
+      },
+      {
+        "raceId": "449bb482-a029-4bcb-9665-03e326f26e4b",
+        "capturedAt": "2026-11-26T08:04:59.121Z"
+      },
+      {
+        "raceId": "f1c3d9f7-a0ba-47d8-8758-de1fda8dabcc",
+        "capturedAt": "2026-11-26T08:04:59.121Z"
+      },
+      {
+        "raceId": "086980b4-785b-4930-b310-880f01b5935e",
+        "capturedAt": "2026-11-27T08:05:21.080Z"
+      },
+      {
+        "raceId": "2da3f99b-d917-4720-b106-848e16aab353",
+        "capturedAt": "2026-11-27T08:05:21.080Z"
+      },
+      {
+        "raceId": "f612eeb8-462a-4d5d-aba4-7092e3668c62",
+        "capturedAt": "2026-11-27T08:05:21.080Z"
+      },
+      {
+        "raceId": "0d08d336-0b83-4d74-9b65-5dd845a32ef2",
+        "capturedAt": "2026-11-27T08:05:21.080Z"
+      },
+      {
+        "raceId": "d3bbdab6-43d4-4469-8198-f9e079a3ab5c",
+        "capturedAt": "2026-11-27T08:05:21.080Z"
+      },
+      {
+        "raceId": "87e9873e-7cef-4978-b073-454ebed57261",
+        "capturedAt": "2026-11-27T08:05:21.080Z"
+      },
+      {
+        "raceId": "2744b184-0830-4465-9b48-2f00998fa012",
+        "capturedAt": "2026-11-27T08:05:21.080Z"
+      },
+      {
+        "raceId": "e99eebb9-a570-43a7-a371-cae06fce10c8",
+        "capturedAt": "2026-11-27T08:05:21.080Z"
+      },
+      {
+        "raceId": "1286d51b-f078-46bd-9965-b0873acfa2ce",
+        "capturedAt": "2026-11-28T08:05:52.073Z"
+      },
+      {
+        "raceId": "5f87fbda-9efd-4b06-8ba6-62fa7020d072",
+        "capturedAt": "2026-11-28T08:05:52.073Z"
+      },
+      {
+        "raceId": "875e6422-d820-4f10-a3e7-872b40de6684",
+        "capturedAt": "2026-11-28T08:05:52.073Z"
+      },
+      {
+        "raceId": "a51f9a96-29dc-4208-8006-31bafee8a93a",
+        "capturedAt": "2026-11-28T08:05:52.073Z"
+      },
+      {
+        "raceId": "f45443b3-be24-4809-abbf-52f130c42cd4",
+        "capturedAt": "2026-11-28T08:05:52.073Z"
+      },
+      {
+        "raceId": "c50f9552-332d-483f-ad65-3017aeb8c15a",
+        "capturedAt": "2026-11-28T08:05:52.073Z"
+      },
+      {
+        "raceId": "eae04ef5-a36a-4604-baf9-fe0a4c2aedc3",
+        "capturedAt": "2026-11-28T08:05:52.073Z"
+      },
+      {
+        "raceId": "33e9860c-82a2-45fc-95a3-2ddd5e5b6bb4",
+        "capturedAt": "2026-11-29T08:03:01.455Z"
+      },
+      {
+        "raceId": "d0a41d44-02e3-46cf-8cb3-77df482b0c03",
+        "capturedAt": "2026-11-29T08:03:01.455Z"
+      },
+      {
+        "raceId": "4074075f-aa29-4795-8afc-edb216e6e615",
+        "capturedAt": "2026-11-29T08:03:01.455Z"
+      },
+      {
+        "raceId": "37d0ce78-5a1a-4a5a-97b1-636f1eecef9c",
+        "capturedAt": "2026-11-29T08:03:01.455Z"
+      },
+      {
+        "raceId": "db9bad8c-a9a4-4d41-93de-6d46d80c500d",
+        "capturedAt": "2026-11-29T08:03:01.455Z"
+      },
+      {
+        "raceId": "ac010ad3-6d92-41fd-8526-06e08004e872",
+        "capturedAt": "2026-11-29T08:03:01.455Z"
+      },
+      {
+        "raceId": "b3a0ac6d-2f98-49d9-8bb7-5300e0cd3e59",
+        "capturedAt": "2026-11-30T08:04:39.570Z"
+      },
+      {
+        "raceId": "f3e56c34-b2a9-49f2-9d70-d9dc56131bfe",
+        "capturedAt": "2026-11-30T08:04:39.570Z"
+      },
+      {
+        "raceId": "ad54c005-b7fd-4aea-a93d-c0b46d25240b",
+        "capturedAt": "2026-12-01T08:05:47.356Z"
+      },
+      {
+        "raceId": "fb726916-5cb2-4701-a43a-915e28c8ef50",
+        "capturedAt": "2026-12-01T08:05:47.356Z"
+      },
+      {
+        "raceId": "68b4881e-85b1-4e6b-8d1c-e0114acf3e45",
+        "capturedAt": "2026-12-01T08:05:47.356Z"
+      },
+      {
+        "raceId": "22d86f05-8627-4c48-b03d-569a42001afd",
+        "capturedAt": "2026-12-01T08:05:47.356Z"
+      },
+      {
+        "raceId": "dee5aa5d-414a-4de6-a9e7-8a40899c3b35",
+        "capturedAt": "2026-12-02T08:05:29.400Z"
+      },
+      {
+        "raceId": "e2c3804f-a123-4309-b751-1c11ab8b5a47",
+        "capturedAt": "2026-12-02T08:05:29.400Z"
+      },
+      {
+        "raceId": "5907f256-a0d8-48f8-8f62-802a9a44779a",
+        "capturedAt": "2026-12-03T08:05:57.177Z"
+      },
+      {
+        "raceId": "2971ccee-af0b-4fa2-bc40-646e7279573f",
+        "capturedAt": "2026-12-03T08:05:57.177Z"
+      },
+      {
+        "raceId": "203ba667-1793-4a3e-8e1e-a738333189a5",
+        "capturedAt": "2026-12-03T08:05:57.177Z"
+      },
+      {
+        "raceId": "9370c1a7-d981-4cca-8318-09eeef8a1388",
+        "capturedAt": "2026-12-03T08:05:57.177Z"
+      },
+      {
+        "raceId": "d52eb60c-f1ef-42c4-8ee2-b423c9c52f35",
+        "capturedAt": "2026-12-03T08:05:57.177Z"
+      },
+      {
+        "raceId": "6775b91c-6b0f-486e-a203-771c948bbc48",
+        "capturedAt": "2026-12-03T08:05:57.177Z"
+      },
+      {
+        "raceId": "f0b9aba3-67ff-41e1-89f4-1a2bed45ea47",
+        "capturedAt": "2026-12-03T08:05:57.177Z"
+      },
+      {
+        "raceId": "960f3cba-039f-4c61-9c73-25410d603b3a",
+        "capturedAt": "2026-12-03T08:05:57.177Z"
+      },
+      {
+        "raceId": "e1f3caef-c36f-402a-9771-e0564bff0c0a",
+        "capturedAt": "2026-12-03T08:05:57.177Z"
+      },
+      {
+        "raceId": "3e702151-93d2-479f-bc00-c768768675be",
+        "capturedAt": "2026-12-03T08:05:57.177Z"
+      },
+      {
+        "raceId": "71c0799f-83a9-4dc0-8b35-f9a032be78df",
+        "capturedAt": "2026-12-03T08:05:57.177Z"
+      },
+      {
+        "raceId": "158d4bb1-3dbd-44db-866c-83cc6fc58f52",
+        "capturedAt": "2026-12-03T08:05:57.177Z"
+      },
+      {
+        "raceId": "3885d62d-4c45-4a43-97f0-b08bada1ede1",
+        "capturedAt": "2026-12-03T08:05:57.177Z"
+      },
+      {
+        "raceId": "bcc604fc-f379-40af-895e-f3bc45ec79b3",
+        "capturedAt": "2026-12-03T08:05:57.177Z"
+      },
+      {
+        "raceId": "a4b3dd49-7dc3-4fc5-b82b-00268fdada8b",
+        "capturedAt": "2026-12-03T08:05:57.177Z"
+      },
+      {
+        "raceId": "f5bea6a2-aa5b-41e1-b21c-ad514532c98c",
+        "capturedAt": "2026-12-04T08:05:22.102Z"
+      },
+      {
+        "raceId": "2cc399c2-d00d-4f79-a5f9-d8863a149965",
+        "capturedAt": "2026-12-04T08:05:22.102Z"
+      },
+      {
+        "raceId": "2bb55ccd-35ed-49ef-8020-354e9bf7692a",
+        "capturedAt": "2026-12-04T08:05:22.102Z"
+      },
+      {
+        "raceId": "280ecdfb-a5f4-4f19-adba-b0f35c178a2e",
+        "capturedAt": "2026-12-04T08:05:22.102Z"
+      },
+      {
+        "raceId": "9723a5ba-d041-400c-9797-934bdb387a10",
+        "capturedAt": "2026-12-04T08:05:22.102Z"
+      },
+      {
+        "raceId": "65ef13cb-083c-4525-9daa-bae1a08cee0b",
+        "capturedAt": "2026-12-04T08:05:22.102Z"
+      }
+    ],
+    "sensitivityCoefficientsAreNotTheCandidate": true
+  },
+  "sourceModel": {
+    "family": "HURDLE",
+    "version": "HURDLE_TISSUE_V2",
+    "hash": "53defc50d717aba63c80c9f3c01c4df4360b709f6f4a21509a514179e23cce90"
+  },
+  "eligibility": {
+    "targetRaces": 150,
+    "captureHourEuropeLondon": 8,
+    "marketSource": "sporting_life_median_bookmaker_at_capture_v1",
+    "selectionOrder": "First eligible book in the capture hour for each race. Order eligible verified races by scheduled off then race ID. Use the first 150; resolve results for all earlier potentially eligible books before fixing the tranche.",
+    "settlement": "Canonical complete starter identities and terminal results. The full captured roster must equal the final starter roster. No withdrawals, additions, or voids. Missing Speed is allowed under the frozen neutral treatment.",
+    "integrity": "Complete captured market, original pinned model, valid frozen capture with same local race date and feature cutoff no later than capture, before scheduled off. Capture must be on or after the cutoff."
+  },
+  "valueCriterion": {
+    "minDecimal": 2,
+    "maxDecimal": 21,
+    "minProbabilityEdge": 0.02,
+    "minExpectedReturn": 0.1,
+    "stake": 1,
+    "tieBreak": "Highest expected return, then highest forecast probability, then runner ID."
+  },
+  "evaluation": {
+    "forecasts": [
+      "captured market",
+      "Hurdle V2",
+      "rank-preserving V5",
+      "unconstrained 90/10 research comparator",
+      "frozen experiment"
+    ],
+    "probabilityBins": [
+      0.05,
+      0.1,
+      0.2,
+      0.4
+    ],
+    "score": "Race-average Brier and log loss, runner-weighted absolute calibration error, original comparison ranking and top-two disagreements, market and model expected wins, captured-quote paper P/L and ROI. Fractional winner credit for dead heats.",
+    "bootstrap": {
+      "unit": "Europe/London capture date",
+      "resamples": 10000,
+      "seed": 4242127,
+      "interval": 0.95
+    }
+  },
+  "sourceSha256": {
+    "release-materials/2026-12-04-backup-registration/preserved/data/research/tissue-generation-forward-2026-11.json": "2a6196da55b04c97418be00865c1c77c19add88e6b9a39c16106c7d5dea52caf",
+    "data/research/16-rule-pre-race-adapter-stage-1/result-timestamps.ndjson.gz": "f97ace2a7b75866ffc62040a65069096deee08da3bc9edf8d2f3bc22ad6324a2",
+    "scripts/research/tissue-probability-v5.ts": "0305afeb8ea70362d3a245cb0e8d4b59c80628fd60bcf7aa80acb4b81c182d71",
+    "scripts/research/run-independent-tissue-value.ts": "fca8582e60fa44ffd6c7204e5d4e3582fb483da34881f6a05aac7248de7b7751",
+    "src/lib/racing/tissue-value-metrics.ts": "1a315b3478dbba7c50f64b96c80aaade5fd4d13bd261ae77ff9cb0cc0a73cae9",
+    "src/lib/racing/tissue-generation-forward.ts": "a3848acc043e85d2cea8af10e9c64e927720fae0634d91692ea34f7578aa3782",
+    "scripts/build-full-history-profitability.ts": "94eb3004ae3b775a2dcd40a04558449369fce967f5b7049b508c2a7295b507d4",
+    "scripts/export-full-history-profitability.sql": "040db825a13bf7e91819f9390a821c77e2f9a9ea5f2cff3dd9685d69ffe908ac"
+  },
+  "preservedSourceSha256": {
+    "fit-source.mjs.txt": "fe2cd50c888655b7b45ccc5c42fa1222b1997697f8f8d142b17b736469ae862a",
+    "training-audit.py.txt": "b765d5fa2940b563785153e279cbe1f5ec639e8a6fe412c998ebbc83e35f1f9c",
+    "pre-freeze-results.json": "46496a1cc618783a6f5a345eeed5063adc8ab945cc34bc12ff9ac8034757c137",
+    "score.mjs": "76d8e5e3c69f5f6d22f95bb7a7ecf6d0f4ae1fbe4c93f03d8d4cc1a159ec176c"
+  },
+  "captureAudit": {
+    "date": "2026-12-17",
+    "matchedCaptureBatchTime": [
+      "2026-12-17T08:05:47.652Z"
+    ],
+    "hurdleBooks": 18,
+    "completeMarketBooks": 17,
+    "booksWithBothSpeedColumns": 18,
+    "referenceLedgerSha256": "f6db560c666e39a3f537956efff0042de69b823e8c28dc0c20716c8fed726960",
+    "referenceLedgerDigestIsForAuditOnly": true
+  }
+}
