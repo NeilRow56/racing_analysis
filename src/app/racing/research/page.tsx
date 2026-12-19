@@ -1,9 +1,9 @@
 import { SpecialistFour } from "./specialist-four";
-import { Suspense } from "react";
-import { SpecialistSelections } from "./specialist-selections";
 import { TissueProbabilityV5 } from "./tissue-probability-v5";
 import { HurdleMarketOffsetMonitor } from "./hurdle-market-offset-monitor";
 import Link from "next/link";
+import { Suspense } from "react";
+import { SpecialistSelections } from "./specialist-selections";
 import { ModelPerformanceWorkspace } from "./model-performance-workspace";
 import { isJumpExploratorySource } from "@/lib/racing/jump-exploratory-research";
 import { createDbConnection } from "@/db";
@@ -137,12 +137,14 @@ export default async function ResearchPage({
           </nav>
         </header>
 
+        <Suspense fallback={<p className="mb-6 text-sm text-slate-600">Loading specialist selections…</p>}>
+          <SpecialistSelections />
+        </Suspense>
         {specialistFour}
         {probabilityV5}
         <Suspense fallback={<p className="my-6 text-sm text-slate-600">Loading hurdle market-offset research…</p>}>
           <HurdleMarketOffsetMonitor params={params} />
         </Suspense>
-        <Suspense fallback={<p>Loading retired paper ledger…</p>}><SpecialistSelections /></Suspense>
         <ModelPerformanceWorkspace params={params} rule={displayRule} />
 
         {!exploratory ? <details className="mt-6" open={params.has("rule") || params.has("family")}>
