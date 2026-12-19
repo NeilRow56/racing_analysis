@@ -20,3 +20,12 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - Avoid unnecessary dependencies and infrastructure. Add packages only when they are genuinely needed for the current task.
 - Run targeted validation after changes, such as typecheck, lint, and build when appropriate.
 - Any new or edited Python diagnostic/training script must leave Pyright/Pylance clean under the project's configured Python interpreter before the task is reported complete. Run `bun run typecheck:python <script paths>` for targeted checks, or `bun run typecheck:python` for all project Python files.
+
+# Standing Racing Analysis Research Rules
+
+- Follow the [Racing Analysis research methodology](docs/system-discovery-research-methodology.md) for every investigation. Start with the broadest reliable available population. When inputs are missing, continue with the remaining verified evidence and report separate cohorts where coverage differs.
+- Evaluate systems, combinations and ranks primarily on level-stake P/L, ROI and consistency of returns across years. Use strike rate and probability accuracy as supporting diagnostics. Retain lower-strike-rate approaches when returns merit investigation. Investigate profitable subgroups and report their characteristics, size and limitations. Use largest-winner sensitivity to quantify concentration without making it an automatic rejection criterion.
+- Report missingness, exclusions, assumptions and their likely effect on conclusions. Make the full requested date range and the actual coverage visible. Never invent or silently substitute inputs, silently narrow the period, or use information unavailable at the decision cutoff for pre-race selection.
+- Use final SP for historical settlement when captured quotes are unavailable, and for explicitly retrospective market benchmarking. Keep it out of pre-race scoring, eligibility and market rankings.
+- Label historical exploratory research, reconstructed pre-race analysis, chronological validation and genuine prospective evaluation separately. Report useful findings even when the evidence is insufficient to validate a system. Stop only when no meaningful analysis remains, and explain the specific limitation and what alternative analysis the evidence could support.
+- Preserve existing production safeguards. A research request alone does not authorise changes to production or deployed models or selection rules.
