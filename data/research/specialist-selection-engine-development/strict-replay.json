@@ -1,0 +1,573 @@
+{
+  "mode": "strict",
+  "calculationVersion": "specialist-frozen-features-v1",
+  "candidateSha256": "35b6c2bb23d548a6ec132de26a591c171fc951d9ce267f8f234cf46819bfcd4e",
+  "races": [
+    {
+      "id": "f3b05b5c-b511-48d6-9219-a23d495ee5b2",
+      "provider": "951950",
+      "course": "Huntingdon",
+      "off": "2026-12-06T15:30:00+00:00",
+      "population": "OTHER",
+      "source": "Sporting Life racecard-next-data from read-only local snapshot",
+      "capturedAt": "2026-12-06T08:00:21.796872+00:00",
+      "retrievedAt": "2026-12-06T15:22:49.592466+00:00",
+      "cutoff": "2026-12-06T15:23:00Z",
+      "generatedAt": null,
+      "status": "NO SELECTION",
+      "runner": null,
+      "rule": null,
+      "blockedBy": null,
+      "field": 11,
+      "rosterChanges": null,
+      "roster": [
+        {
+          "id": "1437203d-49cf-4856-8959-88bc288405e6",
+          "horse": "593058ee-40f8-4e20-856c-e31ada1c6665",
+          "ride": "261900635",
+          "providerHorse": "1240898",
+          "status": "RUNNER",
+          "name": "Gypsy Sky",
+          "quote": 19
+        },
+        {
+          "id": "2729af75-5ab3-4d65-bd01-734952f06e92",
+          "horse": "4fc119d4-68bb-40bc-97e6-de1727507b3c",
+          "ride": "261900646",
+          "providerHorse": "1224193",
+          "status": "RUNNER",
+          "name": "Wise Maiden",
+          "quote": 15
+        },
+        {
+          "id": "297a4429-a200-4617-971e-bae4f343ea06",
+          "horse": "e162a5e7-8361-4b48-a6a0-1f5130ff24e5",
+          "ride": "261900647",
+          "providerHorse": "1236676",
+          "status": "RUNNER",
+          "name": "Youlooklikeyourmum",
+          "quote": 8.5
+        },
+        {
+          "id": "3cfd301e-3df2-4a7d-a261-ef344ffa89e0",
+          "horse": "96f7e802-5928-40a2-b24c-0235e751d27a",
+          "ride": "261900642",
+          "providerHorse": "1243073",
+          "status": "RUNNER",
+          "name": "Soleretta",
+          "quote": 2.63
+        },
+        {
+          "id": "741e93dd-a390-4d5d-828b-d91d5c73d694",
+          "horse": "bca4e18a-170e-49c4-b7d3-9cf3c96b0300",
+          "ride": "261900639",
+          "providerHorse": "1244661",
+          "status": "RUNNER",
+          "name": "Nova Foresta",
+          "quote": 41
+        },
+        {
+          "id": "9a817e84-e6f0-4dce-9624-ed77e23fa1e7",
+          "horse": "f5cc43db-4ed7-4851-88d8-c4d4e2f7bd9f",
+          "ride": "261900643",
+          "providerHorse": "1209348",
+          "status": "RUNNER",
+          "name": "Stars Align",
+          "quote": 6
+        },
+        {
+          "id": "b06f65a5-75c2-454b-8423-c73f442a7850",
+          "horse": "a05d951a-aca1-46ca-895d-ea6bad1381e1",
+          "ride": "261900638",
+          "providerHorse": "1223599",
+          "status": "RUNNER",
+          "name": "Newbridge",
+          "quote": 5
+        },
+        {
+          "id": "b5ae8d84-f71a-4ce7-9d60-2d1dd4399e25",
+          "horse": "a035ebfe-6928-49fc-9a74-6737f08941a8",
+          "ride": "261900645",
+          "providerHorse": "1247682",
+          "status": "RUNNER",
+          "name": "Stroke Of An Angel",
+          "quote": 13
+        },
+        {
+          "id": "ca19785b-d29c-4382-a63d-677cf3d35631",
+          "horse": "5add5196-3b67-4d1f-a558-df9ca4511301",
+          "ride": "261900634",
+          "providerHorse": "1247673",
+          "status": "RUNNER",
+          "name": "Cosmic Cracker",
+          "quote": 41
+        },
+        {
+          "id": "ceb2b75a-8916-4ccb-959a-64aec552aa2d",
+          "horse": "ce8f1400-1e0f-41ee-9127-93072194c9bd",
+          "ride": "261900640",
+          "providerHorse": "1245343",
+          "status": "RUNNER",
+          "name": "Orderandout",
+          "quote": 101
+        },
+        {
+          "id": "e7d606a4-152e-4975-aa2f-391324d78ba3",
+          "horse": "11d521ab-fcae-4611-bd80-946ac36d7c20",
+          "ride": "261900641",
+          "providerHorse": "1218872",
+          "status": "RUNNER",
+          "name": "Seedling",
+          "quote": 12
+        }
+      ],
+      "features": {
+        "1437203d-49cf-4856-8959-88bc288405e6": {},
+        "2729af75-5ab3-4d65-bd01-734952f06e92": {},
+        "297a4429-a200-4617-971e-bae4f343ea06": {},
+        "3cfd301e-3df2-4a7d-a261-ef344ffa89e0": {},
+        "741e93dd-a390-4d5d-828b-d91d5c73d694": {},
+        "9a817e84-e6f0-4dce-9624-ed77e23fa1e7": {},
+        "b06f65a5-75c2-454b-8423-c73f442a7850": {},
+        "b5ae8d84-f71a-4ce7-9d60-2d1dd4399e25": {},
+        "ca19785b-d29c-4382-a63d-677cf3d35631": {},
+        "ceb2b75a-8916-4ccb-959a-64aec552aa2d": {},
+        "e7d606a4-152e-4975-aa2f-391324d78ba3": {}
+      },
+      "rules": [
+        {
+          "id": "R0247|TURF/N|soft|gap",
+          "status": "OUTSIDE POPULATION"
+        },
+        {
+          "id": "R0587|CHASE/H|class5|top",
+          "status": "OUTSIDE POPULATION"
+        },
+        {
+          "id": "R0107|AW/N|medium|gap",
+          "status": "OUTSIDE POPULATION"
+        },
+        {
+          "id": "R0248|TURF/N|short-large|gap",
+          "status": "OUTSIDE POPULATION"
+        },
+        {
+          "id": "R0833|HURDLE/N|good|top",
+          "status": "OUTSIDE POPULATION"
+        },
+        {
+          "id": "R0546|TURF/H|class5-small|gap",
+          "status": "OUTSIDE POPULATION"
+        },
+        {
+          "id": "R0228|HURDLE/N|medium|strong",
+          "status": "OUTSIDE POPULATION"
+        },
+        {
+          "id": "R0462|AW/H|small|strong",
+          "status": "OUTSIDE POPULATION"
+        },
+        {
+          "id": "R0402|HURDLE/H|good|gap",
+          "status": "OUTSIDE POPULATION"
+        },
+        {
+          "id": "R0132|AW/H|class1-3|strong",
+          "status": "OUTSIDE POPULATION"
+        },
+        {
+          "id": "R0576|HURDLE/H|class4-large|top",
+          "status": "OUTSIDE POPULATION"
+        },
+        {
+          "id": "R0044|AW/N|all|gap",
+          "status": "OUTSIDE POPULATION"
+        },
+        {
+          "id": "R0556|TURF/H|soft|quoted-long",
+          "status": "OUTSIDE POPULATION"
+        },
+        {
+          "id": "R0585|CHASE/N|class-unknown|strong",
+          "status": "OUTSIDE POPULATION"
+        },
+        {
+          "id": "R0651|CHASE/N|staying|strong",
+          "status": "OUTSIDE POPULATION"
+        },
+        {
+          "id": "R0382|CHASE/H|preoff-board|top",
+          "status": "OUTSIDE POPULATION"
+        }
+      ],
+      "nominations": [],
+      "conflict": false
+    },
+    {
+      "id": "a380e191-61a3-49f8-8d16-8859fc72e28d",
+      "provider": "952075",
+      "course": "Cork",
+      "off": "2026-12-06T15:38:00+00:00",
+      "population": "HURDLE/H",
+      "source": "Sporting Life racecard-next-data from read-only local snapshot",
+      "capturedAt": "2026-12-06T08:00:55.549025+00:00",
+      "retrievedAt": "2026-12-06T15:22:49.592466+00:00",
+      "cutoff": "2026-12-06T15:23:00Z",
+      "generatedAt": null,
+      "status": "NO SELECTION",
+      "runner": null,
+      "rule": null,
+      "blockedBy": null,
+      "field": 27,
+      "rosterChanges": null,
+      "roster": [
+        {
+          "id": "0b00bf4a-d601-4024-b2f2-696318459cf8",
+          "horse": "04da804b-6c75-45a5-bfa6-1a76bbdbef83",
+          "ride": "261942190",
+          "providerHorse": "1218134",
+          "status": "RUNNER",
+          "name": "Deep Warrior",
+          "quote": 26
+        },
+        {
+          "id": "0d6e847e-58b4-4c64-8ee4-a4bd556d2ec6",
+          "horse": "f54043f1-327d-4e04-b450-a540dab21e3e",
+          "ride": "261942205",
+          "providerHorse": "1219989",
+          "status": "RUNNER",
+          "name": "Lucky Valley",
+          "quote": 7
+        },
+        {
+          "id": "13557be2-a552-48e6-8472-0d769864f170",
+          "horse": "1bcb8619-f854-4285-8c70-522de5f4aab3",
+          "ride": "261942212",
+          "providerHorse": "932362",
+          "status": "RUNNER",
+          "name": "Ooksoo",
+          "quote": 101
+        },
+        {
+          "id": "139e46bf-ae44-4c44-a4f3-1022bf0a0193",
+          "horse": "aadd1355-beb6-48cc-aa16-abad1af97fd7",
+          "ride": "261942218",
+          "providerHorse": "1164202",
+          "status": "RUNNER",
+          "name": "Roc My Haarth",
+          "quote": 11
+        },
+        {
+          "id": "18643c19-e284-460b-898e-b8ad3f0e4ef6",
+          "horse": "33655f4e-6728-4574-b795-32af91e1ac60",
+          "ride": "261942192",
+          "providerHorse": "1178143",
+          "status": "RUNNER",
+          "name": "El Arco",
+          "quote": 8
+        },
+        {
+          "id": "2c49a149-f895-498d-b77f-5ebf0d318ac1",
+          "horse": "2296b45d-e004-4609-9fac-80c54a318b4d",
+          "ride": "261942201",
+          "providerHorse": "1153833",
+          "status": "RUNNER",
+          "name": "Knowing Me",
+          "quote": 34
+        },
+        {
+          "id": "2cfa7103-b31c-4d92-b949-2df750b7b393",
+          "horse": "6556b1af-5650-42ba-8d3c-c08ae7ff1188",
+          "ride": "261942214",
+          "providerHorse": "1192263",
+          "status": "RUNNER",
+          "name": "Papanell",
+          "quote": 26
+        },
+        {
+          "id": "3be7695d-bde4-4ac5-b1cd-0bdee4234f28",
+          "horse": "89293673-0c8c-4f59-b12c-70246eab503b",
+          "ride": "261942224",
+          "providerHorse": "1086760",
+          "status": "RUNNER",
+          "name": "Trackman Tommy",
+          "quote": 19
+        },
+        {
+          "id": "3dc11d9f-22c8-47be-8798-4a492028622d",
+          "horse": "ca2c8756-1e1b-45e7-8648-f017ebfd5377",
+          "ride": "261942204",
+          "providerHorse": "1207025",
+          "status": "RUNNER",
+          "name": "Lucky Crystal",
+          "quote": 67
+        },
+        {
+          "id": "50a29b81-8735-4ce0-a387-ed19b5f4b3f6",
+          "horse": "c1042c55-351a-49a4-9974-a64392f8df44",
+          "ride": "261942193",
+          "providerHorse": "1214262",
+          "status": "RUNNER",
+          "name": "Fenian Maxios",
+          "quote": 21
+        },
+        {
+          "id": "51801d2a-2ac3-4742-a098-10d3ed0d9d18",
+          "horse": "ef4c1674-def2-424a-8589-ac8fdb23c3a0",
+          "ride": "261942198",
+          "providerHorse": "1184705",
+          "status": "RUNNER",
+          "name": "Howyasox",
+          "quote": 9
+        },
+        {
+          "id": "530bc7b0-66f5-4a0d-8cb2-f5c855499917",
+          "horse": "c8f4d2d7-700a-4169-b31b-7e0e8c2571d6",
+          "ride": "261942216",
+          "providerHorse": "1200288",
+          "status": "RUNNER",
+          "name": "Poet's Gale",
+          "quote": 8.5
+        },
+        {
+          "id": "5de27ee4-226c-488c-841e-9cffc2c23c57",
+          "horse": "1abe9e43-20b6-4f2d-8edf-feec9f5ec6a6",
+          "ride": "261942199",
+          "providerHorse": "1178761",
+          "status": "RUNNER",
+          "name": "Jaynemax",
+          "quote": 11
+        },
+        {
+          "id": "682dfb0e-1619-41c9-b013-1d00c3b6a67b",
+          "horse": "be449951-bba6-4507-8892-944b9cac7d82",
+          "ride": "261942180",
+          "providerHorse": "1124757",
+          "status": "RUNNER",
+          "name": "Agent Tequila",
+          "quote": 11
+        },
+        {
+          "id": "78cbdabf-1823-4e8e-a238-da878cee232d",
+          "horse": "1196feb3-1a6b-43f2-af90-a57893cb806a",
+          "ride": "261942217",
+          "providerHorse": "1184847",
+          "status": "RUNNER",
+          "name": "Political Stance",
+          "quote": 9
+        },
+        {
+          "id": "8f6f3c11-af5a-4a62-a016-8709d420353b",
+          "horse": "72f9e6cf-1d53-423e-884b-55bb9738b80a",
+          "ride": "261942191",
+          "providerHorse": "1212649",
+          "status": "RUNNER",
+          "name": "Diamond Secret",
+          "quote": 11
+        },
+        {
+          "id": "93841cc0-8ca0-4bd7-9dfd-bcc2c16e29a5",
+          "horse": "d7c633de-9d4a-4ef2-b2e3-a64f6c7e3efc",
+          "ride": "261942200",
+          "providerHorse": "1205636",
+          "status": "RUNNER",
+          "name": "Kellys Corner",
+          "quote": 17
+        },
+        {
+          "id": "9c8ba2c6-7a44-44a1-980d-bd14122eccc3",
+          "horse": "61af9575-5542-444d-9613-74816ca4f246",
+          "ride": "261942226",
+          "providerHorse": "1164748",
+          "status": "RUNNER",
+          "name": "Wakey Wakey Man",
+          "quote": 11
+        },
+        {
+          "id": "9f99b900-04be-4738-8096-8ac7b765d80e",
+          "horse": "17c0ee0e-13b2-4216-99e4-58d0ff60d3e8",
+          "ride": "261942230",
+          "providerHorse": "1215154",
+          "status": "RUNNER",
+          "name": "Youknowthecode",
+          "quote": 17
+        },
+        {
+          "id": "a126bf49-3bcb-44b0-8d3b-c9f851e1222f",
+          "horse": "f645f291-a556-4310-b935-60b9c7de10da",
+          "ride": "261942187",
+          "providerHorse": "1145974",
+          "status": "RUNNER",
+          "name": "Chef's Kiss",
+          "quote": 21
+        },
+        {
+          "id": "b450522b-cb8e-4dd3-858d-1fe119017336",
+          "horse": "10d53313-3bed-4893-9996-ab0baacec876",
+          "ride": "261942183",
+          "providerHorse": "1200506",
+          "status": "RUNNER",
+          "name": "Bayswater Bloom",
+          "quote": 34
+        },
+        {
+          "id": "b71486b1-5f05-4e28-98c5-0eeff820a8ee",
+          "horse": "fa5a8fd2-1d2c-4c5c-bc80-0ce4d0b93325",
+          "ride": "261942182",
+          "providerHorse": "1128465",
+          "status": "RUNNER",
+          "name": "Atlantic Gamble",
+          "quote": 34
+        },
+        {
+          "id": "c0d2d9fc-2f82-49a5-9c49-c1c5fc1b4888",
+          "horse": "0fc6b64b-0cf5-4198-a25d-876bdc8eee0b",
+          "ride": "261942222",
+          "providerHorse": "1178752",
+          "status": "RUNNER",
+          "name": "The Eggler",
+          "quote": 19
+        },
+        {
+          "id": "db787219-0cbe-45ff-b749-346cc5c46f7a",
+          "horse": "19c506dc-a19f-44b5-a24e-133c33cc29e1",
+          "ride": "261942225",
+          "providerHorse": "1172729",
+          "status": "RUNNER",
+          "name": "Tradonthebay",
+          "quote": 13
+        },
+        {
+          "id": "de97cff7-8294-46bc-a145-65dc30a8e442",
+          "horse": "3e6b5c39-04e3-403c-9e08-6e433978ab2c",
+          "ride": "261942203",
+          "providerHorse": "1182237",
+          "status": "RUNNER",
+          "name": "Lily Milan",
+          "quote": 34
+        },
+        {
+          "id": "e889ee13-20f0-4648-9f4c-6e50022821eb",
+          "horse": "41afc9a4-d8a7-4f41-bfbf-73b3963993ec",
+          "ride": "261942181",
+          "providerHorse": "1137510",
+          "status": "RUNNER",
+          "name": "Alright George",
+          "quote": 51
+        },
+        {
+          "id": "ee79fdae-eb97-43c0-b6d7-db7f830263a3",
+          "horse": "b0b09453-bc1a-4844-8337-8031c9e9c3ff",
+          "ride": "261942196",
+          "providerHorse": "1009745",
+          "status": "RUNNER",
+          "name": "God Help Us",
+          "quote": 41
+        }
+      ],
+      "features": {
+        "0b00bf4a-d601-4024-b2f2-696318459cf8": {},
+        "0d6e847e-58b4-4c64-8ee4-a4bd556d2ec6": {},
+        "13557be2-a552-48e6-8472-0d769864f170": {},
+        "139e46bf-ae44-4c44-a4f3-1022bf0a0193": {},
+        "18643c19-e284-460b-898e-b8ad3f0e4ef6": {},
+        "2c49a149-f895-498d-b77f-5ebf0d318ac1": {},
+        "2cfa7103-b31c-4d92-b949-2df750b7b393": {},
+        "3be7695d-bde4-4ac5-b1cd-0bdee4234f28": {},
+        "3dc11d9f-22c8-47be-8798-4a492028622d": {},
+        "50a29b81-8735-4ce0-a387-ed19b5f4b3f6": {},
+        "51801d2a-2ac3-4742-a098-10d3ed0d9d18": {},
+        "530bc7b0-66f5-4a0d-8cb2-f5c855499917": {},
+        "5de27ee4-226c-488c-841e-9cffc2c23c57": {},
+        "682dfb0e-1619-41c9-b013-1d00c3b6a67b": {},
+        "78cbdabf-1823-4e8e-a238-da878cee232d": {},
+        "8f6f3c11-af5a-4a62-a016-8709d420353b": {},
+        "93841cc0-8ca0-4bd7-9dfd-bcc2c16e29a5": {},
+        "9c8ba2c6-7a44-44a1-980d-bd14122eccc3": {},
+        "9f99b900-04be-4738-8096-8ac7b765d80e": {},
+        "a126bf49-3bcb-44b0-8d3b-c9f851e1222f": {},
+        "b450522b-cb8e-4dd3-858d-1fe119017336": {},
+        "b71486b1-5f05-4e28-98c5-0eeff820a8ee": {},
+        "c0d2d9fc-2f82-49a5-9c49-c1c5fc1b4888": {},
+        "db787219-0cbe-45ff-b749-346cc5c46f7a": {},
+        "de97cff7-8294-46bc-a145-65dc30a8e442": {},
+        "e889ee13-20f0-4648-9f4c-6e50022821eb": {},
+        "ee79fdae-eb97-43c0-b6d7-db7f830263a3": {}
+      },
+      "rules": [
+        {
+          "id": "R0247|TURF/N|soft|gap",
+          "status": "OUTSIDE POPULATION"
+        },
+        {
+          "id": "R0587|CHASE/H|class5|top",
+          "status": "OUTSIDE POPULATION"
+        },
+        {
+          "id": "R0107|AW/N|medium|gap",
+          "status": "OUTSIDE POPULATION"
+        },
+        {
+          "id": "R0248|TURF/N|short-large|gap",
+          "status": "OUTSIDE POPULATION"
+        },
+        {
+          "id": "R0833|HURDLE/N|good|top",
+          "status": "OUTSIDE POPULATION"
+        },
+        {
+          "id": "R0546|TURF/H|class5-small|gap",
+          "status": "OUTSIDE POPULATION"
+        },
+        {
+          "id": "R0228|HURDLE/N|medium|strong",
+          "status": "OUTSIDE POPULATION"
+        },
+        {
+          "id": "R0462|AW/H|small|strong",
+          "status": "OUTSIDE POPULATION"
+        },
+        {
+          "id": "R0402|HURDLE/H|good|gap",
+          "status": "GATE FAILED"
+        },
+        {
+          "id": "R0132|AW/H|class1-3|strong",
+          "status": "OUTSIDE POPULATION"
+        },
+        {
+          "id": "R0576|HURDLE/H|class4-large|top",
+          "status": "GATE FAILED"
+        },
+        {
+          "id": "R0044|AW/N|all|gap",
+          "status": "OUTSIDE POPULATION"
+        },
+        {
+          "id": "R0556|TURF/H|soft|quoted-long",
+          "status": "OUTSIDE POPULATION"
+        },
+        {
+          "id": "R0585|CHASE/N|class-unknown|strong",
+          "status": "OUTSIDE POPULATION"
+        },
+        {
+          "id": "R0651|CHASE/N|staying|strong",
+          "status": "OUTSIDE POPULATION"
+        },
+        {
+          "id": "R0382|CHASE/H|preoff-board|top",
+          "status": "OUTSIDE POPULATION"
+        }
+      ],
+      "nominations": [],
+      "conflict": false
+    }
+  ],
+  "evidence": {
+    "captureSha256": "01f580a5f0fde37fbd2820e0ffab420cf109f2826c12da5d0a18e8714e7e6c76",
+    "packetSha256": null,
+    "sourceSnapshotAt": "2026-12-06 15:22:49.561+00",
+    "tissueLookup": "not required for this batch"
+  }
+}

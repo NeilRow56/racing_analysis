@@ -1,0 +1,144 @@
+{
+  "sourceRaces": 36957,
+  "evaluatedRaces": 35714,
+  "earlierRaceReferences": 1314289,
+  "changes": 6819,
+  "baselineReproductions": {
+    "D-distance": {
+      "n": 0,
+      "bets": 24290,
+      "winners": 5010,
+      "net": -4193.697163669666
+    },
+    "DA-trip": {
+      "n": 0,
+      "bets": 7256,
+      "winners": 1342,
+      "net": -1601.2079007103996
+    },
+    "H-consistency": {
+      "n": 0,
+      "bets": 2163,
+      "winners": 694,
+      "net": -294.76296453546405
+    },
+    "RP-repeat": {
+      "n": 0,
+      "bets": 2249,
+      "winners": 691,
+      "net": -365.6388775113762
+    },
+    "RP-peak": {
+      "n": 0,
+      "bets": 2385,
+      "winners": 749,
+      "net": -314.9025721500716
+    },
+    "B-hidden": {
+      "n": 0,
+      "bets": 2548,
+      "winners": 529,
+      "net": -278.6371281496282
+    },
+    "HB-context": {
+      "n": 0,
+      "bets": 4880,
+      "winners": 985,
+      "net": -856.3191433566415
+    }
+  },
+  "models": {
+    "DA2-surface": {
+      "n": 7422,
+      "bets": 6636,
+      "winners": 1212,
+      "net": -1432.4808777333762
+    },
+    "DA2-class": {
+      "n": 3503,
+      "bets": 3194,
+      "winners": 571,
+      "net": -668.0184579309579
+    },
+    "HB2-verified": {
+      "n": 5529,
+      "bets": 4877,
+      "winners": 987,
+      "net": -847.5691433566415
+    },
+    "RP2-reliability": {
+      "n": 2395,
+      "bets": 2253,
+      "winners": 685,
+      "net": -379.29006798756694
+    }
+  },
+  "raceDiagnostics": {
+    "DA2-surface": {
+      "swaps": 194,
+      "added": 415,
+      "abstained": 1035,
+      "omittedProfitable": 185,
+      "addedWinners": 61,
+      "gainedWinnersOnSwaps": 32,
+      "lostWinnersOnSwaps": 38
+    },
+    "DA2-class": {
+      "swaps": 446,
+      "added": 279,
+      "abstained": 4341,
+      "omittedProfitable": 764,
+      "addedWinners": 39,
+      "gainedWinnersOnSwaps": 55,
+      "lostWinnersOnSwaps": 101
+    },
+    "RP2-reliability": {
+      "swaps": 16,
+      "added": 43,
+      "abstained": 39,
+      "omittedProfitable": 13,
+      "addedWinners": 10,
+      "gainedWinnersOnSwaps": 3,
+      "lostWinnersOnSwaps": 6
+    },
+    "HB2-verified": {
+      "swaps": 0,
+      "added": 4,
+      "abstained": 7,
+      "omittedProfitable": 0,
+      "addedWinners": 2,
+      "gainedWinnersOnSwaps": 0,
+      "lostWinnersOnSwaps": 0
+    }
+  },
+  "weeklyPairedBootstrap": {
+    "HB2-verified vs HB-context": {
+      "weeks": 140,
+      "interval": [
+        0,
+        0
+      ]
+    },
+    "RP2-reliability vs RP-repeat": {
+      "weeks": 139,
+      "interval": [
+        -26.34,
+        10.5
+      ]
+    },
+    "DA2-surface vs DA-trip": {
+      "weeks": 107,
+      "interval": [
+        -90.11,
+        126
+      ]
+    },
+    "DA2-class vs DA-trip": {
+      "weeks": 94,
+      "interval": [
+        -188.66,
+        205.12
+      ]
+    }
+  }
+}

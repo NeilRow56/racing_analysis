@@ -1,0 +1,152 @@
+{
+  "candidateSha256": "35b6c2bb23d548a6ec132de26a591c171fc951d9ce267f8f234cf46819bfcd4e",
+  "label": "historical frozen-input parity, retrospective roster, no new pre-off predictions",
+  "comparedRaces": 36957,
+  "matchingCombined": 5276,
+  "abstentions": 31681,
+  "nominations": {
+    "R0247|TURF/N|soft|gap": 616,
+    "R0587|CHASE/H|class5|top": 1045,
+    "R0107|AW/N|medium|gap": 433,
+    "R0248|TURF/N|short-large|gap": 107,
+    "R0833|HURDLE/N|good|top": 589,
+    "R0546|TURF/H|class5-small|gap": 515,
+    "R0228|HURDLE/N|medium|strong": 130,
+    "R0462|AW/H|small|strong": 337,
+    "R0402|HURDLE/H|good|gap": 665,
+    "R0132|AW/H|class1-3|strong": 117,
+    "R0576|HURDLE/H|class4-large|top": 111,
+    "R0044|AW/N|all|gap": 125,
+    "R0556|TURF/H|soft|quoted-long": 102,
+    "R0585|CHASE/N|class-unknown|strong": 297,
+    "R0651|CHASE/N|staying|strong": 108,
+    "R0382|CHASE/H|preoff-board|top": 129
+  },
+  "stage1ArchivedFeatureParity": {
+    "form": {
+      "exact": 1447,
+      "unknown": 294
+    },
+    "lastFinish": {
+      "exact": 5551,
+      "unknown": 660
+    },
+    "recentWins": {
+      "exact": 4104,
+      "unknown": 366
+    }
+  },
+  "stage1ArchivedTimingCoverage": {
+    "R0382|CHASE/H|preoff-board|top strict": {
+      "populationCards": 242,
+      "gatePass": 223,
+      "gateComplete": 0,
+      "featureRankable": 0,
+      "executable": 0,
+      "nominations": 0,
+      "reasons": {
+        "unverified population": 230,
+        "unresolved features": 11,
+        "gate failed": 1
+      },
+      "comparison": {
+        "lost": 128,
+        "neither": 114
+      }
+    },
+    "R0382|CHASE/H|preoff-board|top exploratory": {
+      "populationCards": 242,
+      "gatePass": 223,
+      "gateComplete": 107,
+      "featureRankable": 214,
+      "executable": 105,
+      "nominations": 105,
+      "reasons": {
+        "nominated": 105,
+        "unresolved features": 116,
+        "fewer than two rankable runners": 2,
+        "gate failed": 19
+      },
+      "comparison": {
+        "same runner": 65,
+        "lost": 63,
+        "neither": 74,
+        "new": 40
+      }
+    },
+    "R0462|AW/H|small|strong strict": {
+      "populationCards": 428,
+      "gatePass": 44,
+      "gateComplete": 0,
+      "featureRankable": 0,
+      "executable": 0,
+      "nominations": 0,
+      "reasons": {
+        "unverified population": 401,
+        "gate failed": 26,
+        "unresolved features": 1
+      },
+      "comparison": {
+        "neither": 416,
+        "lost": 12
+      }
+    },
+    "R0462|AW/H|small|strong exploratory": {
+      "populationCards": 428,
+      "gatePass": 44,
+      "gateComplete": 23,
+      "featureRankable": 44,
+      "executable": 23,
+      "nominations": 6,
+      "reasons": {
+        "gate failed": 384,
+        "score threshold": 17,
+        "unresolved features": 21,
+        "nominated": 6
+      },
+      "comparison": {
+        "neither": 416,
+        "same runner": 6,
+        "lost": 6
+      }
+    },
+    "R0044|AW/N|all|gap strict": {
+      "populationCards": 160,
+      "gatePass": 160,
+      "gateComplete": 33,
+      "featureRankable": 33,
+      "executable": 11,
+      "nominations": 10,
+      "reasons": {
+        "unverified population": 149,
+        "nominated": 10,
+        "score threshold": 1
+      },
+      "comparison": {
+        "neither": 83,
+        "lost": 67,
+        "same runner": 8,
+        "new": 2
+      }
+    },
+    "R0044|AW/N|all|gap exploratory": {
+      "populationCards": 160,
+      "gatePass": 160,
+      "gateComplete": 33,
+      "featureRankable": 33,
+      "executable": 33,
+      "nominations": 32,
+      "reasons": {
+        "unresolved features": 127,
+        "nominated": 32,
+        "score threshold": 1
+      },
+      "comparison": {
+        "neither": 81,
+        "same runner": 28,
+        "lost": 47,
+        "new": 4
+      }
+    }
+  }
+}

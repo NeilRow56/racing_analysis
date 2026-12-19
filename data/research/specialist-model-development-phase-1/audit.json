@@ -1,0 +1,586 @@
+{
+  "bootstrap": {
+    "HB-context-TJ vs HB-context": {
+      "weeks": 140,
+      "interval": [
+        -307.51,
+        210.95
+      ]
+    },
+    "RP-peak vs H-consistency": {
+      "weeks": 139,
+      "interval": [
+        -36.23,
+        58.44
+      ]
+    },
+    "RP-repeat vs H-consistency": {
+      "weeks": 138,
+      "interval": [
+        -131.35,
+        144.88
+      ]
+    },
+    "RP-repeat-TJ vs H-consistency": {
+      "weeks": 139,
+      "interval": [
+        -289.1,
+        132.38
+      ]
+    },
+    "RP-repeat-TJ vs RP-repeat": {
+      "weeks": 139,
+      "interval": [
+        -237.6,
+        57.34
+      ]
+    },
+    "DA-trip vs D-distance": {
+      "weeks": 106,
+      "interval": [
+        -890.32,
+        -36.85
+      ]
+    },
+    "DA-trip-TJ vs D-distance": {
+      "weeks": 106,
+      "interval": [
+        -747.29,
+        129.06
+      ]
+    },
+    "DA-trip-TJ vs DA-trip": {
+      "weeks": 107,
+      "interval": [
+        -173.86,
+        444.51
+      ]
+    },
+    "HB-ability vs B-hidden": {
+      "weeks": 86,
+      "interval": [
+        -266.49,
+        188.81
+      ]
+    },
+    "HB-context vs B-hidden": {
+      "weeks": 86,
+      "interval": [
+        -261.64,
+        194.28
+      ]
+    },
+    "HB-context-TJ vs B-hidden": {
+      "weeks": 86,
+      "interval": [
+        -322.93,
+        100.59
+      ]
+    }
+  },
+  "ablations": {
+    "HB-context vs HB-ability/all": {
+      "eligible": 5529,
+      "bothBet": 4873,
+      "differentPick": 0,
+      "onlyCandidate": 7,
+      "onlyReference": 4,
+      "candidateNet": -849.3191433566415,
+      "referenceNet": -849.3191433566415,
+      "delta": 0
+    },
+    "HB-context vs HB-ability/2024": {
+      "eligible": 1425,
+      "bothBet": 1246,
+      "differentPick": 0,
+      "onlyCandidate": 0,
+      "onlyReference": 0,
+      "candidateNet": -335.40638528138516,
+      "referenceNet": -335.40638528138516,
+      "delta": 0
+    },
+    "HB-context vs HB-ability/partial reconstruction": {
+      "eligible": 1491,
+      "bothBet": 1298,
+      "differentPick": 0,
+      "onlyCandidate": 0,
+      "onlyReference": 0,
+      "candidateNet": -366.3759559884559,
+      "referenceNet": -366.3759559884559,
+      "delta": 0
+    },
+    "HB-context-TJ vs HB-context/all": {
+      "eligible": 5529,
+      "bothBet": 4447,
+      "differentPick": 1284,
+      "onlyCandidate": 559,
+      "onlyReference": 433,
+      "candidateNet": -816.0193792318773,
+      "referenceNet": -768.0587176712158,
+      "delta": -47.96066156066156
+    },
+    "HB-context-TJ vs HB-context/2024": {
+      "eligible": 1425,
+      "bothBet": 1134,
+      "differentPick": 256,
+      "onlyCandidate": 164,
+      "onlyReference": 112,
+      "candidateNet": -317.90959595959583,
+      "referenceNet": -312.79924242424227,
+      "delta": -5.11035353535352
+    },
+    "HB-context-TJ vs HB-context/partial reconstruction": {
+      "eligible": 1491,
+      "bothBet": 1184,
+      "differentPick": 297,
+      "onlyCandidate": 175,
+      "onlyReference": 114,
+      "candidateNet": -323.4597222222222,
+      "referenceNet": -331.2688131313131,
+      "delta": 7.809090909090925
+    },
+    "RP-repeat vs RP-peak/all": {
+      "eligible": 2395,
+      "bothBet": 2113,
+      "differentPick": 767,
+      "onlyCandidate": 136,
+      "onlyReference": 92,
+      "candidateNet": -325.2683868908864,
+      "referenceNet": -324.60276917526795,
+      "delta": -0.6656177156176999
+    },
+    "RP-repeat vs RP-peak/2024": {
+      "eligible": 624,
+      "bothBet": 518,
+      "differentPick": 150,
+      "onlyCandidate": 52,
+      "onlyReference": 24,
+      "candidateNet": -95.90260295260296,
+      "referenceNet": -58.575385725385736,
+      "delta": -37.32721722721722
+    },
+    "RP-repeat vs RP-peak/partial reconstruction": {
+      "eligible": 594,
+      "bothBet": 498,
+      "differentPick": 151,
+      "onlyCandidate": 45,
+      "onlyReference": 24,
+      "candidateNet": -94.79210511710512,
+      "referenceNet": -58.423978798978794,
+      "delta": -36.368126318126315
+    },
+    "RP-repeat-TJ vs RP-repeat/all": {
+      "eligible": 2395,
+      "bothBet": 2150,
+      "differentPick": 742,
+      "onlyCandidate": 142,
+      "onlyReference": 99,
+      "candidateNet": -430.518245365744,
+      "referenceNet": -341.7166552891542,
+      "delta": -88.80159007659007
+    },
+    "RP-repeat-TJ vs RP-repeat/2024": {
+      "eligible": 624,
+      "bothBet": 537,
+      "differentPick": 178,
+      "onlyCandidate": 51,
+      "onlyReference": 33,
+      "candidateNet": -148.6364774114774,
+      "referenceNet": -125.66981074481075,
+      "delta": -22.96666666666668
+    },
+    "RP-repeat-TJ vs RP-repeat/partial reconstruction": {
+      "eligible": 594,
+      "bothBet": 511,
+      "differentPick": 176,
+      "onlyCandidate": 49,
+      "onlyReference": 32,
+      "candidateNet": -123.85173715173721,
+      "referenceNet": -121.55931290931294,
+      "delta": -2.2924242424242474
+    },
+    "HB-context vs HB-ability/expansion without matched Tissue": {
+      "eligible": 134,
+      "bothBet": 124,
+      "differentPick": 0,
+      "onlyCandidate": 0,
+      "onlyReference": 0,
+      "candidateNet": -32.96035353535353,
+      "referenceNet": -32.96035353535353,
+      "delta": 0
+    },
+    "HB-context-TJ vs HB-context/expansion without matched Tissue": {
+      "eligible": 134,
+      "bothBet": 110,
+      "differentPick": 24,
+      "onlyCandidate": 10,
+      "onlyReference": 14,
+      "candidateNet": -39.98813131313131,
+      "referenceNet": -38.46035353535353,
+      "delta": -1.5277777777777786
+    },
+    "RP-repeat vs RP-peak/expansion without matched Tissue": {
+      "eligible": 83,
+      "bothBet": 70,
+      "differentPick": 20,
+      "onlyCandidate": 7,
+      "onlyReference": 1,
+      "candidateNet": -29.982720057720062,
+      "referenceNet": -20.815295815295816,
+      "delta": -9.167424242424243
+    },
+    "RP-repeat-TJ vs RP-repeat/expansion without matched Tissue": {
+      "eligible": 83,
+      "bothBet": 74,
+      "differentPick": 23,
+      "onlyCandidate": 5,
+      "onlyReference": 3,
+      "candidateNet": -33.24862914862915,
+      "referenceNet": -30.982720057720062,
+      "delta": -2.265909090909091
+    },
+    "DA-trip-TJ vs DA-trip/all": {
+      "eligible": 8115,
+      "bothBet": 6661,
+      "differentPick": 2203,
+      "onlyCandidate": 753,
+      "onlyReference": 595,
+      "candidateNet": -1290.1643081918062,
+      "referenceNet": -1411.613708791207,
+      "delta": 121.44940059940063
+    },
+    "DA-trip-TJ vs DA-trip/2024": {
+      "eligible": 122,
+      "bothBet": 100,
+      "differentPick": 14,
+      "onlyCandidate": 12,
+      "onlyReference": 9,
+      "candidateNet": -12.791666666666664,
+      "referenceNet": -4.916666666666664,
+      "delta": -7.875
+    },
+    "DA-trip-TJ vs DA-trip/partial reconstruction": {
+      "eligible": 227,
+      "bothBet": 187,
+      "differentPick": 43,
+      "onlyCandidate": 27,
+      "onlyReference": 12,
+      "candidateNet": -15.516666666666662,
+      "referenceNet": -36.766666666666666,
+      "delta": 21.25
+    },
+    "DA-trip-TJ vs DA-trip/expansion without matched Tissue": {
+      "eligible": 57,
+      "bothBet": 49,
+      "differentPick": 18,
+      "onlyCandidate": 4,
+      "onlyReference": 3,
+      "candidateNet": 0.09722222222222232,
+      "referenceNet": 11.875,
+      "delta": -11.777777777777779
+    },
+    "DA-trip-TJ vs DA-trip/2025": {
+      "eligible": 3914,
+      "bothBet": 3211,
+      "differentPick": 1021,
+      "onlyCandidate": 367,
+      "onlyReference": 283,
+      "candidateNet": -602.3225718725716,
+      "referenceNet": -541.8836274836272,
+      "delta": -60.43894438894437
+    },
+    "DA-trip-TJ vs DA-trip/fuller timing-limited reconstruction": {
+      "eligible": 7259,
+      "bothBet": 5974,
+      "differentPick": 1962,
+      "onlyCandidate": 671,
+      "onlyReference": 520,
+      "candidateNet": -1148.935464812963,
+      "referenceNet": -1252.4126431901414,
+      "delta": 103.47717837717838
+    },
+    "HB-context vs HB-ability/2025": {
+      "eligible": 2216,
+      "bothBet": 1973,
+      "differentPick": 0,
+      "onlyCandidate": 0,
+      "onlyReference": 0,
+      "candidateNet": -304.3967907092907,
+      "referenceNet": -304.3967907092907,
+      "delta": 0
+    },
+    "HB-context vs HB-ability/fuller timing-limited reconstruction": {
+      "eligible": 3529,
+      "bothBet": 3138,
+      "differentPick": 0,
+      "onlyCandidate": 0,
+      "onlyReference": 0,
+      "candidateNet": -382.78027250527253,
+      "referenceNet": -382.78027250527253,
+      "delta": 0
+    },
+    "HB-context-TJ vs HB-context/2025": {
+      "eligible": 2216,
+      "bothBet": 1789,
+      "differentPick": 561,
+      "onlyCandidate": 215,
+      "onlyReference": 184,
+      "candidateNet": -380.99852231102227,
+      "referenceNet": -256.57179070929067,
+      "delta": -124.42673160173163
+    },
+    "HB-context-TJ vs HB-context/fuller timing-limited reconstruction": {
+      "eligible": 3529,
+      "bothBet": 2857,
+      "differentPick": 882,
+      "onlyCandidate": 343,
+      "onlyReference": 281,
+      "candidateNet": -389.12527750027743,
+      "referenceNet": -333.93254523254507,
+      "delta": -55.192732267732325
+    },
+    "RP-repeat vs RP-peak/2025": {
+      "eligible": 962,
+      "bothBet": 859,
+      "differentPick": 320,
+      "onlyCandidate": 53,
+      "onlyReference": 35,
+      "candidateNet": -152.98132783882784,
+      "referenceNet": -195.61965340215335,
+      "delta": 42.638325563325566
+    },
+    "RP-repeat vs RP-peak/fuller timing-limited reconstruction": {
+      "eligible": 1594,
+      "bothBet": 1432,
+      "differentPick": 547,
+      "onlyCandidate": 79,
+      "onlyReference": 64,
+      "candidateNet": -173.0824644799643,
+      "referenceNet": -202.07532439782426,
+      "delta": 28.99285991785996
+    },
+    "RP-repeat-TJ vs RP-repeat/2025": {
+      "eligible": 962,
+      "bothBet": 881,
+      "differentPick": 319,
+      "onlyCandidate": 49,
+      "onlyReference": 31,
+      "candidateNet": -219.94258325008317,
+      "referenceNet": -142.05885309135306,
+      "delta": -77.88373015873013
+    },
+    "RP-repeat-TJ vs RP-repeat/fuller timing-limited reconstruction": {
+      "eligible": 1594,
+      "bothBet": 1450,
+      "differentPick": 506,
+      "onlyCandidate": 82,
+      "onlyReference": 61,
+      "candidateNet": -252.23730130980115,
+      "referenceNet": -163.729434176934,
+      "delta": -88.50786713286712
+    },
+    "HB-context vs HB-ability/2026": {
+      "eligible": 1888,
+      "bothBet": 1654,
+      "differentPick": 0,
+      "onlyCandidate": 7,
+      "onlyReference": 4,
+      "candidateNet": -209.51596736596733,
+      "referenceNet": -209.51596736596733,
+      "delta": 0
+    },
+    "HB-context-TJ vs HB-context/2026": {
+      "eligible": 1888,
+      "bothBet": 1524,
+      "differentPick": 467,
+      "onlyCandidate": 180,
+      "onlyReference": 137,
+      "candidateNet": -117.11126096126102,
+      "referenceNet": -198.68768453768453,
+      "delta": 81.57642357642355
+    },
+    "RP-repeat vs RP-peak/2026": {
+      "eligible": 809,
+      "bothBet": 736,
+      "differentPick": 297,
+      "onlyCandidate": 31,
+      "onlyReference": 33,
+      "candidateNet": -76.38445609945612,
+      "referenceNet": -70.40773004773007,
+      "delta": -5.97672605172604
+    },
+    "RP-repeat-TJ vs RP-repeat/2026": {
+      "eligible": 809,
+      "bothBet": 732,
+      "differentPick": 245,
+      "onlyCandidate": 42,
+      "onlyReference": 35,
+      "candidateNet": -61.939184704184726,
+      "referenceNet": -73.98799145299145,
+      "delta": 12.048806748806735
+    },
+    "DA-trip-TJ vs DA-trip/2026": {
+      "eligible": 4079,
+      "bothBet": 3350,
+      "differentPick": 1168,
+      "onlyCandidate": 374,
+      "onlyReference": 303,
+      "candidateNet": -675.0500696525693,
+      "referenceNet": -864.8134146409141,
+      "delta": 189.763344988345
+    },
+    "DA-trip-TJ vs DA-trip/archive with timing-limited inputs": {
+      "eligible": 293,
+      "bothBet": 230,
+      "differentPick": 88,
+      "onlyCandidate": 26,
+      "onlyReference": 32,
+      "candidateNet": -63.27909590409591,
+      "referenceNet": -89.44576257076257,
+      "delta": 26.166666666666664
+    },
+    "HB-context vs HB-ability/archived full vectors": {
+      "eligible": 261,
+      "bothBet": 216,
+      "differentPick": 0,
+      "onlyCandidate": 6,
+      "onlyReference": 2,
+      "candidateNet": -36.04700577200577,
+      "referenceNet": -36.04700577200577,
+      "delta": 0
+    },
+    "DA-trip-TJ vs DA-trip/archived full vectors": {
+      "eligible": 279,
+      "bothBet": 221,
+      "differentPick": 92,
+      "onlyCandidate": 25,
+      "onlyReference": 28,
+      "candidateNet": -62.53030303030303,
+      "referenceNet": -44.86363636363636,
+      "delta": -17.666666666666664
+    },
+    "HB-context-TJ vs HB-context/archived full vectors": {
+      "eligible": 261,
+      "bothBet": 205,
+      "differentPick": 41,
+      "onlyCandidate": 16,
+      "onlyReference": 17,
+      "candidateNet": -32.80458152958153,
+      "referenceNet": -28.797005772005768,
+      "delta": -4.007575757575757
+    },
+    "HB-context vs HB-ability/archive with timing-limited inputs": {
+      "eligible": 114,
+      "bothBet": 97,
+      "differentPick": 0,
+      "onlyCandidate": 1,
+      "onlyReference": 2,
+      "candidateNet": -31.15555555555556,
+      "referenceNet": -31.15555555555556,
+      "delta": 0
+    },
+    "HB-context-TJ vs HB-context/archive with timing-limited inputs": {
+      "eligible": 114,
+      "bothBet": 91,
+      "differentPick": 40,
+      "onlyCandidate": 15,
+      "onlyReference": 7,
+      "candidateNet": -30.641666666666666,
+      "referenceNet": -35.6,
+      "delta": 4.958333333333334
+    },
+    "RP-repeat vs RP-peak/archive with timing-limited inputs": {
+      "eligible": 51,
+      "bothBet": 46,
+      "differentPick": 19,
+      "onlyCandidate": 2,
+      "onlyReference": 0,
+      "candidateNet": -7.714413364413362,
+      "referenceNet": -13.618201243201243,
+      "delta": 5.903787878787879
+    },
+    "RP-repeat-TJ vs RP-repeat/archive with timing-limited inputs": {
+      "eligible": 51,
+      "bothBet": 47,
+      "differentPick": 13,
+      "onlyCandidate": 3,
+      "onlyReference": 1,
+      "candidateNet": 5.720651570651571,
+      "referenceNet": -5.214413364413362,
+      "delta": 10.935064935064934
+    },
+    "RP-repeat vs RP-peak/archived full vectors": {
+      "eligible": 73,
+      "bothBet": 67,
+      "differentPick": 30,
+      "onlyCandidate": 3,
+      "onlyReference": 3,
+      "candidateNet": -19.696683871683874,
+      "referenceNet": -29.66996891996892,
+      "delta": 9.97328504828505
+    },
+    "RP-repeat-TJ vs RP-repeat/archived full vectors": {
+      "eligible": 73,
+      "bothBet": 68,
+      "differentPick": 24,
+      "onlyCandidate": 3,
+      "onlyReference": 2,
+      "candidateNet": -26.901229326229327,
+      "referenceNet": -20.230774780774784,
+      "delta": -6.670454545454547
+    }
+  },
+  "foundationRaces": 36957,
+  "predictionRaces": 35714,
+  "earlierRaceReferences": 1314289,
+  "models": {
+    "DA-trip": {
+      "eligible": 8115,
+      "bets": 7256,
+      "win": 1342,
+      "net": -1601.2079007103996
+    },
+    "DA-trip-TJ": {
+      "eligible": 8115,
+      "bets": 7414,
+      "win": 1431,
+      "net": -1478.3729856254847
+    },
+    "HB-ability": {
+      "eligible": 5529,
+      "bets": 4877,
+      "win": 987,
+      "net": -847.5691433566415
+    },
+    "HB-context": {
+      "eligible": 5529,
+      "bets": 4880,
+      "win": 985,
+      "net": -856.3191433566415
+    },
+    "HB-context-TJ": {
+      "eligible": 5529,
+      "bets": 5006,
+      "win": 1084,
+      "net": -883.9242715617692
+    },
+    "RP-peak": {
+      "eligible": 2591,
+      "bets": 2385,
+      "win": 749,
+      "net": -314.9025721500716
+    },
+    "RP-repeat": {
+      "eligible": 2395,
+      "bets": 2249,
+      "win": 691,
+      "net": -365.6388775113762
+    },
+    "RP-repeat-TJ": {
+      "eligible": 2395,
+      "bets": 2292,
+      "win": 733,
+      "net": -390.59405844155714
+    }
+  }
+}

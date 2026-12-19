@@ -1,0 +1,568 @@
+{
+  "purpose": "read-only card and evidence availability; no rule picks or ledger records",
+  "scope": {
+    "type": "scope",
+    "at": "2026-12-06T17:25:02.364245+00:00",
+    "database": "racing_analysis",
+    "readOnly": "on",
+    "priceOverlay": false,
+    "latestDate": "2026-12-06"
+  },
+  "byDate": {
+    "2026-12-04": {
+      "races": 37,
+      "savedCards": 37,
+      "forthcoming": 0
+    },
+    "2026-12-05": {
+      "races": 46,
+      "savedCards": 46,
+      "forthcoming": 0
+    },
+    "2026-12-06": {
+      "races": 22,
+      "savedCards": 22,
+      "forthcoming": 0
+    }
+  },
+  "imports": [
+    {
+      "type": "import",
+      "sourceType": "full-result-next-data",
+      "count": 149,
+      "latestAt": "2026-12-06T16:00:51.013947+00:00"
+    },
+    {
+      "type": "import",
+      "sourceType": "racecard-index-next-data",
+      "count": 3,
+      "latestAt": "2026-12-06T08:00:08.753575+00:00"
+    },
+    {
+      "type": "import",
+      "sourceType": "racecard-next-data",
+      "count": 105,
+      "latestAt": "2026-12-06T08:00:55.549025+00:00"
+    },
+    {
+      "type": "import",
+      "sourceType": "results-index-next-data",
+      "count": 4,
+      "latestAt": "2026-12-06T16:00:03.86824+00:00"
+    }
+  ],
+  "details": [
+    {
+      "id": "978f20f7-03be-437a-8705-335ec0a691e5",
+      "provider": "952527",
+      "course": "Cork",
+      "off": "2026-12-06T11:55:00+00:00",
+      "population": "HURDLE/N",
+      "forthcoming": false,
+      "cardAt": "2026-12-06T08:00:39.260783+00:00",
+      "stage": "DORMANT",
+      "active": 6,
+      "proposedCutoff": "2026-12-06T11:45:00.000Z",
+      "minutesBeforeCutoff": 224.34566666666666,
+      "snapshotQualifies": false,
+      "identityVerified": true,
+      "sourceStatus": "stored snapshot too old for freshness window",
+      "book": {
+        "model": "HURDLE_TISSUE_V2",
+        "modelHash": "53defc50d717aba63c80c9f3c01c4df4360b709f6f4a21509a514179e23cce90",
+        "capturedAt": "2026-12-06T08:03:26.822Z",
+        "latestNamed": 0,
+        "bestNamed": 0
+      }
+    },
+    {
+      "id": "9aaeaa5d-e5cf-483f-aae6-83db39444ac4",
+      "provider": "951931",
+      "course": "Kelso",
+      "off": "2026-12-06T12:05:00+00:00",
+      "population": "HURDLE/N",
+      "forthcoming": false,
+      "cardAt": "2026-12-06T08:00:23.999936+00:00",
+      "stage": "DORMANT",
+      "active": 14,
+      "proposedCutoff": "2026-12-06T11:55:00.000Z",
+      "minutesBeforeCutoff": 234.60001666666668,
+      "snapshotQualifies": false,
+      "identityVerified": true,
+      "sourceStatus": "stored snapshot too old for freshness window",
+      "book": {
+        "model": "HURDLE_TISSUE_V2",
+        "modelHash": "53defc50d717aba63c80c9f3c01c4df4360b709f6f4a21509a514179e23cce90",
+        "capturedAt": "2026-12-06T08:03:26.822Z",
+        "latestNamed": 10,
+        "bestNamed": 10
+      }
+    },
+    {
+      "id": "a65f5365-6b14-475e-a2af-d1740ffc1587",
+      "provider": "951944",
+      "course": "Huntingdon",
+      "off": "2026-12-06T12:15:00+00:00",
+      "population": "HURDLE/H",
+      "forthcoming": false,
+      "cardAt": "2026-12-06T08:00:08.799517+00:00",
+      "stage": "DORMANT",
+      "active": 6,
+      "proposedCutoff": "2026-12-06T12:05:00.000Z",
+      "minutesBeforeCutoff": 244.85335,
+      "snapshotQualifies": false,
+      "identityVerified": true,
+      "sourceStatus": "stored snapshot too old for freshness window",
+      "book": {
+        "model": "HURDLE_TISSUE_V2",
+        "modelHash": "53defc50d717aba63c80c9f3c01c4df4360b709f6f4a21509a514179e23cce90",
+        "capturedAt": "2026-12-06T08:03:26.822Z",
+        "latestNamed": 6,
+        "bestNamed": 6
+      }
+    },
+    {
+      "id": "4957ef23-9bd9-46c8-88cf-6a67354de4bf",
+      "provider": "952069",
+      "course": "Cork",
+      "off": "2026-12-06T12:25:00+00:00",
+      "population": "HURDLE/N",
+      "forthcoming": false,
+      "cardAt": "2026-12-06T08:00:41.280318+00:00",
+      "stage": "DORMANT",
+      "active": 23,
+      "proposedCutoff": "2026-12-06T12:15:00.000Z",
+      "minutesBeforeCutoff": 254.312,
+      "snapshotQualifies": false,
+      "identityVerified": true,
+      "sourceStatus": "stored snapshot too old for freshness window",
+      "book": {
+        "model": "HURDLE_TISSUE_V2",
+        "modelHash": "53defc50d717aba63c80c9f3c01c4df4360b709f6f4a21509a514179e23cce90",
+        "capturedAt": "2026-12-06T08:03:26.822Z",
+        "latestNamed": 5,
+        "bestNamed": 5
+      }
+    },
+    {
+      "id": "1728f985-b9ad-4d93-8c5f-6f39344d6272",
+      "provider": "951932",
+      "course": "Kelso",
+      "off": "2026-12-06T12:35:00+00:00",
+      "population": "HURDLE/N",
+      "forthcoming": false,
+      "cardAt": "2026-12-06T08:00:26.052832+00:00",
+      "stage": "DORMANT",
+      "active": 11,
+      "proposedCutoff": "2026-12-06T12:25:00.000Z",
+      "minutesBeforeCutoff": 264.5658,
+      "snapshotQualifies": false,
+      "identityVerified": true,
+      "sourceStatus": "stored snapshot too old for freshness window",
+      "book": {
+        "model": "HURDLE_TISSUE_V2",
+        "modelHash": "53defc50d717aba63c80c9f3c01c4df4360b709f6f4a21509a514179e23cce90",
+        "capturedAt": "2026-12-06T08:03:26.822Z",
+        "latestNamed": 10,
+        "bestNamed": 10
+      }
+    },
+    {
+      "id": "a556d2dd-8b45-4fac-8106-4f5b7076b41c",
+      "provider": "951945",
+      "course": "Huntingdon",
+      "off": "2026-12-06T12:45:00+00:00",
+      "population": "HURDLE/N",
+      "forthcoming": false,
+      "cardAt": "2026-12-06T08:00:11.216306+00:00",
+      "stage": "DORMANT",
+      "active": 9,
+      "proposedCutoff": "2026-12-06T12:35:00.000Z",
+      "minutesBeforeCutoff": 274.81306666666666,
+      "snapshotQualifies": false,
+      "identityVerified": true,
+      "sourceStatus": "stored snapshot too old for freshness window",
+      "book": {
+        "model": "HURDLE_TISSUE_V2",
+        "modelHash": "53defc50d717aba63c80c9f3c01c4df4360b709f6f4a21509a514179e23cce90",
+        "capturedAt": "2026-12-06T08:03:26.822Z",
+        "latestNamed": 9,
+        "bestNamed": 9
+      }
+    },
+    {
+      "id": "d94590d7-eca0-4912-8ef0-d9633ede8343",
+      "provider": "952070",
+      "course": "Cork",
+      "off": "2026-12-06T12:55:00+00:00",
+      "population": "HURDLE/N",
+      "forthcoming": false,
+      "cardAt": "2026-12-06T08:00:44.171346+00:00",
+      "stage": "DORMANT",
+      "active": 23,
+      "proposedCutoff": "2026-12-06T12:45:00.000Z",
+      "minutesBeforeCutoff": 284.2638166666667,
+      "snapshotQualifies": false,
+      "identityVerified": true,
+      "sourceStatus": "stored snapshot too old for freshness window",
+      "book": {
+        "model": "HURDLE_TISSUE_V2",
+        "modelHash": "53defc50d717aba63c80c9f3c01c4df4360b709f6f4a21509a514179e23cce90",
+        "capturedAt": "2026-12-06T08:03:26.822Z",
+        "latestNamed": 7,
+        "bestNamed": 7
+      }
+    },
+    {
+      "id": "e6be654d-3d8f-4ed9-92a3-f9302ae4012e",
+      "provider": "951933",
+      "course": "Kelso",
+      "off": "2026-12-06T13:10:00+00:00",
+      "population": "HURDLE/H",
+      "forthcoming": false,
+      "cardAt": "2026-12-06T08:00:28.216406+00:00",
+      "stage": "DORMANT",
+      "active": 16,
+      "proposedCutoff": "2026-12-06T13:00:00.000Z",
+      "minutesBeforeCutoff": 299.52973333333335,
+      "snapshotQualifies": false,
+      "identityVerified": true,
+      "sourceStatus": "stored snapshot too old for freshness window",
+      "book": {
+        "model": "HURDLE_TISSUE_V2",
+        "modelHash": "53defc50d717aba63c80c9f3c01c4df4360b709f6f4a21509a514179e23cce90",
+        "capturedAt": "2026-12-06T08:03:26.822Z",
+        "latestNamed": 15,
+        "bestNamed": 15
+      }
+    },
+    {
+      "id": "c3cf4006-5595-433d-987d-3cf666069311",
+      "provider": "951946",
+      "course": "Huntingdon",
+      "off": "2026-12-06T13:18:00+00:00",
+      "population": "HURDLE/N",
+      "forthcoming": false,
+      "cardAt": "2026-12-06T08:00:13.188042+00:00",
+      "stage": "DORMANT",
+      "active": 16,
+      "proposedCutoff": "2026-12-06T13:08:00.000Z",
+      "minutesBeforeCutoff": 307.7802,
+      "snapshotQualifies": false,
+      "identityVerified": true,
+      "sourceStatus": "stored snapshot too old for freshness window",
+      "book": {
+        "model": "HURDLE_TISSUE_V2",
+        "modelHash": "53defc50d717aba63c80c9f3c01c4df4360b709f6f4a21509a514179e23cce90",
+        "capturedAt": "2026-12-06T08:03:26.822Z",
+        "latestNamed": 12,
+        "bestNamed": 12
+      }
+    },
+    {
+      "id": "077b4f9e-a4f9-492a-9c34-40f6bceda225",
+      "provider": "952071",
+      "course": "Cork",
+      "off": "2026-12-06T13:25:00+00:00",
+      "population": "HURDLE/N",
+      "forthcoming": false,
+      "cardAt": "2026-12-06T08:00:46.3518+00:00",
+      "stage": "DORMANT",
+      "active": 9,
+      "proposedCutoff": "2026-12-06T13:15:00.000Z",
+      "minutesBeforeCutoff": 314.22748333333334,
+      "snapshotQualifies": false,
+      "identityVerified": true,
+      "sourceStatus": "stored snapshot too old for freshness window",
+      "book": {
+        "model": "HURDLE_TISSUE_V2",
+        "modelHash": "53defc50d717aba63c80c9f3c01c4df4360b709f6f4a21509a514179e23cce90",
+        "capturedAt": "2026-12-06T08:03:26.822Z",
+        "latestNamed": 9,
+        "bestNamed": 8
+      }
+    },
+    {
+      "id": "48bcbfc3-a687-44b5-b047-f3cdb7e5cf54",
+      "provider": "951934",
+      "course": "Kelso",
+      "off": "2026-12-06T13:40:00+00:00",
+      "population": "CHASE/H",
+      "forthcoming": false,
+      "cardAt": "2026-12-06T08:00:30.321359+00:00",
+      "stage": "DORMANT",
+      "active": 10,
+      "proposedCutoff": "2026-12-06T13:30:00.000Z",
+      "minutesBeforeCutoff": 329.49465,
+      "snapshotQualifies": false,
+      "identityVerified": true,
+      "sourceStatus": "stored snapshot too old for freshness window",
+      "book": {
+        "model": "CHASE_TISSUE_V2",
+        "modelHash": "be65702490403f6a287d11ecb19307a67b58ca975ee7bd9ece71b4e0d759aa81",
+        "capturedAt": "2026-12-06T08:03:26.822Z",
+        "latestNamed": 10,
+        "bestNamed": 10
+      }
+    },
+    {
+      "id": "0f87206f-3950-4ef4-ba67-be5d860e1b04",
+      "provider": "951947",
+      "course": "Huntingdon",
+      "off": "2026-12-06T13:48:00+00:00",
+      "population": "CHASE/H",
+      "forthcoming": false,
+      "cardAt": "2026-12-06T08:00:15.38521+00:00",
+      "stage": "DORMANT",
+      "active": 11,
+      "proposedCutoff": "2026-12-06T13:38:00.000Z",
+      "minutesBeforeCutoff": 337.74358333333333,
+      "snapshotQualifies": false,
+      "identityVerified": true,
+      "sourceStatus": "stored snapshot too old for freshness window",
+      "book": {
+        "model": "CHASE_TISSUE_V2",
+        "modelHash": "be65702490403f6a287d11ecb19307a67b58ca975ee7bd9ece71b4e0d759aa81",
+        "capturedAt": "2026-12-06T08:03:26.822Z",
+        "latestNamed": 11,
+        "bestNamed": 11
+      }
+    },
+    {
+      "id": "1d0bd55c-7709-4c9a-bab1-f7e392cc9d62",
+      "provider": "952072",
+      "course": "Cork",
+      "off": "2026-12-06T13:55:00+00:00",
+      "population": "CHASE/N",
+      "forthcoming": false,
+      "cardAt": "2026-12-06T08:00:48.868526+00:00",
+      "stage": "DORMANT",
+      "active": 6,
+      "proposedCutoff": "2026-12-06T13:45:00.000Z",
+      "minutesBeforeCutoff": 344.18553333333335,
+      "snapshotQualifies": false,
+      "identityVerified": true,
+      "sourceStatus": "stored snapshot too old for freshness window",
+      "book": {
+        "model": "CHASE_TISSUE_V2",
+        "modelHash": "be65702490403f6a287d11ecb19307a67b58ca975ee7bd9ece71b4e0d759aa81",
+        "capturedAt": "2026-12-06T08:03:26.822Z",
+        "latestNamed": 5,
+        "bestNamed": 5
+      }
+    },
+    {
+      "id": "3480770f-50c9-4a68-a028-9059f6fa3dbd",
+      "provider": "949843",
+      "course": "Kelso",
+      "off": "2026-12-06T14:10:00+00:00",
+      "population": "HURDLE/H",
+      "forthcoming": false,
+      "cardAt": "2026-12-06T08:00:32.443284+00:00",
+      "stage": "DORMANT",
+      "active": 11,
+      "proposedCutoff": "2026-12-06T14:00:00.000Z",
+      "minutesBeforeCutoff": 359.45928333333336,
+      "snapshotQualifies": false,
+      "identityVerified": true,
+      "sourceStatus": "stored snapshot too old for freshness window",
+      "book": {
+        "model": "HURDLE_TISSUE_V2",
+        "modelHash": "53defc50d717aba63c80c9f3c01c4df4360b709f6f4a21509a514179e23cce90",
+        "capturedAt": "2026-12-06T08:03:26.822Z",
+        "latestNamed": 11,
+        "bestNamed": 11
+      }
+    },
+    {
+      "id": "0fb46b35-b437-4f07-92b6-eb390a214844",
+      "provider": "951948",
+      "course": "Huntingdon",
+      "off": "2026-12-06T14:20:00+00:00",
+      "population": "HURDLE/H",
+      "forthcoming": false,
+      "cardAt": "2026-12-06T08:00:17.494262+00:00",
+      "stage": "DORMANT",
+      "active": 6,
+      "proposedCutoff": "2026-12-06T14:10:00.000Z",
+      "minutesBeforeCutoff": 369.70843333333335,
+      "snapshotQualifies": false,
+      "identityVerified": true,
+      "sourceStatus": "stored snapshot too old for freshness window",
+      "book": {
+        "model": "HURDLE_TISSUE_V2",
+        "modelHash": "53defc50d717aba63c80c9f3c01c4df4360b709f6f4a21509a514179e23cce90",
+        "capturedAt": "2026-12-06T08:03:26.822Z",
+        "latestNamed": 6,
+        "bestNamed": 6
+      }
+    },
+    {
+      "id": "2a89bbc3-4ca6-40fe-996e-d1e545dfac06",
+      "provider": "952073",
+      "course": "Cork",
+      "off": "2026-12-06T14:30:00+00:00",
+      "population": "CHASE/N",
+      "forthcoming": false,
+      "cardAt": "2026-12-06T08:00:50.980584+00:00",
+      "stage": "DORMANT",
+      "active": 6,
+      "proposedCutoff": "2026-12-06T14:20:00.000Z",
+      "minutesBeforeCutoff": 379.1503333333333,
+      "snapshotQualifies": false,
+      "identityVerified": true,
+      "sourceStatus": "stored snapshot too old for freshness window",
+      "book": {
+        "model": "CHASE_TISSUE_V2",
+        "modelHash": "be65702490403f6a287d11ecb19307a67b58ca975ee7bd9ece71b4e0d759aa81",
+        "capturedAt": "2026-12-06T08:03:26.822Z",
+        "latestNamed": 6,
+        "bestNamed": 6
+      }
+    },
+    {
+      "id": "a968e38a-8edb-4544-a58c-fd23972680ca",
+      "provider": "951935",
+      "course": "Kelso",
+      "off": "2026-12-06T14:45:00+00:00",
+      "population": "CHASE/H",
+      "forthcoming": false,
+      "cardAt": "2026-12-06T08:00:34.749398+00:00",
+      "stage": "DORMANT",
+      "active": 5,
+      "proposedCutoff": "2026-12-06T14:35:00.000Z",
+      "minutesBeforeCutoff": 394.42085,
+      "snapshotQualifies": false,
+      "identityVerified": true,
+      "sourceStatus": "stored snapshot too old for freshness window",
+      "book": {
+        "model": "CHASE_TISSUE_V2",
+        "modelHash": "be65702490403f6a287d11ecb19307a67b58ca975ee7bd9ece71b4e0d759aa81",
+        "capturedAt": "2026-12-06T08:03:26.822Z",
+        "latestNamed": 5,
+        "bestNamed": 5
+      }
+    },
+    {
+      "id": "687b8196-950b-479b-83c1-4c1ee62aede5",
+      "provider": "951949",
+      "course": "Huntingdon",
+      "off": "2026-12-06T15:00:00+00:00",
+      "population": "CHASE/N",
+      "forthcoming": false,
+      "cardAt": "2026-12-06T08:00:19.616571+00:00",
+      "stage": "DORMANT",
+      "active": 6,
+      "proposedCutoff": "2026-12-06T14:50:00.000Z",
+      "minutesBeforeCutoff": 409.67306666666667,
+      "snapshotQualifies": false,
+      "identityVerified": true,
+      "sourceStatus": "stored snapshot too old for freshness window",
+      "book": {
+        "model": "CHASE_TISSUE_V2",
+        "modelHash": "be65702490403f6a287d11ecb19307a67b58ca975ee7bd9ece71b4e0d759aa81",
+        "capturedAt": "2026-12-06T08:03:26.822Z",
+        "latestNamed": 6,
+        "bestNamed": 6
+      }
+    },
+    {
+      "id": "cf69ea82-9110-4782-a2c4-b7ca142dff72",
+      "provider": "952074",
+      "course": "Cork",
+      "off": "2026-12-06T15:08:00+00:00",
+      "population": "HURDLE/H",
+      "forthcoming": false,
+      "cardAt": "2026-12-06T08:00:53.284637+00:00",
+      "stage": "DORMANT",
+      "active": 27,
+      "proposedCutoff": "2026-12-06T14:58:00.000Z",
+      "minutesBeforeCutoff": 417.11193333333335,
+      "snapshotQualifies": false,
+      "identityVerified": true,
+      "sourceStatus": "stored snapshot too old for freshness window",
+      "book": {
+        "model": "HURDLE_TISSUE_V2",
+        "modelHash": "53defc50d717aba63c80c9f3c01c4df4360b709f6f4a21509a514179e23cce90",
+        "capturedAt": "2026-12-06T08:03:26.822Z",
+        "latestNamed": 27,
+        "bestNamed": 21
+      }
+    },
+    {
+      "id": "f6b45438-ed47-4464-bbd6-df2f37f3e06e",
+      "provider": "951936",
+      "course": "Kelso",
+      "off": "2026-12-06T15:15:00+00:00",
+      "population": "CHASE/H",
+      "forthcoming": false,
+      "cardAt": "2026-12-06T08:00:36.986433+00:00",
+      "stage": "DORMANT",
+      "active": 8,
+      "proposedCutoff": "2026-12-06T15:05:00.000Z",
+      "minutesBeforeCutoff": 424.38356666666664,
+      "snapshotQualifies": false,
+      "identityVerified": true,
+      "sourceStatus": "stored snapshot too old for freshness window",
+      "book": {
+        "model": "CHASE_TISSUE_V2",
+        "modelHash": "be65702490403f6a287d11ecb19307a67b58ca975ee7bd9ece71b4e0d759aa81",
+        "capturedAt": "2026-12-06T08:03:26.822Z",
+        "latestNamed": 8,
+        "bestNamed": 8
+      }
+    },
+    {
+      "id": "f3b05b5c-b511-48d6-9219-a23d495ee5b2",
+      "provider": "951950",
+      "course": "Huntingdon",
+      "off": "2026-12-06T15:30:00+00:00",
+      "population": "OTHER",
+      "forthcoming": false,
+      "cardAt": "2026-12-06T08:00:21.796872+00:00",
+      "stage": "DORMANT",
+      "active": 11,
+      "proposedCutoff": "2026-12-06T15:20:00.000Z",
+      "minutesBeforeCutoff": 439.6367333333333,
+      "snapshotQualifies": false,
+      "identityVerified": true,
+      "sourceStatus": "stored snapshot too old for freshness window",
+      "book": null
+    },
+    {
+      "id": "a380e191-61a3-49f8-8d16-8859fc72e28d",
+      "provider": "952075",
+      "course": "Cork",
+      "off": "2026-12-06T15:38:00+00:00",
+      "population": "HURDLE/H",
+      "forthcoming": false,
+      "cardAt": "2026-12-06T08:00:55.549025+00:00",
+      "stage": "DORMANT",
+      "active": 27,
+      "proposedCutoff": "2026-12-06T15:28:00.000Z",
+      "minutesBeforeCutoff": 447.07418333333334,
+      "snapshotQualifies": false,
+      "identityVerified": true,
+      "sourceStatus": "stored snapshot too old for freshness window",
+      "book": {
+        "model": "HURDLE_TISSUE_V2",
+        "modelHash": "53defc50d717aba63c80c9f3c01c4df4360b709f6f4a21509a514179e23cce90",
+        "capturedAt": "2026-12-06T08:03:26.822Z",
+        "latestNamed": 26,
+        "bestNamed": 23
+      }
+    }
+  ],
+  "totals": {
+    "forthcoming": 0,
+    "forthcomingFresh": 0,
+    "sameDaySnapshots": 22,
+    "sameDayFresh": 0,
+    "sameDayExactBooks": 21,
+    "sameDayAWNonHandicapExactBooks": 0
+  },
+  "sourceHashes": {
+    "snapshot": "3044d372650cf2fcfd7fd79dd583720232d868434ca59d842140e49935a5d55a",
+    "tissue": "823ae3c55ae8a8b87bd156172857699c85d7e67d253083d375828740b4721f2a"
+  }
+}

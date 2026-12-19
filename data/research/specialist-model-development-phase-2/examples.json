@@ -1,0 +1,696 @@
+{
+  "RP2-reliability": [
+    {
+      "id": "0a47cb57-1ff9-4865-a546-dec7970be54c",
+      "date": "2024-04-18",
+      "course": "Clonmel",
+      "title": "Knocklofty Maiden Hurdle",
+      "pop": "HURDLE/N",
+      "evidence": "partial reconstruction",
+      "model": "RP2-reliability",
+      "phase1": "RP-repeat",
+      "type": "different horse",
+      "reason": "new fitted candidate outranked Phase 1 horse",
+      "selected": {
+        "id": "9954778f-f529-4b87-bd41-65c0bdc69ec9",
+        "sp": 4,
+        "credit": 0,
+        "net": -1,
+        "expected": 0.2153788716795004
+      },
+      "old": {
+        "id": "426c6689-d1dd-49c3-b230-57e7d2697aa6",
+        "sp": 2.25,
+        "credit": 1,
+        "net": 1.25,
+        "expected": 0.3828957718746674
+      },
+      "selectedRunner": {
+        "name": "Midweek Voices",
+        "terms": {
+          "form": 0.6923076923076923,
+          "medianSpeed": null,
+          "speedFloor": null,
+          "resultMedian": null,
+          "resultFloor": null,
+          "positionCoverage": 1,
+          "priorCount": 1,
+          "completion": 0.8500000000000001,
+          "recentCompletion": 0.8500000000000001,
+          "fallRate": 0,
+          "unseatRate": 0,
+          "puRate": 0,
+          "verifiedStarts": 1,
+          "unknownCoverage": 0
+        },
+        "commentProof": null
+      },
+      "oldRunner": {
+        "name": "Whateys Quest",
+        "terms": {
+          "form": 0.373015873015873,
+          "medianSpeed": null,
+          "speedFloor": null,
+          "resultMedian": 0.5595238095238095,
+          "resultFloor": 0.33333333333333337,
+          "positionCoverage": 0.6666666666666666,
+          "priorCount": 3,
+          "completion": 0.7333333333333334,
+          "recentCompletion": 0.7333333333333334,
+          "fallRate": 0,
+          "unseatRate": 0,
+          "puRate": 0.16666666666666666,
+          "verifiedStarts": 3,
+          "unknownCoverage": 0
+        },
+        "commentProof": null
+      },
+      "drivers": [
+        {
+          "term": "form",
+          "delta": 0.300503157847516,
+          "chosen": 0.6923076923076923,
+          "prior": 0.373015873015873
+        },
+        {
+          "term": "resultFloor",
+          "delta": -0.22029901481800584,
+          "chosen": null,
+          "prior": 0.33333333333333337
+        },
+        {
+          "term": "resultMedian",
+          "delta": -0.19010820472908907,
+          "chosen": null,
+          "prior": 0.5595238095238095
+        },
+        {
+          "term": "positionCoverage",
+          "delta": 0.0765663864289211,
+          "chosen": 1,
+          "prior": 0.6666666666666666
+        },
+        {
+          "term": "puRate",
+          "delta": 0.06710939259050998,
+          "chosen": 0,
+          "prior": 0.16666666666666666
+        },
+        {
+          "term": "verifiedStarts",
+          "delta": 0.05145238719204956,
+          "chosen": 1,
+          "prior": 3
+        },
+        {
+          "term": "priorCount",
+          "delta": 0.05145238719204954,
+          "chosen": 1,
+          "prior": 3
+        },
+        {
+          "term": "completion",
+          "delta": 0.02048584256053819,
+          "chosen": 0.8500000000000001,
+          "prior": 0.7333333333333334
+        },
+        {
+          "term": "recentCompletion",
+          "delta": 0.020485842560538186,
+          "chosen": 0.8500000000000001,
+          "prior": 0.7333333333333334
+        },
+        {
+          "term": "medianSpeed",
+          "delta": 0,
+          "chosen": null,
+          "prior": null
+        },
+        {
+          "term": "speedFloor",
+          "delta": 0,
+          "chosen": null,
+          "prior": null
+        },
+        {
+          "term": "fallRate",
+          "delta": 0,
+          "chosen": 0,
+          "prior": 0
+        },
+        {
+          "term": "unseatRate",
+          "delta": 0,
+          "chosen": 0,
+          "prior": 0
+        },
+        {
+          "term": "unknownCoverage",
+          "delta": 0,
+          "chosen": 0,
+          "prior": 0
+        }
+      ]
+    },
+    {
+      "id": "cb8f82fa-36b7-499d-9e74-a28ec842d9a9",
+      "date": "2024-06-30",
+      "course": "Uttoxeter",
+      "title": "Never Ordinary At bet365 Novices' Hurdle (GBB Race)",
+      "pop": "HURDLE/N",
+      "evidence": "partial reconstruction",
+      "model": "RP2-reliability",
+      "phase1": "RP-repeat",
+      "type": "different horse",
+      "reason": "new fitted candidate outranked Phase 1 horse",
+      "selected": {
+        "id": "f6cc4b97-4d5a-4862-88e4-d3aedb039a42",
+        "sp": 2.375,
+        "credit": 1,
+        "net": 1.375,
+        "expected": 0.36465193792825007
+      },
+      "old": {
+        "id": "81537d92-20e6-467c-85c8-29c8b21bb1cd",
+        "sp": 9,
+        "credit": 0,
+        "net": -1,
+        "expected": 0.096227594731066
+      },
+      "selectedRunner": {
+        "name": "Gale Mahler",
+        "terms": {
+          "form": 1,
+          "medianSpeed": null,
+          "speedFloor": null,
+          "resultMedian": null,
+          "resultFloor": null,
+          "positionCoverage": 1,
+          "priorCount": 1,
+          "completion": 0.8500000000000001,
+          "recentCompletion": 0.8500000000000001,
+          "fallRate": 0,
+          "unseatRate": 0,
+          "puRate": 0,
+          "verifiedStarts": 1,
+          "unknownCoverage": 0
+        },
+        "commentProof": null
+      },
+      "oldRunner": {
+        "name": "Speed Davis",
+        "terms": {
+          "form": 0.8444444444444444,
+          "medianSpeed": null,
+          "speedFloor": null,
+          "resultMedian": 0.8452380952380953,
+          "resultFloor": 0.7,
+          "positionCoverage": 1,
+          "priorCount": 4,
+          "completion": 0.9142857142857144,
+          "recentCompletion": 0.9142857142857144,
+          "fallRate": 0,
+          "unseatRate": 0,
+          "puRate": 0,
+          "verifiedStarts": 4,
+          "unknownCoverage": 0
+        },
+        "commentProof": null
+      },
+      "drivers": [
+        {
+          "term": "form",
+          "delta": 0.34343218039716117,
+          "chosen": 1,
+          "prior": 0.8444444444444444
+        },
+        {
+          "term": "resultMedian",
+          "delta": -0.19010820472908907,
+          "chosen": null,
+          "prior": 0.8452380952380953
+        },
+        {
+          "term": "resultFloor",
+          "delta": -0.11583467301162877,
+          "chosen": null,
+          "prior": 0.7
+        },
+        {
+          "term": "verifiedStarts",
+          "delta": 0.055127557705767376,
+          "chosen": 1,
+          "prior": 4
+        },
+        {
+          "term": "priorCount",
+          "delta": 0.055127557705767355,
+          "chosen": 1,
+          "prior": 4
+        },
+        {
+          "term": "completion",
+          "delta": -0.04097168512107637,
+          "chosen": 0.8500000000000001,
+          "prior": 0.9142857142857144
+        },
+        {
+          "term": "recentCompletion",
+          "delta": -0.040971685121076365,
+          "chosen": 0.8500000000000001,
+          "prior": 0.9142857142857144
+        },
+        {
+          "term": "medianSpeed",
+          "delta": 0,
+          "chosen": null,
+          "prior": null
+        },
+        {
+          "term": "speedFloor",
+          "delta": 0,
+          "chosen": null,
+          "prior": null
+        },
+        {
+          "term": "positionCoverage",
+          "delta": 0,
+          "chosen": 1,
+          "prior": 1
+        },
+        {
+          "term": "fallRate",
+          "delta": 0,
+          "chosen": 0,
+          "prior": 0
+        },
+        {
+          "term": "unseatRate",
+          "delta": 0,
+          "chosen": 0,
+          "prior": 0
+        },
+        {
+          "term": "puRate",
+          "delta": 0,
+          "chosen": 0,
+          "prior": 0
+        },
+        {
+          "term": "unknownCoverage",
+          "delta": 0,
+          "chosen": 0,
+          "prior": 0
+        }
+      ]
+    }
+  ],
+  "DA2-class": [
+    {
+      "id": "a8616d81-e8b6-46dc-a5ca-2a6ec7a76092",
+      "date": "2024-10-25",
+      "course": "Doncaster",
+      "title": "William Hill Keep Your Raceday Positive Handicap",
+      "pop": "TURF/H",
+      "evidence": "partial reconstruction",
+      "model": "DA2-class",
+      "phase1": "DA-trip",
+      "type": "different horse",
+      "reason": "new fitted candidate outranked Phase 1 horse",
+      "selected": {
+        "id": "f2d06aa5-3a18-4281-a544-673a6a8b420c",
+        "sp": 7,
+        "credit": 1,
+        "net": 6,
+        "expected": 0.11570505310772362
+      },
+      "old": {
+        "id": "a0a94246-a386-489a-8c10-5178c9a50368",
+        "sp": 5,
+        "credit": 0,
+        "net": -1,
+        "expected": 0.16198707435081308
+      },
+      "selectedRunner": {
+        "name": "Croeso Cymraeg",
+        "terms": {
+          "distance": 0.6722222222222223,
+          "latest": null,
+          "form": 0.6878306878306878,
+          "experience": 2.4849066497880004,
+          "classAffinity": 0.15872415803013856,
+          "classSpeedContrast": null,
+          "classSupport": 5
+        },
+        "commentProof": null
+      },
+      "oldRunner": {
+        "name": "Skinny Malinka",
+        "terms": {
+          "distance": 0.6682692307692308,
+          "latest": null,
+          "form": 0.8076923076923078,
+          "experience": 1.791759469228055,
+          "classAffinity": null,
+          "classSpeedContrast": null,
+          "classSupport": 2
+        },
+        "commentProof": null
+      },
+      "drivers": [
+        {
+          "term": "classSupport",
+          "delta": 0.16014547933745582,
+          "chosen": 5,
+          "prior": 2
+        },
+        {
+          "term": "classAffinity",
+          "delta": 0.12062028529385305,
+          "chosen": 0.15872415803013856,
+          "prior": null
+        },
+        {
+          "term": "form",
+          "delta": -0.07822845127235853,
+          "chosen": 0.6878306878306878,
+          "prior": 0.8076923076923078
+        },
+        {
+          "term": "distance",
+          "delta": 0.05020665250558425,
+          "chosen": 0.6722222222222223,
+          "prior": 0.6682692307692308
+        },
+        {
+          "term": "experience",
+          "delta": 0.01941931503209573,
+          "chosen": 2.4849066497880004,
+          "prior": 1.791759469228055
+        },
+        {
+          "term": "latest",
+          "delta": 0,
+          "chosen": null,
+          "prior": null
+        },
+        {
+          "term": "classSpeedContrast",
+          "delta": 0,
+          "chosen": null,
+          "prior": null
+        }
+      ]
+    },
+    {
+      "id": "438465bd-ee6d-46ca-bb59-b2bf9ac961e9",
+      "date": "2025-03-29",
+      "course": "Doncaster",
+      "title": "William Hill NRMB On The Grand National Apprentice Handicap (Div 2)",
+      "pop": "TURF/H",
+      "evidence": "fuller timing-limited reconstruction",
+      "model": "DA2-class",
+      "phase1": "DA-trip",
+      "type": "different horse",
+      "reason": "new fitted candidate outranked Phase 1 horse",
+      "selected": {
+        "id": "90e3e3ee-31d7-457a-949b-cf2222307b97",
+        "sp": 21,
+        "credit": 0,
+        "net": -1,
+        "expected": 0.03471962803033495
+      },
+      "old": {
+        "id": "55804867-9baf-44e1-bd8d-c666179a365e",
+        "sp": 10,
+        "credit": 1,
+        "net": 9,
+        "expected": 0.0729112188637034
+      },
+      "selectedRunner": {
+        "name": "Laser Focus",
+        "terms": {
+          "distance": 0.8961863533292105,
+          "latest": 92.11796044349299,
+          "form": 0.8424242424242424,
+          "experience": 3.1354942159291497,
+          "classAffinity": 0.021245128546649727,
+          "classSpeedContrast": null,
+          "classSupport": 5
+        },
+        "commentProof": null
+      },
+      "oldRunner": {
+        "name": "Run Of Luck",
+        "terms": {
+          "distance": 0.8611111111111112,
+          "latest": 93.68892453999852,
+          "form": 0.8611111111111112,
+          "experience": 1.9459101490553132,
+          "classAffinity": null,
+          "classSpeedContrast": null,
+          "classSupport": 3
+        },
+        "commentProof": null
+      },
+      "drivers": [
+        {
+          "term": "classAffinity",
+          "delta": 0.05933833646470598,
+          "chosen": 0.021245128546649727,
+          "prior": null
+        },
+        {
+          "term": "form",
+          "delta": -0.04130788142394818,
+          "chosen": 0.8424242424242424,
+          "prior": 0.8611111111111112
+        },
+        {
+          "term": "distance",
+          "delta": 0.03670497976180008,
+          "chosen": 0.8961863533292105,
+          "prior": 0.8611111111111112
+        },
+        {
+          "term": "classSupport",
+          "delta": 0.03610636820614512,
+          "chosen": 5,
+          "prior": 3
+        },
+        {
+          "term": "experience",
+          "delta": -0.029971486401394864,
+          "chosen": 3.1354942159291497,
+          "prior": 1.9459101490553132
+        },
+        {
+          "term": "latest",
+          "delta": 0,
+          "chosen": 92.11796044349299,
+          "prior": 93.68892453999852
+        },
+        {
+          "term": "classSpeedContrast",
+          "delta": 0,
+          "chosen": null,
+          "prior": null
+        }
+      ]
+    }
+  ],
+  "DA2-surface": [
+    {
+      "id": "e4181122-f0ca-407f-aab6-f6f850fbdcc3",
+      "date": "2025-01-16",
+      "course": "Fairyhouse",
+      "title": "Fairyhouse Supporting Treo Eile Handicap Hurdle (0-100)",
+      "pop": "HURDLE/H",
+      "evidence": "fuller timing-limited reconstruction",
+      "model": "DA2-surface",
+      "phase1": "DA-trip",
+      "type": "different horse",
+      "reason": "new fitted candidate outranked Phase 1 horse",
+      "selected": {
+        "id": "190d897b-c8f9-4057-9618-6b5891408767",
+        "sp": 15,
+        "credit": 0,
+        "net": -1,
+        "expected": 0.05234873107512369
+      },
+      "old": {
+        "id": "fd359b16-6139-4854-b1c3-030412c3b63e",
+        "sp": 3.5,
+        "credit": 1,
+        "net": 2.5,
+        "expected": 0.22435170460767292
+      },
+      "selectedRunner": {
+        "name": "Lariat",
+        "terms": {
+          "distance": 0.9230769230769231,
+          "latest": 87.75774281542375,
+          "form": 0.7670940170940171,
+          "experience": 1.3862943611198906,
+          "surfaceAffinity": 0.07799145299145302,
+          "surfaceSpeed": null,
+          "surfaceSupport": 1
+        },
+        "commentProof": null
+      },
+      "oldRunner": {
+        "name": "Duffys Hodey",
+        "terms": {
+          "distance": 0.9411764705882353,
+          "latest": 98.39887203559132,
+          "form": 0.9422657952069716,
+          "experience": 1.9459101490553132,
+          "surfaceAffinity": 0.043303375684553246,
+          "surfaceSpeed": null,
+          "surfaceSupport": 2
+        },
+        "commentProof": null
+      },
+      "drivers": [
+        {
+          "term": "experience",
+          "delta": 0.09398305109190816,
+          "chosen": 1.3862943611198906,
+          "prior": 1.9459101490553132
+        },
+        {
+          "term": "form",
+          "delta": -0.03235898228276502,
+          "chosen": 0.7670940170940171,
+          "prior": 0.9422657952069716
+        },
+        {
+          "term": "distance",
+          "delta": -0.022906709061386234,
+          "chosen": 0.9230769230769231,
+          "prior": 0.9411764705882353
+        },
+        {
+          "term": "surfaceAffinity",
+          "delta": -0.011735579161754318,
+          "chosen": 0.07799145299145302,
+          "prior": 0.043303375684553246
+        },
+        {
+          "term": "surfaceSupport",
+          "delta": -0.0009222123311765116,
+          "chosen": 1,
+          "prior": 2
+        },
+        {
+          "term": "latest",
+          "delta": 0,
+          "chosen": 87.75774281542375,
+          "prior": 98.39887203559132
+        },
+        {
+          "term": "surfaceSpeed",
+          "delta": 0,
+          "chosen": null,
+          "prior": null
+        }
+      ]
+    },
+    {
+      "id": "3a168016-dcaf-4a8a-a561-6af61a39e4ac",
+      "date": "2025-10-13",
+      "course": "Yarmouth",
+      "title": "winningpost.co.uk Free Racing Tips Handicap",
+      "pop": "TURF/H",
+      "evidence": "fuller timing-limited reconstruction",
+      "model": "DA2-surface",
+      "phase1": "DA-trip",
+      "type": "different horse",
+      "reason": "new fitted candidate outranked Phase 1 horse",
+      "selected": {
+        "id": "541fe0a4-6645-4040-9edc-1c3d94a98ec9",
+        "sp": 7.5,
+        "credit": 1,
+        "net": 6.5,
+        "expected": 0.11497760113500538
+      },
+      "old": {
+        "id": "15b47489-09a0-4a03-a80a-c921584a3791",
+        "sp": 4.5,
+        "credit": 0,
+        "net": -1,
+        "expected": 0.19162933522500897
+      },
+      "selectedRunner": {
+        "name": "Jonnie",
+        "terms": {
+          "distance": 0.5538461538461538,
+          "latest": 100.79047075355881,
+          "form": 0.5538461538461538,
+          "experience": 1.6094379124341003,
+          "surfaceAffinity": 0.06889243926186672,
+          "surfaceSpeed": -6.433213475252091,
+          "surfaceSupport": 2
+        },
+        "commentProof": null
+      },
+      "oldRunner": {
+        "name": "King's Castle",
+        "terms": {
+          "distance": 0.8666666666666667,
+          "latest": 90.14894955349313,
+          "form": 0.7000000000000001,
+          "experience": 2.5649493574615367,
+          "surfaceAffinity": -0.009491181291565187,
+          "surfaceSpeed": -3.078792275051711,
+          "surfaceSupport": 2
+        },
+        "commentProof": null
+      },
+      "drivers": [
+        {
+          "term": "form",
+          "delta": -0.11996201116170907,
+          "chosen": 0.5538461538461538,
+          "prior": 0.7000000000000001
+        },
+        {
+          "term": "latest",
+          "delta": 0.11995974112739474,
+          "chosen": 100.79047075355881,
+          "prior": 90.14894955349313
+        },
+        {
+          "term": "distance",
+          "delta": -0.08193888019677624,
+          "chosen": 0.5538461538461538,
+          "prior": 0.8666666666666667
+        },
+        {
+          "term": "experience",
+          "delta": 0.06172732845225607,
+          "chosen": 1.6094379124341003,
+          "prior": 2.5649493574615367
+        },
+        {
+          "term": "surfaceSpeed",
+          "delta": 0.04237837161570859,
+          "chosen": -6.433213475252091,
+          "prior": -3.078792275051711
+        },
+        {
+          "term": "surfaceAffinity",
+          "delta": 0.010864315686550463,
+          "chosen": 0.06889243926186672,
+          "prior": -0.009491181291565187
+        },
+        {
+          "term": "surfaceSupport",
+          "delta": 0,
+          "chosen": 2,
+          "prior": 2
+        }
+      ]
+    }
+  ]
+}

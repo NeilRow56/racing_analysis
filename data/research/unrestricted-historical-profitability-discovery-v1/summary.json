@@ -1,0 +1,1124 @@
+{
+  "version": "historical-profit-grid-v1",
+  "label": "RETROSPECTIVELY OPTIMISED — NOT INDEPENDENTLY VALIDATED",
+  "evaluated": 1020000,
+  "bettingCandidates": 771787,
+  "positive": 142446,
+  "positive100": 25301,
+  "positiveSmall": 50557,
+  "positiveTiny": 66588,
+  "distinctPositiveAtLeast20": 71234,
+  "distinctPositiveAtLeast100": 24576,
+  "rankings": 1020,
+  "byCount": {
+    "AW/H": {
+      "evaluated": 127500,
+      "betting": 99475,
+      "profitable": 17590,
+      "profitable100": 3611
+    },
+    "AW/N": {
+      "evaluated": 127500,
+      "betting": 87339,
+      "profitable": 20051,
+      "profitable100": 3340
+    },
+    "TURF/H": {
+      "evaluated": 127500,
+      "betting": 106878,
+      "profitable": 16542,
+      "profitable100": 2296
+    },
+    "TURF/N": {
+      "evaluated": 127500,
+      "betting": 102356,
+      "profitable": 16899,
+      "profitable100": 4280
+    },
+    "HURDLE/H": {
+      "evaluated": 127500,
+      "betting": 101710,
+      "profitable": 16185,
+      "profitable100": 2396
+    },
+    "HURDLE/N": {
+      "evaluated": 127500,
+      "betting": 90794,
+      "profitable": 13384,
+      "profitable100": 2702
+    },
+    "CHASE/H": {
+      "evaluated": 127500,
+      "betting": 99658,
+      "profitable": 25169,
+      "profitable100": 5075
+    },
+    "CHASE/N": {
+      "evaluated": 127500,
+      "betting": 83577,
+      "profitable": 16626,
+      "profitable100": 1601
+    }
+  },
+  "coverage": {
+    "populationsByYear": {
+      "2020/TURF/H": {
+        "races": 534,
+        "starters": 5185,
+        "quotes": 0,
+        "exactArchive": 0
+      },
+      "2020/TURF/N": {
+        "races": 262,
+        "starters": 2326,
+        "quotes": 0,
+        "exactArchive": 0
+      },
+      "2020/AW/H": {
+        "races": 158,
+        "starters": 1650,
+        "quotes": 0,
+        "exactArchive": 0
+      },
+      "2020/AW/N": {
+        "races": 76,
+        "starters": 731,
+        "quotes": 0,
+        "exactArchive": 0
+      },
+      "2020/HURDLE/H": {
+        "races": 85,
+        "starters": 877,
+        "quotes": 0,
+        "exactArchive": 0
+      },
+      "2020/CHASE/H": {
+        "races": 83,
+        "starters": 676,
+        "quotes": 0,
+        "exactArchive": 0
+      },
+      "2020/HURDLE/N": {
+        "races": 39,
+        "starters": 382,
+        "quotes": 0,
+        "exactArchive": 0
+      },
+      "2020/CHASE/N": {
+        "races": 6,
+        "starters": 32,
+        "quotes": 0,
+        "exactArchive": 0
+      },
+      "2024/CHASE/H": {
+        "races": 1334,
+        "starters": 10854,
+        "quotes": 0,
+        "exactArchive": 0
+      },
+      "2024/CHASE/N": {
+        "races": 321,
+        "starters": 2318,
+        "quotes": 0,
+        "exactArchive": 0
+      },
+      "2024/HURDLE/N": {
+        "races": 1128,
+        "starters": 11290,
+        "quotes": 0,
+        "exactArchive": 0
+      },
+      "2024/HURDLE/H": {
+        "races": 1593,
+        "starters": 16752,
+        "quotes": 0,
+        "exactArchive": 0
+      },
+      "2024/AW/H": {
+        "races": 2304,
+        "starters": 22146,
+        "quotes": 0,
+        "exactArchive": 0
+      },
+      "2024/AW/N": {
+        "races": 814,
+        "starters": 7559,
+        "quotes": 0,
+        "exactArchive": 0
+      },
+      "2024/TURF/H": {
+        "races": 3009,
+        "starters": 29678,
+        "quotes": 0,
+        "exactArchive": 0
+      },
+      "2024/TURF/N": {
+        "races": 1602,
+        "starters": 14604,
+        "quotes": 0,
+        "exactArchive": 0
+      },
+      "2025/CHASE/H": {
+        "races": 1330,
+        "starters": 10444,
+        "quotes": 0,
+        "exactArchive": 0
+      },
+      "2025/AW/N": {
+        "races": 851,
+        "starters": 7504,
+        "quotes": 0,
+        "exactArchive": 0
+      },
+      "2025/HURDLE/H": {
+        "races": 1646,
+        "starters": 16319,
+        "quotes": 0,
+        "exactArchive": 0
+      },
+      "2025/AW/H": {
+        "races": 2239,
+        "starters": 21047,
+        "quotes": 0,
+        "exactArchive": 0
+      },
+      "2025/HURDLE/N": {
+        "races": 1130,
+        "starters": 10586,
+        "quotes": 0,
+        "exactArchive": 0
+      },
+      "2025/CHASE/N": {
+        "races": 347,
+        "starters": 2494,
+        "quotes": 0,
+        "exactArchive": 0
+      },
+      "2025/TURF/N": {
+        "races": 1637,
+        "starters": 14470,
+        "quotes": 0,
+        "exactArchive": 0
+      },
+      "2025/TURF/H": {
+        "races": 3050,
+        "starters": 29663,
+        "quotes": 0,
+        "exactArchive": 0
+      },
+      "2026/AW/H": {
+        "races": 1979,
+        "starters": 18741,
+        "quotes": 299,
+        "exactArchive": 266
+      },
+      "2026/HURDLE/H": {
+        "races": 1495,
+        "starters": 14837,
+        "quotes": 188,
+        "exactArchive": 195
+      },
+      "2026/HURDLE/N": {
+        "races": 991,
+        "starters": 9453,
+        "quotes": 149,
+        "exactArchive": 160
+      },
+      "2026/CHASE/N": {
+        "races": 304,
+        "starters": 2051,
+        "quotes": 51,
+        "exactArchive": 51
+      },
+      "2026/CHASE/H": {
+        "races": 1163,
+        "starters": 8864,
+        "quotes": 180,
+        "exactArchive": 184
+      },
+      "2026/AW/N": {
+        "races": 779,
+        "starters": 6950,
+        "quotes": 123,
+        "exactArchive": 125
+      },
+      "2026/TURF/N": {
+        "races": 1647,
+        "starters": 14323,
+        "quotes": 164,
+        "exactArchive": 127
+      },
+      "2026/TURF/H": {
+        "races": 3021,
+        "starters": 29748,
+        "quotes": 264,
+        "exactArchive": 188
+      }
+    },
+    "provenance": {
+      "history without scored control": {
+        "races": 189,
+        "starters": 1663
+      },
+      "partial reconstruction": {
+        "races": 12321,
+        "starters": 118804
+      },
+      "expansion without matched Tissue": {
+        "races": 1387,
+        "starters": 12073
+      },
+      "fuller timing-limited reconstruction": {
+        "races": 21010,
+        "starters": 192153
+      },
+      "archive with timing-limited inputs": {
+        "races": 989,
+        "starters": 10323
+      },
+      "archived full vectors": {
+        "races": 1061,
+        "starters": 9538
+      }
+    },
+    "counts": {
+      "latest": 176638,
+      "best": 164835,
+      "trend": 146693,
+      "or": 19376,
+      "ratingDrop": 15916,
+      "tpr": 6185,
+      "form": 270216,
+      "lastFinish": 258123,
+      "distance": 244067,
+      "going": 230184,
+      "classMove": 205296,
+      "trainer": 336124,
+      "jockey": 335730,
+      "experience": 339983,
+      "age": 7760,
+      "recentWins": 269281,
+      "hidden": 152380,
+      "traffic": 4025,
+      "finishingComment": 4025,
+      "surfaceForm": 229848,
+      "completion": 19336,
+      "tissue": 11843,
+      "market": 13309,
+      "speedAgainstMarket": 8417,
+      "formAgainstMarket": 8979,
+      "positionCoverage": 19337
+    }
+  },
+  "bestByProfit": [
+    "R0247|TURF/N|soft|gap",
+    "R0247|TURF/N|soft|top",
+    "R0091|TURF/N|class1-3|strong",
+    "R0081|TURF/N|experienced|gap",
+    "R0247|TURF/N|soft|strong",
+    "R0091|TURF/N|good|top",
+    "R0096|TURF/N|good|strong",
+    "R0166|TURF/N|good|strong",
+    "R0678|TURF/N|experienced|top",
+    "R0166|TURF/N|good|gap"
+  ],
+  "bestByROI": [
+    "R0248|TURF/N|short-large|gap",
+    "R0248|TURF/N|large|strong",
+    "R0091|TURF/N|good|strong",
+    "R0572|TURF/N|good|strong",
+    "R0096|TURF/N|good|strong",
+    "R0250|TURF/N|short-large|top",
+    "R0166|TURF/N|good|strong",
+    "R0249|TURF/N|short-large|strong",
+    "R0249|TURF/N|short-large|top",
+    "R0248|TURF/N|short-large|top"
+  ],
+  "bestSmaller": [
+    "R0177|AW/N|medium|quoted-long",
+    "R0097|AW/N|medium|quoted-long",
+    "R0551|AW/N|medium|quoted-long",
+    "R0107|AW/N|medium|quoted-long",
+    "R0167|AW/N|preoff-board|strong",
+    "R0551|AW/N|middle|quoted-long",
+    "R0167|AW/N|middle|quoted-long",
+    "R0107|AW/N|middle|quoted-long",
+    "R0177|AW/N|aw-other|quoted-long",
+    "R0177|AW/N|middle|quoted-long"
+  ],
+  "portfolio": {
+    "priority": [
+      "R0247|TURF/N|soft|gap",
+      "R0587|CHASE/H|class5|top",
+      "R0107|AW/N|medium|gap",
+      "R0248|TURF/N|short-large|gap",
+      "R0833|HURDLE/N|good|top",
+      "R0546|TURF/H|class5-small|gap",
+      "R0228|HURDLE/N|medium|strong",
+      "R0462|AW/H|small|strong",
+      "R0402|HURDLE/H|good|gap",
+      "R0132|AW/H|class1-3|strong",
+      "R0576|HURDLE/H|class4-large|top",
+      "R0044|AW/N|all|gap",
+      "R0556|TURF/H|soft|quoted-long",
+      "R0585|CHASE/N|class-unknown|strong",
+      "R0651|CHASE/N|staying|strong",
+      "R0382|CHASE/H|preoff-board|top"
+    ],
+    "coverage": {
+      "overlapRaces": 150,
+      "agreements": 36,
+      "conflicts": 114,
+      "coveredRaces": 5276,
+      "abstentions": 31681,
+      "unusedNominations": 150
+    },
+    "onePerRace": {
+      "bets": 5276,
+      "winners": 954,
+      "stake": 5276,
+      "credit": 954,
+      "expected": 736.77017904,
+      "returns": 8036.95249251,
+      "profit": 2760.95249251,
+      "roi": 0.52330411,
+      "ae": 1.29484068,
+      "meanWinningSP": 8.4244785,
+      "meanSelectionSP": 24.17900241,
+      "maxWins": [
+        {
+          "race": "904487c8-5a46-4003-9916-b571768019f0",
+          "date": "2025-04-18",
+          "course": "Newcastle",
+          "runner": "e88df62d-0b05-4ac3-a542-595bb1217724",
+          "horse": "Heavenly Heather",
+          "sp": 201,
+          "gross": 201,
+          "net": 200
+        },
+        {
+          "race": "ae8106e5-d42c-42fe-9d3a-7a04d15559e0",
+          "date": "2025-10-18",
+          "course": "Ascot",
+          "runner": "06b87b9e-15a5-4b0b-840e-ed3b3b463033",
+          "horse": "Powerful Glory",
+          "sp": 201,
+          "gross": 201,
+          "net": 200
+        }
+      ],
+      "exLargest": 2560.95249251,
+      "exLargestTwo": 2360.95249251
+    },
+    "unionOneStakePerDistinctHorse": {
+      "bets": 5390,
+      "winners": 966,
+      "stake": 5390,
+      "credit": 966,
+      "expected": 748.90423245,
+      "returns": 8121.58225441,
+      "profit": 2731.58225441,
+      "roi": 0.50678706,
+      "ae": 1.28988455,
+      "meanWinningSP": 8.40743505,
+      "meanSelectionSP": 24.82496843,
+      "maxWins": [
+        {
+          "race": "188f9950-19ea-4d18-9c55-16ed2095ec58",
+          "date": "2026-06-19",
+          "course": "Ayr",
+          "runner": "9d46cf1e-7522-4d4e-8ae3-5d7c5879ae9f",
+          "horse": "Thistle Nil",
+          "sp": 201,
+          "gross": 201,
+          "net": 200
+        },
+        {
+          "race": "71712475-d77d-41fb-b931-722175ec73b1",
+          "date": "2026-11-19",
+          "course": "Lingfield",
+          "runner": "9b7b387d-4393-4a0c-9286-dde914a510d9",
+          "horse": "Acrackintime",
+          "sp": 201,
+          "gross": 201,
+          "net": 200
+        }
+      ],
+      "exLargest": 2531.58225441,
+      "exLargestTwo": 2331.58225441
+    },
+    "naiveSumOfIndividualProfit": 3101.69589077,
+    "byYear": {
+      "2020": {
+        "bets": 59,
+        "winners": 9,
+        "stake": 59,
+        "credit": 9,
+        "expected": 7.74777357,
+        "returns": 85.75,
+        "profit": 26.75,
+        "roi": 0.45338983,
+        "ae": 1.16162404,
+        "meanWinningSP": 9.52777778,
+        "meanSelectionSP": 19.05527735,
+        "maxWins": [
+          {
+            "race": "4910f174-dcc0-4eab-bfd7-86d5bfc1908d",
+            "date": "2020-09-02",
+            "course": "Hexham",
+            "runner": "7ace740e-3e32-42de-95d4-2cbf46698c61",
+            "horse": null,
+            "sp": 41,
+            "gross": 41,
+            "net": 40
+          },
+          {
+            "race": "c81bb885-cedf-47cc-b682-b8cc9e45af0a",
+            "date": "2020-08-27",
+            "course": "Sedgefield",
+            "runner": "f3212be4-ad56-4106-8867-fdb512e994f4",
+            "horse": null,
+            "sp": 12,
+            "gross": 12,
+            "net": 11
+          }
+        ],
+        "exLargest": -13.25,
+        "exLargestTwo": -24.25
+      },
+      "2024": {
+        "bets": 1004,
+        "winners": 194,
+        "stake": 1004,
+        "credit": 194,
+        "expected": 150.04183986,
+        "returns": 1358.08323898,
+        "profit": 354.08323898,
+        "roi": 0.35267255,
+        "ae": 1.29297268,
+        "meanWinningSP": 7.00042907,
+        "meanSelectionSP": 14.11546145,
+        "maxWins": [
+          {
+            "race": "bb2493b7-5005-4fba-bd5a-f6442c37d984",
+            "date": "2024-04-21",
+            "course": "Stratford",
+            "runner": "45481b24-2690-4383-9300-483a4b130442",
+            "horse": "Fast Deal",
+            "sp": 151,
+            "gross": 151,
+            "net": 150
+          },
+          {
+            "race": "03de66af-7bd5-498c-b30f-a5ad371fa63c",
+            "date": "2024-04-24",
+            "course": "Taunton",
+            "runner": "5785e3d6-7035-44bf-a926-5367f8c32b01",
+            "horse": null,
+            "sp": 34,
+            "gross": 34,
+            "net": 33
+          }
+        ],
+        "exLargest": 204.08323898,
+        "exLargestTwo": 171.08323898
+      },
+      "2025": {
+        "bets": 2130,
+        "winners": 383,
+        "stake": 2130,
+        "credit": 383,
+        "expected": 297.8409931,
+        "returns": 3205.74950161,
+        "profit": 1075.74950161,
+        "roi": 0.50504671,
+        "ae": 1.28592104,
+        "meanWinningSP": 8.37010314,
+        "meanSelectionSP": 25.65579513,
+        "maxWins": [
+          {
+            "race": "904487c8-5a46-4003-9916-b571768019f0",
+            "date": "2025-04-18",
+            "course": "Newcastle",
+            "runner": "e88df62d-0b05-4ac3-a542-595bb1217724",
+            "horse": "Heavenly Heather",
+            "sp": 201,
+            "gross": 201,
+            "net": 200
+          },
+          {
+            "race": "ae8106e5-d42c-42fe-9d3a-7a04d15559e0",
+            "date": "2025-10-18",
+            "course": "Ascot",
+            "runner": "06b87b9e-15a5-4b0b-840e-ed3b3b463033",
+            "horse": "Powerful Glory",
+            "sp": 201,
+            "gross": 201,
+            "net": 200
+          }
+        ],
+        "exLargest": 875.74950161,
+        "exLargestTwo": 675.74950161
+      },
+      "2026": {
+        "bets": 2083,
+        "winners": 368,
+        "stake": 2083,
+        "credit": 368,
+        "expected": 281.13957251,
+        "returns": 3387.36975191,
+        "profit": 1304.36975191,
+        "roi": 0.62619767,
+        "ae": 1.30895838,
+        "meanWinningSP": 9.20480911,
+        "meanSelectionSP": 27.66461279,
+        "maxWins": [
+          {
+            "race": "188f9950-19ea-4d18-9c55-16ed2095ec58",
+            "date": "2026-06-19",
+            "course": "Ayr",
+            "runner": "9d46cf1e-7522-4d4e-8ae3-5d7c5879ae9f",
+            "horse": "Thistle Nil",
+            "sp": 201,
+            "gross": 201,
+            "net": 200
+          },
+          {
+            "race": "71712475-d77d-41fb-b931-722175ec73b1",
+            "date": "2026-11-19",
+            "course": "Lingfield",
+            "runner": "9b7b387d-4393-4a0c-9286-dde914a510d9",
+            "horse": "Acrackintime",
+            "sp": 201,
+            "gross": 201,
+            "net": 200
+          }
+        ],
+        "exLargest": 1104.36975191,
+        "exLargestTwo": 904.36975191
+      }
+    },
+    "provenance": {
+      "history without scored control": {
+        "bets": 8,
+        "winners": 2,
+        "stake": 8,
+        "credit": 2,
+        "expected": 0.67545962,
+        "returns": 43.25,
+        "profit": 35.25,
+        "roi": 4.40625,
+        "ae": 2.9609468,
+        "meanWinningSP": 21.625,
+        "meanSelectionSP": 25.40625,
+        "maxWins": [
+          {
+            "race": "4910f174-dcc0-4eab-bfd7-86d5bfc1908d",
+            "date": "2020-09-02",
+            "course": "Hexham",
+            "runner": "7ace740e-3e32-42de-95d4-2cbf46698c61",
+            "horse": null,
+            "sp": 41,
+            "gross": 41,
+            "net": 40
+          },
+          {
+            "race": "27ef98b2-f646-4474-92f5-76a4bb961704",
+            "date": "2020-08-24",
+            "course": "Southwell",
+            "runner": "d5dcd240-b9c4-4658-8602-8be5eb62f88f",
+            "horse": null,
+            "sp": 2.25,
+            "gross": 2.25,
+            "net": 1.25
+          }
+        ],
+        "exLargest": -4.75,
+        "exLargestTwo": -6
+      },
+      "partial reconstruction": {
+        "bets": 994,
+        "winners": 180,
+        "stake": 994,
+        "credit": 180,
+        "expected": 141.79504198,
+        "returns": 1312.10308025,
+        "profit": 318.10308025,
+        "roi": 0.32002322,
+        "ae": 1.2694379,
+        "meanWinningSP": 7.28946156,
+        "meanSelectionSP": 15.24714876,
+        "maxWins": [
+          {
+            "race": "bb2493b7-5005-4fba-bd5a-f6442c37d984",
+            "date": "2024-04-21",
+            "course": "Stratford",
+            "runner": "45481b24-2690-4383-9300-483a4b130442",
+            "horse": "Fast Deal",
+            "sp": 151,
+            "gross": 151,
+            "net": 150
+          },
+          {
+            "race": "03de66af-7bd5-498c-b30f-a5ad371fa63c",
+            "date": "2024-04-24",
+            "course": "Taunton",
+            "runner": "5785e3d6-7035-44bf-a926-5367f8c32b01",
+            "horse": null,
+            "sp": 34,
+            "gross": 34,
+            "net": 33
+          }
+        ],
+        "exLargest": 168.10308025,
+        "exLargestTwo": 135.10308025
+      },
+      "expansion without matched Tissue": {
+        "bets": 131,
+        "winners": 31,
+        "stake": 131,
+        "credit": 31,
+        "expected": 27.37944871,
+        "returns": 135.14404762,
+        "profit": 4.14404762,
+        "roi": 0.03163395,
+        "ae": 1.13223609,
+        "meanWinningSP": 4.35948541,
+        "meanSelectionSP": 8.86180397,
+        "maxWins": [
+          {
+            "race": "d0af691e-850c-4f5b-b90a-fc454318d722",
+            "date": "2025-05-03",
+            "course": "Uttoxeter",
+            "runner": "fa9a316e-8b9e-44a8-93fa-d71f8b97bfe7",
+            "horse": "Castle Quarter",
+            "sp": 21,
+            "gross": 21,
+            "net": 20
+          },
+          {
+            "race": "e2d854dc-4c97-4d01-a893-66bf109c2527",
+            "date": "2024-04-27",
+            "course": "Wolverhampton",
+            "runner": "03a3d89f-ba6a-4ddf-a79c-46859e96ae54",
+            "horse": "So Obsessed",
+            "sp": 10,
+            "gross": 10,
+            "net": 9
+          }
+        ],
+        "exLargest": -15.85595238,
+        "exLargestTwo": -24.85595238
+      },
+      "fuller timing-limited reconstruction": {
+        "bets": 3691,
+        "winners": 669,
+        "stake": 3691,
+        "credit": 669,
+        "expected": 518.52956021,
+        "returns": 5538.57232268,
+        "profit": 1847.57232268,
+        "roi": 0.50056145,
+        "ae": 1.29018681,
+        "meanWinningSP": 8.2788824,
+        "meanSelectionSP": 24.20859326,
+        "maxWins": [
+          {
+            "race": "904487c8-5a46-4003-9916-b571768019f0",
+            "date": "2025-04-18",
+            "course": "Newcastle",
+            "runner": "e88df62d-0b05-4ac3-a542-595bb1217724",
+            "horse": "Heavenly Heather",
+            "sp": 201,
+            "gross": 201,
+            "net": 200
+          },
+          {
+            "race": "ae8106e5-d42c-42fe-9d3a-7a04d15559e0",
+            "date": "2025-10-18",
+            "course": "Ascot",
+            "runner": "06b87b9e-15a5-4b0b-840e-ed3b3b463033",
+            "horse": "Powerful Glory",
+            "sp": 201,
+            "gross": 201,
+            "net": 200
+          }
+        ],
+        "exLargest": 1647.57232268,
+        "exLargestTwo": 1447.57232268
+      },
+      "archive with timing-limited inputs": {
+        "bets": 122,
+        "winners": 26,
+        "stake": 122,
+        "credit": 26,
+        "expected": 12.79052647,
+        "returns": 380.82575758,
+        "profit": 258.82575758,
+        "roi": 2.1215226,
+        "ae": 2.03275448,
+        "meanWinningSP": 14.64714452,
+        "meanSelectionSP": 21.90465102,
+        "maxWins": [
+          {
+            "race": "ccea5725-e39b-42c6-a4a2-f7c562aba91e",
+            "date": "2026-10-19",
+            "course": "Pontefract",
+            "runner": "49dfc020-0d29-4d61-9c59-8a0c7603eb99",
+            "horse": "Craven Force",
+            "sp": 101,
+            "gross": 101,
+            "net": 100
+          },
+          {
+            "race": "3eb4e2eb-af3a-4483-986d-3ab7739780e1",
+            "date": "2026-09-19",
+            "course": "Gowran Park",
+            "runner": "89dd1192-e879-4cd8-9eb8-272cd246af69",
+            "horse": "Syzygy",
+            "sp": 81,
+            "gross": 81,
+            "net": 80
+          }
+        ],
+        "exLargest": 158.82575758,
+        "exLargestTwo": 78.82575758
+      },
+      "archived full vectors": {
+        "bets": 330,
+        "winners": 46,
+        "stake": 330,
+        "credit": 46,
+        "expected": 35.60014206,
+        "returns": 627.05728438,
+        "profit": 297.05728438,
+        "roi": 0.90017359,
+        "ae": 1.29212968,
+        "meanWinningSP": 13.6316801,
+        "meanSelectionSP": 57.64339208,
+        "maxWins": [
+          {
+            "race": "71712475-d77d-41fb-b931-722175ec73b1",
+            "date": "2026-11-19",
+            "course": "Lingfield",
+            "runner": "9b7b387d-4393-4a0c-9286-dde914a510d9",
+            "horse": "Acrackintime",
+            "sp": 201,
+            "gross": 201,
+            "net": 200
+          },
+          {
+            "race": "5dbb4232-25e9-4ea1-8016-f05f800f94cf",
+            "date": "2026-11-16",
+            "course": "Wolverhampton",
+            "runner": "13f1320e-36ce-4972-9d7e-202d127cc180",
+            "horse": "Splintered",
+            "sp": 126,
+            "gross": 126,
+            "net": 125
+          }
+        ],
+        "exLargest": 97.05728438,
+        "exLargestTwo": -27.94271562
+      }
+    },
+    "byPopulation": {
+      "CHASE/H": {
+        "bets": 1143,
+        "winners": 174,
+        "stake": 1143,
+        "credit": 174,
+        "expected": 144.82070442,
+        "returns": 1512.76841492,
+        "profit": 369.76841492,
+        "roi": 0.32350692,
+        "ae": 1.20148566,
+        "meanWinningSP": 8.69407135,
+        "meanSelectionSP": 14.34800386,
+        "maxWins": [
+          {
+            "race": "bb2493b7-5005-4fba-bd5a-f6442c37d984",
+            "date": "2024-04-21",
+            "course": "Stratford",
+            "runner": "45481b24-2690-4383-9300-483a4b130442",
+            "horse": "Fast Deal",
+            "sp": 151,
+            "gross": 151,
+            "net": 150
+          },
+          {
+            "race": "4910f174-dcc0-4eab-bfd7-86d5bfc1908d",
+            "date": "2020-09-02",
+            "course": "Hexham",
+            "runner": "7ace740e-3e32-42de-95d4-2cbf46698c61",
+            "horse": null,
+            "sp": 41,
+            "gross": 41,
+            "net": 40
+          }
+        ],
+        "exLargest": 219.76841492,
+        "exLargestTwo": 179.76841492
+      },
+      "HURDLE/H": {
+        "bets": 760,
+        "winners": 121,
+        "stake": 760,
+        "credit": 121,
+        "expected": 78.42269293,
+        "returns": 1056.37954545,
+        "profit": 296.37954545,
+        "roi": 0.38997309,
+        "ae": 1.54292075,
+        "meanWinningSP": 8.73040947,
+        "meanSelectionSP": 17.99496312,
+        "maxWins": [
+          {
+            "race": "dbc1ffcd-6cd1-4756-9cb7-6f12b06a1ecc",
+            "date": "2025-08-31",
+            "course": "Worcester",
+            "runner": "502d635d-9869-424e-985e-706f2087d88b",
+            "horse": "Walk Of No Shame",
+            "sp": 51,
+            "gross": 51,
+            "net": 50
+          },
+          {
+            "race": "a674cdf3-eb6a-43d8-8922-acf341138573",
+            "date": "2025-07-08",
+            "course": "Uttoxeter",
+            "runner": "fc8837e1-9438-47cb-97a3-f98989dbc0a7",
+            "horse": "Monticello",
+            "sp": 41,
+            "gross": 41,
+            "net": 40
+          }
+        ],
+        "exLargest": 246.37954545,
+        "exLargestTwo": 206.37954545
+      },
+      "HURDLE/N": {
+        "bets": 693,
+        "winners": 222,
+        "stake": 693,
+        "credit": 222,
+        "expected": 180.69536548,
+        "returns": 978.80667888,
+        "profit": 285.80667888,
+        "roi": 0.41241945,
+        "ae": 1.22858713,
+        "meanWinningSP": 4.40903909,
+        "meanSelectionSP": 12.19370592,
+        "maxWins": [
+          {
+            "race": "064963d7-bc18-4da6-8c1f-6dd5a08ec72c",
+            "date": "2026-09-04",
+            "course": "Worcester",
+            "runner": "8e511739-2caa-4bde-ab0a-ad7cd2284ca3",
+            "horse": "Galeforcechopper",
+            "sp": 151,
+            "gross": 151,
+            "net": 150
+          },
+          {
+            "race": "fc2b974c-b0f2-45e0-b7e4-d750415641d4",
+            "date": "2025-05-20",
+            "course": "Hexham",
+            "runner": "f5266944-2643-4091-b749-a98f7f658531",
+            "horse": "Late Night Drama",
+            "sp": 51,
+            "gross": 51,
+            "net": 50
+          }
+        ],
+        "exLargest": 135.80667888,
+        "exLargestTwo": 85.80667888
+      },
+      "TURF/H": {
+        "bets": 617,
+        "winners": 117,
+        "stake": 617,
+        "credit": 117,
+        "expected": 92.1833855,
+        "returns": 950.08986014,
+        "profit": 333.08986014,
+        "roi": 0.53985391,
+        "ae": 1.26920919,
+        "meanWinningSP": 8.12042616,
+        "meanSelectionSP": 12.48423199,
+        "maxWins": [
+          {
+            "race": "ccea5725-e39b-42c6-a4a2-f7c562aba91e",
+            "date": "2026-10-19",
+            "course": "Pontefract",
+            "runner": "49dfc020-0d29-4d61-9c59-8a0c7603eb99",
+            "horse": "Craven Force",
+            "sp": 101,
+            "gross": 101,
+            "net": 100
+          },
+          {
+            "race": "515271ca-04d1-4a69-807c-48208750693d",
+            "date": "2026-08-08",
+            "course": "Haydock",
+            "runner": "20b11b98-d56c-4f11-b5e6-6218f677d9fc",
+            "horse": "Lc Tiffen",
+            "sp": 81,
+            "gross": 81,
+            "net": 80
+          }
+        ],
+        "exLargest": 233.08986014,
+        "exLargestTwo": 153.08986014
+      },
+      "AW/H": {
+        "bets": 449,
+        "winners": 75,
+        "stake": 449,
+        "credit": 75,
+        "expected": 55.17617383,
+        "returns": 820.32371795,
+        "profit": 371.32371795,
+        "roi": 0.8270016,
+        "ae": 1.35928236,
+        "meanWinningSP": 10.93764957,
+        "meanSelectionSP": 13.10244418,
+        "maxWins": [
+          {
+            "race": "904487c8-5a46-4003-9916-b571768019f0",
+            "date": "2025-04-18",
+            "course": "Newcastle",
+            "runner": "e88df62d-0b05-4ac3-a542-595bb1217724",
+            "horse": "Heavenly Heather",
+            "sp": 201,
+            "gross": 201,
+            "net": 200
+          },
+          {
+            "race": "eb170627-6194-4626-8c83-ee93056e5d6c",
+            "date": "2026-09-02",
+            "course": "Kempton",
+            "runner": "a95951b2-1b35-4fc0-a7a5-8fa19ed67bae",
+            "horse": "Aigeas",
+            "sp": 34,
+            "gross": 34,
+            "net": 33
+          }
+        ],
+        "exLargest": 171.32371795,
+        "exLargestTwo": 138.32371795
+      },
+      "CHASE/N": {
+        "bets": 379,
+        "winners": 76,
+        "stake": 379,
+        "credit": 76,
+        "expected": 51.69126081,
+        "returns": 591.65097125,
+        "profit": 212.65097125,
+        "roi": 0.56108436,
+        "ae": 1.47026787,
+        "meanWinningSP": 7.7848812,
+        "meanSelectionSP": 20.07926679,
+        "maxWins": [
+          {
+            "race": "2b16bea0-ac04-425b-b711-a18132607efa",
+            "date": "2026-02-24",
+            "course": "Leicester",
+            "runner": "fac569cc-c64e-422a-9012-ecf8bbd50c6a",
+            "horse": "Enqarde",
+            "sp": 51,
+            "gross": 51,
+            "net": 50
+          },
+          {
+            "race": "cd43ba65-a2a3-4c0b-b1d1-c82ef2af450f",
+            "date": "2025-04-14",
+            "course": "Tramore",
+            "runner": "2cc8793e-55d5-4989-9137-c4ffeaef5527",
+            "horse": "Ta Se Rua",
+            "sp": 34,
+            "gross": 34,
+            "net": 33
+          }
+        ],
+        "exLargest": 162.65097125,
+        "exLargestTwo": 129.65097125
+      },
+      "AW/N": {
+        "bets": 540,
+        "winners": 36,
+        "stake": 540,
+        "credit": 36,
+        "expected": 39.61809221,
+        "returns": 754.15227273,
+        "profit": 214.15227273,
+        "roi": 0.39657828,
+        "ae": 0.90867576,
+        "meanWinningSP": 20.94867424,
+        "meanSelectionSP": 79.83170114,
+        "maxWins": [
+          {
+            "race": "71712475-d77d-41fb-b931-722175ec73b1",
+            "date": "2026-11-19",
+            "course": "Lingfield",
+            "runner": "9b7b387d-4393-4a0c-9286-dde914a510d9",
+            "horse": "Acrackintime",
+            "sp": 201,
+            "gross": 201,
+            "net": 200
+          },
+          {
+            "race": "5dbb4232-25e9-4ea1-8016-f05f800f94cf",
+            "date": "2026-11-16",
+            "course": "Wolverhampton",
+            "runner": "13f1320e-36ce-4972-9d7e-202d127cc180",
+            "horse": "Splintered",
+            "sp": 126,
+            "gross": 126,
+            "net": 125
+          }
+        ],
+        "exLargest": 14.15227273,
+        "exLargestTwo": -110.84772727
+      },
+      "TURF/N": {
+        "bets": 695,
+        "winners": 133,
+        "stake": 695,
+        "credit": 133,
+        "expected": 94.16250386,
+        "returns": 1372.78103119,
+        "profit": 677.78103119,
+        "roi": 0.97522451,
+        "ae": 1.41245182,
+        "meanWinningSP": 10.32166189,
+        "meanSelectionSP": 35.59325014,
+        "maxWins": [
+          {
+            "race": "ae8106e5-d42c-42fe-9d3a-7a04d15559e0",
+            "date": "2025-10-18",
+            "course": "Ascot",
+            "runner": "06b87b9e-15a5-4b0b-840e-ed3b3b463033",
+            "horse": "Powerful Glory",
+            "sp": 201,
+            "gross": 201,
+            "net": 200
+          },
+          {
+            "race": "188f9950-19ea-4d18-9c55-16ed2095ec58",
+            "date": "2026-06-19",
+            "course": "Ayr",
+            "runner": "9d46cf1e-7522-4d4e-8ae3-5d7c5879ae9f",
+            "horse": "Thistle Nil",
+            "sp": 201,
+            "gross": 201,
+            "net": 200
+          }
+        ],
+        "exLargest": 477.78103119,
+        "exLargestTwo": 277.78103119
+      }
+    }
+  }
+}

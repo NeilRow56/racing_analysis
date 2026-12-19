@@ -1,0 +1,1120 @@
+{
+  "candidateSha256": "35b6c2bb23d548a6ec132de26a591c171fc951d9ce267f8f234cf46819bfcd4e",
+  "cardInputSha256": "1251a58a8a2f7eaa9aeb10c8767a3f7fb9cfd39c06657bdbfdf49553800ac205",
+  "priorInputSha256": "eccadf2048b9f3b81dcd426d54f3f99465c669904b7030e959075b3da5e6b0d9",
+  "scope": {
+    "record": "scope",
+    "cutoff": "2026-12-06 15:15:21.147608+00",
+    "database": "racing_analysis",
+    "transaction": "on",
+    "latestLocalRaceDate": "2026-12-06",
+    "forthcoming": 2
+  },
+  "cards": [
+    {
+      "course": "Huntingdon",
+      "title": "Sky Bet, For The Fans Henrietta Knight Mares' Open NH Flat Race (Listed) (GBB Race)",
+      "card": {
+        "id": "f3b05b5c-b511-48d6-9219-a23d495ee5b2",
+        "provider": "951950",
+        "expectedProvider": "951950",
+        "providerDate": "2026-12-06",
+        "date": "2026-12-06",
+        "off": "2026-12-06T15:30:00+00:00",
+        "capturedAt": "2026-12-06T08:00:21.796872+00:00",
+        "stage": "DORMANT",
+        "population": "OTHER",
+        "distanceYards": 3471,
+        "class": "1",
+        "going": "Good (Good to Soft in places)",
+        "quoteSource": "captured Sporting Life bookmaker arrays",
+        "runners": [
+          {
+            "id": "ca19785b-d29c-4382-a63d-677cf3d35631",
+            "horse": "5add5196-3b67-4d1f-a558-df9ca4511301",
+            "ride": "261900634",
+            "providerHorse": "1247673",
+            "status": "RUNNER",
+            "name": "Cosmic Cracker",
+            "trainer": "130",
+            "jockey": "714",
+            "officialRating": null,
+            "quote": 41
+          },
+          {
+            "id": "1437203d-49cf-4856-8959-88bc288405e6",
+            "horse": "593058ee-40f8-4e20-856c-e31ada1c6665",
+            "ride": "261900635",
+            "providerHorse": "1240898",
+            "status": "RUNNER",
+            "name": "Gypsy Sky",
+            "trainer": "168",
+            "jockey": "755",
+            "officialRating": null,
+            "quote": 19
+          },
+          {
+            "id": "b06f65a5-75c2-454b-8423-c73f442a7850",
+            "horse": "a05d951a-aca1-46ca-895d-ea6bad1381e1",
+            "ride": "261900638",
+            "providerHorse": "1223599",
+            "status": "RUNNER",
+            "name": "Newbridge",
+            "trainer": "33672",
+            "jockey": "927",
+            "officialRating": null,
+            "quote": 5
+          },
+          {
+            "id": "741e93dd-a390-4d5d-828b-d91d5c73d694",
+            "horse": "bca4e18a-170e-49c4-b7d3-9cf3c96b0300",
+            "ride": "261900639",
+            "providerHorse": "1244661",
+            "status": "RUNNER",
+            "name": "Nova Foresta",
+            "trainer": "110",
+            "jockey": "845",
+            "officialRating": null,
+            "quote": 41
+          },
+          {
+            "id": "ceb2b75a-8916-4ccb-959a-64aec552aa2d",
+            "horse": "ce8f1400-1e0f-41ee-9127-93072194c9bd",
+            "ride": "261900640",
+            "providerHorse": "1245343",
+            "status": "RUNNER",
+            "name": "Orderandout",
+            "trainer": "139",
+            "jockey": "738",
+            "officialRating": null,
+            "quote": 101
+          },
+          {
+            "id": "e7d606a4-152e-4975-aa2f-391324d78ba3",
+            "horse": "11d521ab-fcae-4611-bd80-946ac36d7c20",
+            "ride": "261900641",
+            "providerHorse": "1218872",
+            "status": "RUNNER",
+            "name": "Seedling",
+            "trainer": "24662",
+            "jockey": "24602",
+            "officialRating": null,
+            "quote": 12
+          },
+          {
+            "id": "3cfd301e-3df2-4a7d-a261-ef344ffa89e0",
+            "horse": "96f7e802-5928-40a2-b24c-0235e751d27a",
+            "ride": "261900642",
+            "providerHorse": "1243073",
+            "status": "RUNNER",
+            "name": "Soleretta",
+            "trainer": "124",
+            "jockey": "700",
+            "officialRating": null,
+            "quote": 2.63
+          },
+          {
+            "id": "9a817e84-e6f0-4dce-9624-ed77e23fa1e7",
+            "horse": "f5cc43db-4ed7-4851-88d8-c4d4e2f7bd9f",
+            "ride": "261900643",
+            "providerHorse": "1209348",
+            "status": "RUNNER",
+            "name": "Stars Align",
+            "trainer": "109",
+            "jockey": "5256",
+            "officialRating": null,
+            "quote": 6
+          },
+          {
+            "id": "b5ae8d84-f71a-4ce7-9d60-2d1dd4399e25",
+            "horse": "a035ebfe-6928-49fc-9a74-6737f08941a8",
+            "ride": "261900645",
+            "providerHorse": "1247682",
+            "status": "RUNNER",
+            "name": "Stroke Of An Angel",
+            "trainer": "943",
+            "jockey": "29330",
+            "officialRating": null,
+            "quote": 13
+          },
+          {
+            "id": "2729af75-5ab3-4d65-bd01-734952f06e92",
+            "horse": "4fc119d4-68bb-40bc-97e6-de1727507b3c",
+            "ride": "261900646",
+            "providerHorse": "1224193",
+            "status": "RUNNER",
+            "name": "Wise Maiden",
+            "trainer": "6034",
+            "jockey": "30075",
+            "officialRating": null,
+            "quote": 15
+          },
+          {
+            "id": "297a4429-a200-4617-971e-bae4f343ea06",
+            "horse": "e162a5e7-8361-4b48-a6a0-1f5130ff24e5",
+            "ride": "261900647",
+            "providerHorse": "1236676",
+            "status": "RUNNER",
+            "name": "Youlooklikeyourmum",
+            "trainer": "5836",
+            "jockey": "690",
+            "officialRating": null,
+            "quote": 8.5
+          }
+        ]
+      },
+      "assessment": {
+        "status": "evaluated",
+        "activeCount": 11,
+        "quoted": true,
+        "decisions": [
+          {
+            "id": "R0247|TURF/N|soft|gap",
+            "status": "outside population"
+          },
+          {
+            "id": "R0587|CHASE/H|class5|top",
+            "status": "outside population"
+          },
+          {
+            "id": "R0107|AW/N|medium|gap",
+            "status": "outside population"
+          },
+          {
+            "id": "R0248|TURF/N|short-large|gap",
+            "status": "outside population"
+          },
+          {
+            "id": "R0833|HURDLE/N|good|top",
+            "status": "outside population"
+          },
+          {
+            "id": "R0546|TURF/H|class5-small|gap",
+            "status": "outside population"
+          },
+          {
+            "id": "R0228|HURDLE/N|medium|strong",
+            "status": "outside population"
+          },
+          {
+            "id": "R0462|AW/H|small|strong",
+            "status": "outside population"
+          },
+          {
+            "id": "R0402|HURDLE/H|good|gap",
+            "status": "outside population"
+          },
+          {
+            "id": "R0132|AW/H|class1-3|strong",
+            "status": "outside population"
+          },
+          {
+            "id": "R0576|HURDLE/H|class4-large|top",
+            "status": "outside population"
+          },
+          {
+            "id": "R0044|AW/N|all|gap",
+            "status": "outside population"
+          },
+          {
+            "id": "R0556|TURF/H|soft|quoted-long",
+            "status": "outside population"
+          },
+          {
+            "id": "R0585|CHASE/N|class-unknown|strong",
+            "status": "outside population"
+          },
+          {
+            "id": "R0651|CHASE/N|staying|strong",
+            "status": "outside population"
+          },
+          {
+            "id": "R0382|CHASE/H|preoff-board|top",
+            "status": "outside population"
+          }
+        ],
+        "nominations": [],
+        "conflict": false,
+        "combined": {
+          "status": "abstained"
+        }
+      },
+      "priorEvidence": {
+        "rows": 14,
+        "matchedPlacedRows": 13,
+        "sameCodeRows": 0,
+        "runnersWithSameCodePlacings": 0,
+        "latestPlacedSameCode": []
+      }
+    },
+    {
+      "course": "Cork",
+      "title": "BAR 1 Betting Novice Handicap Hurdle (0-100)",
+      "card": {
+        "id": "a380e191-61a3-49f8-8d16-8859fc72e28d",
+        "provider": "952075",
+        "expectedProvider": "952075",
+        "providerDate": "2026-12-06",
+        "date": "2026-12-06",
+        "off": "2026-12-06T15:38:00+00:00",
+        "capturedAt": "2026-12-06T08:00:55.549025+00:00",
+        "stage": "DORMANT",
+        "population": "HURDLE/H",
+        "distanceYards": 4400,
+        "class": null,
+        "going": "Yielding to Soft",
+        "quoteSource": "captured Sporting Life bookmaker arrays",
+        "runners": [
+          {
+            "id": "682dfb0e-1619-41c9-b013-1d00c3b6a67b",
+            "horse": "be449951-bba6-4507-8892-944b9cac7d82",
+            "ride": "261942180",
+            "providerHorse": "1124757",
+            "status": "RUNNER",
+            "name": "Agent Tequila",
+            "trainer": "45",
+            "jockey": "29096",
+            "officialRating": "90",
+            "quote": 11
+          },
+          {
+            "id": "e889ee13-20f0-4648-9f4c-6e50022821eb",
+            "horse": "41afc9a4-d8a7-4f41-bfbf-73b3963993ec",
+            "ride": "261942181",
+            "providerHorse": "1137510",
+            "status": "RUNNER",
+            "name": "Alright George",
+            "trainer": "261",
+            "jockey": "25218",
+            "officialRating": "76",
+            "quote": 51
+          },
+          {
+            "id": "b71486b1-5f05-4e28-98c5-0eeff820a8ee",
+            "horse": "fa5a8fd2-1d2c-4c5c-bc80-0ce4d0b93325",
+            "ride": "261942182",
+            "providerHorse": "1128465",
+            "status": "RUNNER",
+            "name": "Atlantic Gamble",
+            "trainer": "6734",
+            "jockey": "816",
+            "officialRating": "93",
+            "quote": 34
+          },
+          {
+            "id": "b450522b-cb8e-4dd3-858d-1fe119017336",
+            "horse": "10d53313-3bed-4893-9996-ab0baacec876",
+            "ride": "261942183",
+            "providerHorse": "1200506",
+            "status": "RUNNER",
+            "name": "Bayswater Bloom",
+            "trainer": "2508",
+            "jockey": "1423",
+            "officialRating": "86",
+            "quote": 34
+          },
+          {
+            "id": "a126bf49-3bcb-44b0-8d3b-c9f851e1222f",
+            "horse": "f645f291-a556-4310-b935-60b9c7de10da",
+            "ride": "261942187",
+            "providerHorse": "1145974",
+            "status": "RUNNER",
+            "name": "Chef's Kiss",
+            "trainer": "261",
+            "jockey": "36483",
+            "officialRating": "93",
+            "quote": 21
+          },
+          {
+            "id": "0b00bf4a-d601-4024-b2f2-696318459cf8",
+            "horse": "04da804b-6c75-45a5-bfa6-1a76bbdbef83",
+            "ride": "261942190",
+            "providerHorse": "1218134",
+            "status": "RUNNER",
+            "name": "Deep Warrior",
+            "trainer": "1287",
+            "jockey": "1383",
+            "officialRating": "91",
+            "quote": 26
+          },
+          {
+            "id": "8f6f3c11-af5a-4a62-a016-8709d420353b",
+            "horse": "72f9e6cf-1d53-423e-884b-55bb9738b80a",
+            "ride": "261942191",
+            "providerHorse": "1212649",
+            "status": "RUNNER",
+            "name": "Diamond Secret",
+            "trainer": "7927",
+            "jockey": "29219",
+            "officialRating": "91",
+            "quote": 11
+          },
+          {
+            "id": "18643c19-e284-460b-898e-b8ad3f0e4ef6",
+            "horse": "33655f4e-6728-4574-b795-32af91e1ac60",
+            "ride": "261942192",
+            "providerHorse": "1178143",
+            "status": "RUNNER",
+            "name": "El Arco",
+            "trainer": "65",
+            "jockey": "32405",
+            "officialRating": "75",
+            "quote": 8
+          },
+          {
+            "id": "50a29b81-8735-4ce0-a387-ed19b5f4b3f6",
+            "horse": "c1042c55-351a-49a4-9974-a64392f8df44",
+            "ride": "261942193",
+            "providerHorse": "1214262",
+            "status": "RUNNER",
+            "name": "Fenian Maxios",
+            "trainer": "408",
+            "jockey": "30036",
+            "officialRating": "87",
+            "quote": 21
+          },
+          {
+            "id": "ee79fdae-eb97-43c0-b6d7-db7f830263a3",
+            "horse": "b0b09453-bc1a-4844-8337-8031c9e9c3ff",
+            "ride": "261942196",
+            "providerHorse": "1009745",
+            "status": "RUNNER",
+            "name": "God Help Us",
+            "trainer": "18438",
+            "jockey": "1901",
+            "officialRating": "81",
+            "quote": 41
+          },
+          {
+            "id": "51801d2a-2ac3-4742-a098-10d3ed0d9d18",
+            "horse": "ef4c1674-def2-424a-8589-ac8fdb23c3a0",
+            "ride": "261942198",
+            "providerHorse": "1184705",
+            "status": "RUNNER",
+            "name": "Howyasox",
+            "trainer": "235",
+            "jockey": "33100",
+            "officialRating": "92",
+            "quote": 9
+          },
+          {
+            "id": "5de27ee4-226c-488c-841e-9cffc2c23c57",
+            "horse": "1abe9e43-20b6-4f2d-8edf-feec9f5ec6a6",
+            "ride": "261942199",
+            "providerHorse": "1178761",
+            "status": "RUNNER",
+            "name": "Jaynemax",
+            "trainer": "32350",
+            "jockey": "29070",
+            "officialRating": "97",
+            "quote": 11
+          },
+          {
+            "id": "93841cc0-8ca0-4bd7-9dfd-bcc2c16e29a5",
+            "horse": "d7c633de-9d4a-4ef2-b2e3-a64f6c7e3efc",
+            "ride": "261942200",
+            "providerHorse": "1205636",
+            "status": "RUNNER",
+            "name": "Kellys Corner",
+            "trainer": "33051",
+            "jockey": "24418",
+            "officialRating": "92",
+            "quote": 17
+          },
+          {
+            "id": "2c49a149-f895-498d-b77f-5ebf0d318ac1",
+            "horse": "2296b45d-e004-4609-9fac-80c54a318b4d",
+            "ride": "261942201",
+            "providerHorse": "1153833",
+            "status": "RUNNER",
+            "name": "Knowing Me",
+            "trainer": "3143",
+            "jockey": "615",
+            "officialRating": "86",
+            "quote": 34
+          },
+          {
+            "id": "de97cff7-8294-46bc-a145-65dc30a8e442",
+            "horse": "3e6b5c39-04e3-403c-9e08-6e433978ab2c",
+            "ride": "261942203",
+            "providerHorse": "1182237",
+            "status": "RUNNER",
+            "name": "Lily Milan",
+            "trainer": "24602",
+            "jockey": "2665",
+            "officialRating": "85",
+            "quote": 34
+          },
+          {
+            "id": "3dc11d9f-22c8-47be-8798-4a492028622d",
+            "horse": "ca2c8756-1e1b-45e7-8648-f017ebfd5377",
+            "ride": "261942204",
+            "providerHorse": "1207025",
+            "status": "RUNNER",
+            "name": "Lucky Crystal",
+            "trainer": "33597",
+            "jockey": "815",
+            "officialRating": "73",
+            "quote": 67
+          },
+          {
+            "id": "0d6e847e-58b4-4c64-8ee4-a4bd556d2ec6",
+            "horse": "f54043f1-327d-4e04-b450-a540dab21e3e",
+            "ride": "261942205",
+            "providerHorse": "1219989",
+            "status": "RUNNER",
+            "name": "Lucky Valley",
+            "trainer": "2813",
+            "jockey": "29872",
+            "officialRating": "100",
+            "quote": 7
+          },
+          {
+            "id": "13557be2-a552-48e6-8472-0d769864f170",
+            "horse": "1bcb8619-f854-4285-8c70-522de5f4aab3",
+            "ride": "261942212",
+            "providerHorse": "932362",
+            "status": "RUNNER",
+            "name": "Ooksoo",
+            "trainer": "37969",
+            "jockey": "31078",
+            "officialRating": "74",
+            "quote": 101
+          },
+          {
+            "id": "2cfa7103-b31c-4d92-b949-2df750b7b393",
+            "horse": "6556b1af-5650-42ba-8d3c-c08ae7ff1188",
+            "ride": "261942214",
+            "providerHorse": "1192263",
+            "status": "RUNNER",
+            "name": "Papanell",
+            "trainer": "74",
+            "jockey": "29867",
+            "officialRating": "87",
+            "quote": 26
+          },
+          {
+            "id": "530bc7b0-66f5-4a0d-8cb2-f5c855499917",
+            "horse": "c8f4d2d7-700a-4169-b31b-7e0e8c2571d6",
+            "ride": "261942216",
+            "providerHorse": "1200288",
+            "status": "RUNNER",
+            "name": "Poet's Gale",
+            "trainer": "93",
+            "jockey": "30990",
+            "officialRating": "95",
+            "quote": 8.5
+          },
+          {
+            "id": "78cbdabf-1823-4e8e-a238-da878cee232d",
+            "horse": "1196feb3-1a6b-43f2-af90-a57893cb806a",
+            "ride": "261942217",
+            "providerHorse": "1184847",
+            "status": "RUNNER",
+            "name": "Political Stance",
+            "trainer": "2695",
+            "jockey": "31119",
+            "officialRating": "95",
+            "quote": 9
+          },
+          {
+            "id": "139e46bf-ae44-4c44-a4f3-1022bf0a0193",
+            "horse": "aadd1355-beb6-48cc-aa16-abad1af97fd7",
+            "ride": "261942218",
+            "providerHorse": "1164202",
+            "status": "RUNNER",
+            "name": "Roc My Haarth",
+            "trainer": "2713",
+            "jockey": "30943",
+            "officialRating": "92",
+            "quote": 11
+          },
+          {
+            "id": "c0d2d9fc-2f82-49a5-9c49-c1c5fc1b4888",
+            "horse": "0fc6b64b-0cf5-4198-a25d-876bdc8eee0b",
+            "ride": "261942222",
+            "providerHorse": "1178752",
+            "status": "RUNNER",
+            "name": "The Eggler",
+            "trainer": "2697",
+            "jockey": "616",
+            "officialRating": "91",
+            "quote": 19
+          },
+          {
+            "id": "3be7695d-bde4-4ac5-b1cd-0bdee4234f28",
+            "horse": "89293673-0c8c-4f59-b12c-70246eab503b",
+            "ride": "261942224",
+            "providerHorse": "1086760",
+            "status": "RUNNER",
+            "name": "Trackman Tommy",
+            "trainer": "6785",
+            "jockey": "841",
+            "officialRating": "84",
+            "quote": 19
+          },
+          {
+            "id": "db787219-0cbe-45ff-b749-346cc5c46f7a",
+            "horse": "19c506dc-a19f-44b5-a24e-133c33cc29e1",
+            "ride": "261942225",
+            "providerHorse": "1172729",
+            "status": "RUNNER",
+            "name": "Tradonthebay",
+            "trainer": "6734",
+            "jockey": "31576",
+            "officialRating": "95",
+            "quote": 13
+          },
+          {
+            "id": "9c8ba2c6-7a44-44a1-980d-bd14122eccc3",
+            "horse": "61af9575-5542-444d-9613-74816ca4f246",
+            "ride": "261942226",
+            "providerHorse": "1164748",
+            "status": "RUNNER",
+            "name": "Wakey Wakey Man",
+            "trainer": "33051",
+            "jockey": "1164",
+            "officialRating": "89",
+            "quote": 11
+          },
+          {
+            "id": "9f99b900-04be-4738-8096-8ac7b765d80e",
+            "horse": "17c0ee0e-13b2-4216-99e4-58d0ff60d3e8",
+            "ride": "261942230",
+            "providerHorse": "1215154",
+            "status": "RUNNER",
+            "name": "Youknowthecode",
+            "trainer": "65",
+            "jockey": "617",
+            "officialRating": "97",
+            "quote": 17
+          }
+        ]
+      },
+      "assessment": {
+        "status": "evaluated",
+        "activeCount": 27,
+        "quoted": true,
+        "decisions": [
+          {
+            "id": "R0247|TURF/N|soft|gap",
+            "status": "outside population"
+          },
+          {
+            "id": "R0587|CHASE/H|class5|top",
+            "status": "outside population"
+          },
+          {
+            "id": "R0107|AW/N|medium|gap",
+            "status": "outside population"
+          },
+          {
+            "id": "R0248|TURF/N|short-large|gap",
+            "status": "outside population"
+          },
+          {
+            "id": "R0833|HURDLE/N|good|top",
+            "status": "outside population"
+          },
+          {
+            "id": "R0546|TURF/H|class5-small|gap",
+            "status": "outside population"
+          },
+          {
+            "id": "R0228|HURDLE/N|medium|strong",
+            "status": "outside population"
+          },
+          {
+            "id": "R0462|AW/H|small|strong",
+            "status": "outside population"
+          },
+          {
+            "id": "R0402|HURDLE/H|good|gap",
+            "status": "gate failed"
+          },
+          {
+            "id": "R0132|AW/H|class1-3|strong",
+            "status": "outside population"
+          },
+          {
+            "id": "R0576|HURDLE/H|class4-large|top",
+            "status": "gate failed"
+          },
+          {
+            "id": "R0044|AW/N|all|gap",
+            "status": "outside population"
+          },
+          {
+            "id": "R0556|TURF/H|soft|quoted-long",
+            "status": "outside population"
+          },
+          {
+            "id": "R0585|CHASE/N|class-unknown|strong",
+            "status": "outside population"
+          },
+          {
+            "id": "R0651|CHASE/N|staying|strong",
+            "status": "outside population"
+          },
+          {
+            "id": "R0382|CHASE/H|preoff-board|top",
+            "status": "outside population"
+          }
+        ],
+        "nominations": [],
+        "conflict": false,
+        "combined": {
+          "status": "abstained"
+        }
+      },
+      "priorEvidence": {
+        "rows": 274,
+        "matchedPlacedRows": 211,
+        "sameCodeRows": 158,
+        "runnersWithSameCodePlacings": 27,
+        "latestPlacedSameCode": [
+          {
+            "horse": "04da804b-6c75-45a5-bfa6-1a76bbdbef83",
+            "race": "45fa5b80-4738-450a-8bf4-9a1a37765800",
+            "ride": "258680722",
+            "date": "2026-11-01",
+            "fetchedAt": "2026-11-02T08:43:03.013869+00:00",
+            "placing": 11,
+            "starters": 21,
+            "officialRating": 93,
+            "topSpeed": null,
+            "commentPresent": true
+          },
+          {
+            "horse": "0fc6b64b-0cf5-4198-a25d-876bdc8eee0b",
+            "race": "d7704d1c-8a15-4a02-9725-385215a3c4fa",
+            "ride": "247886267",
+            "date": "2026-07-12",
+            "fetchedAt": "2026-09-09T16:41:36.179795+01:00",
+            "placing": 6,
+            "starters": 14,
+            "officialRating": 91,
+            "topSpeed": null,
+            "commentPresent": true
+          },
+          {
+            "horse": "10d53313-3bed-4893-9996-ab0baacec876",
+            "race": "596627e0-add6-461d-8ab0-5d7a6ef2e99f",
+            "ride": "257483675",
+            "date": "2026-10-22",
+            "fetchedAt": "2026-10-23T04:22:03.744443+01:00",
+            "placing": 9,
+            "starters": 12,
+            "officialRating": null,
+            "topSpeed": null,
+            "commentPresent": true
+          },
+          {
+            "horse": "1196feb3-1a6b-43f2-af90-a57893cb806a",
+            "race": "9f0473af-27c0-4f3a-9bb2-3ea86482e5c3",
+            "ride": "257474361",
+            "date": "2026-10-17",
+            "fetchedAt": "2026-10-18T03:49:49.481959+01:00",
+            "placing": 1,
+            "starters": 16,
+            "officialRating": 87,
+            "topSpeed": null,
+            "commentPresent": true
+          },
+          {
+            "horse": "17c0ee0e-13b2-4216-99e4-58d0ff60d3e8",
+            "race": "d1d07e96-74eb-403b-8e12-7f487e5abf47",
+            "ride": "257474315",
+            "date": "2026-10-17",
+            "fetchedAt": "2026-10-18T03:49:40.718873+01:00",
+            "placing": 5,
+            "starters": 18,
+            "officialRating": 96,
+            "topSpeed": null,
+            "commentPresent": true
+          },
+          {
+            "horse": "19c506dc-a19f-44b5-a24e-133c33cc29e1",
+            "race": "999f2ccf-81ba-454d-bb46-b79b86af9a42",
+            "ride": "258007030",
+            "date": "2026-10-25",
+            "fetchedAt": "2026-10-26T03:56:14.198473+00:00",
+            "placing": 3,
+            "starters": 5,
+            "officialRating": 91,
+            "topSpeed": null,
+            "commentPresent": true
+          },
+          {
+            "horse": "1abe9e43-20b6-4f2d-8edf-feec9f5ec6a6",
+            "race": "856bca40-1351-4e97-a968-94b1cdabb2b5",
+            "ride": "240298240",
+            "date": "2026-04-18",
+            "fetchedAt": "2026-09-09T16:10:37.697527+01:00",
+            "placing": 3,
+            "starters": 12,
+            "officialRating": 95,
+            "topSpeed": null,
+            "commentPresent": true
+          },
+          {
+            "horse": "1bcb8619-f854-4285-8c70-522de5f4aab3",
+            "race": "2c76f7c4-0530-47cc-98e2-f69789c66b12",
+            "ride": "255995556",
+            "date": "2026-10-08",
+            "fetchedAt": "2026-10-09T04:12:21.904456+01:00",
+            "placing": 7,
+            "starters": 8,
+            "officialRating": 77,
+            "topSpeed": null,
+            "commentPresent": true
+          },
+          {
+            "horse": "2296b45d-e004-4609-9fac-80c54a318b4d",
+            "race": "6c90396d-49ea-4fb0-b409-20ede0969285",
+            "ride": "240359597",
+            "date": "2026-04-20",
+            "fetchedAt": "2026-09-09T16:11:30.585818+01:00",
+            "placing": 11,
+            "starters": 11,
+            "officialRating": null,
+            "topSpeed": null,
+            "commentPresent": true
+          },
+          {
+            "horse": "33655f4e-6728-4574-b795-32af91e1ac60",
+            "race": "56e5f85b-4ca0-4f23-a659-54a2997f0a36",
+            "ride": "259179422",
+            "date": "2026-11-03",
+            "fetchedAt": "2026-11-04T03:27:18.625831+00:00",
+            "placing": 3,
+            "starters": 15,
+            "officialRating": 72,
+            "topSpeed": null,
+            "commentPresent": true
+          },
+          {
+            "horse": "3e6b5c39-04e3-403c-9e08-6e433978ab2c",
+            "race": "022937b9-5111-41f8-b609-9623cb4ee94d",
+            "ride": "243508433",
+            "date": "2026-05-27",
+            "fetchedAt": "2026-09-09T16:25:38.566685+01:00",
+            "placing": 9,
+            "starters": 14,
+            "officialRating": 87,
+            "topSpeed": null,
+            "commentPresent": true
+          },
+          {
+            "horse": "41afc9a4-d8a7-4f41-bfbf-73b3963993ec",
+            "race": "0f50204a-e103-4048-88a0-853aed35acd8",
+            "ride": "200454218",
+            "date": "2025-01-27",
+            "fetchedAt": "2026-09-09T11:03:05.05196+01:00",
+            "placing": 14,
+            "starters": 20,
+            "officialRating": 84,
+            "topSpeed": null,
+            "commentPresent": true
+          },
+          {
+            "horse": "61af9575-5542-444d-9613-74816ca4f246",
+            "race": "c888401f-51b8-4ea6-86c7-d24708a2d065",
+            "ride": "242642893",
+            "date": "2026-05-13",
+            "fetchedAt": "2026-09-09T16:20:10.884763+01:00",
+            "placing": 5,
+            "starters": 18,
+            "officialRating": 89,
+            "topSpeed": null,
+            "commentPresent": true
+          },
+          {
+            "horse": "6556b1af-5650-42ba-8d3c-c08ae7ff1188",
+            "race": "1d85279b-84d1-4830-9fb6-90008066ecf8",
+            "ride": "257298093",
+            "date": "2026-10-18",
+            "fetchedAt": "2026-10-19T20:42:45.923229+01:00",
+            "placing": 8,
+            "starters": 11,
+            "officialRating": null,
+            "topSpeed": null,
+            "commentPresent": true
+          },
+          {
+            "horse": "72f9e6cf-1d53-423e-884b-55bb9738b80a",
+            "race": "74625af4-2c8a-4bb0-9ae8-a143de08edd5",
+            "ride": "259447155",
+            "date": "2026-11-09",
+            "fetchedAt": "2026-11-10T05:24:09.850757+00:00",
+            "placing": 6,
+            "starters": 22,
+            "officialRating": 91,
+            "topSpeed": null,
+            "commentPresent": true
+          },
+          {
+            "horse": "89293673-0c8c-4f59-b12c-70246eab503b",
+            "race": "37e09ded-9c00-464e-bc78-348574d452ba",
+            "ride": "255211792",
+            "date": "2026-09-28",
+            "fetchedAt": "2026-09-29T00:58:21.702567+01:00",
+            "placing": 4,
+            "starters": 16,
+            "officialRating": 86,
+            "topSpeed": null,
+            "commentPresent": true
+          },
+          {
+            "horse": "aadd1355-beb6-48cc-aa16-abad1af97fd7",
+            "race": "3ed3d426-3157-4aa1-a8b9-066f74439dc9",
+            "ride": "258384424",
+            "date": "2026-10-26",
+            "fetchedAt": "2026-10-27T04:52:39.308797+00:00",
+            "placing": 4,
+            "starters": 19,
+            "officialRating": 93,
+            "topSpeed": null,
+            "commentPresent": true
+          },
+          {
+            "horse": "b0b09453-bc1a-4844-8337-8031c9e9c3ff",
+            "race": "f41239fe-a9d5-4173-82f8-61c7985ad41f",
+            "ride": "204497905",
+            "date": "2025-03-20",
+            "fetchedAt": "2026-09-09T11:14:57.749347+01:00",
+            "placing": 7,
+            "starters": 11,
+            "officialRating": 87,
+            "topSpeed": null,
+            "commentPresent": true
+          },
+          {
+            "horse": "be449951-bba6-4507-8892-944b9cac7d82",
+            "race": "ab6b1da2-b317-470b-8ae9-fef2264be38a",
+            "ride": "258839597",
+            "date": "2026-11-04",
+            "fetchedAt": "2026-11-05T05:31:27.164112+00:00",
+            "placing": 1,
+            "starters": 13,
+            "officialRating": 83,
+            "topSpeed": null,
+            "commentPresent": true
+          },
+          {
+            "horse": "c1042c55-351a-49a4-9974-a64392f8df44",
+            "race": "33471455-68e0-4ee2-8eb2-f4066f85ae11",
+            "ride": "260466010",
+            "date": "2026-11-17",
+            "fetchedAt": "2026-11-18T10:30:53.4894+00:00",
+            "placing": 4,
+            "starters": 10,
+            "officialRating": 90,
+            "topSpeed": null,
+            "commentPresent": true
+          },
+          {
+            "horse": "c8f4d2d7-700a-4169-b31b-7e0e8c2571d6",
+            "race": "336ce41d-f068-4d78-9200-5b0266df87ad",
+            "ride": "240952946",
+            "date": "2026-04-24",
+            "fetchedAt": "2026-09-09T04:33:32.423529+01:00",
+            "placing": 3,
+            "starters": 8,
+            "officialRating": 101,
+            "topSpeed": null,
+            "commentPresent": true
+          },
+          {
+            "horse": "ca2c8756-1e1b-45e7-8648-f017ebfd5377",
+            "race": "05ad66a6-b65f-4866-bc84-23e7afc4bade",
+            "ride": "239861081",
+            "date": "2026-04-14",
+            "fetchedAt": "2026-09-09T16:09:36.545944+01:00",
+            "placing": 12,
+            "starters": 16,
+            "officialRating": 78,
+            "topSpeed": null,
+            "commentPresent": true
+          },
+          {
+            "horse": "d7c633de-9d4a-4ef2-b2e3-a64f6c7e3efc",
+            "race": "37e09ded-9c00-464e-bc78-348574d452ba",
+            "ride": "255211755",
+            "date": "2026-09-28",
+            "fetchedAt": "2026-09-29T00:58:21.702567+01:00",
+            "placing": 8,
+            "starters": 16,
+            "officialRating": 94,
+            "topSpeed": null,
+            "commentPresent": true
+          },
+          {
+            "horse": "ef4c1674-def2-424a-8589-ac8fdb23c3a0",
+            "race": "30c068cf-33c7-41d0-8390-33e71ddf7f17",
+            "ride": "260815436",
+            "date": "2026-11-24",
+            "fetchedAt": "2026-11-25T10:31:17.33868+00:00",
+            "placing": 4,
+            "starters": 10,
+            "officialRating": 92,
+            "topSpeed": null,
+            "commentPresent": true
+          },
+          {
+            "horse": "f54043f1-327d-4e04-b450-a540dab21e3e",
+            "race": "30c068cf-33c7-41d0-8390-33e71ddf7f17",
+            "ride": "260815438",
+            "date": "2026-11-24",
+            "fetchedAt": "2026-11-25T10:31:17.33868+00:00",
+            "placing": 2,
+            "starters": 10,
+            "officialRating": null,
+            "topSpeed": null,
+            "commentPresent": true
+          },
+          {
+            "horse": "f645f291-a556-4310-b935-60b9c7de10da",
+            "race": "87329134-851f-4dfb-97ba-ad48a2e82439",
+            "ride": "212379519",
+            "date": "2025-06-10",
+            "fetchedAt": "2026-09-09T11:45:06.52667+01:00",
+            "placing": 8,
+            "starters": 16,
+            "officialRating": 97,
+            "topSpeed": null,
+            "commentPresent": true
+          },
+          {
+            "horse": "fa5a8fd2-1d2c-4c5c-bc80-0ce4d0b93325",
+            "race": "b3b7d083-cd35-4863-a3cb-a6fa101e371a",
+            "ride": "250338834",
+            "date": "2026-08-10",
+            "fetchedAt": "2026-09-09T16:53:00.134963+01:00",
+            "placing": 10,
+            "starters": 14,
+            "officialRating": 95,
+            "topSpeed": null,
+            "commentPresent": true
+          }
+        ]
+      }
+    }
+  ],
+  "ruleCoverage": {
+    "R0247|TURF/N|soft|gap": {
+      "byStatus": {
+        "outside population": 2
+      },
+      "eligible": 0,
+      "nominations": 0
+    },
+    "R0587|CHASE/H|class5|top": {
+      "byStatus": {
+        "outside population": 2
+      },
+      "eligible": 0,
+      "nominations": 0
+    },
+    "R0107|AW/N|medium|gap": {
+      "byStatus": {
+        "outside population": 2
+      },
+      "eligible": 0,
+      "nominations": 0
+    },
+    "R0248|TURF/N|short-large|gap": {
+      "byStatus": {
+        "outside population": 2
+      },
+      "eligible": 0,
+      "nominations": 0
+    },
+    "R0833|HURDLE/N|good|top": {
+      "byStatus": {
+        "outside population": 2
+      },
+      "eligible": 0,
+      "nominations": 0
+    },
+    "R0546|TURF/H|class5-small|gap": {
+      "byStatus": {
+        "outside population": 2
+      },
+      "eligible": 0,
+      "nominations": 0
+    },
+    "R0228|HURDLE/N|medium|strong": {
+      "byStatus": {
+        "outside population": 2
+      },
+      "eligible": 0,
+      "nominations": 0
+    },
+    "R0462|AW/H|small|strong": {
+      "byStatus": {
+        "outside population": 2
+      },
+      "eligible": 0,
+      "nominations": 0
+    },
+    "R0402|HURDLE/H|good|gap": {
+      "byStatus": {
+        "outside population": 1,
+        "gate failed": 1
+      },
+      "eligible": 0,
+      "nominations": 0
+    },
+    "R0132|AW/H|class1-3|strong": {
+      "byStatus": {
+        "outside population": 2
+      },
+      "eligible": 0,
+      "nominations": 0
+    },
+    "R0576|HURDLE/H|class4-large|top": {
+      "byStatus": {
+        "outside population": 1,
+        "gate failed": 1
+      },
+      "eligible": 0,
+      "nominations": 0
+    },
+    "R0044|AW/N|all|gap": {
+      "byStatus": {
+        "outside population": 2
+      },
+      "eligible": 0,
+      "nominations": 0
+    },
+    "R0556|TURF/H|soft|quoted-long": {
+      "byStatus": {
+        "outside population": 2
+      },
+      "eligible": 0,
+      "nominations": 0
+    },
+    "R0585|CHASE/N|class-unknown|strong": {
+      "byStatus": {
+        "outside population": 2
+      },
+      "eligible": 0,
+      "nominations": 0
+    },
+    "R0651|CHASE/N|staying|strong": {
+      "byStatus": {
+        "outside population": 2
+      },
+      "eligible": 0,
+      "nominations": 0
+    },
+    "R0382|CHASE/H|preoff-board|top": {
+      "byStatus": {
+        "outside population": 2
+      },
+      "eligible": 0,
+      "nominations": 0
+    }
+  }
+}

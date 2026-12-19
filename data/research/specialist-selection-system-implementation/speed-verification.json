@@ -1,0 +1,80 @@
+{
+  "version": "offline-source-parity-v1",
+  "pins": [
+    {
+      "path": "release-materials/2026-12-04-backup-registration/preserved/data/research/backtest-cache/backtest_features_v4-sporting_life-all_weather_flat-2025-01-01-2025-12-31/features.ndjson",
+      "verified": true
+    },
+    {
+      "path": "release-materials/2026-12-04-backup-registration/preserved/data/research/backtest-cache/backtest_features_v4-sporting_life-all_weather_flat-2026-01-01-2026-12-31/features.ndjson",
+      "verified": true
+    },
+    {
+      "path": "release-materials/2026-12-04-backup-registration/preserved/data/research/backtest-cache/backtest_features_v4-sporting_life-jump-2025-01-01-2025-12-31/features.ndjson",
+      "verified": true
+    },
+    {
+      "path": "data/research/jump-2026-isolated-candidate-2026-11-11-vKE4Te/cache/backtest_features_v4-sporting_life-jump-2026-01-01-2026-10-14/features.ndjson",
+      "verified": true
+    },
+    {
+      "path": "release-materials/2026-12-04-backup-registration/preserved/data/research/backtest-cache/backtest_features_v4-sporting_life-turf_flat-2025-01-01-2025-12-31/features.ndjson",
+      "verified": true
+    },
+    {
+      "path": "release-materials/2026-12-04-backup-registration/preserved/data/research/backtest-cache/backtest_features_v4-sporting_life-turf_flat-2026-01-01-2026-12-31/features.ndjson",
+      "verified": true
+    }
+  ],
+  "results": {
+    "CHASE/v4 trend": {
+      "exact": 18763,
+      "different": 0
+    },
+    "AW/v4 trend": {
+      "exact": 33614,
+      "different": 0
+    },
+    "HURDLE/v4 trend": {
+      "exact": 32584,
+      "different": 0
+    },
+    "TURF/v4 trend": {
+      "exact": 61732,
+      "different": 0
+    },
+    "TURF/archived latest": {
+      "exact": 725,
+      "different": 0
+    },
+    "TURF/archived best": {
+      "exact": 705,
+      "different": 0
+    },
+    "AW/archived latest": {
+      "exact": 2336,
+      "different": 0
+    },
+    "AW/archived best": {
+      "exact": 1967,
+      "different": 0
+    },
+    "CHASE/archived latest": {
+      "exact": 1332,
+      "different": 0
+    },
+    "CHASE/archived best": {
+      "exact": 1302,
+      "different": 0
+    },
+    "HURDLE/archived latest": {
+      "exact": 2201,
+      "different": 0
+    },
+    "HURDLE/archived best": {
+      "exact": 2128,
+      "different": 0
+    }
+  },
+  "currentLineage": "No proven current v4 projection or exact named latest/best inputs across a qualifying racecard"
+}

@@ -1,0 +1,320 @@
+{
+  "checksum": "35b6c2bb23d548a6ec132de26a591c171fc951d9ce267f8f234cf46819bfcd4e",
+  "historicalRaces": 36957,
+  "portfolio": {
+    "bets": 5276,
+    "winners": 954,
+    "stake": 5276,
+    "credit": 954,
+    "expected": 736.77017904,
+    "returns": 8036.95249251,
+    "profit": 2760.95249251,
+    "roi": 0.52330411,
+    "ae": 1.29484068,
+    "meanWinningSP": 8.4244785,
+    "meanSelectionSP": 24.17900241,
+    "maxWins": [
+      {
+        "race": "904487c8-5a46-4003-9916-b571768019f0",
+        "date": "2025-04-18",
+        "course": "Newcastle",
+        "runner": "e88df62d-0b05-4ac3-a542-595bb1217724",
+        "horse": "Heavenly Heather",
+        "sp": 201,
+        "gross": 201,
+        "net": 200
+      },
+      {
+        "race": "ae8106e5-d42c-42fe-9d3a-7a04d15559e0",
+        "date": "2025-10-18",
+        "course": "Ascot",
+        "runner": "06b87b9e-15a5-4b0b-840e-ed3b3b463033",
+        "horse": "Powerful Glory",
+        "sp": 201,
+        "gross": 201,
+        "net": 200
+      }
+    ],
+    "exLargest": 2560.95249251,
+    "exLargestTwo": 2360.95249251
+  },
+  "coverage": {
+    "overlapRaces": 150,
+    "agreements": 36,
+    "conflicts": 114,
+    "coveredRaces": 5276,
+    "abstentions": 31681,
+    "unusedNominations": 150
+  },
+  "counts": {
+    "matchedCards": 2220,
+    "archivedRosterMatches": 357,
+    "qualifiedTissueBoards": 357,
+    "completeQuoteBoards": 2022,
+    "changedRosters": 886,
+    "cardsWithHistoricalPick": 532,
+    "historicalPickAbsentFromCard": 0,
+    "historicalPicksWithoutCard": 4744,
+    "noRawMatch": 481,
+    "cardExclusions": {
+      "missing or unqualified card time, stage or identity": 34256
+    },
+    "cardDates": {
+      "2026-09": 689,
+      "2026-10": 1001,
+      "2026-11": 530
+    },
+    "discrepanciesByStage": {
+      "quote basis: newNomination": 120
+    },
+    "gateMetadataDifferences": 0,
+    "replay": {
+      "bothAbstain": 1569,
+      "sameRuleAndRunner": 525,
+      "newNomination": 119,
+      "lostNomination": 5,
+      "sameRunnerDifferentRule": 1,
+      "changedRunner": 1
+    },
+    "native": {
+      "bothAbstain": 1684,
+      "lostNomination": 504,
+      "sameRuleAndRunner": 25,
+      "newNomination": 4,
+      "changedRunner": 2,
+      "sameRunnerDifferentRule": 1
+    },
+    "rosterOnly": {
+      "bothAbstain": 1687,
+      "sameRuleAndRunner": 525,
+      "lostNomination": 7,
+      "newNomination": 1
+    },
+    "discrepancies": {
+      "changed roster: newNomination": 99,
+      "changed roster: lostNomination": 5,
+      "changed roster: sameRunnerDifferentRule": 1,
+      "same roster, card gate or quote basis differs: newNomination": 20,
+      "changed roster: changedRunner": 1
+    },
+    "sensitivityExamples": {
+      "changed roster: newNomination": {
+        "race": "d430be76-8a50-4e63-bacc-4768a30937d4",
+        "date": "2026-09-09",
+        "course": "Carlisle",
+        "title": "Deanta Fire Door Handicap",
+        "old": null,
+        "new": {
+          "id": "R0556|TURF/H|soft|quoted-long",
+          "runner": "c1526cb1-16dd-4c19-b36b-1f8ed006a358"
+        },
+        "originalRunners": 12,
+        "declarations": 13
+      },
+      "changed roster: lostNomination": {
+        "race": "d1a1637f-7b6c-4627-8193-125adf2c7813",
+        "date": "2026-09-09",
+        "course": "Kempton",
+        "title": "Unibet/Breeders Backing Racing EBF Maiden Stakes (GBB Race)",
+        "old": {
+          "id": "R0107|AW/N|medium|gap",
+          "runner": "a099f27f-1794-4f3a-8d5d-ec45beef98d7"
+        },
+        "new": null,
+        "originalRunners": 11,
+        "declarations": 12
+      },
+      "changed roster: sameRunnerDifferentRule": {
+        "race": "c5e0e4e5-2afc-411a-a9a6-7bd23f5860b7",
+        "date": "2026-09-25",
+        "course": "Haydock",
+        "title": "EITC Training Series Final Apprentice Handicap",
+        "old": {
+          "id": "R0546|TURF/H|class5-small|gap",
+          "runner": "2e1fd9de-8910-4c4b-ba7e-5641efebfb44"
+        },
+        "new": {
+          "id": "R0556|TURF/H|soft|quoted-long",
+          "runner": "2e1fd9de-8910-4c4b-ba7e-5641efebfb44"
+        },
+        "originalRunners": 7,
+        "declarations": 9
+      },
+      "same roster, card gate or quote basis differs: newNomination": {
+        "race": "8a9da616-6c7b-4012-bad1-47134158e055",
+        "date": "2026-10-03",
+        "course": "Fontwell",
+        "title": "Colin Johnson's 70th Birthday Celebrations Handicap Chase",
+        "old": null,
+        "new": {
+          "id": "R0382|CHASE/H|preoff-board|top",
+          "runner": "3c3b846b-304f-4797-b432-9dff6c868414"
+        },
+        "originalRunners": 6,
+        "declarations": 6
+      },
+      "changed roster: changedRunner": {
+        "race": "939dd2c0-41ed-4b41-84a7-a5ce21fe5d1e",
+        "date": "2026-10-27",
+        "course": "Catterick",
+        "title": "Download The Raceday Ready App Nursery",
+        "old": {
+          "id": "R0546|TURF/H|class5-small|gap",
+          "runner": "8255fdd0-f38a-49bd-b38f-81a56de4a392"
+        },
+        "new": {
+          "id": "R0556|TURF/H|soft|quoted-long",
+          "runner": "f4670c50-86fb-4d8d-881f-347e6c35d9db"
+        },
+        "originalRunners": 7,
+        "declarations": 8
+      }
+    }
+  },
+  "fieldCoverage": {
+    "trend": 0,
+    "experience": 0,
+    "trainer": 0,
+    "latest": 1020,
+    "jockey": 0,
+    "recentWins": 0,
+    "form": 0,
+    "hidden": 0,
+    "going": 0,
+    "surfaceForm": 0,
+    "classMove": 0,
+    "lastFinish": 0,
+    "best": 928,
+    "tissue": 3488
+  },
+  "ruleCounts": {
+    "R0247|TURF/N|soft|gap": {
+      "historicallyNominatedOnCapturedCards": 37,
+      "cardGate": 206,
+      "nativeRankableFields": 0,
+      "nativeNominated": 0,
+      "nativeSameRunner": 0,
+      "nativeDifferentRunner": 0
+    },
+    "R0587|CHASE/H|class5|top": {
+      "historicallyNominatedOnCapturedCards": 60,
+      "cardGate": 60,
+      "nativeRankableFields": 0,
+      "nativeNominated": 0,
+      "nativeSameRunner": 0,
+      "nativeDifferentRunner": 0
+    },
+    "R0107|AW/N|medium|gap": {
+      "historicallyNominatedOnCapturedCards": 24,
+      "cardGate": 73,
+      "nativeRankableFields": 0,
+      "nativeNominated": 0,
+      "nativeSameRunner": 0,
+      "nativeDifferentRunner": 0
+    },
+    "R0248|TURF/N|short-large|gap": {
+      "historicallyNominatedOnCapturedCards": 5,
+      "cardGate": 22,
+      "nativeRankableFields": 0,
+      "nativeNominated": 0,
+      "nativeSameRunner": 0,
+      "nativeDifferentRunner": 0
+    },
+    "R0833|HURDLE/N|good|top": {
+      "historicallyNominatedOnCapturedCards": 43,
+      "cardGate": 47,
+      "nativeRankableFields": 0,
+      "nativeNominated": 0,
+      "nativeSameRunner": 0,
+      "nativeDifferentRunner": 0
+    },
+    "R0546|TURF/H|class5-small|gap": {
+      "historicallyNominatedOnCapturedCards": 14,
+      "cardGate": 15,
+      "nativeRankableFields": 0,
+      "nativeNominated": 0,
+      "nativeSameRunner": 0,
+      "nativeDifferentRunner": 0
+    },
+    "R0228|HURDLE/N|medium|strong": {
+      "historicallyNominatedOnCapturedCards": 0,
+      "cardGate": 75,
+      "nativeRankableFields": 0,
+      "nativeNominated": 0,
+      "nativeSameRunner": 0,
+      "nativeDifferentRunner": 0
+    },
+    "R0462|AW/H|small|strong": {
+      "historicallyNominatedOnCapturedCards": 12,
+      "cardGate": 44,
+      "nativeRankableFields": 0,
+      "nativeNominated": 0,
+      "nativeSameRunner": 0,
+      "nativeDifferentRunner": 0
+    },
+    "R0402|HURDLE/H|good|gap": {
+      "historicallyNominatedOnCapturedCards": 50,
+      "cardGate": 86,
+      "nativeRankableFields": 0,
+      "nativeNominated": 0,
+      "nativeSameRunner": 0,
+      "nativeDifferentRunner": 0
+    },
+    "R0132|AW/H|class1-3|strong": {
+      "historicallyNominatedOnCapturedCards": 1,
+      "cardGate": 15,
+      "nativeRankableFields": 0,
+      "nativeNominated": 0,
+      "nativeSameRunner": 0,
+      "nativeDifferentRunner": 0
+    },
+    "R0576|HURDLE/H|class4-large|top": {
+      "historicallyNominatedOnCapturedCards": 6,
+      "cardGate": 7,
+      "nativeRankableFields": 0,
+      "nativeNominated": 0,
+      "nativeSameRunner": 0,
+      "nativeDifferentRunner": 0
+    },
+    "R0044|AW/N|all|gap": {
+      "historicallyNominatedOnCapturedCards": 75,
+      "cardGate": 160,
+      "nativeRankableFields": 33,
+      "nativeNominated": 32,
+      "nativeSameRunner": 28,
+      "nativeDifferentRunner": 0
+    },
+    "R0556|TURF/H|soft|quoted-long": {
+      "historicallyNominatedOnCapturedCards": 102,
+      "cardGate": 357,
+      "nativeRankableFields": 0,
+      "nativeNominated": 0,
+      "nativeSameRunner": 0,
+      "nativeDifferentRunner": 0
+    },
+    "R0585|CHASE/N|class-unknown|strong": {
+      "historicallyNominatedOnCapturedCards": 23,
+      "cardGate": 26,
+      "nativeRankableFields": 0,
+      "nativeNominated": 0,
+      "nativeSameRunner": 0,
+      "nativeDifferentRunner": 0
+    },
+    "R0651|CHASE/N|staying|strong": {
+      "historicallyNominatedOnCapturedCards": 5,
+      "cardGate": 16,
+      "nativeRankableFields": 0,
+      "nativeNominated": 0,
+      "nativeSameRunner": 0,
+      "nativeDifferentRunner": 0
+    },
+    "R0382|CHASE/H|preoff-board|top": {
+      "historicallyNominatedOnCapturedCards": 128,
+      "cardGate": 223,
+      "nativeRankableFields": 0,
+      "nativeNominated": 0,
+      "nativeSameRunner": 0,
+      "nativeDifferentRunner": 0
+    }
+  }
+}

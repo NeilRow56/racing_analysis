@@ -1,0 +1,12800 @@
+{
+  "version": "historical-profit-grid-v1",
+  "label": "RETROSPECTIVELY OPTIMISED — NOT INDEPENDENTLY VALIDATED",
+  "features": [
+    "latest",
+    "best",
+    "trend",
+    "or",
+    "ratingDrop",
+    "tpr",
+    "form",
+    "lastFinish",
+    "distance",
+    "going",
+    "classMove",
+    "trainer",
+    "jockey",
+    "experience",
+    "age",
+    "recentWins",
+    "hidden",
+    "traffic",
+    "finishingComment",
+    "surfaceForm",
+    "completion",
+    "tissue",
+    "market",
+    "speedAgainstMarket",
+    "formAgainstMarket",
+    "positionCoverage"
+  ],
+  "rankings": [
+    {
+      "id": "R0001",
+      "terms": [
+        "latest"
+      ],
+      "weights": [
+        1
+      ],
+      "required": 1
+    },
+    {
+      "id": "R0002",
+      "terms": [
+        "latest"
+      ],
+      "weights": [
+        -1
+      ],
+      "required": 1
+    },
+    {
+      "id": "R0003",
+      "terms": [
+        "best"
+      ],
+      "weights": [
+        1
+      ],
+      "required": 1
+    },
+    {
+      "id": "R0004",
+      "terms": [
+        "best"
+      ],
+      "weights": [
+        -1
+      ],
+      "required": 1
+    },
+    {
+      "id": "R0005",
+      "terms": [
+        "trend"
+      ],
+      "weights": [
+        1
+      ],
+      "required": 1
+    },
+    {
+      "id": "R0006",
+      "terms": [
+        "trend"
+      ],
+      "weights": [
+        -1
+      ],
+      "required": 1
+    },
+    {
+      "id": "R0007",
+      "terms": [
+        "or"
+      ],
+      "weights": [
+        1
+      ],
+      "required": 1
+    },
+    {
+      "id": "R0008",
+      "terms": [
+        "or"
+      ],
+      "weights": [
+        -1
+      ],
+      "required": 1
+    },
+    {
+      "id": "R0009",
+      "terms": [
+        "ratingDrop"
+      ],
+      "weights": [
+        1
+      ],
+      "required": 1
+    },
+    {
+      "id": "R0010",
+      "terms": [
+        "ratingDrop"
+      ],
+      "weights": [
+        -1
+      ],
+      "required": 1
+    },
+    {
+      "id": "R0011",
+      "terms": [
+        "tpr"
+      ],
+      "weights": [
+        1
+      ],
+      "required": 1
+    },
+    {
+      "id": "R0012",
+      "terms": [
+        "tpr"
+      ],
+      "weights": [
+        -1
+      ],
+      "required": 1
+    },
+    {
+      "id": "R0013",
+      "terms": [
+        "form"
+      ],
+      "weights": [
+        1
+      ],
+      "required": 1
+    },
+    {
+      "id": "R0014",
+      "terms": [
+        "form"
+      ],
+      "weights": [
+        -1
+      ],
+      "required": 1
+    },
+    {
+      "id": "R0015",
+      "terms": [
+        "lastFinish"
+      ],
+      "weights": [
+        1
+      ],
+      "required": 1
+    },
+    {
+      "id": "R0016",
+      "terms": [
+        "lastFinish"
+      ],
+      "weights": [
+        -1
+      ],
+      "required": 1
+    },
+    {
+      "id": "R0017",
+      "terms": [
+        "distance"
+      ],
+      "weights": [
+        1
+      ],
+      "required": 1
+    },
+    {
+      "id": "R0018",
+      "terms": [
+        "distance"
+      ],
+      "weights": [
+        -1
+      ],
+      "required": 1
+    },
+    {
+      "id": "R0019",
+      "terms": [
+        "going"
+      ],
+      "weights": [
+        1
+      ],
+      "required": 1
+    },
+    {
+      "id": "R0020",
+      "terms": [
+        "going"
+      ],
+      "weights": [
+        -1
+      ],
+      "required": 1
+    },
+    {
+      "id": "R0021",
+      "terms": [
+        "classMove"
+      ],
+      "weights": [
+        1
+      ],
+      "required": 1
+    },
+    {
+      "id": "R0022",
+      "terms": [
+        "classMove"
+      ],
+      "weights": [
+        -1
+      ],
+      "required": 1
+    },
+    {
+      "id": "R0023",
+      "terms": [
+        "trainer"
+      ],
+      "weights": [
+        1
+      ],
+      "required": 1
+    },
+    {
+      "id": "R0024",
+      "terms": [
+        "trainer"
+      ],
+      "weights": [
+        -1
+      ],
+      "required": 1
+    },
+    {
+      "id": "R0025",
+      "terms": [
+        "jockey"
+      ],
+      "weights": [
+        1
+      ],
+      "required": 1
+    },
+    {
+      "id": "R0026",
+      "terms": [
+        "jockey"
+      ],
+      "weights": [
+        -1
+      ],
+      "required": 1
+    },
+    {
+      "id": "R0027",
+      "terms": [
+        "experience"
+      ],
+      "weights": [
+        1
+      ],
+      "required": 1
+    },
+    {
+      "id": "R0028",
+      "terms": [
+        "experience"
+      ],
+      "weights": [
+        -1
+      ],
+      "required": 1
+    },
+    {
+      "id": "R0029",
+      "terms": [
+        "age"
+      ],
+      "weights": [
+        1
+      ],
+      "required": 1
+    },
+    {
+      "id": "R0030",
+      "terms": [
+        "age"
+      ],
+      "weights": [
+        -1
+      ],
+      "required": 1
+    },
+    {
+      "id": "R0031",
+      "terms": [
+        "recentWins"
+      ],
+      "weights": [
+        1
+      ],
+      "required": 1
+    },
+    {
+      "id": "R0032",
+      "terms": [
+        "recentWins"
+      ],
+      "weights": [
+        -1
+      ],
+      "required": 1
+    },
+    {
+      "id": "R0033",
+      "terms": [
+        "hidden"
+      ],
+      "weights": [
+        1
+      ],
+      "required": 1
+    },
+    {
+      "id": "R0034",
+      "terms": [
+        "hidden"
+      ],
+      "weights": [
+        -1
+      ],
+      "required": 1
+    },
+    {
+      "id": "R0035",
+      "terms": [
+        "traffic"
+      ],
+      "weights": [
+        1
+      ],
+      "required": 1
+    },
+    {
+      "id": "R0036",
+      "terms": [
+        "traffic"
+      ],
+      "weights": [
+        -1
+      ],
+      "required": 1
+    },
+    {
+      "id": "R0037",
+      "terms": [
+        "finishingComment"
+      ],
+      "weights": [
+        1
+      ],
+      "required": 1
+    },
+    {
+      "id": "R0038",
+      "terms": [
+        "finishingComment"
+      ],
+      "weights": [
+        -1
+      ],
+      "required": 1
+    },
+    {
+      "id": "R0039",
+      "terms": [
+        "surfaceForm"
+      ],
+      "weights": [
+        1
+      ],
+      "required": 1
+    },
+    {
+      "id": "R0040",
+      "terms": [
+        "surfaceForm"
+      ],
+      "weights": [
+        -1
+      ],
+      "required": 1
+    },
+    {
+      "id": "R0041",
+      "terms": [
+        "completion"
+      ],
+      "weights": [
+        1
+      ],
+      "required": 1
+    },
+    {
+      "id": "R0042",
+      "terms": [
+        "completion"
+      ],
+      "weights": [
+        -1
+      ],
+      "required": 1
+    },
+    {
+      "id": "R0043",
+      "terms": [
+        "tissue"
+      ],
+      "weights": [
+        1
+      ],
+      "required": 1
+    },
+    {
+      "id": "R0044",
+      "terms": [
+        "tissue"
+      ],
+      "weights": [
+        -1
+      ],
+      "required": 1
+    },
+    {
+      "id": "R0045",
+      "terms": [
+        "market"
+      ],
+      "weights": [
+        1
+      ],
+      "required": 1
+    },
+    {
+      "id": "R0046",
+      "terms": [
+        "market"
+      ],
+      "weights": [
+        -1
+      ],
+      "required": 1
+    },
+    {
+      "id": "R0047",
+      "terms": [
+        "speedAgainstMarket"
+      ],
+      "weights": [
+        1
+      ],
+      "required": 1
+    },
+    {
+      "id": "R0048",
+      "terms": [
+        "speedAgainstMarket"
+      ],
+      "weights": [
+        -1
+      ],
+      "required": 1
+    },
+    {
+      "id": "R0049",
+      "terms": [
+        "formAgainstMarket"
+      ],
+      "weights": [
+        1
+      ],
+      "required": 1
+    },
+    {
+      "id": "R0050",
+      "terms": [
+        "formAgainstMarket"
+      ],
+      "weights": [
+        -1
+      ],
+      "required": 1
+    },
+    {
+      "id": "R0051",
+      "terms": [
+        "positionCoverage"
+      ],
+      "weights": [
+        1
+      ],
+      "required": 1
+    },
+    {
+      "id": "R0052",
+      "terms": [
+        "positionCoverage"
+      ],
+      "weights": [
+        -1
+      ],
+      "required": 1
+    },
+    {
+      "id": "R0053",
+      "terms": [
+        "latest",
+        "best"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0054",
+      "terms": [
+        "latest",
+        "best"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0055",
+      "terms": [
+        "latest",
+        "best"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0056",
+      "terms": [
+        "latest",
+        "best"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0057",
+      "terms": [
+        "latest",
+        "best"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0058",
+      "terms": [
+        "latest",
+        "trend"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0059",
+      "terms": [
+        "latest",
+        "trend"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0060",
+      "terms": [
+        "latest",
+        "trend"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0061",
+      "terms": [
+        "latest",
+        "trend"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0062",
+      "terms": [
+        "latest",
+        "trend"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0063",
+      "terms": [
+        "latest",
+        "or"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0064",
+      "terms": [
+        "latest",
+        "or"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0065",
+      "terms": [
+        "latest",
+        "or"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0066",
+      "terms": [
+        "latest",
+        "or"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0067",
+      "terms": [
+        "latest",
+        "or"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0068",
+      "terms": [
+        "latest",
+        "ratingDrop"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0069",
+      "terms": [
+        "latest",
+        "ratingDrop"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0070",
+      "terms": [
+        "latest",
+        "ratingDrop"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0071",
+      "terms": [
+        "latest",
+        "ratingDrop"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0072",
+      "terms": [
+        "latest",
+        "ratingDrop"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0073",
+      "terms": [
+        "latest",
+        "form"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0074",
+      "terms": [
+        "latest",
+        "form"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0075",
+      "terms": [
+        "latest",
+        "form"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0076",
+      "terms": [
+        "latest",
+        "form"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0077",
+      "terms": [
+        "latest",
+        "form"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0078",
+      "terms": [
+        "latest",
+        "lastFinish"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0079",
+      "terms": [
+        "latest",
+        "lastFinish"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0080",
+      "terms": [
+        "latest",
+        "lastFinish"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0081",
+      "terms": [
+        "latest",
+        "lastFinish"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0082",
+      "terms": [
+        "latest",
+        "lastFinish"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0083",
+      "terms": [
+        "latest",
+        "distance"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0084",
+      "terms": [
+        "latest",
+        "distance"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0085",
+      "terms": [
+        "latest",
+        "distance"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0086",
+      "terms": [
+        "latest",
+        "distance"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0087",
+      "terms": [
+        "latest",
+        "distance"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0088",
+      "terms": [
+        "latest",
+        "going"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0089",
+      "terms": [
+        "latest",
+        "going"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0090",
+      "terms": [
+        "latest",
+        "going"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0091",
+      "terms": [
+        "latest",
+        "going"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0092",
+      "terms": [
+        "latest",
+        "going"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0093",
+      "terms": [
+        "latest",
+        "classMove"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0094",
+      "terms": [
+        "latest",
+        "classMove"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0095",
+      "terms": [
+        "latest",
+        "classMove"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0096",
+      "terms": [
+        "latest",
+        "classMove"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0097",
+      "terms": [
+        "latest",
+        "classMove"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0098",
+      "terms": [
+        "latest",
+        "trainer"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0099",
+      "terms": [
+        "latest",
+        "trainer"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0100",
+      "terms": [
+        "latest",
+        "trainer"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0101",
+      "terms": [
+        "latest",
+        "trainer"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0102",
+      "terms": [
+        "latest",
+        "trainer"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0103",
+      "terms": [
+        "latest",
+        "jockey"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0104",
+      "terms": [
+        "latest",
+        "jockey"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0105",
+      "terms": [
+        "latest",
+        "jockey"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0106",
+      "terms": [
+        "latest",
+        "jockey"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0107",
+      "terms": [
+        "latest",
+        "jockey"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0108",
+      "terms": [
+        "latest",
+        "experience"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0109",
+      "terms": [
+        "latest",
+        "experience"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0110",
+      "terms": [
+        "latest",
+        "experience"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0111",
+      "terms": [
+        "latest",
+        "experience"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0112",
+      "terms": [
+        "latest",
+        "experience"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0113",
+      "terms": [
+        "latest",
+        "recentWins"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0114",
+      "terms": [
+        "latest",
+        "recentWins"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0115",
+      "terms": [
+        "latest",
+        "recentWins"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0116",
+      "terms": [
+        "latest",
+        "recentWins"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0117",
+      "terms": [
+        "latest",
+        "recentWins"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0118",
+      "terms": [
+        "latest",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0119",
+      "terms": [
+        "latest",
+        "hidden"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0120",
+      "terms": [
+        "latest",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0121",
+      "terms": [
+        "latest",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0122",
+      "terms": [
+        "latest",
+        "hidden"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0123",
+      "terms": [
+        "latest",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0124",
+      "terms": [
+        "latest",
+        "surfaceForm"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0125",
+      "terms": [
+        "latest",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0126",
+      "terms": [
+        "latest",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0127",
+      "terms": [
+        "latest",
+        "surfaceForm"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0128",
+      "terms": [
+        "best",
+        "trend"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0129",
+      "terms": [
+        "best",
+        "trend"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0130",
+      "terms": [
+        "best",
+        "trend"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0131",
+      "terms": [
+        "best",
+        "trend"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0132",
+      "terms": [
+        "best",
+        "trend"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0133",
+      "terms": [
+        "best",
+        "or"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0134",
+      "terms": [
+        "best",
+        "or"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0135",
+      "terms": [
+        "best",
+        "or"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0136",
+      "terms": [
+        "best",
+        "or"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0137",
+      "terms": [
+        "best",
+        "or"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0138",
+      "terms": [
+        "best",
+        "ratingDrop"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0139",
+      "terms": [
+        "best",
+        "ratingDrop"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0140",
+      "terms": [
+        "best",
+        "ratingDrop"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0141",
+      "terms": [
+        "best",
+        "ratingDrop"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0142",
+      "terms": [
+        "best",
+        "ratingDrop"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0143",
+      "terms": [
+        "best",
+        "form"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0144",
+      "terms": [
+        "best",
+        "form"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0145",
+      "terms": [
+        "best",
+        "form"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0146",
+      "terms": [
+        "best",
+        "form"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0147",
+      "terms": [
+        "best",
+        "form"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0148",
+      "terms": [
+        "best",
+        "lastFinish"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0149",
+      "terms": [
+        "best",
+        "lastFinish"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0150",
+      "terms": [
+        "best",
+        "lastFinish"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0151",
+      "terms": [
+        "best",
+        "lastFinish"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0152",
+      "terms": [
+        "best",
+        "lastFinish"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0153",
+      "terms": [
+        "best",
+        "distance"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0154",
+      "terms": [
+        "best",
+        "distance"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0155",
+      "terms": [
+        "best",
+        "distance"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0156",
+      "terms": [
+        "best",
+        "distance"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0157",
+      "terms": [
+        "best",
+        "distance"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0158",
+      "terms": [
+        "best",
+        "going"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0159",
+      "terms": [
+        "best",
+        "going"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0160",
+      "terms": [
+        "best",
+        "going"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0161",
+      "terms": [
+        "best",
+        "going"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0162",
+      "terms": [
+        "best",
+        "going"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0163",
+      "terms": [
+        "best",
+        "classMove"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0164",
+      "terms": [
+        "best",
+        "classMove"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0165",
+      "terms": [
+        "best",
+        "classMove"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0166",
+      "terms": [
+        "best",
+        "classMove"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0167",
+      "terms": [
+        "best",
+        "classMove"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0168",
+      "terms": [
+        "best",
+        "trainer"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0169",
+      "terms": [
+        "best",
+        "trainer"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0170",
+      "terms": [
+        "best",
+        "trainer"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0171",
+      "terms": [
+        "best",
+        "trainer"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0172",
+      "terms": [
+        "best",
+        "trainer"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0173",
+      "terms": [
+        "best",
+        "jockey"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0174",
+      "terms": [
+        "best",
+        "jockey"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0175",
+      "terms": [
+        "best",
+        "jockey"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0176",
+      "terms": [
+        "best",
+        "jockey"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0177",
+      "terms": [
+        "best",
+        "jockey"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0178",
+      "terms": [
+        "best",
+        "experience"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0179",
+      "terms": [
+        "best",
+        "experience"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0180",
+      "terms": [
+        "best",
+        "experience"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0181",
+      "terms": [
+        "best",
+        "experience"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0182",
+      "terms": [
+        "best",
+        "experience"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0183",
+      "terms": [
+        "best",
+        "recentWins"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0184",
+      "terms": [
+        "best",
+        "recentWins"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0185",
+      "terms": [
+        "best",
+        "recentWins"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0186",
+      "terms": [
+        "best",
+        "recentWins"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0187",
+      "terms": [
+        "best",
+        "recentWins"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0188",
+      "terms": [
+        "best",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0189",
+      "terms": [
+        "best",
+        "hidden"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0190",
+      "terms": [
+        "best",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0191",
+      "terms": [
+        "best",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0192",
+      "terms": [
+        "best",
+        "hidden"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0193",
+      "terms": [
+        "best",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0194",
+      "terms": [
+        "best",
+        "surfaceForm"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0195",
+      "terms": [
+        "best",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0196",
+      "terms": [
+        "best",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0197",
+      "terms": [
+        "best",
+        "surfaceForm"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0198",
+      "terms": [
+        "trend",
+        "or"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0199",
+      "terms": [
+        "trend",
+        "or"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0200",
+      "terms": [
+        "trend",
+        "or"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0201",
+      "terms": [
+        "trend",
+        "or"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0202",
+      "terms": [
+        "trend",
+        "or"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0203",
+      "terms": [
+        "trend",
+        "ratingDrop"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0204",
+      "terms": [
+        "trend",
+        "ratingDrop"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0205",
+      "terms": [
+        "trend",
+        "ratingDrop"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0206",
+      "terms": [
+        "trend",
+        "ratingDrop"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0207",
+      "terms": [
+        "trend",
+        "ratingDrop"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0208",
+      "terms": [
+        "trend",
+        "form"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0209",
+      "terms": [
+        "trend",
+        "form"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0210",
+      "terms": [
+        "trend",
+        "form"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0211",
+      "terms": [
+        "trend",
+        "form"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0212",
+      "terms": [
+        "trend",
+        "form"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0213",
+      "terms": [
+        "trend",
+        "lastFinish"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0214",
+      "terms": [
+        "trend",
+        "lastFinish"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0215",
+      "terms": [
+        "trend",
+        "lastFinish"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0216",
+      "terms": [
+        "trend",
+        "lastFinish"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0217",
+      "terms": [
+        "trend",
+        "lastFinish"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0218",
+      "terms": [
+        "trend",
+        "distance"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0219",
+      "terms": [
+        "trend",
+        "distance"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0220",
+      "terms": [
+        "trend",
+        "distance"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0221",
+      "terms": [
+        "trend",
+        "distance"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0222",
+      "terms": [
+        "trend",
+        "distance"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0223",
+      "terms": [
+        "trend",
+        "going"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0224",
+      "terms": [
+        "trend",
+        "going"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0225",
+      "terms": [
+        "trend",
+        "going"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0226",
+      "terms": [
+        "trend",
+        "going"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0227",
+      "terms": [
+        "trend",
+        "going"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0228",
+      "terms": [
+        "trend",
+        "classMove"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0229",
+      "terms": [
+        "trend",
+        "classMove"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0230",
+      "terms": [
+        "trend",
+        "classMove"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0231",
+      "terms": [
+        "trend",
+        "classMove"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0232",
+      "terms": [
+        "trend",
+        "classMove"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0233",
+      "terms": [
+        "trend",
+        "trainer"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0234",
+      "terms": [
+        "trend",
+        "trainer"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0235",
+      "terms": [
+        "trend",
+        "trainer"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0236",
+      "terms": [
+        "trend",
+        "trainer"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0237",
+      "terms": [
+        "trend",
+        "trainer"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0238",
+      "terms": [
+        "trend",
+        "jockey"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0239",
+      "terms": [
+        "trend",
+        "jockey"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0240",
+      "terms": [
+        "trend",
+        "jockey"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0241",
+      "terms": [
+        "trend",
+        "jockey"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0242",
+      "terms": [
+        "trend",
+        "jockey"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0243",
+      "terms": [
+        "trend",
+        "experience"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0244",
+      "terms": [
+        "trend",
+        "experience"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0245",
+      "terms": [
+        "trend",
+        "experience"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0246",
+      "terms": [
+        "trend",
+        "experience"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0247",
+      "terms": [
+        "trend",
+        "experience"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0248",
+      "terms": [
+        "trend",
+        "recentWins"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0249",
+      "terms": [
+        "trend",
+        "recentWins"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0250",
+      "terms": [
+        "trend",
+        "recentWins"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0251",
+      "terms": [
+        "trend",
+        "recentWins"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0252",
+      "terms": [
+        "trend",
+        "recentWins"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0253",
+      "terms": [
+        "trend",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0254",
+      "terms": [
+        "trend",
+        "hidden"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0255",
+      "terms": [
+        "trend",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0256",
+      "terms": [
+        "trend",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0257",
+      "terms": [
+        "trend",
+        "hidden"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0258",
+      "terms": [
+        "trend",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0259",
+      "terms": [
+        "trend",
+        "surfaceForm"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0260",
+      "terms": [
+        "trend",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0261",
+      "terms": [
+        "trend",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0262",
+      "terms": [
+        "trend",
+        "surfaceForm"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0263",
+      "terms": [
+        "or",
+        "ratingDrop"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0264",
+      "terms": [
+        "or",
+        "ratingDrop"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0265",
+      "terms": [
+        "or",
+        "ratingDrop"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0266",
+      "terms": [
+        "or",
+        "ratingDrop"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0267",
+      "terms": [
+        "or",
+        "ratingDrop"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0268",
+      "terms": [
+        "or",
+        "form"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0269",
+      "terms": [
+        "or",
+        "form"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0270",
+      "terms": [
+        "or",
+        "form"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0271",
+      "terms": [
+        "or",
+        "form"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0272",
+      "terms": [
+        "or",
+        "form"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0273",
+      "terms": [
+        "or",
+        "lastFinish"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0274",
+      "terms": [
+        "or",
+        "lastFinish"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0275",
+      "terms": [
+        "or",
+        "lastFinish"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0276",
+      "terms": [
+        "or",
+        "lastFinish"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0277",
+      "terms": [
+        "or",
+        "lastFinish"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0278",
+      "terms": [
+        "or",
+        "distance"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0279",
+      "terms": [
+        "or",
+        "distance"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0280",
+      "terms": [
+        "or",
+        "distance"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0281",
+      "terms": [
+        "or",
+        "distance"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0282",
+      "terms": [
+        "or",
+        "distance"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0283",
+      "terms": [
+        "or",
+        "going"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0284",
+      "terms": [
+        "or",
+        "going"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0285",
+      "terms": [
+        "or",
+        "going"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0286",
+      "terms": [
+        "or",
+        "going"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0287",
+      "terms": [
+        "or",
+        "going"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0288",
+      "terms": [
+        "or",
+        "classMove"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0289",
+      "terms": [
+        "or",
+        "classMove"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0290",
+      "terms": [
+        "or",
+        "classMove"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0291",
+      "terms": [
+        "or",
+        "classMove"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0292",
+      "terms": [
+        "or",
+        "classMove"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0293",
+      "terms": [
+        "or",
+        "trainer"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0294",
+      "terms": [
+        "or",
+        "trainer"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0295",
+      "terms": [
+        "or",
+        "trainer"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0296",
+      "terms": [
+        "or",
+        "trainer"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0297",
+      "terms": [
+        "or",
+        "trainer"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0298",
+      "terms": [
+        "or",
+        "jockey"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0299",
+      "terms": [
+        "or",
+        "jockey"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0300",
+      "terms": [
+        "or",
+        "jockey"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0301",
+      "terms": [
+        "or",
+        "jockey"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0302",
+      "terms": [
+        "or",
+        "jockey"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0303",
+      "terms": [
+        "or",
+        "experience"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0304",
+      "terms": [
+        "or",
+        "experience"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0305",
+      "terms": [
+        "or",
+        "experience"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0306",
+      "terms": [
+        "or",
+        "experience"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0307",
+      "terms": [
+        "or",
+        "experience"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0308",
+      "terms": [
+        "or",
+        "recentWins"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0309",
+      "terms": [
+        "or",
+        "recentWins"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0310",
+      "terms": [
+        "or",
+        "recentWins"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0311",
+      "terms": [
+        "or",
+        "recentWins"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0312",
+      "terms": [
+        "or",
+        "recentWins"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0313",
+      "terms": [
+        "or",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0314",
+      "terms": [
+        "or",
+        "hidden"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0315",
+      "terms": [
+        "or",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0316",
+      "terms": [
+        "or",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0317",
+      "terms": [
+        "or",
+        "hidden"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0318",
+      "terms": [
+        "or",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0319",
+      "terms": [
+        "or",
+        "surfaceForm"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0320",
+      "terms": [
+        "or",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0321",
+      "terms": [
+        "or",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0322",
+      "terms": [
+        "or",
+        "surfaceForm"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0323",
+      "terms": [
+        "ratingDrop",
+        "form"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0324",
+      "terms": [
+        "ratingDrop",
+        "form"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0325",
+      "terms": [
+        "ratingDrop",
+        "form"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0326",
+      "terms": [
+        "ratingDrop",
+        "form"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0327",
+      "terms": [
+        "ratingDrop",
+        "form"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0328",
+      "terms": [
+        "ratingDrop",
+        "lastFinish"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0329",
+      "terms": [
+        "ratingDrop",
+        "lastFinish"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0330",
+      "terms": [
+        "ratingDrop",
+        "lastFinish"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0331",
+      "terms": [
+        "ratingDrop",
+        "lastFinish"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0332",
+      "terms": [
+        "ratingDrop",
+        "lastFinish"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0333",
+      "terms": [
+        "ratingDrop",
+        "distance"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0334",
+      "terms": [
+        "ratingDrop",
+        "distance"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0335",
+      "terms": [
+        "ratingDrop",
+        "distance"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0336",
+      "terms": [
+        "ratingDrop",
+        "distance"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0337",
+      "terms": [
+        "ratingDrop",
+        "distance"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0338",
+      "terms": [
+        "ratingDrop",
+        "going"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0339",
+      "terms": [
+        "ratingDrop",
+        "going"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0340",
+      "terms": [
+        "ratingDrop",
+        "going"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0341",
+      "terms": [
+        "ratingDrop",
+        "going"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0342",
+      "terms": [
+        "ratingDrop",
+        "going"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0343",
+      "terms": [
+        "ratingDrop",
+        "classMove"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0344",
+      "terms": [
+        "ratingDrop",
+        "classMove"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0345",
+      "terms": [
+        "ratingDrop",
+        "classMove"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0346",
+      "terms": [
+        "ratingDrop",
+        "classMove"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0347",
+      "terms": [
+        "ratingDrop",
+        "classMove"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0348",
+      "terms": [
+        "ratingDrop",
+        "trainer"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0349",
+      "terms": [
+        "ratingDrop",
+        "trainer"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0350",
+      "terms": [
+        "ratingDrop",
+        "trainer"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0351",
+      "terms": [
+        "ratingDrop",
+        "trainer"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0352",
+      "terms": [
+        "ratingDrop",
+        "trainer"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0353",
+      "terms": [
+        "ratingDrop",
+        "jockey"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0354",
+      "terms": [
+        "ratingDrop",
+        "jockey"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0355",
+      "terms": [
+        "ratingDrop",
+        "jockey"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0356",
+      "terms": [
+        "ratingDrop",
+        "jockey"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0357",
+      "terms": [
+        "ratingDrop",
+        "jockey"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0358",
+      "terms": [
+        "ratingDrop",
+        "experience"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0359",
+      "terms": [
+        "ratingDrop",
+        "experience"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0360",
+      "terms": [
+        "ratingDrop",
+        "experience"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0361",
+      "terms": [
+        "ratingDrop",
+        "experience"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0362",
+      "terms": [
+        "ratingDrop",
+        "experience"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0363",
+      "terms": [
+        "ratingDrop",
+        "recentWins"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0364",
+      "terms": [
+        "ratingDrop",
+        "recentWins"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0365",
+      "terms": [
+        "ratingDrop",
+        "recentWins"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0366",
+      "terms": [
+        "ratingDrop",
+        "recentWins"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0367",
+      "terms": [
+        "ratingDrop",
+        "recentWins"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0368",
+      "terms": [
+        "ratingDrop",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0369",
+      "terms": [
+        "ratingDrop",
+        "hidden"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0370",
+      "terms": [
+        "ratingDrop",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0371",
+      "terms": [
+        "ratingDrop",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0372",
+      "terms": [
+        "ratingDrop",
+        "hidden"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0373",
+      "terms": [
+        "ratingDrop",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0374",
+      "terms": [
+        "ratingDrop",
+        "surfaceForm"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0375",
+      "terms": [
+        "ratingDrop",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0376",
+      "terms": [
+        "ratingDrop",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0377",
+      "terms": [
+        "ratingDrop",
+        "surfaceForm"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0378",
+      "terms": [
+        "form",
+        "lastFinish"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0379",
+      "terms": [
+        "form",
+        "lastFinish"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0380",
+      "terms": [
+        "form",
+        "lastFinish"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0381",
+      "terms": [
+        "form",
+        "lastFinish"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0382",
+      "terms": [
+        "form",
+        "lastFinish"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0383",
+      "terms": [
+        "form",
+        "distance"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0384",
+      "terms": [
+        "form",
+        "distance"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0385",
+      "terms": [
+        "form",
+        "distance"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0386",
+      "terms": [
+        "form",
+        "distance"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0387",
+      "terms": [
+        "form",
+        "distance"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0388",
+      "terms": [
+        "form",
+        "going"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0389",
+      "terms": [
+        "form",
+        "going"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0390",
+      "terms": [
+        "form",
+        "going"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0391",
+      "terms": [
+        "form",
+        "going"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0392",
+      "terms": [
+        "form",
+        "going"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0393",
+      "terms": [
+        "form",
+        "classMove"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0394",
+      "terms": [
+        "form",
+        "classMove"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0395",
+      "terms": [
+        "form",
+        "classMove"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0396",
+      "terms": [
+        "form",
+        "classMove"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0397",
+      "terms": [
+        "form",
+        "classMove"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0398",
+      "terms": [
+        "form",
+        "trainer"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0399",
+      "terms": [
+        "form",
+        "trainer"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0400",
+      "terms": [
+        "form",
+        "trainer"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0401",
+      "terms": [
+        "form",
+        "trainer"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0402",
+      "terms": [
+        "form",
+        "trainer"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0403",
+      "terms": [
+        "form",
+        "jockey"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0404",
+      "terms": [
+        "form",
+        "jockey"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0405",
+      "terms": [
+        "form",
+        "jockey"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0406",
+      "terms": [
+        "form",
+        "jockey"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0407",
+      "terms": [
+        "form",
+        "jockey"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0408",
+      "terms": [
+        "form",
+        "experience"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0409",
+      "terms": [
+        "form",
+        "experience"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0410",
+      "terms": [
+        "form",
+        "experience"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0411",
+      "terms": [
+        "form",
+        "experience"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0412",
+      "terms": [
+        "form",
+        "experience"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0413",
+      "terms": [
+        "form",
+        "recentWins"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0414",
+      "terms": [
+        "form",
+        "recentWins"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0415",
+      "terms": [
+        "form",
+        "recentWins"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0416",
+      "terms": [
+        "form",
+        "recentWins"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0417",
+      "terms": [
+        "form",
+        "recentWins"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0418",
+      "terms": [
+        "form",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0419",
+      "terms": [
+        "form",
+        "hidden"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0420",
+      "terms": [
+        "form",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0421",
+      "terms": [
+        "form",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0422",
+      "terms": [
+        "form",
+        "hidden"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0423",
+      "terms": [
+        "form",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0424",
+      "terms": [
+        "form",
+        "surfaceForm"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0425",
+      "terms": [
+        "form",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0426",
+      "terms": [
+        "form",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0427",
+      "terms": [
+        "form",
+        "surfaceForm"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0428",
+      "terms": [
+        "lastFinish",
+        "distance"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0429",
+      "terms": [
+        "lastFinish",
+        "distance"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0430",
+      "terms": [
+        "lastFinish",
+        "distance"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0431",
+      "terms": [
+        "lastFinish",
+        "distance"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0432",
+      "terms": [
+        "lastFinish",
+        "distance"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0433",
+      "terms": [
+        "lastFinish",
+        "going"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0434",
+      "terms": [
+        "lastFinish",
+        "going"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0435",
+      "terms": [
+        "lastFinish",
+        "going"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0436",
+      "terms": [
+        "lastFinish",
+        "going"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0437",
+      "terms": [
+        "lastFinish",
+        "going"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0438",
+      "terms": [
+        "lastFinish",
+        "classMove"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0439",
+      "terms": [
+        "lastFinish",
+        "classMove"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0440",
+      "terms": [
+        "lastFinish",
+        "classMove"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0441",
+      "terms": [
+        "lastFinish",
+        "classMove"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0442",
+      "terms": [
+        "lastFinish",
+        "classMove"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0443",
+      "terms": [
+        "lastFinish",
+        "trainer"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0444",
+      "terms": [
+        "lastFinish",
+        "trainer"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0445",
+      "terms": [
+        "lastFinish",
+        "trainer"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0446",
+      "terms": [
+        "lastFinish",
+        "trainer"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0447",
+      "terms": [
+        "lastFinish",
+        "trainer"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0448",
+      "terms": [
+        "lastFinish",
+        "jockey"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0449",
+      "terms": [
+        "lastFinish",
+        "jockey"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0450",
+      "terms": [
+        "lastFinish",
+        "jockey"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0451",
+      "terms": [
+        "lastFinish",
+        "jockey"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0452",
+      "terms": [
+        "lastFinish",
+        "jockey"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0453",
+      "terms": [
+        "lastFinish",
+        "experience"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0454",
+      "terms": [
+        "lastFinish",
+        "experience"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0455",
+      "terms": [
+        "lastFinish",
+        "experience"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0456",
+      "terms": [
+        "lastFinish",
+        "experience"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0457",
+      "terms": [
+        "lastFinish",
+        "experience"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0458",
+      "terms": [
+        "lastFinish",
+        "recentWins"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0459",
+      "terms": [
+        "lastFinish",
+        "recentWins"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0460",
+      "terms": [
+        "lastFinish",
+        "recentWins"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0461",
+      "terms": [
+        "lastFinish",
+        "recentWins"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0462",
+      "terms": [
+        "lastFinish",
+        "recentWins"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0463",
+      "terms": [
+        "lastFinish",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0464",
+      "terms": [
+        "lastFinish",
+        "hidden"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0465",
+      "terms": [
+        "lastFinish",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0466",
+      "terms": [
+        "lastFinish",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0467",
+      "terms": [
+        "lastFinish",
+        "hidden"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0468",
+      "terms": [
+        "lastFinish",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0469",
+      "terms": [
+        "lastFinish",
+        "surfaceForm"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0470",
+      "terms": [
+        "lastFinish",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0471",
+      "terms": [
+        "lastFinish",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0472",
+      "terms": [
+        "lastFinish",
+        "surfaceForm"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0473",
+      "terms": [
+        "distance",
+        "going"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0474",
+      "terms": [
+        "distance",
+        "going"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0475",
+      "terms": [
+        "distance",
+        "going"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0476",
+      "terms": [
+        "distance",
+        "going"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0477",
+      "terms": [
+        "distance",
+        "going"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0478",
+      "terms": [
+        "distance",
+        "classMove"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0479",
+      "terms": [
+        "distance",
+        "classMove"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0480",
+      "terms": [
+        "distance",
+        "classMove"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0481",
+      "terms": [
+        "distance",
+        "classMove"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0482",
+      "terms": [
+        "distance",
+        "classMove"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0483",
+      "terms": [
+        "distance",
+        "trainer"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0484",
+      "terms": [
+        "distance",
+        "trainer"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0485",
+      "terms": [
+        "distance",
+        "trainer"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0486",
+      "terms": [
+        "distance",
+        "trainer"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0487",
+      "terms": [
+        "distance",
+        "trainer"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0488",
+      "terms": [
+        "distance",
+        "jockey"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0489",
+      "terms": [
+        "distance",
+        "jockey"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0490",
+      "terms": [
+        "distance",
+        "jockey"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0491",
+      "terms": [
+        "distance",
+        "jockey"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0492",
+      "terms": [
+        "distance",
+        "jockey"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0493",
+      "terms": [
+        "distance",
+        "experience"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0494",
+      "terms": [
+        "distance",
+        "experience"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0495",
+      "terms": [
+        "distance",
+        "experience"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0496",
+      "terms": [
+        "distance",
+        "experience"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0497",
+      "terms": [
+        "distance",
+        "experience"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0498",
+      "terms": [
+        "distance",
+        "recentWins"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0499",
+      "terms": [
+        "distance",
+        "recentWins"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0500",
+      "terms": [
+        "distance",
+        "recentWins"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0501",
+      "terms": [
+        "distance",
+        "recentWins"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0502",
+      "terms": [
+        "distance",
+        "recentWins"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0503",
+      "terms": [
+        "distance",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0504",
+      "terms": [
+        "distance",
+        "hidden"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0505",
+      "terms": [
+        "distance",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0506",
+      "terms": [
+        "distance",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0507",
+      "terms": [
+        "distance",
+        "hidden"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0508",
+      "terms": [
+        "distance",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0509",
+      "terms": [
+        "distance",
+        "surfaceForm"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0510",
+      "terms": [
+        "distance",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0511",
+      "terms": [
+        "distance",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0512",
+      "terms": [
+        "distance",
+        "surfaceForm"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0513",
+      "terms": [
+        "going",
+        "classMove"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0514",
+      "terms": [
+        "going",
+        "classMove"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0515",
+      "terms": [
+        "going",
+        "classMove"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0516",
+      "terms": [
+        "going",
+        "classMove"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0517",
+      "terms": [
+        "going",
+        "classMove"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0518",
+      "terms": [
+        "going",
+        "trainer"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0519",
+      "terms": [
+        "going",
+        "trainer"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0520",
+      "terms": [
+        "going",
+        "trainer"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0521",
+      "terms": [
+        "going",
+        "trainer"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0522",
+      "terms": [
+        "going",
+        "trainer"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0523",
+      "terms": [
+        "going",
+        "jockey"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0524",
+      "terms": [
+        "going",
+        "jockey"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0525",
+      "terms": [
+        "going",
+        "jockey"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0526",
+      "terms": [
+        "going",
+        "jockey"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0527",
+      "terms": [
+        "going",
+        "jockey"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0528",
+      "terms": [
+        "going",
+        "experience"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0529",
+      "terms": [
+        "going",
+        "experience"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0530",
+      "terms": [
+        "going",
+        "experience"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0531",
+      "terms": [
+        "going",
+        "experience"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0532",
+      "terms": [
+        "going",
+        "experience"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0533",
+      "terms": [
+        "going",
+        "recentWins"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0534",
+      "terms": [
+        "going",
+        "recentWins"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0535",
+      "terms": [
+        "going",
+        "recentWins"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0536",
+      "terms": [
+        "going",
+        "recentWins"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0537",
+      "terms": [
+        "going",
+        "recentWins"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0538",
+      "terms": [
+        "going",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0539",
+      "terms": [
+        "going",
+        "hidden"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0540",
+      "terms": [
+        "going",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0541",
+      "terms": [
+        "going",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0542",
+      "terms": [
+        "going",
+        "hidden"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0543",
+      "terms": [
+        "going",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0544",
+      "terms": [
+        "going",
+        "surfaceForm"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0545",
+      "terms": [
+        "going",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0546",
+      "terms": [
+        "going",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0547",
+      "terms": [
+        "going",
+        "surfaceForm"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0548",
+      "terms": [
+        "classMove",
+        "trainer"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0549",
+      "terms": [
+        "classMove",
+        "trainer"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0550",
+      "terms": [
+        "classMove",
+        "trainer"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0551",
+      "terms": [
+        "classMove",
+        "trainer"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0552",
+      "terms": [
+        "classMove",
+        "trainer"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0553",
+      "terms": [
+        "classMove",
+        "jockey"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0554",
+      "terms": [
+        "classMove",
+        "jockey"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0555",
+      "terms": [
+        "classMove",
+        "jockey"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0556",
+      "terms": [
+        "classMove",
+        "jockey"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0557",
+      "terms": [
+        "classMove",
+        "jockey"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0558",
+      "terms": [
+        "classMove",
+        "experience"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0559",
+      "terms": [
+        "classMove",
+        "experience"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0560",
+      "terms": [
+        "classMove",
+        "experience"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0561",
+      "terms": [
+        "classMove",
+        "experience"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0562",
+      "terms": [
+        "classMove",
+        "experience"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0563",
+      "terms": [
+        "classMove",
+        "recentWins"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0564",
+      "terms": [
+        "classMove",
+        "recentWins"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0565",
+      "terms": [
+        "classMove",
+        "recentWins"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0566",
+      "terms": [
+        "classMove",
+        "recentWins"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0567",
+      "terms": [
+        "classMove",
+        "recentWins"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0568",
+      "terms": [
+        "classMove",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0569",
+      "terms": [
+        "classMove",
+        "hidden"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0570",
+      "terms": [
+        "classMove",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0571",
+      "terms": [
+        "classMove",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0572",
+      "terms": [
+        "classMove",
+        "hidden"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0573",
+      "terms": [
+        "classMove",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0574",
+      "terms": [
+        "classMove",
+        "surfaceForm"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0575",
+      "terms": [
+        "classMove",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0576",
+      "terms": [
+        "classMove",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0577",
+      "terms": [
+        "classMove",
+        "surfaceForm"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0578",
+      "terms": [
+        "trainer",
+        "jockey"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0579",
+      "terms": [
+        "trainer",
+        "jockey"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0580",
+      "terms": [
+        "trainer",
+        "jockey"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0581",
+      "terms": [
+        "trainer",
+        "jockey"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0582",
+      "terms": [
+        "trainer",
+        "jockey"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0583",
+      "terms": [
+        "trainer",
+        "experience"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0584",
+      "terms": [
+        "trainer",
+        "experience"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0585",
+      "terms": [
+        "trainer",
+        "experience"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0586",
+      "terms": [
+        "trainer",
+        "experience"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0587",
+      "terms": [
+        "trainer",
+        "experience"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0588",
+      "terms": [
+        "trainer",
+        "recentWins"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0589",
+      "terms": [
+        "trainer",
+        "recentWins"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0590",
+      "terms": [
+        "trainer",
+        "recentWins"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0591",
+      "terms": [
+        "trainer",
+        "recentWins"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0592",
+      "terms": [
+        "trainer",
+        "recentWins"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0593",
+      "terms": [
+        "trainer",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0594",
+      "terms": [
+        "trainer",
+        "hidden"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0595",
+      "terms": [
+        "trainer",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0596",
+      "terms": [
+        "trainer",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0597",
+      "terms": [
+        "trainer",
+        "hidden"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0598",
+      "terms": [
+        "trainer",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0599",
+      "terms": [
+        "trainer",
+        "surfaceForm"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0600",
+      "terms": [
+        "trainer",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0601",
+      "terms": [
+        "trainer",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0602",
+      "terms": [
+        "trainer",
+        "surfaceForm"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0603",
+      "terms": [
+        "jockey",
+        "experience"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0604",
+      "terms": [
+        "jockey",
+        "experience"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0605",
+      "terms": [
+        "jockey",
+        "experience"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0606",
+      "terms": [
+        "jockey",
+        "experience"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0607",
+      "terms": [
+        "jockey",
+        "experience"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0608",
+      "terms": [
+        "jockey",
+        "recentWins"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0609",
+      "terms": [
+        "jockey",
+        "recentWins"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0610",
+      "terms": [
+        "jockey",
+        "recentWins"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0611",
+      "terms": [
+        "jockey",
+        "recentWins"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0612",
+      "terms": [
+        "jockey",
+        "recentWins"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0613",
+      "terms": [
+        "jockey",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0614",
+      "terms": [
+        "jockey",
+        "hidden"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0615",
+      "terms": [
+        "jockey",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0616",
+      "terms": [
+        "jockey",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0617",
+      "terms": [
+        "jockey",
+        "hidden"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0618",
+      "terms": [
+        "jockey",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0619",
+      "terms": [
+        "jockey",
+        "surfaceForm"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0620",
+      "terms": [
+        "jockey",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0621",
+      "terms": [
+        "jockey",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0622",
+      "terms": [
+        "jockey",
+        "surfaceForm"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0623",
+      "terms": [
+        "experience",
+        "recentWins"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0624",
+      "terms": [
+        "experience",
+        "recentWins"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0625",
+      "terms": [
+        "experience",
+        "recentWins"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0626",
+      "terms": [
+        "experience",
+        "recentWins"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0627",
+      "terms": [
+        "experience",
+        "recentWins"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0628",
+      "terms": [
+        "experience",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0629",
+      "terms": [
+        "experience",
+        "hidden"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0630",
+      "terms": [
+        "experience",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0631",
+      "terms": [
+        "experience",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0632",
+      "terms": [
+        "experience",
+        "hidden"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0633",
+      "terms": [
+        "experience",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0634",
+      "terms": [
+        "experience",
+        "surfaceForm"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0635",
+      "terms": [
+        "experience",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0636",
+      "terms": [
+        "experience",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0637",
+      "terms": [
+        "experience",
+        "surfaceForm"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0638",
+      "terms": [
+        "recentWins",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0639",
+      "terms": [
+        "recentWins",
+        "hidden"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0640",
+      "terms": [
+        "recentWins",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0641",
+      "terms": [
+        "recentWins",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0642",
+      "terms": [
+        "recentWins",
+        "hidden"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0643",
+      "terms": [
+        "recentWins",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0644",
+      "terms": [
+        "recentWins",
+        "surfaceForm"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0645",
+      "terms": [
+        "recentWins",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0646",
+      "terms": [
+        "recentWins",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0647",
+      "terms": [
+        "recentWins",
+        "surfaceForm"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0648",
+      "terms": [
+        "hidden",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0649",
+      "terms": [
+        "hidden",
+        "surfaceForm"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0650",
+      "terms": [
+        "hidden",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0651",
+      "terms": [
+        "hidden",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0652",
+      "terms": [
+        "hidden",
+        "surfaceForm"
+      ],
+      "weights": [
+        -1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0653",
+      "terms": [
+        "latest",
+        "trend",
+        "or"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0654",
+      "terms": [
+        "latest",
+        "trend",
+        "ratingDrop"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0655",
+      "terms": [
+        "latest",
+        "trend",
+        "form"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0656",
+      "terms": [
+        "latest",
+        "trend",
+        "distance"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0657",
+      "terms": [
+        "latest",
+        "trend",
+        "going"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0658",
+      "terms": [
+        "latest",
+        "trend",
+        "trainer"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0659",
+      "terms": [
+        "latest",
+        "trend",
+        "jockey"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0660",
+      "terms": [
+        "latest",
+        "trend",
+        "recentWins"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0661",
+      "terms": [
+        "latest",
+        "trend",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0662",
+      "terms": [
+        "latest",
+        "trend",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0663",
+      "terms": [
+        "latest",
+        "or",
+        "ratingDrop"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0664",
+      "terms": [
+        "latest",
+        "or",
+        "form"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0665",
+      "terms": [
+        "latest",
+        "or",
+        "distance"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0666",
+      "terms": [
+        "latest",
+        "or",
+        "going"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0667",
+      "terms": [
+        "latest",
+        "or",
+        "trainer"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0668",
+      "terms": [
+        "latest",
+        "or",
+        "jockey"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0669",
+      "terms": [
+        "latest",
+        "or",
+        "recentWins"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0670",
+      "terms": [
+        "latest",
+        "or",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0671",
+      "terms": [
+        "latest",
+        "or",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0672",
+      "terms": [
+        "latest",
+        "ratingDrop",
+        "form"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0673",
+      "terms": [
+        "latest",
+        "ratingDrop",
+        "distance"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0674",
+      "terms": [
+        "latest",
+        "ratingDrop",
+        "going"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0675",
+      "terms": [
+        "latest",
+        "ratingDrop",
+        "trainer"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0676",
+      "terms": [
+        "latest",
+        "ratingDrop",
+        "jockey"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0677",
+      "terms": [
+        "latest",
+        "ratingDrop",
+        "recentWins"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0678",
+      "terms": [
+        "latest",
+        "ratingDrop",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0679",
+      "terms": [
+        "latest",
+        "ratingDrop",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0680",
+      "terms": [
+        "latest",
+        "form",
+        "distance"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0681",
+      "terms": [
+        "latest",
+        "form",
+        "going"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0682",
+      "terms": [
+        "latest",
+        "form",
+        "trainer"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0683",
+      "terms": [
+        "latest",
+        "form",
+        "jockey"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0684",
+      "terms": [
+        "latest",
+        "form",
+        "recentWins"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0685",
+      "terms": [
+        "latest",
+        "form",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0686",
+      "terms": [
+        "latest",
+        "form",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0687",
+      "terms": [
+        "latest",
+        "distance",
+        "going"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0688",
+      "terms": [
+        "latest",
+        "distance",
+        "trainer"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0689",
+      "terms": [
+        "latest",
+        "distance",
+        "jockey"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0690",
+      "terms": [
+        "latest",
+        "distance",
+        "recentWins"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0691",
+      "terms": [
+        "latest",
+        "distance",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0692",
+      "terms": [
+        "latest",
+        "distance",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0693",
+      "terms": [
+        "latest",
+        "going",
+        "trainer"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0694",
+      "terms": [
+        "latest",
+        "going",
+        "jockey"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0695",
+      "terms": [
+        "latest",
+        "going",
+        "recentWins"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0696",
+      "terms": [
+        "latest",
+        "going",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0697",
+      "terms": [
+        "latest",
+        "going",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0698",
+      "terms": [
+        "latest",
+        "trainer",
+        "jockey"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0699",
+      "terms": [
+        "latest",
+        "trainer",
+        "recentWins"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0700",
+      "terms": [
+        "latest",
+        "trainer",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0701",
+      "terms": [
+        "latest",
+        "trainer",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0702",
+      "terms": [
+        "latest",
+        "jockey",
+        "recentWins"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0703",
+      "terms": [
+        "latest",
+        "jockey",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0704",
+      "terms": [
+        "latest",
+        "jockey",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0705",
+      "terms": [
+        "latest",
+        "recentWins",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0706",
+      "terms": [
+        "latest",
+        "recentWins",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0707",
+      "terms": [
+        "latest",
+        "hidden",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0708",
+      "terms": [
+        "trend",
+        "or",
+        "ratingDrop"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0709",
+      "terms": [
+        "trend",
+        "or",
+        "form"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0710",
+      "terms": [
+        "trend",
+        "or",
+        "distance"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0711",
+      "terms": [
+        "trend",
+        "or",
+        "going"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0712",
+      "terms": [
+        "trend",
+        "or",
+        "trainer"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0713",
+      "terms": [
+        "trend",
+        "or",
+        "jockey"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0714",
+      "terms": [
+        "trend",
+        "or",
+        "recentWins"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0715",
+      "terms": [
+        "trend",
+        "or",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0716",
+      "terms": [
+        "trend",
+        "or",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0717",
+      "terms": [
+        "trend",
+        "ratingDrop",
+        "form"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0718",
+      "terms": [
+        "trend",
+        "ratingDrop",
+        "distance"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0719",
+      "terms": [
+        "trend",
+        "ratingDrop",
+        "going"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0720",
+      "terms": [
+        "trend",
+        "ratingDrop",
+        "trainer"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0721",
+      "terms": [
+        "trend",
+        "ratingDrop",
+        "jockey"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0722",
+      "terms": [
+        "trend",
+        "ratingDrop",
+        "recentWins"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0723",
+      "terms": [
+        "trend",
+        "ratingDrop",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0724",
+      "terms": [
+        "trend",
+        "ratingDrop",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0725",
+      "terms": [
+        "trend",
+        "form",
+        "distance"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0726",
+      "terms": [
+        "trend",
+        "form",
+        "going"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0727",
+      "terms": [
+        "trend",
+        "form",
+        "trainer"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0728",
+      "terms": [
+        "trend",
+        "form",
+        "jockey"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0729",
+      "terms": [
+        "trend",
+        "form",
+        "recentWins"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0730",
+      "terms": [
+        "trend",
+        "form",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0731",
+      "terms": [
+        "trend",
+        "form",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0732",
+      "terms": [
+        "trend",
+        "distance",
+        "going"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0733",
+      "terms": [
+        "trend",
+        "distance",
+        "trainer"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0734",
+      "terms": [
+        "trend",
+        "distance",
+        "jockey"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0735",
+      "terms": [
+        "trend",
+        "distance",
+        "recentWins"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0736",
+      "terms": [
+        "trend",
+        "distance",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0737",
+      "terms": [
+        "trend",
+        "distance",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0738",
+      "terms": [
+        "trend",
+        "going",
+        "trainer"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0739",
+      "terms": [
+        "trend",
+        "going",
+        "jockey"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0740",
+      "terms": [
+        "trend",
+        "going",
+        "recentWins"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0741",
+      "terms": [
+        "trend",
+        "going",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0742",
+      "terms": [
+        "trend",
+        "going",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0743",
+      "terms": [
+        "trend",
+        "trainer",
+        "jockey"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0744",
+      "terms": [
+        "trend",
+        "trainer",
+        "recentWins"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0745",
+      "terms": [
+        "trend",
+        "trainer",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0746",
+      "terms": [
+        "trend",
+        "trainer",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0747",
+      "terms": [
+        "trend",
+        "jockey",
+        "recentWins"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0748",
+      "terms": [
+        "trend",
+        "jockey",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0749",
+      "terms": [
+        "trend",
+        "jockey",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0750",
+      "terms": [
+        "trend",
+        "recentWins",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0751",
+      "terms": [
+        "trend",
+        "recentWins",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0752",
+      "terms": [
+        "trend",
+        "hidden",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0753",
+      "terms": [
+        "or",
+        "ratingDrop",
+        "form"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0754",
+      "terms": [
+        "or",
+        "ratingDrop",
+        "distance"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0755",
+      "terms": [
+        "or",
+        "ratingDrop",
+        "going"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0756",
+      "terms": [
+        "or",
+        "ratingDrop",
+        "trainer"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0757",
+      "terms": [
+        "or",
+        "ratingDrop",
+        "jockey"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0758",
+      "terms": [
+        "or",
+        "ratingDrop",
+        "recentWins"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0759",
+      "terms": [
+        "or",
+        "ratingDrop",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0760",
+      "terms": [
+        "or",
+        "ratingDrop",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0761",
+      "terms": [
+        "or",
+        "form",
+        "distance"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0762",
+      "terms": [
+        "or",
+        "form",
+        "going"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0763",
+      "terms": [
+        "or",
+        "form",
+        "trainer"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0764",
+      "terms": [
+        "or",
+        "form",
+        "jockey"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0765",
+      "terms": [
+        "or",
+        "form",
+        "recentWins"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0766",
+      "terms": [
+        "or",
+        "form",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0767",
+      "terms": [
+        "or",
+        "form",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0768",
+      "terms": [
+        "or",
+        "distance",
+        "going"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0769",
+      "terms": [
+        "or",
+        "distance",
+        "trainer"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0770",
+      "terms": [
+        "or",
+        "distance",
+        "jockey"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0771",
+      "terms": [
+        "or",
+        "distance",
+        "recentWins"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0772",
+      "terms": [
+        "or",
+        "distance",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0773",
+      "terms": [
+        "or",
+        "distance",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0774",
+      "terms": [
+        "or",
+        "going",
+        "trainer"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0775",
+      "terms": [
+        "or",
+        "going",
+        "jockey"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0776",
+      "terms": [
+        "or",
+        "going",
+        "recentWins"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0777",
+      "terms": [
+        "or",
+        "going",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0778",
+      "terms": [
+        "or",
+        "going",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0779",
+      "terms": [
+        "or",
+        "trainer",
+        "jockey"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0780",
+      "terms": [
+        "or",
+        "trainer",
+        "recentWins"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0781",
+      "terms": [
+        "or",
+        "trainer",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0782",
+      "terms": [
+        "or",
+        "trainer",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0783",
+      "terms": [
+        "or",
+        "jockey",
+        "recentWins"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0784",
+      "terms": [
+        "or",
+        "jockey",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0785",
+      "terms": [
+        "or",
+        "jockey",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0786",
+      "terms": [
+        "or",
+        "recentWins",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0787",
+      "terms": [
+        "or",
+        "recentWins",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0788",
+      "terms": [
+        "or",
+        "hidden",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0789",
+      "terms": [
+        "ratingDrop",
+        "form",
+        "distance"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0790",
+      "terms": [
+        "ratingDrop",
+        "form",
+        "going"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0791",
+      "terms": [
+        "ratingDrop",
+        "form",
+        "trainer"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0792",
+      "terms": [
+        "ratingDrop",
+        "form",
+        "jockey"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0793",
+      "terms": [
+        "ratingDrop",
+        "form",
+        "recentWins"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0794",
+      "terms": [
+        "ratingDrop",
+        "form",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0795",
+      "terms": [
+        "ratingDrop",
+        "form",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0796",
+      "terms": [
+        "ratingDrop",
+        "distance",
+        "going"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0797",
+      "terms": [
+        "ratingDrop",
+        "distance",
+        "trainer"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0798",
+      "terms": [
+        "ratingDrop",
+        "distance",
+        "jockey"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0799",
+      "terms": [
+        "ratingDrop",
+        "distance",
+        "recentWins"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0800",
+      "terms": [
+        "ratingDrop",
+        "distance",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0801",
+      "terms": [
+        "ratingDrop",
+        "distance",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0802",
+      "terms": [
+        "ratingDrop",
+        "going",
+        "trainer"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0803",
+      "terms": [
+        "ratingDrop",
+        "going",
+        "jockey"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0804",
+      "terms": [
+        "ratingDrop",
+        "going",
+        "recentWins"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0805",
+      "terms": [
+        "ratingDrop",
+        "going",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0806",
+      "terms": [
+        "ratingDrop",
+        "going",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0807",
+      "terms": [
+        "ratingDrop",
+        "trainer",
+        "jockey"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0808",
+      "terms": [
+        "ratingDrop",
+        "trainer",
+        "recentWins"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0809",
+      "terms": [
+        "ratingDrop",
+        "trainer",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0810",
+      "terms": [
+        "ratingDrop",
+        "trainer",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0811",
+      "terms": [
+        "ratingDrop",
+        "jockey",
+        "recentWins"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0812",
+      "terms": [
+        "ratingDrop",
+        "jockey",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0813",
+      "terms": [
+        "ratingDrop",
+        "jockey",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0814",
+      "terms": [
+        "ratingDrop",
+        "recentWins",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0815",
+      "terms": [
+        "ratingDrop",
+        "recentWins",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0816",
+      "terms": [
+        "ratingDrop",
+        "hidden",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0817",
+      "terms": [
+        "form",
+        "distance",
+        "going"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0818",
+      "terms": [
+        "form",
+        "distance",
+        "trainer"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0819",
+      "terms": [
+        "form",
+        "distance",
+        "jockey"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0820",
+      "terms": [
+        "form",
+        "distance",
+        "recentWins"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0821",
+      "terms": [
+        "form",
+        "distance",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0822",
+      "terms": [
+        "form",
+        "distance",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0823",
+      "terms": [
+        "form",
+        "going",
+        "trainer"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0824",
+      "terms": [
+        "form",
+        "going",
+        "jockey"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0825",
+      "terms": [
+        "form",
+        "going",
+        "recentWins"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0826",
+      "terms": [
+        "form",
+        "going",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0827",
+      "terms": [
+        "form",
+        "going",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0828",
+      "terms": [
+        "form",
+        "trainer",
+        "jockey"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0829",
+      "terms": [
+        "form",
+        "trainer",
+        "recentWins"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0830",
+      "terms": [
+        "form",
+        "trainer",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0831",
+      "terms": [
+        "form",
+        "trainer",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0832",
+      "terms": [
+        "form",
+        "jockey",
+        "recentWins"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0833",
+      "terms": [
+        "form",
+        "jockey",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0834",
+      "terms": [
+        "form",
+        "jockey",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0835",
+      "terms": [
+        "form",
+        "recentWins",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0836",
+      "terms": [
+        "form",
+        "recentWins",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0837",
+      "terms": [
+        "form",
+        "hidden",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0838",
+      "terms": [
+        "distance",
+        "going",
+        "trainer"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0839",
+      "terms": [
+        "distance",
+        "going",
+        "jockey"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0840",
+      "terms": [
+        "distance",
+        "going",
+        "recentWins"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0841",
+      "terms": [
+        "distance",
+        "going",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0842",
+      "terms": [
+        "distance",
+        "going",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0843",
+      "terms": [
+        "distance",
+        "trainer",
+        "jockey"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0844",
+      "terms": [
+        "distance",
+        "trainer",
+        "recentWins"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0845",
+      "terms": [
+        "distance",
+        "trainer",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0846",
+      "terms": [
+        "distance",
+        "trainer",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0847",
+      "terms": [
+        "distance",
+        "jockey",
+        "recentWins"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0848",
+      "terms": [
+        "distance",
+        "jockey",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0849",
+      "terms": [
+        "distance",
+        "jockey",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0850",
+      "terms": [
+        "distance",
+        "recentWins",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0851",
+      "terms": [
+        "distance",
+        "recentWins",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0852",
+      "terms": [
+        "distance",
+        "hidden",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0853",
+      "terms": [
+        "going",
+        "trainer",
+        "jockey"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0854",
+      "terms": [
+        "going",
+        "trainer",
+        "recentWins"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0855",
+      "terms": [
+        "going",
+        "trainer",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0856",
+      "terms": [
+        "going",
+        "trainer",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0857",
+      "terms": [
+        "going",
+        "jockey",
+        "recentWins"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0858",
+      "terms": [
+        "going",
+        "jockey",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0859",
+      "terms": [
+        "going",
+        "jockey",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0860",
+      "terms": [
+        "going",
+        "recentWins",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0861",
+      "terms": [
+        "going",
+        "recentWins",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0862",
+      "terms": [
+        "going",
+        "hidden",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0863",
+      "terms": [
+        "trainer",
+        "jockey",
+        "recentWins"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0864",
+      "terms": [
+        "trainer",
+        "jockey",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0865",
+      "terms": [
+        "trainer",
+        "jockey",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0866",
+      "terms": [
+        "trainer",
+        "recentWins",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0867",
+      "terms": [
+        "trainer",
+        "recentWins",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0868",
+      "terms": [
+        "trainer",
+        "hidden",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0869",
+      "terms": [
+        "jockey",
+        "recentWins",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0870",
+      "terms": [
+        "jockey",
+        "recentWins",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0871",
+      "terms": [
+        "jockey",
+        "hidden",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0872",
+      "terms": [
+        "recentWins",
+        "hidden",
+        "surfaceForm"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0873",
+      "terms": [
+        "tpr",
+        "latest"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0874",
+      "terms": [
+        "tpr",
+        "latest"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0875",
+      "terms": [
+        "tpr",
+        "form"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0876",
+      "terms": [
+        "tpr",
+        "form"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0877",
+      "terms": [
+        "tpr",
+        "distance"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0878",
+      "terms": [
+        "tpr",
+        "distance"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0879",
+      "terms": [
+        "tpr",
+        "trainer"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0880",
+      "terms": [
+        "tpr",
+        "trainer"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0881",
+      "terms": [
+        "tpr",
+        "experience"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0882",
+      "terms": [
+        "tpr",
+        "experience"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0883",
+      "terms": [
+        "tpr",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0884",
+      "terms": [
+        "tpr",
+        "hidden"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0885",
+      "terms": [
+        "tpr",
+        "ratingDrop"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0886",
+      "terms": [
+        "tpr",
+        "ratingDrop"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0887",
+      "terms": [
+        "traffic",
+        "latest"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0888",
+      "terms": [
+        "traffic",
+        "latest"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0889",
+      "terms": [
+        "traffic",
+        "form"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0890",
+      "terms": [
+        "traffic",
+        "form"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0891",
+      "terms": [
+        "traffic",
+        "distance"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0892",
+      "terms": [
+        "traffic",
+        "distance"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0893",
+      "terms": [
+        "traffic",
+        "trainer"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0894",
+      "terms": [
+        "traffic",
+        "trainer"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0895",
+      "terms": [
+        "traffic",
+        "experience"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0896",
+      "terms": [
+        "traffic",
+        "experience"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0897",
+      "terms": [
+        "traffic",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0898",
+      "terms": [
+        "traffic",
+        "hidden"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0899",
+      "terms": [
+        "traffic",
+        "ratingDrop"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0900",
+      "terms": [
+        "traffic",
+        "ratingDrop"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0901",
+      "terms": [
+        "finishingComment",
+        "latest"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0902",
+      "terms": [
+        "finishingComment",
+        "latest"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0903",
+      "terms": [
+        "finishingComment",
+        "form"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0904",
+      "terms": [
+        "finishingComment",
+        "form"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0905",
+      "terms": [
+        "finishingComment",
+        "distance"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0906",
+      "terms": [
+        "finishingComment",
+        "distance"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0907",
+      "terms": [
+        "finishingComment",
+        "trainer"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0908",
+      "terms": [
+        "finishingComment",
+        "trainer"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0909",
+      "terms": [
+        "finishingComment",
+        "experience"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0910",
+      "terms": [
+        "finishingComment",
+        "experience"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0911",
+      "terms": [
+        "finishingComment",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0912",
+      "terms": [
+        "finishingComment",
+        "hidden"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0913",
+      "terms": [
+        "finishingComment",
+        "ratingDrop"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0914",
+      "terms": [
+        "finishingComment",
+        "ratingDrop"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0915",
+      "terms": [
+        "completion",
+        "latest"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0916",
+      "terms": [
+        "completion",
+        "latest"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0917",
+      "terms": [
+        "completion",
+        "form"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0918",
+      "terms": [
+        "completion",
+        "form"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0919",
+      "terms": [
+        "completion",
+        "distance"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0920",
+      "terms": [
+        "completion",
+        "distance"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0921",
+      "terms": [
+        "completion",
+        "trainer"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0922",
+      "terms": [
+        "completion",
+        "trainer"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0923",
+      "terms": [
+        "completion",
+        "experience"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0924",
+      "terms": [
+        "completion",
+        "experience"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0925",
+      "terms": [
+        "completion",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0926",
+      "terms": [
+        "completion",
+        "hidden"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0927",
+      "terms": [
+        "completion",
+        "ratingDrop"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0928",
+      "terms": [
+        "completion",
+        "ratingDrop"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0929",
+      "terms": [
+        "age",
+        "latest"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0930",
+      "terms": [
+        "age",
+        "latest"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0931",
+      "terms": [
+        "age",
+        "form"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0932",
+      "terms": [
+        "age",
+        "form"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0933",
+      "terms": [
+        "age",
+        "distance"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0934",
+      "terms": [
+        "age",
+        "distance"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0935",
+      "terms": [
+        "age",
+        "trainer"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0936",
+      "terms": [
+        "age",
+        "trainer"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0937",
+      "terms": [
+        "age",
+        "experience"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0938",
+      "terms": [
+        "age",
+        "experience"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0939",
+      "terms": [
+        "age",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0940",
+      "terms": [
+        "age",
+        "hidden"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0941",
+      "terms": [
+        "age",
+        "ratingDrop"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0942",
+      "terms": [
+        "age",
+        "ratingDrop"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0943",
+      "terms": [
+        "tissue",
+        "latest"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0944",
+      "terms": [
+        "tissue",
+        "latest"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0945",
+      "terms": [
+        "tissue",
+        "form"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0946",
+      "terms": [
+        "tissue",
+        "form"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0947",
+      "terms": [
+        "tissue",
+        "distance"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0948",
+      "terms": [
+        "tissue",
+        "distance"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0949",
+      "terms": [
+        "tissue",
+        "trainer"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0950",
+      "terms": [
+        "tissue",
+        "trainer"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0951",
+      "terms": [
+        "tissue",
+        "experience"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0952",
+      "terms": [
+        "tissue",
+        "experience"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0953",
+      "terms": [
+        "tissue",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0954",
+      "terms": [
+        "tissue",
+        "hidden"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0955",
+      "terms": [
+        "tissue",
+        "ratingDrop"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0956",
+      "terms": [
+        "tissue",
+        "ratingDrop"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0957",
+      "terms": [
+        "market",
+        "latest"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0958",
+      "terms": [
+        "market",
+        "latest"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0959",
+      "terms": [
+        "market",
+        "form"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0960",
+      "terms": [
+        "market",
+        "form"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0961",
+      "terms": [
+        "market",
+        "distance"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0962",
+      "terms": [
+        "market",
+        "distance"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0963",
+      "terms": [
+        "market",
+        "trainer"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0964",
+      "terms": [
+        "market",
+        "trainer"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0965",
+      "terms": [
+        "market",
+        "experience"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0966",
+      "terms": [
+        "market",
+        "experience"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0967",
+      "terms": [
+        "market",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0968",
+      "terms": [
+        "market",
+        "hidden"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0969",
+      "terms": [
+        "market",
+        "ratingDrop"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0970",
+      "terms": [
+        "market",
+        "ratingDrop"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0971",
+      "terms": [
+        "speedAgainstMarket",
+        "latest"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0972",
+      "terms": [
+        "speedAgainstMarket",
+        "latest"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0973",
+      "terms": [
+        "speedAgainstMarket",
+        "form"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0974",
+      "terms": [
+        "speedAgainstMarket",
+        "form"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0975",
+      "terms": [
+        "speedAgainstMarket",
+        "distance"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0976",
+      "terms": [
+        "speedAgainstMarket",
+        "distance"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0977",
+      "terms": [
+        "speedAgainstMarket",
+        "trainer"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0978",
+      "terms": [
+        "speedAgainstMarket",
+        "trainer"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0979",
+      "terms": [
+        "speedAgainstMarket",
+        "experience"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0980",
+      "terms": [
+        "speedAgainstMarket",
+        "experience"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0981",
+      "terms": [
+        "speedAgainstMarket",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0982",
+      "terms": [
+        "speedAgainstMarket",
+        "hidden"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0983",
+      "terms": [
+        "speedAgainstMarket",
+        "ratingDrop"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0984",
+      "terms": [
+        "speedAgainstMarket",
+        "ratingDrop"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0985",
+      "terms": [
+        "formAgainstMarket",
+        "latest"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0986",
+      "terms": [
+        "formAgainstMarket",
+        "latest"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0987",
+      "terms": [
+        "formAgainstMarket",
+        "form"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0988",
+      "terms": [
+        "formAgainstMarket",
+        "form"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0989",
+      "terms": [
+        "formAgainstMarket",
+        "distance"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0990",
+      "terms": [
+        "formAgainstMarket",
+        "distance"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0991",
+      "terms": [
+        "formAgainstMarket",
+        "trainer"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0992",
+      "terms": [
+        "formAgainstMarket",
+        "trainer"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0993",
+      "terms": [
+        "formAgainstMarket",
+        "experience"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0994",
+      "terms": [
+        "formAgainstMarket",
+        "experience"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0995",
+      "terms": [
+        "formAgainstMarket",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0996",
+      "terms": [
+        "formAgainstMarket",
+        "hidden"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0997",
+      "terms": [
+        "formAgainstMarket",
+        "ratingDrop"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0998",
+      "terms": [
+        "formAgainstMarket",
+        "ratingDrop"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R0999",
+      "terms": [
+        "positionCoverage",
+        "latest"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R1000",
+      "terms": [
+        "positionCoverage",
+        "latest"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R1001",
+      "terms": [
+        "positionCoverage",
+        "form"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R1002",
+      "terms": [
+        "positionCoverage",
+        "form"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R1003",
+      "terms": [
+        "positionCoverage",
+        "distance"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R1004",
+      "terms": [
+        "positionCoverage",
+        "distance"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R1005",
+      "terms": [
+        "positionCoverage",
+        "trainer"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R1006",
+      "terms": [
+        "positionCoverage",
+        "trainer"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R1007",
+      "terms": [
+        "positionCoverage",
+        "experience"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R1008",
+      "terms": [
+        "positionCoverage",
+        "experience"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R1009",
+      "terms": [
+        "positionCoverage",
+        "hidden"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R1010",
+      "terms": [
+        "positionCoverage",
+        "hidden"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R1011",
+      "terms": [
+        "positionCoverage",
+        "ratingDrop"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R1012",
+      "terms": [
+        "positionCoverage",
+        "ratingDrop"
+      ],
+      "weights": [
+        2,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R1013",
+      "terms": [
+        "latest",
+        "trend",
+        "trainer",
+        "distance"
+      ],
+      "weights": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "required": 3
+    },
+    {
+      "id": "R1014",
+      "terms": [
+        "latest",
+        "ratingDrop",
+        "hidden",
+        "going"
+      ],
+      "weights": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "required": 3
+    },
+    {
+      "id": "R1015",
+      "terms": [
+        "form",
+        "recentWins",
+        "distance",
+        "experience"
+      ],
+      "weights": [
+        2,
+        1,
+        1,
+        -1
+      ],
+      "required": 3
+    },
+    {
+      "id": "R1016",
+      "terms": [
+        "form",
+        "completion",
+        "trainer",
+        "lastFinish"
+      ],
+      "weights": [
+        1,
+        2,
+        1,
+        1
+      ],
+      "required": 3
+    },
+    {
+      "id": "R1017",
+      "terms": [
+        "market",
+        "speedAgainstMarket",
+        "formAgainstMarket"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "required": 2
+    },
+    {
+      "id": "R1018",
+      "terms": [
+        "latest",
+        "hidden",
+        "traffic",
+        "finishingComment"
+      ],
+      "weights": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "required": 3
+    },
+    {
+      "id": "R1019",
+      "terms": [
+        "surfaceForm",
+        "distance",
+        "going",
+        "latest"
+      ],
+      "weights": [
+        1,
+        1,
+        1,
+        2
+      ],
+      "required": 3
+    },
+    {
+      "id": "R1020",
+      "terms": [
+        "latest",
+        "trend",
+        "jockey",
+        "experience"
+      ],
+      "weights": [
+        1,
+        2,
+        1,
+        -1
+      ],
+      "required": 3
+    }
+  ],
+  "gates": [
+    {
+      "id": "all",
+      "description": "All races in population"
+    },
+    {
+      "id": "short",
+      "description": "Flat up to 1,320 yd; jumps up to 3,740 yd"
+    },
+    {
+      "id": "middle",
+      "description": "Flat above 1,320 and below 2,200 yd; jumps above 3,740 and below 4,840 yd"
+    },
+    {
+      "id": "staying",
+      "description": "Flat from 2,200 yd; jumps from 4,840 yd"
+    },
+    {
+      "id": "class1-3",
+      "description": "Official classes 1 to 3"
+    },
+    {
+      "id": "class4",
+      "description": "Official class 4"
+    },
+    {
+      "id": "class5",
+      "description": "Official class 5"
+    },
+    {
+      "id": "class6-7",
+      "description": "Official classes 6 or 7"
+    },
+    {
+      "id": "class-unknown",
+      "description": "Official class missing or outside 1 to 7"
+    },
+    {
+      "id": "small",
+      "description": "2 to 7 verified starters"
+    },
+    {
+      "id": "medium",
+      "description": "8 to 11 verified starters"
+    },
+    {
+      "id": "large",
+      "description": "At least 12 verified starters"
+    },
+    {
+      "id": "soft",
+      "description": "Going mentions soft, heavy, or yielding"
+    },
+    {
+      "id": "good",
+      "description": "Going mentions good without soft, heavy, yielding or firm"
+    },
+    {
+      "id": "firm",
+      "description": "Going mentions firm without soft, heavy or yielding"
+    },
+    {
+      "id": "aw-slow",
+      "description": "AW going mentions slow"
+    },
+    {
+      "id": "aw-other",
+      "description": "Known AW going without slow"
+    },
+    {
+      "id": "novice",
+      "description": "Race title includes novice or maiden"
+    },
+    {
+      "id": "experienced",
+      "description": "At least half the field have six or more earlier retained runs"
+    },
+    {
+      "id": "short-large",
+      "description": "Short distance and at least 12 starters"
+    },
+    {
+      "id": "short-small",
+      "description": "Short distance and at most seven starters"
+    },
+    {
+      "id": "staying-soft",
+      "description": "Staying distance and soft/heavy/yielding going"
+    },
+    {
+      "id": "class5-small",
+      "description": "Class 5 and at most seven starters"
+    },
+    {
+      "id": "class4-large",
+      "description": "Class 4 and at least 12 starters"
+    },
+    {
+      "id": "preoff-board",
+      "description": "Complete verified pre-off quote board"
+    }
+  ],
+  "populations": [
+    "AW/H",
+    "AW/N",
+    "TURF/H",
+    "TURF/N",
+    "HURDLE/H",
+    "HURDLE/N",
+    "CHASE/H",
+    "CHASE/N"
+  ],
+  "boardVariants": [
+    {
+      "id": "top",
+      "description": "Back the top-ranked eligible runner"
+    },
+    {
+      "id": "gap",
+      "description": "Top score must lead runner-up by at least 0.15"
+    },
+    {
+      "id": "strong",
+      "description": "Top score must be at least 0.55"
+    },
+    {
+      "id": "quoted-middle",
+      "description": "Top selection must have captured decimal odds between 3 and 12 inclusive"
+    },
+    {
+      "id": "quoted-long",
+      "description": "Top selection must have captured decimal odds of at least 8 and score at least 0.20"
+    }
+  ],
+  "sourcePins": {
+    "docs/all-racing-t1-t2-historical-pattern-discovery.ndjson.gz": "5133539ca6a0ae1adb14f95802b5595cc72cc89af119245fefb29d79254b3e2c",
+    "data/research/independent-specialist-model-discovery/race-runner-foundation.ndjson.gz": "25ea8d67c2d24e28d534c978f44b9c80d845b5de501e2fd6e316e969ee4e5088",
+    "data/research/specialist-model-development-phase-2/features.ndjson.gz": "1e5cf3559634ee935a4ca5bdfd6dda730e4c57981a309698b6b24585e7dabef2",
+    "data/research/distance-aptitude-controlled-experiment/same-surface-evidence.ndjson.gz": "66cd1571d642cf715c2807df61eacf3f8d3c68d1adb3cb10c0e7167d1563cfa9"
+  },
+  "experimentColumns": [
+    "ruleIndex",
+    "domainRaces",
+    "rankedRaces",
+    "bets",
+    "winners",
+    "spProfit",
+    "roi"
+  ],
+  "ruleIndex": "population index × gate count × board variant count + gate index × board variant count + board variant index",
+  "featuresBasis": "Verified starter race midranks −1 to +1. Ranking = sum of present ranks × signed weights / total absolute weight. Missing = neutral only when minimum present passes. At least two rankable starters. Ties ascending runner UUID. No SP in scoring or gating.",
+  "selectionBook": "Base64 uint8 arrays over dictionary index. top 255 is unavailable. mask uses one bit per board variant. Filter dictionary population/gate and require bit. One run per individual rule.",
+  "labels": "No holdout. Verified final SP used as objective after candidate selection, including shortlist and collision priority. Annual and evidence slices use the same fitted rule.",
+  "dedup": "Exact SHA-256 of race index and runner index on each positive list. Featured duplicates removed. Every searched candidate remains in the experiment log.",
+  "portfolio": "Profit champion and distinct ROI champion per population with >=100 bets and positive net. Order by searched SP profit, ROI, terms then rule ID. First nomination wins. No stake on uncovered fields. Union sensitivity counts each unique race/runner once.",
+  "settlement": "£1 per picked verified starter. Gross = final SP × fractional winner credit; net = gross − £1; expected = normalized inverse final SP.",
+  "thresholds": {
+    "minFeatured": 100,
+    "minSmall": 20
+  }
+}

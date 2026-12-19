@@ -1,0 +1,1315 @@
+{
+  "label": "synthetic workflow demonstration, never a real pre-off record",
+  "first": [
+    {
+      "race": "synthetic-aw",
+      "status": "recorded"
+    },
+    {
+      "race": "synthetic-nh",
+      "status": "recorded"
+    },
+    {
+      "race": "synthetic-gap",
+      "status": "recorded"
+    }
+  ],
+  "repeat": [
+    {
+      "race": "synthetic-aw",
+      "status": "already recorded"
+    },
+    {
+      "race": "synthetic-nh",
+      "status": "already recorded"
+    },
+    {
+      "race": "synthetic-gap",
+      "status": "already recorded"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "synthetic-aw",
+      "provider": "provider-synthetic-aw",
+      "course": "Kempton",
+      "off": "2026-12-06T15:00:00Z",
+      "population": "AW/H",
+      "source": "Sporting Life racecard-next-data",
+      "capturedAt": "2026-12-06T14:45:00Z",
+      "retrievedAt": "2026-12-06T14:49:00Z",
+      "cutoff": "2026-12-06T14:50:00.000Z",
+      "generatedAt": "2026-12-06T14:50:20.000Z",
+      "status": "SELECTED",
+      "runner": "synthetic-aw-c",
+      "rule": "R0462|AW/H|small|strong",
+      "blockedBy": null,
+      "field": 3,
+      "rosterChanges": null,
+      "roster": [
+        {
+          "id": "synthetic-aw-a",
+          "horse": "horse-a",
+          "ride": "synthetic-aw-ride-a",
+          "providerHorse": "provider-a",
+          "status": "RUNNER",
+          "name": "Test a",
+          "quote": 8,
+          "bookmakerQuotes": [
+            {
+              "bookmaker": "Test bookmaker",
+              "odds": "7/1",
+              "decimalOdds": 8
+            }
+          ]
+        },
+        {
+          "id": "synthetic-aw-b",
+          "horse": "horse-b",
+          "ride": "synthetic-aw-ride-b",
+          "providerHorse": "provider-b",
+          "status": "RUNNER",
+          "name": "Test b",
+          "quote": 8,
+          "bookmakerQuotes": [
+            {
+              "bookmaker": "Test bookmaker",
+              "odds": "7/1",
+              "decimalOdds": 8
+            }
+          ]
+        },
+        {
+          "id": "synthetic-aw-c",
+          "horse": "horse-c",
+          "ride": "synthetic-aw-ride-c",
+          "providerHorse": "provider-c",
+          "status": "DOUBTFUL",
+          "name": "Test c",
+          "quote": 8,
+          "bookmakerQuotes": [
+            {
+              "bookmaker": "Test bookmaker",
+              "odds": "7/1",
+              "decimalOdds": 8
+            }
+          ]
+        }
+      ],
+      "features": {
+        "synthetic-aw-a": {
+          "form": {
+            "value": 0.6666666666666667,
+            "availableAt": "2026-12-06T14:49:00Z",
+            "source": "synthetic exact history membership",
+            "version": "retained-form-cohort-v1",
+            "calculationVersion": "specialist-frozen-features-v1",
+            "timing": "A",
+            "inputs": [
+              {
+                "race": "prior1",
+                "runner": "prior1-a",
+                "availableAt": "2026-11-15T16:00:00Z",
+                "timing": "A",
+                "source": "synthetic official full result"
+              }
+            ]
+          },
+          "lastFinish": {
+            "value": -2,
+            "availableAt": "2026-12-06T14:49:00Z",
+            "source": "synthetic exact history membership",
+            "version": "retained-form-cohort-v1",
+            "calculationVersion": "specialist-frozen-features-v1",
+            "timing": "A",
+            "inputs": [
+              {
+                "race": "prior1",
+                "runner": "prior1-a",
+                "availableAt": "2026-11-15T16:00:00Z",
+                "timing": "A",
+                "source": "synthetic official full result"
+              }
+            ]
+          },
+          "going": {
+            "value": 0.6666666666666667,
+            "availableAt": "2026-12-06T14:49:00Z",
+            "source": "synthetic exact history membership",
+            "version": "retained-form-cohort-v1",
+            "calculationVersion": "specialist-frozen-features-v1",
+            "timing": "A",
+            "inputs": [
+              {
+                "race": "prior1",
+                "runner": "prior1-a",
+                "availableAt": "2026-11-15T16:00:00Z",
+                "timing": "A",
+                "source": "synthetic official full result"
+              }
+            ]
+          },
+          "classMove": {
+            "value": 0,
+            "availableAt": "2026-12-06T14:49:00Z",
+            "source": "synthetic exact history membership",
+            "version": "retained-form-cohort-v1",
+            "calculationVersion": "specialist-frozen-features-v1",
+            "timing": "A",
+            "inputs": [
+              {
+                "race": "prior1",
+                "runner": "prior1-a",
+                "availableAt": "2026-11-15T16:00:00Z",
+                "timing": "A",
+                "source": "synthetic official full result"
+              }
+            ]
+          },
+          "recentWins": {
+            "value": 0,
+            "availableAt": "2026-12-06T14:49:00Z",
+            "source": "synthetic exact history membership",
+            "version": "verified-discovery-cohort-v1",
+            "calculationVersion": "specialist-frozen-features-v1",
+            "timing": "A",
+            "inputs": [
+              {
+                "race": "prior2",
+                "runner": "prior2-a",
+                "availableAt": "2026-11-20T16:00:00Z",
+                "timing": "A",
+                "source": "synthetic official full result"
+              }
+            ]
+          }
+        },
+        "synthetic-aw-b": {
+          "form": {
+            "value": 0.33333333333333337,
+            "availableAt": "2026-12-06T14:49:00Z",
+            "source": "synthetic exact history membership",
+            "version": "retained-form-cohort-v1",
+            "calculationVersion": "specialist-frozen-features-v1",
+            "timing": "A",
+            "inputs": [
+              {
+                "race": "prior1",
+                "runner": "prior1-b",
+                "availableAt": "2026-11-15T16:00:00Z",
+                "timing": "A",
+                "source": "synthetic official full result"
+              }
+            ]
+          },
+          "lastFinish": {
+            "value": -3,
+            "availableAt": "2026-12-06T14:49:00Z",
+            "source": "synthetic exact history membership",
+            "version": "retained-form-cohort-v1",
+            "calculationVersion": "specialist-frozen-features-v1",
+            "timing": "A",
+            "inputs": [
+              {
+                "race": "prior1",
+                "runner": "prior1-b",
+                "availableAt": "2026-11-15T16:00:00Z",
+                "timing": "A",
+                "source": "synthetic official full result"
+              }
+            ]
+          },
+          "going": {
+            "value": 0.33333333333333337,
+            "availableAt": "2026-12-06T14:49:00Z",
+            "source": "synthetic exact history membership",
+            "version": "retained-form-cohort-v1",
+            "calculationVersion": "specialist-frozen-features-v1",
+            "timing": "A",
+            "inputs": [
+              {
+                "race": "prior1",
+                "runner": "prior1-b",
+                "availableAt": "2026-11-15T16:00:00Z",
+                "timing": "A",
+                "source": "synthetic official full result"
+              }
+            ]
+          },
+          "classMove": {
+            "value": 0,
+            "availableAt": "2026-12-06T14:49:00Z",
+            "source": "synthetic exact history membership",
+            "version": "retained-form-cohort-v1",
+            "calculationVersion": "specialist-frozen-features-v1",
+            "timing": "A",
+            "inputs": [
+              {
+                "race": "prior1",
+                "runner": "prior1-b",
+                "availableAt": "2026-11-15T16:00:00Z",
+                "timing": "A",
+                "source": "synthetic official full result"
+              }
+            ]
+          },
+          "recentWins": {
+            "value": 0,
+            "availableAt": "2026-12-06T14:49:00Z",
+            "source": "synthetic exact history membership",
+            "version": "verified-discovery-cohort-v1",
+            "calculationVersion": "specialist-frozen-features-v1",
+            "timing": "A",
+            "inputs": [
+              {
+                "race": "prior2",
+                "runner": "prior2-b",
+                "availableAt": "2026-11-20T16:00:00Z",
+                "timing": "A",
+                "source": "synthetic official full result"
+              }
+            ]
+          }
+        },
+        "synthetic-aw-c": {
+          "form": {
+            "value": 0,
+            "availableAt": "2026-12-06T14:49:00Z",
+            "source": "synthetic exact history membership",
+            "version": "retained-form-cohort-v1",
+            "calculationVersion": "specialist-frozen-features-v1",
+            "timing": "A",
+            "inputs": [
+              {
+                "race": "prior1",
+                "runner": "prior1-c",
+                "availableAt": "2026-11-15T16:00:00Z",
+                "timing": "A",
+                "source": "synthetic official full result"
+              }
+            ]
+          },
+          "lastFinish": {
+            "value": -4,
+            "availableAt": "2026-12-06T14:49:00Z",
+            "source": "synthetic exact history membership",
+            "version": "retained-form-cohort-v1",
+            "calculationVersion": "specialist-frozen-features-v1",
+            "timing": "A",
+            "inputs": [
+              {
+                "race": "prior1",
+                "runner": "prior1-c",
+                "availableAt": "2026-11-15T16:00:00Z",
+                "timing": "A",
+                "source": "synthetic official full result"
+              }
+            ]
+          },
+          "going": {
+            "value": 0,
+            "availableAt": "2026-12-06T14:49:00Z",
+            "source": "synthetic exact history membership",
+            "version": "retained-form-cohort-v1",
+            "calculationVersion": "specialist-frozen-features-v1",
+            "timing": "A",
+            "inputs": [
+              {
+                "race": "prior1",
+                "runner": "prior1-c",
+                "availableAt": "2026-11-15T16:00:00Z",
+                "timing": "A",
+                "source": "synthetic official full result"
+              }
+            ]
+          },
+          "classMove": {
+            "value": 0,
+            "availableAt": "2026-12-06T14:49:00Z",
+            "source": "synthetic exact history membership",
+            "version": "retained-form-cohort-v1",
+            "calculationVersion": "specialist-frozen-features-v1",
+            "timing": "A",
+            "inputs": [
+              {
+                "race": "prior1",
+                "runner": "prior1-c",
+                "availableAt": "2026-11-15T16:00:00Z",
+                "timing": "A",
+                "source": "synthetic official full result"
+              }
+            ]
+          },
+          "recentWins": {
+            "value": 1,
+            "availableAt": "2026-12-06T14:49:00Z",
+            "source": "synthetic exact history membership",
+            "version": "verified-discovery-cohort-v1",
+            "calculationVersion": "specialist-frozen-features-v1",
+            "timing": "A",
+            "inputs": [
+              {
+                "race": "prior2",
+                "runner": "prior2-c",
+                "availableAt": "2026-11-20T16:00:00Z",
+                "timing": "A",
+                "source": "synthetic official full result"
+              }
+            ]
+          }
+        }
+      },
+      "rules": [
+        {
+          "id": "R0247|TURF/N|soft|gap",
+          "status": "OUTSIDE POPULATION"
+        },
+        {
+          "id": "R0587|CHASE/H|class5|top",
+          "status": "OUTSIDE POPULATION"
+        },
+        {
+          "id": "R0107|AW/N|medium|gap",
+          "status": "OUTSIDE POPULATION"
+        },
+        {
+          "id": "R0248|TURF/N|short-large|gap",
+          "status": "OUTSIDE POPULATION"
+        },
+        {
+          "id": "R0833|HURDLE/N|good|top",
+          "status": "OUTSIDE POPULATION"
+        },
+        {
+          "id": "R0546|TURF/H|class5-small|gap",
+          "status": "OUTSIDE POPULATION"
+        },
+        {
+          "id": "R0228|HURDLE/N|medium|strong",
+          "status": "OUTSIDE POPULATION"
+        },
+        {
+          "id": "R0462|AW/H|small|strong",
+          "runner": "synthetic-aw-c",
+          "status": "SELECTED"
+        },
+        {
+          "id": "R0402|HURDLE/H|good|gap",
+          "status": "OUTSIDE POPULATION"
+        },
+        {
+          "id": "R0132|AW/H|class1-3|strong",
+          "status": "GATE FAILED"
+        },
+        {
+          "id": "R0576|HURDLE/H|class4-large|top",
+          "status": "OUTSIDE POPULATION"
+        },
+        {
+          "id": "R0044|AW/N|all|gap",
+          "status": "OUTSIDE POPULATION"
+        },
+        {
+          "id": "R0556|TURF/H|soft|quoted-long",
+          "status": "OUTSIDE POPULATION"
+        },
+        {
+          "id": "R0585|CHASE/N|class-unknown|strong",
+          "status": "OUTSIDE POPULATION"
+        },
+        {
+          "id": "R0651|CHASE/N|staying|strong",
+          "status": "OUTSIDE POPULATION"
+        },
+        {
+          "id": "R0382|CHASE/H|preoff-board|top",
+          "status": "OUTSIDE POPULATION"
+        }
+      ],
+      "nominations": [
+        {
+          "id": "R0462|AW/H|small|strong",
+          "status": "nominated",
+          "runner": "synthetic-aw-c"
+        }
+      ],
+      "conflict": false,
+      "snapshotId": "8c83b370aa44ed44feaf31af728496b24e41e65de219123a5929f21f2c317a3c",
+      "sourceSnapshotAt": "2026-12-06T14:49:00Z",
+      "historyAvailability": [
+        {
+          "stream": "experience",
+          "subject": "horse-a",
+          "reason": "missing certified original cohort membership"
+        },
+        {
+          "stream": "experience",
+          "subject": "horse-b",
+          "reason": "missing certified original cohort membership"
+        },
+        {
+          "stream": "experience",
+          "subject": "horse-c",
+          "reason": "missing certified original cohort membership"
+        },
+        {
+          "stream": "surface",
+          "subject": "horse-a/AW",
+          "reason": "missing certified original cohort membership"
+        },
+        {
+          "stream": "surface",
+          "subject": "horse-b/AW",
+          "reason": "missing certified original cohort membership"
+        },
+        {
+          "stream": "surface",
+          "subject": "horse-c/AW",
+          "reason": "missing certified original cohort membership"
+        },
+        {
+          "stream": "trainer",
+          "subject": "trainer-a",
+          "reason": "missing certified original cohort membership"
+        },
+        {
+          "stream": "trainer",
+          "subject": "trainer-b",
+          "reason": "missing certified original cohort membership"
+        },
+        {
+          "stream": "trainer",
+          "subject": "trainer-c",
+          "reason": "missing certified original cohort membership"
+        },
+        {
+          "stream": "jockey",
+          "subject": "jockey-a",
+          "reason": "missing certified original cohort membership"
+        },
+        {
+          "stream": "jockey",
+          "subject": "jockey-b",
+          "reason": "missing certified original cohort membership"
+        },
+        {
+          "stream": "jockey",
+          "subject": "jockey-c",
+          "reason": "missing certified original cohort membership"
+        }
+      ],
+      "systemVersion": "specialist-development-available-v1",
+      "candidateSha256": "35b6c2bb23d548a6ec132de26a591c171fc951d9ce267f8f234cf46819bfcd4e",
+      "calculationVersion": "specialist-frozen-features-v1",
+      "captureEvidence": {
+        "captureSha256": "8d8ebf7d7c1be541e838632b921b0b28cba884f26fbc111b67681f7fcb9eb3c5",
+        "sourceSnapshotAt": "2026-12-06T14:49:00Z",
+        "historySha256": "7f24fa589bfc52967ae125a6ba233b7a68401b14a490f003a620394c15ccef18",
+        "cohortSha256": "891540781ca08fa3e9c8a1bb9c824adcfddc72ba485feb25b6f44475afcd3888",
+        "tissueSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "speedSha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+      },
+      "capturedPrice": 8,
+      "settlementStatus": "PENDING",
+      "kind": "SYNTHETIC"
+    },
+    {
+      "id": "synthetic-gap",
+      "provider": "provider-synthetic-gap",
+      "course": "Kempton",
+      "off": "2026-12-06T15:00:00Z",
+      "population": "AW/H",
+      "source": "Sporting Life racecard-next-data",
+      "capturedAt": "2026-12-06T14:45:00Z",
+      "retrievedAt": "2026-12-06T14:49:00Z",
+      "cutoff": "2026-12-06T14:50:00.000Z",
+      "generatedAt": "2026-12-06T14:50:20.000Z",
+      "status": "UNAVAILABLE",
+      "runner": null,
+      "rule": null,
+      "blockedBy": "R0462|AW/H|small|strong",
+      "field": 3,
+      "rosterChanges": null,
+      "roster": [
+        {
+          "id": "synthetic-gap-a",
+          "horse": "horse-a",
+          "ride": "synthetic-gap-ride-a",
+          "providerHorse": "provider-a",
+          "status": "RUNNER",
+          "name": "Test a",
+          "quote": 8,
+          "bookmakerQuotes": [
+            {
+              "bookmaker": "Test bookmaker",
+              "odds": "7/1",
+              "decimalOdds": 8
+            }
+          ]
+        },
+        {
+          "id": "synthetic-gap-b",
+          "horse": "horse-b",
+          "ride": "synthetic-gap-ride-b",
+          "providerHorse": "provider-b",
+          "status": "RUNNER",
+          "name": "Test b",
+          "quote": 8,
+          "bookmakerQuotes": [
+            {
+              "bookmaker": "Test bookmaker",
+              "odds": "7/1",
+              "decimalOdds": 8
+            }
+          ]
+        },
+        {
+          "id": "synthetic-gap-c",
+          "horse": "horse-c",
+          "ride": "synthetic-gap-ride-c",
+          "providerHorse": "provider-c",
+          "status": "DOUBTFUL",
+          "name": "Test c",
+          "quote": 8,
+          "bookmakerQuotes": [
+            {
+              "bookmaker": "Test bookmaker",
+              "odds": "7/1",
+              "decimalOdds": 8
+            }
+          ]
+        }
+      ],
+      "features": {
+        "synthetic-gap-a": {},
+        "synthetic-gap-b": {},
+        "synthetic-gap-c": {}
+      },
+      "rules": [
+        {
+          "id": "R0247|TURF/N|soft|gap",
+          "status": "OUTSIDE POPULATION"
+        },
+        {
+          "id": "R0587|CHASE/H|class5|top",
+          "status": "OUTSIDE POPULATION"
+        },
+        {
+          "id": "R0107|AW/N|medium|gap",
+          "status": "OUTSIDE POPULATION"
+        },
+        {
+          "id": "R0248|TURF/N|short-large|gap",
+          "status": "OUTSIDE POPULATION"
+        },
+        {
+          "id": "R0833|HURDLE/N|good|top",
+          "status": "OUTSIDE POPULATION"
+        },
+        {
+          "id": "R0546|TURF/H|class5-small|gap",
+          "status": "OUTSIDE POPULATION"
+        },
+        {
+          "id": "R0228|HURDLE/N|medium|strong",
+          "status": "OUTSIDE POPULATION"
+        },
+        {
+          "id": "R0462|AW/H|small|strong",
+          "missing": [
+            "lastFinish",
+            "recentWins"
+          ],
+          "status": "UNAVAILABLE",
+          "missingReasons": {
+            "lastFinish": "missing certified historical feature or captured race condition",
+            "recentWins": "missing certified historical feature or captured race condition"
+          }
+        },
+        {
+          "id": "R0402|HURDLE/H|good|gap",
+          "status": "OUTSIDE POPULATION"
+        },
+        {
+          "id": "R0132|AW/H|class1-3|strong",
+          "status": "GATE FAILED"
+        },
+        {
+          "id": "R0576|HURDLE/H|class4-large|top",
+          "status": "OUTSIDE POPULATION"
+        },
+        {
+          "id": "R0044|AW/N|all|gap",
+          "status": "OUTSIDE POPULATION"
+        },
+        {
+          "id": "R0556|TURF/H|soft|quoted-long",
+          "status": "OUTSIDE POPULATION"
+        },
+        {
+          "id": "R0585|CHASE/N|class-unknown|strong",
+          "status": "OUTSIDE POPULATION"
+        },
+        {
+          "id": "R0651|CHASE/N|staying|strong",
+          "status": "OUTSIDE POPULATION"
+        },
+        {
+          "id": "R0382|CHASE/H|preoff-board|top",
+          "status": "OUTSIDE POPULATION"
+        }
+      ],
+      "nominations": [],
+      "conflict": false,
+      "snapshotId": "93b01e672d637b9c38a62ba31f0fe8304a5bb7889e3036379010f321a2dd3dd2",
+      "sourceSnapshotAt": "2026-12-06T14:49:00Z",
+      "historyAvailability": [
+        {
+          "stream": "form",
+          "subject": "horse-a/AW",
+          "reason": "missing certified original cohort membership"
+        },
+        {
+          "stream": "form",
+          "subject": "horse-b/AW",
+          "reason": "missing certified original cohort membership"
+        },
+        {
+          "stream": "form",
+          "subject": "horse-c/AW",
+          "reason": "missing certified original cohort membership"
+        },
+        {
+          "stream": "experience",
+          "subject": "horse-a",
+          "reason": "missing certified original cohort membership"
+        },
+        {
+          "stream": "experience",
+          "subject": "horse-b",
+          "reason": "missing certified original cohort membership"
+        },
+        {
+          "stream": "experience",
+          "subject": "horse-c",
+          "reason": "missing certified original cohort membership"
+        },
+        {
+          "stream": "surface",
+          "subject": "horse-a/AW",
+          "reason": "missing certified original cohort membership"
+        },
+        {
+          "stream": "surface",
+          "subject": "horse-b/AW",
+          "reason": "missing certified original cohort membership"
+        },
+        {
+          "stream": "surface",
+          "subject": "horse-c/AW",
+          "reason": "missing certified original cohort membership"
+        },
+        {
+          "stream": "wins",
+          "subject": "horse-a/AW",
+          "reason": "missing certified original cohort membership"
+        },
+        {
+          "stream": "wins",
+          "subject": "horse-b/AW",
+          "reason": "missing certified original cohort membership"
+        },
+        {
+          "stream": "wins",
+          "subject": "horse-c/AW",
+          "reason": "missing certified original cohort membership"
+        },
+        {
+          "stream": "trainer",
+          "subject": "trainer-a",
+          "reason": "missing certified original cohort membership"
+        },
+        {
+          "stream": "trainer",
+          "subject": "trainer-b",
+          "reason": "missing certified original cohort membership"
+        },
+        {
+          "stream": "trainer",
+          "subject": "trainer-c",
+          "reason": "missing certified original cohort membership"
+        },
+        {
+          "stream": "jockey",
+          "subject": "jockey-a",
+          "reason": "missing certified original cohort membership"
+        },
+        {
+          "stream": "jockey",
+          "subject": "jockey-b",
+          "reason": "missing certified original cohort membership"
+        },
+        {
+          "stream": "jockey",
+          "subject": "jockey-c",
+          "reason": "missing certified original cohort membership"
+        }
+      ],
+      "systemVersion": "specialist-development-available-v1",
+      "candidateSha256": "35b6c2bb23d548a6ec132de26a591c171fc951d9ce267f8f234cf46819bfcd4e",
+      "calculationVersion": "specialist-frozen-features-v1",
+      "captureEvidence": {
+        "captureSha256": "8d8ebf7d7c1be541e838632b921b0b28cba884f26fbc111b67681f7fcb9eb3c5",
+        "sourceSnapshotAt": "2026-12-06T14:49:00Z",
+        "historySha256": "7f24fa589bfc52967ae125a6ba233b7a68401b14a490f003a620394c15ccef18",
+        "cohortSha256": "891540781ca08fa3e9c8a1bb9c824adcfddc72ba485feb25b6f44475afcd3888",
+        "tissueSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "speedSha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+      },
+      "capturedPrice": null,
+      "settlementStatus": "NOT APPLICABLE",
+      "kind": "SYNTHETIC"
+    },
+    {
+      "id": "synthetic-nh",
+      "provider": "provider-synthetic-nh",
+      "course": "Kempton",
+      "off": "2026-12-06T15:00:00Z",
+      "population": "OTHER",
+      "source": "Sporting Life racecard-next-data",
+      "capturedAt": "2026-12-06T14:45:00Z",
+      "retrievedAt": "2026-12-06T14:49:00Z",
+      "cutoff": "2026-12-06T14:50:00.000Z",
+      "generatedAt": "2026-12-06T14:50:20.000Z",
+      "status": "NO SELECTION",
+      "runner": null,
+      "rule": null,
+      "blockedBy": null,
+      "field": 3,
+      "rosterChanges": null,
+      "roster": [
+        {
+          "id": "synthetic-nh-a",
+          "horse": "horse-a",
+          "ride": "synthetic-nh-ride-a",
+          "providerHorse": "provider-a",
+          "status": "RUNNER",
+          "name": "Test a",
+          "quote": 8,
+          "bookmakerQuotes": [
+            {
+              "bookmaker": "Test bookmaker",
+              "odds": "7/1",
+              "decimalOdds": 8
+            }
+          ]
+        },
+        {
+          "id": "synthetic-nh-b",
+          "horse": "horse-b",
+          "ride": "synthetic-nh-ride-b",
+          "providerHorse": "provider-b",
+          "status": "RUNNER",
+          "name": "Test b",
+          "quote": 8,
+          "bookmakerQuotes": [
+            {
+              "bookmaker": "Test bookmaker",
+              "odds": "7/1",
+              "decimalOdds": 8
+            }
+          ]
+        },
+        {
+          "id": "synthetic-nh-c",
+          "horse": "horse-c",
+          "ride": "synthetic-nh-ride-c",
+          "providerHorse": "provider-c",
+          "status": "DOUBTFUL",
+          "name": "Test c",
+          "quote": 8,
+          "bookmakerQuotes": [
+            {
+              "bookmaker": "Test bookmaker",
+              "odds": "7/1",
+              "decimalOdds": 8
+            }
+          ]
+        }
+      ],
+      "features": {
+        "synthetic-nh-a": {},
+        "synthetic-nh-b": {},
+        "synthetic-nh-c": {}
+      },
+      "rules": [
+        {
+          "id": "R0247|TURF/N|soft|gap",
+          "status": "OUTSIDE POPULATION"
+        },
+        {
+          "id": "R0587|CHASE/H|class5|top",
+          "status": "OUTSIDE POPULATION"
+        },
+        {
+          "id": "R0107|AW/N|medium|gap",
+          "status": "OUTSIDE POPULATION"
+        },
+        {
+          "id": "R0248|TURF/N|short-large|gap",
+          "status": "OUTSIDE POPULATION"
+        },
+        {
+          "id": "R0833|HURDLE/N|good|top",
+          "status": "OUTSIDE POPULATION"
+        },
+        {
+          "id": "R0546|TURF/H|class5-small|gap",
+          "status": "OUTSIDE POPULATION"
+        },
+        {
+          "id": "R0228|HURDLE/N|medium|strong",
+          "status": "OUTSIDE POPULATION"
+        },
+        {
+          "id": "R0462|AW/H|small|strong",
+          "status": "OUTSIDE POPULATION"
+        },
+        {
+          "id": "R0402|HURDLE/H|good|gap",
+          "status": "OUTSIDE POPULATION"
+        },
+        {
+          "id": "R0132|AW/H|class1-3|strong",
+          "status": "OUTSIDE POPULATION"
+        },
+        {
+          "id": "R0576|HURDLE/H|class4-large|top",
+          "status": "OUTSIDE POPULATION"
+        },
+        {
+          "id": "R0044|AW/N|all|gap",
+          "status": "OUTSIDE POPULATION"
+        },
+        {
+          "id": "R0556|TURF/H|soft|quoted-long",
+          "status": "OUTSIDE POPULATION"
+        },
+        {
+          "id": "R0585|CHASE/N|class-unknown|strong",
+          "status": "OUTSIDE POPULATION"
+        },
+        {
+          "id": "R0651|CHASE/N|staying|strong",
+          "status": "OUTSIDE POPULATION"
+        },
+        {
+          "id": "R0382|CHASE/H|preoff-board|top",
+          "status": "OUTSIDE POPULATION"
+        }
+      ],
+      "nominations": [],
+      "conflict": false,
+      "snapshotId": "b95a1464927d235b341107ce79b899e5241fd3fbc1af26d9059e8de78ecdf90a",
+      "sourceSnapshotAt": "2026-12-06T14:49:00Z",
+      "historyAvailability": [
+        {
+          "stream": "form",
+          "subject": "horse-a/OTHER",
+          "reason": "missing certified original cohort membership"
+        },
+        {
+          "stream": "form",
+          "subject": "horse-b/OTHER",
+          "reason": "missing certified original cohort membership"
+        },
+        {
+          "stream": "form",
+          "subject": "horse-c/OTHER",
+          "reason": "missing certified original cohort membership"
+        },
+        {
+          "stream": "experience",
+          "subject": "horse-a",
+          "reason": "missing certified original cohort membership"
+        },
+        {
+          "stream": "experience",
+          "subject": "horse-b",
+          "reason": "missing certified original cohort membership"
+        },
+        {
+          "stream": "experience",
+          "subject": "horse-c",
+          "reason": "missing certified original cohort membership"
+        },
+        {
+          "stream": "surface",
+          "subject": "horse-a/OTHER",
+          "reason": "missing certified original cohort membership"
+        },
+        {
+          "stream": "surface",
+          "subject": "horse-b/OTHER",
+          "reason": "missing certified original cohort membership"
+        },
+        {
+          "stream": "surface",
+          "subject": "horse-c/OTHER",
+          "reason": "missing certified original cohort membership"
+        },
+        {
+          "stream": "wins",
+          "subject": "horse-a/OTHER",
+          "reason": "missing certified original cohort membership"
+        },
+        {
+          "stream": "wins",
+          "subject": "horse-b/OTHER",
+          "reason": "missing certified original cohort membership"
+        },
+        {
+          "stream": "wins",
+          "subject": "horse-c/OTHER",
+          "reason": "missing certified original cohort membership"
+        },
+        {
+          "stream": "trainer",
+          "subject": "trainer-a",
+          "reason": "missing certified original cohort membership"
+        },
+        {
+          "stream": "trainer",
+          "subject": "trainer-b",
+          "reason": "missing certified original cohort membership"
+        },
+        {
+          "stream": "trainer",
+          "subject": "trainer-c",
+          "reason": "missing certified original cohort membership"
+        },
+        {
+          "stream": "jockey",
+          "subject": "jockey-a",
+          "reason": "missing certified original cohort membership"
+        },
+        {
+          "stream": "jockey",
+          "subject": "jockey-b",
+          "reason": "missing certified original cohort membership"
+        },
+        {
+          "stream": "jockey",
+          "subject": "jockey-c",
+          "reason": "missing certified original cohort membership"
+        }
+      ],
+      "systemVersion": "specialist-development-available-v1",
+      "candidateSha256": "35b6c2bb23d548a6ec132de26a591c171fc951d9ce267f8f234cf46819bfcd4e",
+      "calculationVersion": "specialist-frozen-features-v1",
+      "captureEvidence": {
+        "captureSha256": "8d8ebf7d7c1be541e838632b921b0b28cba884f26fbc111b67681f7fcb9eb3c5",
+        "sourceSnapshotAt": "2026-12-06T14:49:00Z",
+        "historySha256": "7f24fa589bfc52967ae125a6ba233b7a68401b14a490f003a620394c15ccef18",
+        "cohortSha256": "891540781ca08fa3e9c8a1bb9c824adcfddc72ba485feb25b6f44475afcd3888",
+        "tissueSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "speedSha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+      },
+      "capturedPrice": null,
+      "settlementStatus": "NOT APPLICABLE",
+      "kind": "SYNTHETIC"
+    }
+  ],
+  "settlements": [
+    {
+      "race": "synthetic-aw",
+      "runner": "synthetic-aw-c",
+      "state": "win",
+      "source": "synthetic official full result",
+      "resultFetchedAt": "2026-12-06T15:40:00Z",
+      "evidenceHash": "2acd654b03febd613c805f17cdf3deeab4db4f13b6fe9beabff04c80727e9edd",
+      "capturedPrice": 8,
+      "stake": 1,
+      "winnerCredit": 0.5,
+      "finalSP": 6,
+      "deadHeatDivisor": 2,
+      "spProfit": 2,
+      "capturedProfit": 3,
+      "capturedPriceBasis": "unadjusted paper quote benchmark",
+      "settlementVersion": "canonical_settlement_v3"
+    }
+  ],
+  "report": {
+    "date": "2026-12-06",
+    "counts": {
+      "races": 3,
+      "selected": 1,
+      "abstentions": 1,
+      "unavailable": 1,
+      "pending": 0
+    },
+    "today": [
+      {
+        "race": "synthetic-aw",
+        "course": "Kempton",
+        "off": "2026-12-06T15:00:00Z",
+        "population": "AW/H",
+        "horse": "Test c",
+        "runner": "synthetic-aw-c",
+        "rule": "R0462|AW/H|small|strong",
+        "price": 8,
+        "capturedAt": "2026-12-06T14:50:20.000Z",
+        "decision": "SELECTED",
+        "settlement": "win"
+      },
+      {
+        "race": "synthetic-gap",
+        "course": "Kempton",
+        "off": "2026-12-06T15:00:00Z",
+        "population": "AW/H",
+        "horse": null,
+        "runner": null,
+        "rule": null,
+        "price": null,
+        "capturedAt": "2026-12-06T14:50:20.000Z",
+        "decision": "UNAVAILABLE",
+        "settlement": "NOT APPLICABLE"
+      },
+      {
+        "race": "synthetic-nh",
+        "course": "Kempton",
+        "off": "2026-12-06T15:00:00Z",
+        "population": "OTHER",
+        "horse": null,
+        "runner": null,
+        "rule": null,
+        "price": null,
+        "capturedAt": "2026-12-06T14:50:20.000Z",
+        "decision": "NO SELECTION",
+        "settlement": "NOT APPLICABLE"
+      }
+    ],
+    "combined": {
+      "nominations": 1,
+      "settled": 1,
+      "bets": 1,
+      "winningBets": 1,
+      "winnerCredit": 0.5,
+      "stakes": 1,
+      "spProfit": 2,
+      "spROI": 2,
+      "priceBets": 1,
+      "priceStakes": 1,
+      "capturedProfit": 3,
+      "capturedROI": 3
+    },
+    "byWinningRule": {
+      "R0462|AW/H|small|strong": {
+        "nominations": 1,
+        "settled": 1,
+        "bets": 1,
+        "winningBets": 1,
+        "winnerCredit": 0.5,
+        "stakes": 1,
+        "spProfit": 2,
+        "spROI": 2,
+        "priceBets": 1,
+        "priceStakes": 1,
+        "capturedProfit": 3,
+        "capturedROI": 3
+      }
+    },
+    "byRuleNomination": {
+      "R0462|AW/H|small|strong": {
+        "nominations": 1,
+        "settled": 1,
+        "bets": 1,
+        "winningBets": 1,
+        "winnerCredit": 0.5,
+        "stakes": 1,
+        "spProfit": 2,
+        "spROI": 2,
+        "priceBets": 1,
+        "priceStakes": 1,
+        "capturedProfit": 3,
+        "capturedROI": 3
+      }
+    },
+    "byPopulation": {
+      "AW/H": {
+        "nominations": 1,
+        "settled": 1,
+        "bets": 1,
+        "winningBets": 1,
+        "winnerCredit": 0.5,
+        "stakes": 1,
+        "spProfit": 2,
+        "spROI": 2,
+        "priceBets": 1,
+        "priceStakes": 1,
+        "capturedProfit": 3,
+        "capturedROI": 3
+      },
+      "OTHER": {
+        "nominations": 0,
+        "settled": 0,
+        "bets": 0,
+        "winningBets": 0,
+        "winnerCredit": 0,
+        "stakes": 0,
+        "spProfit": 0,
+        "spROI": null,
+        "priceBets": 0,
+        "priceStakes": 0,
+        "capturedProfit": 0,
+        "capturedROI": null
+      }
+    },
+    "byMonth": {
+      "2026-12": {
+        "nominations": 1,
+        "settled": 1,
+        "bets": 1,
+        "winningBets": 1,
+        "winnerCredit": 0.5,
+        "stakes": 1,
+        "spProfit": 2,
+        "spROI": 2,
+        "priceBets": 1,
+        "priceStakes": 1,
+        "capturedProfit": 3,
+        "capturedROI": 3
+      }
+    },
+    "tissueComparison": {
+      "T1": 0,
+      "T2": 1,
+      "other": 0,
+      "abstention": 0,
+      "unavailable": 0,
+      "missingBook": 2,
+      "group": [
+        {
+          "race": "synthetic-aw",
+          "group": "T2",
+          "T1": "synthetic-aw-b",
+          "T2": "synthetic-aw-c",
+          "bookAt": "2026-12-06T14:45:00Z",
+          "modelHash": "c8f75faa0aeacc88ba76f100e7d154a872bc9b2ee31a5a42d18e611e3e64f9a5"
+        }
+      ],
+      "matchedSettled": [
+        {
+          "race": "synthetic-aw",
+          "T1": {
+            "race": "synthetic-aw",
+            "runner": "synthetic-aw-b",
+            "state": "win",
+            "source": "synthetic official full result",
+            "resultFetchedAt": "2026-12-06T15:40:00Z",
+            "evidenceHash": "2acd654b03febd613c805f17cdf3deeab4db4f13b6fe9beabff04c80727e9edd",
+            "capturedPrice": 8,
+            "stake": 1,
+            "winnerCredit": 0.5,
+            "finalSP": 6,
+            "deadHeatDivisor": 2,
+            "spProfit": 2,
+            "capturedProfit": 3,
+            "capturedPriceBasis": "unadjusted paper quote benchmark",
+            "settlementVersion": "canonical_settlement_v3"
+          },
+          "T2": {
+            "race": "synthetic-aw",
+            "runner": "synthetic-aw-c",
+            "state": "win",
+            "source": "synthetic official full result",
+            "resultFetchedAt": "2026-12-06T15:40:00Z",
+            "evidenceHash": "2acd654b03febd613c805f17cdf3deeab4db4f13b6fe9beabff04c80727e9edd",
+            "capturedPrice": 8,
+            "stake": 1,
+            "winnerCredit": 0.5,
+            "finalSP": 6,
+            "deadHeatDivisor": 2,
+            "spProfit": 2,
+            "capturedProfit": 3,
+            "capturedPriceBasis": "unadjusted paper quote benchmark",
+            "settlementVersion": "canonical_settlement_v3"
+          },
+          "specialist": {
+            "race": "synthetic-aw",
+            "runner": "synthetic-aw-c",
+            "state": "win",
+            "source": "synthetic official full result",
+            "resultFetchedAt": "2026-12-06T15:40:00Z",
+            "evidenceHash": "2acd654b03febd613c805f17cdf3deeab4db4f13b6fe9beabff04c80727e9edd",
+            "capturedPrice": 8,
+            "stake": 1,
+            "winnerCredit": 0.5,
+            "finalSP": 6,
+            "deadHeatDivisor": 2,
+            "spProfit": 2,
+            "capturedProfit": 3,
+            "capturedPriceBasis": "unadjusted paper quote benchmark",
+            "settlementVersion": "canonical_settlement_v3"
+          }
+        }
+      ],
+      "matchedTotals": {
+        "T1": {
+          "nominations": 1,
+          "settled": 1,
+          "bets": 1,
+          "winningBets": 1,
+          "winnerCredit": 0.5,
+          "stakes": 1,
+          "spProfit": 2,
+          "spROI": 2,
+          "priceBets": 1,
+          "priceStakes": 1,
+          "capturedProfit": 3,
+          "capturedROI": 3
+        },
+        "T2": {
+          "nominations": 1,
+          "settled": 1,
+          "bets": 1,
+          "winningBets": 1,
+          "winnerCredit": 0.5,
+          "stakes": 1,
+          "spProfit": 2,
+          "spROI": 2,
+          "priceBets": 1,
+          "priceStakes": 1,
+          "capturedProfit": 3,
+          "capturedROI": 3
+        },
+        "specialist": {
+          "nominations": 1,
+          "settled": 1,
+          "bets": 1,
+          "winningBets": 1,
+          "winnerCredit": 0.5,
+          "stakes": 1,
+          "spProfit": 2,
+          "spROI": 2,
+          "priceBets": 1,
+          "priceStakes": 1,
+          "capturedProfit": 3,
+          "capturedROI": 3
+        }
+      }
+    }
+  },
+  "historicalSmoke": {
+    "label": "read-only earlier terminal result retrieval (no decision)",
+    "retrievedAt": "2026-12-06T17:12:50.434Z",
+    "records": 61,
+    "officialReconciled": 55,
+    "completeSP": 55,
+    "firstVerified": {
+      "race": "5f4451ce-13bd-4081-8f6c-951fa4400abb",
+      "course": "Kempton",
+      "earlierDate": "2024-04-17"
+    }
+  }
+}

@@ -1,0 +1,564 @@
+{
+  "RP-repeat-TJ": [
+    {
+      "id": "5dfed33f-6e5d-422c-be13-b70fba233298",
+      "date": "2024-04-01",
+      "course": "Cork",
+      "title": "Hibernian Hotel Mallow Maiden Hurdle",
+      "evidence": "partial reconstruction",
+      "candidate": "RP-repeat-TJ",
+      "horse": "Pirate Island",
+      "original": "Arion Soldier",
+      "selected": {
+        "id": "5d9f4fcb-0086-480e-a857-97c9a777b0f7",
+        "sp": 3,
+        "winnerCredit": 0,
+        "net": -1,
+        "expected": 0.2837436830291736
+      },
+      "prior": {
+        "id": "0f1e82a6-434b-4c65-b694-8ae41565618b",
+        "sp": 15,
+        "winnerCredit": 1,
+        "net": 14,
+        "expected": 0.05674873660583472
+      },
+      "featureValues": {
+        "form": 0.8217338217338218,
+        "medianSpeed": null,
+        "speedFloor": null,
+        "resultMedian": 0.8333333333333334,
+        "resultFloor": 0.7857142857142857,
+        "positionCoverage": 1,
+        "priorCount": 3,
+        "trainerLong": 0.08163265306122448,
+        "trainerChange": -0.008461921353907415,
+        "jockeyLong": 0.09523809523809523,
+        "jockeyChange": 0.004761904761904773
+      }
+    },
+    {
+      "id": "b67b20d9-47ef-44c5-858c-201923995e5e",
+      "date": "2024-04-10",
+      "course": "Market Rasen",
+      "title": "100 Years Of Market Rasen Racecourse Maiden Hurdle (GBB Race)",
+      "evidence": "partial reconstruction",
+      "candidate": "RP-repeat-TJ",
+      "horse": "Carrigmoorna Rowan",
+      "original": "Rumoursareflying",
+      "selected": {
+        "id": "9715f78d-4027-4681-ae79-9b50267d0053",
+        "sp": 2.75,
+        "winnerCredit": 1,
+        "net": 1.75,
+        "expected": 0.3030714367420296
+      },
+      "prior": {
+        "id": "ab4d5c81-03a8-4f0f-b98c-4d4602a34f21",
+        "sp": 5.5,
+        "winnerCredit": 0,
+        "net": -1,
+        "expected": 0.1515357183710148
+      },
+      "featureValues": {
+        "form": 0.8666666666666667,
+        "medianSpeed": null,
+        "speedFloor": null,
+        "resultMedian": null,
+        "resultFloor": null,
+        "positionCoverage": 1,
+        "priorCount": 1,
+        "trainerLong": 0.08888888888888889,
+        "trainerChange": 0.004861111111111108,
+        "jockeyLong": 0.08333333333333333,
+        "jockeyChange": -0.013157894736842105
+      }
+    }
+  ],
+  "RP-repeat": [
+    {
+      "id": "f3aee8c6-3e74-47f6-9940-4ac11394b4b9",
+      "date": "2024-04-01",
+      "course": "Fairyhouse",
+      "title": "Rathbarry & Glenview Studs Hurdle (Grade 2)",
+      "evidence": "partial reconstruction",
+      "candidate": "RP-repeat",
+      "horse": "Maxxum",
+      "original": "Brewin'upastorm",
+      "selected": {
+        "id": "3c6f5161-a6dc-4960-8a5e-eb6f26313ece",
+        "sp": 11,
+        "winnerCredit": 0,
+        "net": -1,
+        "expected": 0.08349900596421471
+      },
+      "prior": {
+        "id": "473fe070-6134-4087-a1b9-7a6241e0ff95",
+        "sp": 6,
+        "winnerCredit": 1,
+        "net": 5,
+        "expected": 0.15308151093439362
+      },
+      "featureValues": {
+        "form": 0.8076923076923077,
+        "medianSpeed": null,
+        "speedFloor": null,
+        "resultMedian": 0.8076923076923077,
+        "resultFloor": 0.6153846153846154,
+        "positionCoverage": 1,
+        "priorCount": 2
+      }
+    },
+    {
+      "id": "ac757e26-14ff-40c6-b48d-d41de87cefdd",
+      "date": "2024-04-12",
+      "course": "Aintree",
+      "title": "Cavani Sartorial Menswear Sefton Novices' Hurdle (Grade 1) (GBB Race)",
+      "evidence": "expansion without matched Tissue",
+      "candidate": "RP-repeat",
+      "horse": "Dancing City",
+      "original": "Pinot Rouge",
+      "selected": {
+        "id": "d6c3d961-c54f-4d08-826e-dfa23b1ca7fe",
+        "sp": 5,
+        "winnerCredit": 1,
+        "net": 4,
+        "expected": 0.1728979816868768
+      },
+      "prior": {
+        "id": "9fb810c8-cb9a-45d5-a9f3-14f5c8fb7370",
+        "sp": 81,
+        "winnerCredit": 0,
+        "net": -1,
+        "expected": 0.010672714918943012
+      },
+      "featureValues": {
+        "form": 0.9166666666666667,
+        "medianSpeed": null,
+        "speedFloor": null,
+        "resultMedian": 0.9166666666666667,
+        "resultFloor": 0.8333333333333334,
+        "positionCoverage": 1,
+        "priorCount": 2
+      }
+    }
+  ],
+  "DA-trip": [
+    {
+      "id": "145039ba-63b2-417d-a96a-65d41a2985b4",
+      "date": "2024-10-01",
+      "course": "Ayr",
+      "title": "Virgin Bet Daily Extra Places Handicap",
+      "evidence": "partial reconstruction",
+      "candidate": "DA-trip",
+      "horse": "Golden Valour",
+      "original": "Sir Garfield",
+      "selected": {
+        "id": "50c47b7c-47ad-4513-88e0-9f941a2e0a89",
+        "sp": 21,
+        "winnerCredit": 0,
+        "net": -1,
+        "expected": 0.04094765017594569
+      },
+      "prior": {
+        "id": "2e3ddda4-1fd6-4932-b25a-ba7f513401f2",
+        "sp": 4.2,
+        "winnerCredit": 1,
+        "net": 3.2,
+        "expected": 0.20473825087972844
+      },
+      "featureValues": {
+        "form": 0.6194083694083694,
+        "latest": null,
+        "distance": 0.5622294372294372,
+        "tripAffinity": 0.06317911315367011,
+        "tripSpeed": null,
+        "tripSupport": 8
+      }
+    },
+    {
+      "id": "710bd039-ba78-4916-a461-5ffbbbefc6e5",
+      "date": "2024-10-14",
+      "course": "Roscommon",
+      "title": "Thank You For Your Support Handicap (47-65)",
+      "evidence": "partial reconstruction",
+      "candidate": "DA-trip",
+      "horse": "Paradise Lost",
+      "original": "Enquire Within",
+      "selected": {
+        "id": "43df2e49-8f64-46a4-81cb-cf2048602c2c",
+        "sp": 4,
+        "winnerCredit": 1,
+        "net": 3,
+        "expected": 0.19244824302016028
+      },
+      "prior": {
+        "id": "a0861fcb-0c98-4096-b2ef-5d0f22463de2",
+        "sp": 19,
+        "winnerCredit": 0,
+        "net": -1,
+        "expected": 0.04051541958319164
+      },
+      "featureValues": {
+        "form": 0.7791666666666668,
+        "latest": null,
+        "distance": 0.7791666666666668,
+        "tripAffinity": 0.06071115606172289,
+        "tripSpeed": null,
+        "tripSupport": 1
+      }
+    }
+  ],
+  "DA-trip-TJ": [
+    {
+      "id": "d8ef7411-6c0d-442f-a06f-1891a594e33b",
+      "date": "2024-10-07",
+      "course": "Killarney",
+      "title": "Lough Leane Handicap (47-70)",
+      "evidence": "expansion without matched Tissue",
+      "candidate": "DA-trip-TJ",
+      "horse": "Martinelli",
+      "original": "Finsceal Annie",
+      "selected": {
+        "id": "1bfca314-dc44-4595-bc65-2af5ad2b6d6a",
+        "sp": 9,
+        "winnerCredit": 1,
+        "net": 8,
+        "expected": 0.08944609414515509
+      },
+      "prior": {
+        "id": "28b9fc65-e6e7-4f91-9203-15b7e81296b8",
+        "sp": 4.5,
+        "winnerCredit": 0,
+        "net": -1,
+        "expected": 0.17889218829031017
+      },
+      "featureValues": {
+        "form": 0.5459656084656085,
+        "latest": null,
+        "distance": 0.7112997976968565,
+        "tripAffinity": 0.17435511025956585,
+        "tripSpeed": null,
+        "tripSupport": 6,
+        "trainerLong": 0.08860759493670886,
+        "trainerChange": -0.017179023508137437,
+        "jockeyLong": 0.15913200723327306,
+        "jockeyChange": 0.0008679927667269438
+      }
+    },
+    {
+      "id": "4abeadab-bfc6-4525-ba27-059222c80d53",
+      "date": "2024-10-15",
+      "course": "Yarmouth",
+      "title": "Simon & Rosalyn Peak Retirement Handicap",
+      "evidence": "partial reconstruction",
+      "candidate": "DA-trip-TJ",
+      "horse": "Elforleather",
+      "original": "Alpine Stroll",
+      "selected": {
+        "id": "aff1425f-81dc-4797-b16e-3442d47e780b",
+        "sp": 6.5,
+        "winnerCredit": 0,
+        "net": -1,
+        "expected": 0.13749094972432183
+      },
+      "prior": {
+        "id": "df4beb88-ffa1-4174-8d61-683068369741",
+        "sp": 15,
+        "winnerCredit": 1,
+        "net": 14,
+        "expected": 0.05957941154720612
+      },
+      "featureValues": {
+        "form": 0.7481481481481481,
+        "latest": null,
+        "distance": 0.7367346938775511,
+        "tripAffinity": 0.11091734339199598,
+        "tripSpeed": null,
+        "tripSupport": 5,
+        "trainerLong": 0.16433566433566432,
+        "trainerChange": -0.036676089867579226,
+        "jockeyLong": 0.17088607594936708,
+        "jockeyChange": -0.05767852877955576
+      }
+    }
+  ],
+  "RP-peak": [
+    {
+      "id": "2ac6b715-2703-48c7-b8b1-1b67e91b3999",
+      "date": "2025-04-02",
+      "course": "Exeter",
+      "title": "Book Haldon Gold Cup Hospitality Novices' Selling Hurdle",
+      "evidence": "fuller timing-limited reconstruction",
+      "candidate": "RP-peak",
+      "horse": "Breccia",
+      "original": "Land Afar",
+      "selected": {
+        "id": "8faaa7c2-043c-4900-a3d5-836e3bc4935a",
+        "sp": 15,
+        "winnerCredit": 1,
+        "net": 14,
+        "expected": 0.05982192060192919
+      },
+      "prior": {
+        "id": "6c786d82-ac88-4860-9c20-f89c22cb5a2e",
+        "sp": 1.6153846153846154,
+        "winnerCredit": 0,
+        "net": -1,
+        "expected": 0.5554892627321997
+      },
+      "featureValues": {
+        "best": 134.31789454169697,
+        "latest": 134.31789454169697,
+        "form": 0.5625,
+        "recentFinish": -5
+      }
+    },
+    {
+      "id": "70d58b9a-b492-4af1-9b00-742246fa22a5",
+      "date": "2025-10-06",
+      "course": "Stratford",
+      "title": "Pricing By Real Bookmakers At dragonbet.co.uk Novices' Hurdle (GBB Race)",
+      "evidence": "fuller timing-limited reconstruction",
+      "candidate": "RP-peak",
+      "horse": "Test The Market",
+      "original": "Mr Mcloughlan",
+      "selected": {
+        "id": "f0b6603b-5d60-4cde-ac3a-d3bee080a7ae",
+        "sp": 4.5,
+        "winnerCredit": 0,
+        "net": -1,
+        "expected": 0.19566716905024778
+      },
+      "prior": {
+        "id": "a74c3253-2fef-4e77-b69c-d37c04d3444f",
+        "sp": 2.75,
+        "winnerCredit": 1,
+        "net": 1.75,
+        "expected": 0.3201826402640418
+      },
+      "featureValues": {
+        "best": 109.35037245624522,
+        "latest": 109.35037245624522,
+        "form": 0.9090909090909091,
+        "recentFinish": -2
+      }
+    }
+  ],
+  "HB-ability": [
+    {
+      "id": "94bcd000-b27a-4993-956f-a3c7d9dc82ba",
+      "date": "2025-04-01",
+      "course": "Wolverhampton",
+      "title": "Boost Your Acca At BetMGM Handicap",
+      "evidence": "fuller timing-limited reconstruction",
+      "candidate": "HB-ability",
+      "horse": "First Greyed",
+      "original": "Forever Proud",
+      "selected": {
+        "id": "95b4a838-6573-4cdd-9163-e332d20009ab",
+        "sp": 4,
+        "winnerCredit": 1,
+        "net": 3,
+        "expected": 0.2095969289827255
+      },
+      "prior": {
+        "id": "0f6c10e9-0a6e-4688-975d-252127573b0b",
+        "sp": 7,
+        "winnerCredit": 0,
+        "net": -1,
+        "expected": 0.11976967370441456
+      },
+      "featureValues": {
+        "form": 0.7407407407407408,
+        "latest": 95.9951212047013,
+        "best": 98.47477102415202,
+        "recentFinish": -1,
+        "hidden": -1.25
+      }
+    },
+    {
+      "id": "7e7f65fc-420c-4942-a2c4-1208256e9b3f",
+      "date": "2025-04-03",
+      "course": "Chelmsford City",
+      "title": "Watch Live Racing At bet365 Handicap (GBB Plus Race)",
+      "evidence": "fuller timing-limited reconstruction",
+      "candidate": "HB-ability",
+      "horse": "Paradoxical",
+      "original": "Shahbaz",
+      "selected": {
+        "id": "43a65e3b-b7f9-4438-82da-959b800f4219",
+        "sp": 3.75,
+        "winnerCredit": 0,
+        "net": -1,
+        "expected": 0.22927960100528727
+      },
+      "prior": {
+        "id": "c4b48d87-5118-47f1-a7b4-9421d68fe773",
+        "sp": 4.5,
+        "winnerCredit": 1,
+        "net": 3.5,
+        "expected": 0.19106633417107272
+      },
+      "featureValues": {
+        "form": 0.9523809523809524,
+        "latest": 123.93062888930794,
+        "best": 123.93062888930794,
+        "recentFinish": -2,
+        "hidden": 0.125
+      }
+    }
+  ],
+  "HB-context": [
+    {
+      "id": "94bcd000-b27a-4993-956f-a3c7d9dc82ba",
+      "date": "2025-04-01",
+      "course": "Wolverhampton",
+      "title": "Boost Your Acca At BetMGM Handicap",
+      "evidence": "fuller timing-limited reconstruction",
+      "candidate": "HB-context",
+      "horse": "First Greyed",
+      "original": "Forever Proud",
+      "selected": {
+        "id": "95b4a838-6573-4cdd-9163-e332d20009ab",
+        "sp": 4,
+        "winnerCredit": 1,
+        "net": 3,
+        "expected": 0.2095969289827255
+      },
+      "prior": {
+        "id": "0f6c10e9-0a6e-4688-975d-252127573b0b",
+        "sp": 7,
+        "winnerCredit": 0,
+        "net": -1,
+        "expected": 0.11976967370441456
+      },
+      "featureValues": {
+        "form": 0.7407407407407408,
+        "latest": 95.9951212047013,
+        "best": 98.47477102415202,
+        "recentFinish": -1,
+        "hidden": -1.25,
+        "priorTraffic": null,
+        "priorFinish": null,
+        "priorFade": null,
+        "contextGap": null
+      }
+    },
+    {
+      "id": "7e7f65fc-420c-4942-a2c4-1208256e9b3f",
+      "date": "2025-04-03",
+      "course": "Chelmsford City",
+      "title": "Watch Live Racing At bet365 Handicap (GBB Plus Race)",
+      "evidence": "fuller timing-limited reconstruction",
+      "candidate": "HB-context",
+      "horse": "Paradoxical",
+      "original": "Shahbaz",
+      "selected": {
+        "id": "43a65e3b-b7f9-4438-82da-959b800f4219",
+        "sp": 3.75,
+        "winnerCredit": 0,
+        "net": -1,
+        "expected": 0.22927960100528727
+      },
+      "prior": {
+        "id": "c4b48d87-5118-47f1-a7b4-9421d68fe773",
+        "sp": 4.5,
+        "winnerCredit": 1,
+        "net": 3.5,
+        "expected": 0.19106633417107272
+      },
+      "featureValues": {
+        "form": 0.9523809523809524,
+        "latest": 123.93062888930794,
+        "best": 123.93062888930794,
+        "recentFinish": -2,
+        "hidden": 0.125,
+        "priorTraffic": null,
+        "priorFinish": null,
+        "priorFade": null,
+        "contextGap": null
+      }
+    }
+  ],
+  "HB-context-TJ": [
+    {
+      "id": "94bcd000-b27a-4993-956f-a3c7d9dc82ba",
+      "date": "2025-04-01",
+      "course": "Wolverhampton",
+      "title": "Boost Your Acca At BetMGM Handicap",
+      "evidence": "fuller timing-limited reconstruction",
+      "candidate": "HB-context-TJ",
+      "horse": "First Greyed",
+      "original": "Forever Proud",
+      "selected": {
+        "id": "95b4a838-6573-4cdd-9163-e332d20009ab",
+        "sp": 4,
+        "winnerCredit": 1,
+        "net": 3,
+        "expected": 0.2095969289827255
+      },
+      "prior": {
+        "id": "0f6c10e9-0a6e-4688-975d-252127573b0b",
+        "sp": 7,
+        "winnerCredit": 0,
+        "net": -1,
+        "expected": 0.11976967370441456
+      },
+      "featureValues": {
+        "form": 0.7407407407407408,
+        "latest": 95.9951212047013,
+        "best": 98.47477102415202,
+        "recentFinish": -1,
+        "hidden": -1.25,
+        "priorTraffic": null,
+        "priorFinish": null,
+        "priorFade": null,
+        "contextGap": null,
+        "trainerLong": 0.1282051282051282,
+        "trainerChange": -0.0062539086929330745,
+        "jockeyLong": 0.15419161676646706,
+        "jockeyChange": 0.021687780218457575
+      }
+    },
+    {
+      "id": "7e7f65fc-420c-4942-a2c4-1208256e9b3f",
+      "date": "2025-04-03",
+      "course": "Chelmsford City",
+      "title": "Watch Live Racing At bet365 Handicap (GBB Plus Race)",
+      "evidence": "fuller timing-limited reconstruction",
+      "candidate": "HB-context-TJ",
+      "horse": "Paradoxical",
+      "original": "Shahbaz",
+      "selected": {
+        "id": "43a65e3b-b7f9-4438-82da-959b800f4219",
+        "sp": 3.75,
+        "winnerCredit": 0,
+        "net": -1,
+        "expected": 0.22927960100528727
+      },
+      "prior": {
+        "id": "c4b48d87-5118-47f1-a7b4-9421d68fe773",
+        "sp": 4.5,
+        "winnerCredit": 1,
+        "net": 3.5,
+        "expected": 0.19106633417107272
+      },
+      "featureValues": {
+        "form": 0.9523809523809524,
+        "latest": 123.93062888930794,
+        "best": 123.93062888930794,
+        "recentFinish": -2,
+        "hidden": 0.125,
+        "priorTraffic": null,
+        "priorFinish": null,
+        "priorFade": null,
+        "contextGap": null,
+        "trainerLong": 0.1694915254237288,
+        "trainerChange": -0.011596788581623552,
+        "jockeyLong": 0.11764705882352941,
+        "jockeyChange": -0.014472455648926241
+      }
+    }
+  ]
+}
