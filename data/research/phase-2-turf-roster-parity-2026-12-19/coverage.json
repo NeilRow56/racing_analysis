@@ -1,0 +1,28 @@
+{
+  "sourceSha256": "0e5262eae5298f292e438fab55656a0d8aa061b7273496b500d541f2d51593bb",
+  "scope": {
+    "asOf": "2026-12-19T05:13:19.310108+00:00",
+    "record": "scope",
+    "sources": [
+      {
+        "last": "2026-01-01",
+        "first": "2026-01-01",
+        "races": 1,
+        "source": "smoke-test"
+      },
+      {
+        "last": "2026-12-18",
+        "first": "2025-01-01",
+        "races": 25390,
+        "source": "sporting_life"
+      }
+    ]
+  },
+  "counts": {
+    "database_turf_handicaps_2025": 3052,
+    "database_turf_handicaps_2026": 3049,
+    "morning_turf_non_handicap": 264,
+    "stored_turf_handicap_cards_2026": 623,
+    "morning_turf_handicaps_2026": 428
+  }
+}

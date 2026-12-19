@@ -1,0 +1,83 @@
+{
+  "sourceSha256": "0e5262eae5298f292e438fab55656a0d8aa061b7273496b500d541f2d51593bb",
+  "scope": {
+    "asOf": "2026-12-19T05:13:19.310108+00:00",
+    "record": "scope",
+    "sources": [
+      {
+        "last": "2026-01-01",
+        "first": "2026-01-01",
+        "races": 1,
+        "source": "smoke-test"
+      },
+      {
+        "last": "2026-12-18",
+        "first": "2025-01-01",
+        "races": 25390,
+        "source": "sporting_life"
+      }
+    ]
+  },
+  "verified": {
+    "2025": {
+      "races": 12442,
+      "runners": 114067
+    },
+    "2026": {
+      "races": 12011,
+      "runners": 110734
+    }
+  },
+  "cachePaths": {
+    "2025 AW TURF": "release-materials/2026-12-04-backup-registration/preserved/data/research/backtest-cache/backtest_features_v4-sporting_life-all-2025-01-01-2025-12-31/features.ndjson",
+    "2025 HURDLE CHASE": "release-materials/2026-12-04-backup-registration/preserved/data/research/backtest-cache/backtest_features_v4-sporting_life-jump-2025-01-01-2025-12-31/features.ndjson",
+    "2026 AW": "release-materials/2026-12-04-backup-registration/preserved/data/research/backtest-cache/backtest_features_v4-sporting_life-all_weather_flat-2026-01-01-2026-12-31/features.ndjson",
+    "2026 TURF": "release-materials/2026-12-04-backup-registration/preserved/data/research/backtest-cache/backtest_features_v4-sporting_life-turf-flat-2026-01-01-2026-12-31-turf_speed_v1/features.ndjson",
+    "2026 HURDLE CHASE": "data/research/jump-2026-isolated-candidate-2026-11-11-vKE4Te/cache/backtest_features_v4-sporting_life-jump-2026-01-01-2026-10-14/features.ndjson"
+  },
+  "pairs": [
+    [
+      "form_improvement",
+      "recent_form",
+      "improving_form"
+    ],
+    [
+      "form_best_l3_speed",
+      "recent_form",
+      "best_l3_speed"
+    ],
+    [
+      "form_win_rate",
+      "recent_form",
+      "historical_win_rate"
+    ],
+    [
+      "speed_improvement",
+      "latest_speed",
+      "improving_form"
+    ],
+    [
+      "speed_prior_or",
+      "latest_speed",
+      "prior_official_rating"
+    ],
+    [
+      "form_trainer",
+      "recent_form",
+      "trainer_performance"
+    ],
+    [
+      "speed_trainer",
+      "latest_speed",
+      "trainer_performance"
+    ]
+  ],
+  "resultRows": {
+    "annual": 9324,
+    "month": 31836,
+    "course": 60816,
+    "class": 4452,
+    "distance": 2016,
+    "field_size": 2016
+  }
+}
