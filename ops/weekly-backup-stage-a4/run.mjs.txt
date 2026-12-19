@@ -1,0 +1,60 @@
+import { access } from "node:fs/promises";
+import { constants } from "node:fs";
+import { isAbsolute, join } from "node:path";
+import { pathToFileURL } from "node:url";
+import { createWeeklyBackup, databaseConfig, verifyExtracted } from "./utility.mjs";
+
+const [mode, root, extracted] = process.argv.slice(2);
+if (!root || !isAbsolute(root) || root !== process.cwd()) throw new Error("Explicit production working directory required");
+const pg17 = "/Applications/Postgres.app/Contents/Versions/17/bin";
+if ((process.env.PATH ?? "").split(":")[0] !== pg17) throw new Error("PostgreSQL 17 must lead PATH");
+const env = { ...process.env, RACING_BACKUP_DIR: join(root, "backups"), RACING_BACKUP_OFFSITE_DIR: "" };
+
+if (mode === "verify") {
+  if (!extracted || !isAbsolute(extracted)) throw new Error("Explicit extracted archive directory required");
+  const manifest = await Bun.file(join(extracted, "manifest.json")).json();
+  await verifyExtracted(extracted, manifest);
+  console.log(`Archive v${manifest.backupVersion} extracted verification PASS`);
+} else if (mode === "probe" || mode === "write") {
+  const { acquireOperationalLock } = await import(pathToFileURL(join(root, "src/lib/racing/operational-lock.ts")).href);
+  if (mode === "probe") {
+    await access(env.RACING_BACKUP_DIR, constants.R_OK | constants.W_OK | constants.X_OK);
+    const disk = Bun.spawnSync(["/bin/df", "-Pk", env.RACING_BACKUP_DIR]);
+    const freeBytes = Number(disk.stdout.toString().split("\n")[1]?.trim().split(/\s+/)[3]) * 1024;
+    if (disk.exitCode !== 0 || !Number.isSafeInteger(freeBytes) || freeBytes < 20 * 1024 ** 3) {
+      throw new Error("Could not confirm 20 GiB free for weekly backup");
+    }
+    for (const command of ["pg_dump", "pg_restore", "psql"]) {
+      const executable = join(pg17, command);
+      if (Bun.which(command) !== executable) throw new Error(`Unexpected ${command} path`);
+      const version = Bun.spawnSync([executable, "--version"]).stdout.toString().trim();
+      if (!/\(PostgreSQL\) 17\./.test(version)) throw new Error(`Unexpected ${command} version`);
+      console.log(executable, version);
+    }
+    const connection = databaseConfig(env).env;
+    const check = Bun.spawnSync([join(pg17, "psql"), "-XwAt", "-v", "ON_ERROR_STOP=1", "-c",
+      "BEGIN READ ONLY; SELECT current_database() || '|' || current_setting('server_version_num'); COMMIT"],
+      { env: connection, stderr: "pipe" });
+    if (check.exitCode !== 0 || !/^racing_analysis\|17\d{4}$/m.test(check.stdout.toString())) {
+      throw new Error("Native PostgreSQL 17 authentication or live database check failed");
+    }
+    const approval = Bun.spawnSync(["/usr/bin/git", "-C", root, "rev-parse", "HEAD"]);
+    if (approval.exitCode !== 0 || approval.stdout.toString().trim() !== "523d1c9d748b54c3568db26e66257463636050fe") {
+      throw new Error("Stage A4 production HEAD mismatch");
+    }
+    const lease = acquireOperationalLock("weekly_backup_native_probe");
+    if (!lease) throw new Error("Shared operational lock is busy");
+    lease.release();
+    console.log(`Native PostgreSQL 17 connection and shared lock PASS; uid=${process.getuid()}, freeBytes=${freeBytes}`);
+    await createWeeklyBackup({ root, env, dryRun: true });
+  } else {
+    const lease = acquireOperationalLock("weekly_backup");
+    if (!lease) process.exitCode = 75;
+    else {
+      try { await createWeeklyBackup({ root, env }); }
+      finally { lease.release(); }
+    }
+  }
+} else {
+  throw new Error("Expected probe, verify or write");
+}
