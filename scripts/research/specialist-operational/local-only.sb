@@ -1,0 +1,5 @@
+(version 1)
+(allow default)
+(deny network*)
+(allow network-outbound (remote unix-socket (path "/private/tmp/.s.PGSQL.5432")))
+(allow network-outbound (remote unix-socket (path "/tmp/.s.PGSQL.5432")))
