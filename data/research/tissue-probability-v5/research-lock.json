@@ -1,0 +1,74 @@
+{
+  "id": "TISSUE_PROBABILITY_V5_RESEARCH",
+  "source": {
+    "ledgerPath": "/tmp/independent-t2-v1-capture.json",
+    "ledgerHash": "94a78f430bf6f8530caa3475f333944ae980e3d458e2a82123cf0f9e96903631",
+    "archivePath": "data/research/16-rule-pre-race-adapter-stage-1/result-timestamps.ndjson.gz",
+    "archiveHash": "e869a17810b354d9869ec849a98586d8947c1c34d1d2a8e6ed48755bc25b87a9",
+    "dates": {
+      "development": [
+        "2026-11-05",
+        "2026-11-17"
+      ],
+      "validation": [
+        "2026-11-18",
+        "2026-11-24"
+      ],
+      "later": [
+        "2026-11-25",
+        "2026-12-04"
+      ],
+      "final": [
+        "2026-12-05",
+        "2026-12-09"
+      ]
+    },
+    "modelHashes": {
+      "AW": "c8f75faa0aeacc88ba76f100e7d154a872bc9b2ee31a5a42d18e611e3e64f9a5",
+      "CHASE": "be65702490403f6a287d11ecb19307a67b58ca975ee7bd9ece71b4e0d759aa81",
+      "HURDLE": "53defc50d717aba63c80c9f3c01c4df4360b709f6f4a21509a514179e23cce90",
+      "TURF": "e106fadd07263b1fcc4ece821a4bfcad645faeae873db026433a4902eabbe3fe"
+    },
+    "codeHashes": [
+      "bf50447a3c355e06af949b41d863ebb273dde09219cd289b87ed1ad2de26031c",
+      "0305afeb8ea70362d3a245cb0e8d4b59c80628fd60bcf7aa80acb4b81c182d71",
+      "af7d8534c787ad5820bd1a339402c7f45361d73d682f1a7af5cee752f3425745"
+    ],
+    "hingeKnot": 0.15,
+    "hingeBound": 0.6,
+    "hingePenalty": 0.05,
+    "tissueShares": [
+      0.1,
+      0.25
+    ],
+    "orderedTissueTieWeight": 0.01,
+    "minimumFitRaces": 35,
+    "minimumFitDates": 5
+  },
+  "empirical": {
+    "AW": {
+      "supported": true,
+      "theta": 0.09330189104669903,
+      "fitRaces": 39,
+      "fitDates": 6
+    },
+    "CHASE": {
+      "supported": true,
+      "theta": -0.26876414512972246,
+      "fitRaces": 49,
+      "fitDates": 12
+    },
+    "HURDLE": {
+      "supported": true,
+      "theta": -0.07736255986154086,
+      "fitRaces": 70,
+      "fitDates": 11
+    },
+    "TURF": {
+      "supported": false,
+      "theta": 0,
+      "fitRaces": 6,
+      "fitDates": 1
+    }
+  }
+}
