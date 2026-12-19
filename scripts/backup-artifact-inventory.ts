@@ -28,6 +28,14 @@ export const BACKUP_ARTIFACTS = [
   ["prospective-epochs-2026-11-11/preservation-after.json", "provenance", "scripts/activate-prospective-epochs.ts"],
 ] as const;
 
+const awStudyProtocol = "docs/aw-profit-v1-vs-qualified-t1-t2-prospective-protocol-2026-12-02.md";
+
+// Pin both original registration files, independently of the archive manifest.
+export const AW_STUDY_REGISTRATION = [
+  [awStudyProtocol, "3739da4c7abf2e5856edece90a93063962148a38eee276c9206ab52665d0e707"],
+  [`${awStudyProtocol}.sha256`, "0b46654394e343323be0021d129da5a085199a5a6e17239fbc542b98a4af533c"],
+] as const;
+
 // Preserve actual methodology bytes, including uncommitted implementations.
 // Additional pinned sources are discovered from ledger/artifact hash metadata.
 export const BACKUP_RECOVERY_SOURCES = [

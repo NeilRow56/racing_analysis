@@ -5,7 +5,7 @@ import { promisify } from "node:util";
 import { copyFile, mkdtemp, mkdir, readFile, readdir, rm, stat, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { tmpdir } from "node:os";
-import { BACKUP_ARTIFACTS, BACKUP_RECOVERY_SOURCES } from "./backup-artifact-inventory";
+import { AW_STUDY_REGISTRATION, BACKUP_ARTIFACTS, BACKUP_RECOVERY_SOURCES } from "./backup-artifact-inventory";
 import { AW_PROFIT_BACKUP_TRACKER, AW_PROFIT_RECOVERY_SOURCES, AW_SAME_OR_BACKUP_TRACKER,
   AW_SAME_OR_RECOVERY_SOURCES, BACKUP_TRACKERS, BACKUP_TRACKERS_V4, BACKUP_TRACKERS_V5, BACKUP_TRACKERS_V8, HISTORICAL_AW_PAIR_BACKUP_TRACKER, PROSPECTIVE_POLICY_BACKUP_TRACKERS } from "./backup-tracker-inventory";
 import { backupName, buildManifest, createWeeklyBackup, databaseConfig, destinations, inspectArtifact, inspectRecoverySources, inspectTracker, sha256, verifyExtracted, type VerifiableManifest } from "./backup-weekly";
@@ -28,6 +28,8 @@ async function fixture() {
   directories.push(root);
   await mkdir(join(root, "data/research"), { recursive: true });
   await mkdir(join(root, "data/research/chase-speed-reliability-shadow-v1"));
+  await mkdir(join(root, "docs"));
+  for (const [filename] of AW_STUDY_REGISTRATION) await copyFile(filename, join(root, filename));
   for (const [filename] of BACKUP_TRACKERS) { await mkdir(dirname(join(root, "data/research", filename)), { recursive: true }); await writeFile(join(root, "data/research", filename), '{"version":"test_v1"}\n'); }
   for (const [filename] of BACKUP_ARTIFACTS) { await mkdir(dirname(join(root, "data/research", filename)), { recursive: true }); await writeFile(join(root, "data/research", filename), '{"version":"frozen_fixture","checksum":"internal_model_hash"}\n'); }
   await writeFile(join(root, "data/research", awProfitFilename), JSON.stringify(emptyAwProfit));
@@ -66,6 +68,47 @@ async function runner(command: string, args: string[]) {
 }
 const now = new Date("2026-10-18T05:30:00Z");
 const env = { NODE_ENV: "test" as const, DATABASE_URL: "postgresql://user:secret@localhost:5432/racing_analysis?sslmode=prefer" };
+
+test("v8 and later require the exact AW study registration before backup and during restore", async () => {
+  const root = await fixture();
+  const options = { root, env, now, run: runner };
+  const [protocol, sidecar] = AW_STUDY_REGISTRATION;
+  assert.equal((await readFile(sidecar[0], "utf8")).trimEnd(), `${protocol[1]}  ${protocol[0]}`);
+
+  for (const [filename] of AW_STUDY_REGISTRATION) {
+    const path = join(root, filename);
+    const original = await readFile(path);
+    await rm(path);
+    await assert.rejects(createWeeklyBackup({ ...options, dryRun: true }), /Required study registration missing/);
+    await writeFile(path, Buffer.concat([original, Buffer.from("modified\n")]));
+    await assert.rejects(createWeeklyBackup({ ...options, dryRun: true }), /Study registration checksum mismatch/);
+    await writeFile(path, original);
+  }
+
+  const result = (await createWeeklyBackup(options))!;
+  const restored = join(root, "restored");
+  await mkdir(restored);
+  await exec("tar", ["-xzf", result.archivePath, "-C", restored]);
+  const directory = join(restored, backupName(now));
+  await verifyExtracted(directory, result.manifest);
+  for (const [filename, expected] of AW_STUDY_REGISTRATION) {
+    const entry = result.manifest.recoverySources.find(source => source.filename === filename);
+    assert.ok(entry);
+    assert.equal(entry.sha256, expected);
+    const extracted = join(directory, entry.path);
+    assert.deepEqual(await readFile(extracted), await readFile(filename));
+    const incomplete = structuredClone(result.manifest);
+    incomplete.recoverySources = incomplete.recoverySources.filter(source => source.filename !== filename);
+    incomplete.totalRecoverySourceCount--;
+    await assert.rejects(verifyExtracted(directory, incomplete), /Manifest missing required study registration/);
+    const altered = structuredClone(result.manifest);
+    altered.recoverySources.find(source => source.filename === filename)!.sha256 = "0".repeat(64);
+    await assert.rejects(verifyExtracted(directory, altered), /Study registration checksum mismatch/);
+    await rm(extracted);
+    await assert.rejects(verifyExtracted(directory, result.manifest), /Required backup payload missing/);
+    await copyFile(filename, extracted);
+  }
+});
 
 test("inventory is unique, exists, and is tied to current writer path definitions", { timeout: 15000 }, async () => {
   assert.equal(BACKUP_TRACKERS_V4.length, 36);
@@ -171,7 +214,7 @@ test("complete archive, extracted checksums, offsite copy, and no overwrite", as
   await runner("tar", ["-xzf", result.archivePath, "-C", extracted]);
   const directory = join(extracted, backupName(options.now));
   await verifyExtracted(directory, result.manifest);
-  assert.equal(result.manifest.backupVersion, 8);
+  assert.equal(result.manifest.backupVersion, 9);
   assert.equal(await readFile(join(directory, "research", sameOrFilename), "utf8"), populatedSameOr);
   for (const filename of [sameOrWriter, ...AW_SAME_OR_RECOVERY_SOURCES]) {
     assert.ok(result.manifest.recoverySources.some(source => source.filename === filename));
@@ -459,8 +502,9 @@ test("archive membership omission prevents publication", async () => {
 // only the existing Git object database is read to recover original sources.
 test("isolated full evidence archive preserves historical and active epochs and rejects corruption", { timeout: 60000 }, async () => {
   const root = await fixture();
-  const { stdout: gitDirectory } = await exec("git", ["rev-parse", "--absolute-git-dir"]);
-  await writeFile(join(root, ".git"), `gitdir: ${gitDirectory.trim()}\n`);
+  const gitDirectory = process.env.RACING_WEEKLY_TEST_GIT_DIR ??
+    (await exec("git", ["rev-parse", "--absolute-git-dir"])).stdout.trim();
+  await writeFile(join(root, ".git"), `gitdir: ${gitDirectory}\n`);
   const research = [...await Promise.all(BACKUP_TRACKERS_V5.map(([f, s]) => inspectTracker(process.cwd(), f, s))),
     ...await Promise.all(BACKUP_ARTIFACTS.map(([f, r, s]) => inspectArtifact(process.cwd(), f, r, s)))];
   // A v6 fixture represents the source revision in force before the successor.
@@ -481,7 +525,7 @@ test("isolated full evidence archive preserves historical and active epochs and 
     await mkdir(dirname(output), { recursive: true });
     const expected = rootManifest.sourceHashes[filename];
     if (expected && await sha256(filename) !== expected) {
-      const saved = await promisify(execFile)("git", ["show", `e1b142d:${filename}`], { encoding: "buffer" });
+      const saved = await promisify(execFile)("git", ["-C", root, "show", `e1b142d:${filename}`], { encoding: "buffer" });
       await writeFile(output, saved.stdout);
       assert.equal(await sha256(output), expected);
     } else await copyFile(filename, output);
@@ -519,5 +563,101 @@ test("isolated full evidence archive preserves historical and active epochs and 
   const historical = result.manifest.historicalSources[0];
   await writeFile(join(root, ".git"), "gitdir: /nonexistent-backup-fixture\n");
   await assert.rejects(inspectRecoverySources(root, research), /Historical dependency unavailable/);
-  assert.ok(historical.revision);
+  assert.ok(result.manifest.dependencyReferences.find(ref => ref.historicalPath === historical.path)?.sourceRevision);
+});
+
+test("manual and scheduled writers cannot overlap across archive destinations", async () => {
+  const root = await fixture();
+  let attempted = false;
+  const first = await createWeeklyBackup({
+    root, env, now, run: async (command, args) => {
+      if (command === "pg_dump" && args.includes("--file")) {
+        attempted = true;
+        await assert.rejects(createWeeklyBackup({
+          root, env: { ...env, RACING_BACKUP_DIR: join(root, "second-destination") }, now,
+          run: async (inner, flags) => {
+            assert.ok(inner !== "pg_dump" || !flags.includes("--file"), "second writer started a dump");
+            return runner(inner, flags);
+          },
+        }), /Weekly backup already active/);
+      }
+      return runner(command, args);
+    },
+  });
+  assert.ok(attempted && first);
+  assert.deepEqual(await readdir(join(root, "backups")), [first.manifest.archiveFilename]);
+});
+
+// Run against an extracted Stage A3 package so this regression exercises the
+// real epoch chain, the original Git revisions and both deployed wrapper paths.
+const multiRevisionArchive = process.env.RACING_WEEKLY_REGRESSION_ROOT;
+if (multiRevisionArchive) test("weekly archive verifies independent epoch references to shared historical payloads", { timeout: 240_000 }, async () => {
+  const directory = multiRevisionArchive;
+  const manifestPath = join(directory, "manifest.json");
+  const originalManifest = await readFile(manifestPath, "utf8");
+  const manifest = JSON.parse(originalManifest) as ReturnType<typeof buildManifest>;
+  const refs = manifest.dependencyReferences;
+  for (const filename of ["scripts/run-research-workflow.ts", "scripts/settle-research-results.ts"]) {
+    const archived = refs.filter(ref => ref.filename === filename && ref.historicalPath);
+    const shared = archived.filter(ref => ref.owner.includes("prospective-epoch-successors/"));
+    assert.equal(new Set(shared.map(ref => ref.sourceRevision)).size, 3);
+    assert.equal(new Set(shared.map(ref => ref.owner)).size, 3);
+    assert.equal(new Set(shared.map(ref => ref.historicalPath)).size, 1);
+    if (filename === "scripts/settle-research-results.ts") {
+      assert.equal(new Set(archived.map(ref => ref.historicalPath)).size, 2);
+    }
+    assert.equal(manifest.historicalSources.filter(file => file.path === shared[0].historicalPath).length, 1);
+  }
+  await verifyExtracted(directory, manifest);
+
+  const legacy = structuredClone(manifest);
+  legacy.backupVersion = 8;
+  const oldRevisions = new Map(legacy.dependencyReferences.filter(ref => !ref.matches && ref.historicalPath)
+    .map(ref => [ref.historicalPath, ref.sourceRevision]));
+  legacy.historicalSources = legacy.historicalSources.filter(file => oldRevisions.has(file.path))
+    .map(file => ({ ...file, revision: oldRevisions.get(file.path) }));
+  for (const ref of legacy.dependencyReferences) {
+    delete ref.sourceRevision;
+    if (ref.matches) delete ref.historicalPath;
+  }
+  await assert.rejects(verifyExtracted(directory, legacy), /Required ledger dependency checksum mismatch: .*run-research-workflow/);
+
+  const index = refs.findIndex(ref => ref.owner.includes("epoch-production-2026-11-29/") && ref.historicalPath &&
+    ref.filename === "scripts/run-research-workflow.ts");
+  assert.ok(index >= 0);
+  for (const change of [
+    { sourceRevision: "0".repeat(40) }, { owner: "incorrect-epoch" }, { sha256: "0".repeat(64) },
+  ]) {
+    const altered = structuredClone(manifest);
+    Object.assign(altered.dependencyReferences[index], change);
+    await assert.rejects(verifyExtracted(directory, altered), /Manifest dependency references mismatch/);
+  }
+  const missingReference = structuredClone(manifest);
+  missingReference.dependencyReferences.splice(index, 1);
+  await assert.rejects(verifyExtracted(directory, missingReference), /Manifest dependency references mismatch/);
+
+  const payload = join(directory, refs[index].historicalPath!);
+  const bytes = await readFile(payload);
+  try {
+    await rm(payload);
+    await assert.rejects(verifyExtracted(directory, manifest), /Required backup payload missing/);
+    await writeFile(payload, Buffer.alloc(bytes.length));
+    await assert.rejects(verifyExtracted(directory, manifest), /Backup checksum mismatch/);
+  } finally {
+    await writeFile(payload, bytes);
+  }
+
+  const altered = structuredClone(manifest);
+  const active = altered.recoverySources.find(source => source.filename === "scripts/run-research-workflow.ts")!;
+  const activePath = join(directory, active.path);
+  const activeBytes = await readFile(activePath);
+  try {
+    await writeFile(activePath, "altered active wrapper");
+    active.bytes = (await stat(activePath)).size;
+    active.sha256 = await sha256(activePath);
+    await assert.rejects(verifyExtracted(directory, altered),
+      /Required ledger dependency checksum mismatch: .*epoch-production-result-recovery-2026-12-12.*run-research-workflow/);
+  } finally {
+    await writeFile(activePath, activeBytes);
+  }
 });
