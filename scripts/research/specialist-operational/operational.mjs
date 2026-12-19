@@ -9,8 +9,10 @@ const operationalId=id=>id&&variantRules.has(rank(id))?id+'@'+variantSuffix:id
 const allowed=id=>exactRules.has(rank(id))||variantRules.has(rank(id))
 
 export function evaluateOperational({base,baseScope,history,historyReceipt,books,frozen,
-  courseMaterials,awTissueHash,now}){
-  const cutoff=new Date(at(base.scheduled)-10*60000).toISOString()
+  courseMaterials,awTissueHash,now,preview=false}){
+  const cutoff=preview
+    ?new Date(Math.max(at(baseScope.retrievedAt),historyReceipt?at(historyReceipt.retrievedAt):-Infinity)).toISOString()
+    :new Date(at(base.scheduled)-10*60000).toISOString()
   if(historyReceipt&&!(at(historyReceipt.retrievedAt)<=at(cutoff))){historyReceipt=null;history=[]}
   const card=base
   const scope={...baseScope,retrievedAt:new Date(Math.max(at(baseScope.retrievedAt),
@@ -28,7 +30,7 @@ export function evaluateOperational({base,baseScope,history,historyReceipt,books
   const operationalSpec=selectedRules.map(r=>({id:operationalId(r.id),precedence:r.precedence,
     source:exactRules.has(rank(r.id))?'exact frozen inputs':'canonical observed terminal Sporting Life starts within 730 days'}))
   const result=prepareCollection({cards:[card],scope,history,certificates,books,
-    frozen:{...frozen,rules:selectedRules},courseMaterials,awTissueHash,now,rosterMaxAgeMs:Infinity})
+    frozen:{...frozen,rules:selectedRules},courseMaterials,awTissueHash,now,rosterMaxAgeMs:Infinity,preview})
   const {races}=result
   if(races.length){
     const row=races[0]

@@ -86,15 +86,16 @@ function attachBook(packet,card,book,externalSpeed={}){
   }
 }
 
-export function prepareCollection({cards,scope,history=[],certificates={},books=[],speedByRace={},previousCards={},courseMaterials=[],awTissueHash,frozen,now=Date.now(),rosterMaxAgeMs=15*minute}){
+export function prepareCollection({cards,scope,history=[],certificates={},books=[],speedByRace={},previousCards={},courseMaterials=[],awTissueHash,frozen,now=Date.now(),rosterMaxAgeMs=15*minute,preview=false}){
   assert.equal(scope.transaction,'on')
   assert(at(scope.sourceSnapshotAt)<=at(scope.retrievedAt))
   const skipped=[], metadata=new Map()
   const batch=[]
   for(const raw of cards){
     const card=projectCard(raw)
-    const off=at(card.off), cutoff=off-10*minute
-    if(!Number.isFinite(off)||now>=off||now<cutoff||now>cutoff+minute){
+    const off=at(card.off), officialCutoff=off-10*minute
+    const cutoff=preview?at(scope.retrievedAt):officialCutoff
+    if(!Number.isFinite(off)||now<cutoff||(preview?now>=officialCutoff:now>=off||now>cutoff+minute)){
       skipped.push({race:card.id,reason:'outside evaluation window'})
       continue
     }
@@ -112,7 +113,7 @@ export function prepareCollection({cards,scope,history=[],certificates={},books=
     const previous=previousCards[card.id]
     batch.push({card,cutoff:fixed,retrievedAt:scope.retrievedAt,packet,previousSnapshot:previous?projectCard(previous):null})
   }
-  const evaluated=runEngine(batch,frozen,{mode:'live',now,courseMaterials,awTissueHash})
+  const evaluated=runEngine(batch,frozen,{mode:preview?'strict':'live',now,courseMaterials,awTissueHash})
   return {...evaluated,systemVersion:version,cutoffPolicy,skipped,
     evidence:{captureSha256:sha(JSON.stringify({scope,cards})),sourceSnapshotAt:scope.sourceSnapshotAt,
       historySha256:sha(JSON.stringify(history)),cohortSha256:sha(JSON.stringify(certificates)),tissueSha256:sha(JSON.stringify(books)),
