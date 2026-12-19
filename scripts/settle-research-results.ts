@@ -8,6 +8,8 @@ import { contextShadowAfterProduction, pendingContextWeightShadowRaceIds } from 
 import { mutateContextWeightShadow, settleContextWeightShadow } from "@/lib/racing/context-weight-shadow-forward";
 import { pendingHurdleV3ShadowRaceIds, settleHurdleV3ShadowResults } from "@/lib/racing/hurdle-v3-shadow-sync";
 import { loadChaseShadow, mutateChaseShadow, settleChaseShadow } from "@/lib/racing/chase-shadow-forward";
+import { execFile } from "node:child_process";
+import { promisify } from "node:util";
 import { pathToFileURL } from "node:url";
 import { resolve } from "node:path";
 import { createDbConnection } from "@/db";
@@ -48,7 +50,23 @@ export async function main(args: string[]) {
       ...pendingCleanPreRaceTissueRaceIds(tissue),
       ...await pendingFromMutationSources(),
     ])];
-    const races = await loadRacesByIds(connection.db, raceIds);
+    let races = await loadRacesByIds(connection.db, raceIds);
+    if (args.includes("--recover-pending")) {
+      const generation = await loadTissueGeneration();
+      const recovery = pendingResultRecovery(generation, races, now, args.includes("--import-failed") ? undefined : date);
+      if (recovery) {
+        try {
+          const result = await promisify(execFile)("scraper/.venv/bin/python", [
+            "scraper/scripts/import_sporting_life_day.py", recovery.date, "--request-delay-seconds", "2",
+            ...recovery.ids.flatMap(id => ["--pending-race-id", id]),
+          ], { timeout: 75_000 });
+          console.log(result.stdout.trim());
+        } catch {
+          console.warn(`Pending result recovery deferred for ${recovery.date}; settling available local results.`);
+        }
+        races = await loadRacesByIds(connection.db, raceIds);
+      }
+    }
     const production = await mutateTissueGeneration(latest => settleTissueGeneration(latest, races, now));
     await syncChaseCommentShadow(production);
     await syncAwPriceBand(production);
@@ -212,4 +230,33 @@ async function loadRacesByIds(db: ReturnType<typeof createDbConnection>["db"], r
   return new Map(groupTodaysRacingRows(await getRacecardRowsForRaceIds(db, raceIds)).flatMap((meeting) =>
     meeting.races.map((race) => [race.raceId, race] as const)
   ));
+}
+
+export function pendingResultRecovery(
+  generation: Awaited<ReturnType<typeof loadTissueGeneration>>,
+  races: ReadonlyMap<string, TodayRace>,
+  now: Date,
+  importedDate?: string,
+) {
+  const today = getLocalRacingDate(now);
+  const earliest = new Date(Date.parse(today) - 7 * 86_400_000).toISOString().slice(0, 10);
+  const open = generation.races.filter(book =>
+    book.raceDate >= earliest && book.raceDate < today && book.raceDate !== importedDate &&
+    Date.parse(book.scheduledOff) < now.getTime() && book.runners.some(runner => runner.outcome === null));
+  const afterLocalSettlement = settleTissueGeneration({ ...generation, races: open }, races, now);
+  const days = new Map<string, Set<string>>();
+  for (const book of afterLocalSettlement.races) {
+    const sourceId = races.get(book.raceId)?.sourceId;
+    if (!sourceId || !/^\d+$/.test(sourceId) || !book.runners.some(runner => runner.outcome === null)) continue;
+    const ids = days.get(book.raceDate) ?? new Set<string>();
+    ids.add(sourceId);
+    days.set(book.raceDate, ids);
+  }
+  // Rotate bounded batches so an unresolved race cannot starve other dates or races.
+  const batches = [...days].sort(([a], [b]) => a.localeCompare(b)).flatMap(([date, ids]) => {
+    const ordered = [...ids].sort();
+    return Array.from({ length: Math.ceil(ordered.length / 4) }, (_, i) => ({ date, ids: ordered.slice(i * 4, i * 4 + 4) }));
+  });
+  if (batches.length === 0) return undefined;
+  return batches[Math.floor(now.getTime() / 3_600_000) % batches.length];
 }

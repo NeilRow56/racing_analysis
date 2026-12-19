@@ -86,7 +86,7 @@ function legacyWorkflowSteps(mode: WorkflowMode, date: string): WorkflowStep[] {
   if (mode === "live") {
     return [
       { label: "Importing in-progress results", script: "sl:import-day", args: [date, "--request-delay-seconds", "2"] },
-      { label: "Settling existing prospective trackers", script: "research:settle", args: [date] },
+      { label: "Settling existing prospective trackers", script: "research:settle", args: [date, "--recover-pending"] },
       { label: "Rank 1 monitoring settlement", script: "rank-one:results", args: [date] },
       { label: "All-family Tissue value settlement", script: "tissue-value:results", args: [date] },
       { label: "Hurdle recency research settlement", script: "hurdle-recency:results", args: [date] },
@@ -102,7 +102,7 @@ function legacyWorkflowSteps(mode: WorkflowMode, date: string): WorkflowStep[] {
   if (mode === "after") {
     return [
       { label: "Importing complete results", script: "sl:import-day", args: [date, "--request-delay-seconds", "2"] },
-      { label: "Settling existing prospective trackers", script: "research:settle", args: [date] },
+      { label: "Settling existing prospective trackers", script: "research:settle", args: [date, "--recover-pending"] },
       { label: "Rank 1 monitoring settlement", script: "rank-one:results", args: [date] },
       { label: "All-family Tissue value settlement", script: "tissue-value:results", args: [date] },
       { label: "Hurdle recency research settlement", script: "hurdle-recency:results", args: [date] },
@@ -175,6 +175,12 @@ export async function runWorkflow(
           console.warn(`RACECARD_REFRESH_FAILED_USING_EXISTING date=${options.date} races=${status.races} meetings=${status.meetings} runners=${status.runners} reason=Sporting Life request failed`);
           console.warn("No new market snapshot: stored quotes will not be recaptured. Prices/runners may be stale.");
           continue;
+        }
+      }
+      if ((options.mode === "after" || options.mode === "live") && step.script === "sl:import-day") {
+        const settlement = steps.find(candidate => candidate.script === "research:settle");
+        if (settlement) {
+          await runner({ ...settlement, args: [...(settlement.args ?? []), "--import-failed"] });
         }
       }
       console.error(`Step failed: ${step.label} (${step.script}) exited with code ${exitCode}`);
