@@ -84,6 +84,8 @@ import { attachJumpTissueToMeetings } from "@/lib/racing/jump-tissue-forward";
 import { SavedRuleResearchNote } from "../research/saved-rule-research-note";
 import { buildNonRedTissueDailyList, formatNonRedTissueDailyList } from "@/lib/racing/non-red-tissue-daily-list";
 import { NonRedTissueDailyList, TissueDailyWatchList } from "./non-red-tissue-daily-list";
+import { loadTissueRaceTypes, type TissueRaceType } from "@/lib/racing/tissue-race-type-report";
+import { TissueRaceTypeBadge, TissueRaceTypeLegend } from "../tissue-race-type-badge";
 import { buildTissueDailyWatchList, formatTissueDailyWatchList } from "@/lib/racing/tissue-daily-watch-list";
 import { isLiveRunnerEligible } from "@/lib/racing/live-runner-eligibility";
 
@@ -201,6 +203,8 @@ async function renderTodaysRacingPage({ searchParams }: PageProps, operationalAv
     const legacyDailyList = newTissueForDate ? [] : profileSync("today.final.buildNonRedTissueDailyList", () => buildNonRedTissueDailyList(watchMeetings));
     const dailyList = newTissueForDate ? profileSync("today.final.buildTissueDailyWatchList", () => buildTissueDailyWatchList(watchMeetings)) : legacyDailyList;
     const WatchList = newTissueForDate ? TissueDailyWatchList : NonRedTissueDailyList;
+    const raceTypes = await loadTissueRaceTypes(watchMeetings.flatMap(meeting => meeting.races.map(race => race.raceId)))
+      .catch(() => new Map<string, TissueRaceType>());
 
     return profileSync("today.final_page_data", () => (
       <main className="min-h-full bg-stone-50 px-4 py-8 text-slate-950 sm:px-6 lg:px-8">
@@ -243,6 +247,7 @@ async function renderTodaysRacingPage({ searchParams }: PageProps, operationalAv
           <WatchList
             date={new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/London" }).format(new Date(`${raceDate}T12:00:00Z`))}
             rows={dailyList}
+            raceTypes={Object.fromEntries(raceTypes)}
             clipboardText={newTissueForDate ? formatTissueDailyWatchList(dailyList) : formatNonRedTissueDailyList(legacyDailyList)}
           />
 
@@ -257,6 +262,7 @@ async function renderTodaysRacingPage({ searchParams }: PageProps, operationalAv
               chaseShadowByRace={chaseShadowByRace}
               hurdleShadowByRace={hurdleShadowByRace}
               contextShadows={contextShadows}
+              raceTypes={raceTypes}
             />
           )}
           <details className="mt-8 border-t border-slate-200 py-4">
@@ -321,11 +327,13 @@ function TodaysRacing({
   chaseShadowByRace,
   hurdleShadowByRace,
   contextShadows,
+  raceTypes,
 }: {
   meetings: TodayMeeting[];
   chaseShadowByRace: ReadonlyMap<string, ChaseShadowRace>;
   hurdleShadowByRace: ReadonlyMap<string, HurdleV3ShadowObservation>;
   contextShadows: ContextShadowViews;
+  raceTypes: ReadonlyMap<string, TissueRaceType>;
   shadowSummary: TurfPerformanceShadowSummary | null;
 }) {
   return (
@@ -349,6 +357,7 @@ function TodaysRacing({
 
       <TodaySpeedDisplay>
         <div className="mt-4 space-y-10">
+          <TissueRaceTypeLegend />
           <p className="max-w-4xl text-sm leading-6 text-slate-600">
             TPR is an experimental Turf Performance Rating based on recent RPR/Topspeed, class and weight.
             It is being forward-tested and is not a betting recommendation.
@@ -373,6 +382,7 @@ function TodaysRacing({
               chaseShadowByRace={chaseShadowByRace}
               hurdleShadowByRace={hurdleShadowByRace}
               contextShadows={contextShadows}
+              raceTypes={raceTypes}
             />
           ))}
         </div>
@@ -381,10 +391,11 @@ function TodaysRacing({
   );
 }
 
-function MeetingSection({ meeting, chaseShadowByRace, hurdleShadowByRace, contextShadows }: {
+function MeetingSection({ meeting, chaseShadowByRace, hurdleShadowByRace, contextShadows, raceTypes }: {
   chaseShadowByRace: ReadonlyMap<string, ChaseShadowRace>;
   hurdleShadowByRace: ReadonlyMap<string, HurdleV3ShadowObservation>;
   contextShadows: ContextShadowViews;
+  raceTypes: ReadonlyMap<string, TissueRaceType>;
   meeting: TodayMeeting;
 }) {
   return (
@@ -408,6 +419,7 @@ function MeetingSection({ meeting, chaseShadowByRace, hurdleShadowByRace, contex
             chaseShadow={chaseShadowByRace.get(race.raceId)}
             hurdleShadow={hurdleShadowByRace.get(race.raceId)}
             contextShadows={contextShadows}
+            raceType={raceTypes.get(race.raceId)}
           />
         ))}
       </div>
@@ -415,11 +427,12 @@ function MeetingSection({ meeting, chaseShadowByRace, hurdleShadowByRace, contex
   );
 }
 
-function RaceBlock({ race, chaseShadow, hurdleShadow, contextShadows }: {
+function RaceBlock({ race, chaseShadow, hurdleShadow, contextShadows, raceType }: {
   chaseShadow?: ChaseShadowRace;
   hurdleShadow?: HurdleV3ShadowObservation;
   contextShadows: ContextShadowViews;
   race: TodayRace;
+  raceType?: TissueRaceType;
 }) {
   const isJumpRace = isJumpRaceForDisplay(race);
   const isAllWeatherRace = isAllWeatherRaceForDisplay(race);
@@ -438,6 +451,7 @@ function RaceBlock({ race, chaseShadow, hurdleShadow, contextShadows }: {
             <time className="text-lg font-semibold">
               {formatRaceTimeForDisplay(race)}
             </time>
+            <TissueRaceTypeBadge type={raceType} />
             {statusLabel ? (
               <span className="border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-xs font-semibold text-emerald-800">
                 {statusLabel}

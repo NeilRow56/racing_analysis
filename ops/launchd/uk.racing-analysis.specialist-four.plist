@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>Label</key><string>uk.racing-analysis.specialist-four</string>
+<key>WorkingDirectory</key><string>/Users/neilrowland/racing-analysis</string>
+<key>ProgramArguments</key><array>
+<string>/usr/bin/sandbox-exec</string><string>-f</string><string>scripts/research/specialist-operational/local-only.sb</string>
+<string>/Users/neilrowland/.bun/bin/bun</string><string>scripts/research/specialist-four/worker.mjs</string><string>tick</string>
+<string>/Users/neilrowland/Library/Application Support/RacingAnalysisSpecialistFour</string><string>backups/specialist-four</string>
+</array>
+<key>EnvironmentVariables</key><dict>
+<key>PATH</key><string>/Users/neilrowland/.bun/bin:/Applications/Postgres.app/Contents/Versions/latest/bin:/usr/bin:/bin</string>
+<key>TZ</key><string>Europe/London</string>
+</dict>
+<key>RunAtLoad</key><true/><key>StartInterval</key><integer>15</integer>
+<key>StandardOutPath</key><string>/Users/neilrowland/Library/Application Support/RacingAnalysisSpecialistFour/worker.log</string>
+<key>StandardErrorPath</key><string>/Users/neilrowland/Library/Application Support/RacingAnalysisSpecialistFour/worker-error.log</string>
+<key>Umask</key><integer>63</integer>
+</dict></plist>

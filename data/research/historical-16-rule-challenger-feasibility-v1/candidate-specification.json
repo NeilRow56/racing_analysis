@@ -1,0 +1,371 @@
+{
+  "version": "historical-16-rule-challenger-feasibility-v1",
+  "status": "frozen historical definitions, research only",
+  "rules": [
+    {
+      "precedence": 1,
+      "id": "R0247|TURF/N|soft|gap",
+      "population": "TURF/N",
+      "gate": "soft",
+      "eligibility": "Going mentions soft, heavy, or yielding",
+      "selection": "gap",
+      "betRule": "Top score must lead runner-up by at least 0.15",
+      "terms": [
+        {
+          "feature": "trend",
+          "weight": -1
+        },
+        {
+          "feature": "experience",
+          "weight": 1
+        }
+      ],
+      "minPresent": 2
+    },
+    {
+      "precedence": 2,
+      "id": "R0587|CHASE/H|class5|top",
+      "population": "CHASE/H",
+      "gate": "class5",
+      "eligibility": "Official class 5",
+      "selection": "top",
+      "betRule": "Back the top-ranked eligible runner",
+      "terms": [
+        {
+          "feature": "trainer",
+          "weight": -1
+        },
+        {
+          "feature": "experience",
+          "weight": 1
+        }
+      ],
+      "minPresent": 2
+    },
+    {
+      "precedence": 3,
+      "id": "R0107|AW/N|medium|gap",
+      "population": "AW/N",
+      "gate": "medium",
+      "eligibility": "8 to 11 verified starters",
+      "selection": "gap",
+      "betRule": "Top score must lead runner-up by at least 0.15",
+      "terms": [
+        {
+          "feature": "latest",
+          "weight": -1
+        },
+        {
+          "feature": "jockey",
+          "weight": 1
+        }
+      ],
+      "minPresent": 2
+    },
+    {
+      "precedence": 4,
+      "id": "R0248|TURF/N|short-large|gap",
+      "population": "TURF/N",
+      "gate": "short-large",
+      "eligibility": "Short distance and at least 12 starters",
+      "selection": "gap",
+      "betRule": "Top score must lead runner-up by at least 0.15",
+      "terms": [
+        {
+          "feature": "trend",
+          "weight": 1
+        },
+        {
+          "feature": "recentWins",
+          "weight": 1
+        }
+      ],
+      "minPresent": 2
+    },
+    {
+      "precedence": 5,
+      "id": "R0833|HURDLE/N|good|top",
+      "population": "HURDLE/N",
+      "gate": "good",
+      "eligibility": "Going mentions good without soft, heavy, yielding or firm",
+      "selection": "top",
+      "betRule": "Back the top-ranked eligible runner",
+      "terms": [
+        {
+          "feature": "form",
+          "weight": 1
+        },
+        {
+          "feature": "jockey",
+          "weight": 1
+        },
+        {
+          "feature": "hidden",
+          "weight": 1
+        }
+      ],
+      "minPresent": 2
+    },
+    {
+      "precedence": 6,
+      "id": "R0546|TURF/H|class5-small|gap",
+      "population": "TURF/H",
+      "gate": "class5-small",
+      "eligibility": "Class 5 and at most seven starters",
+      "selection": "gap",
+      "betRule": "Top score must lead runner-up by at least 0.15",
+      "terms": [
+        {
+          "feature": "going",
+          "weight": 1
+        },
+        {
+          "feature": "surfaceForm",
+          "weight": -1
+        }
+      ],
+      "minPresent": 2
+    },
+    {
+      "precedence": 7,
+      "id": "R0228|HURDLE/N|medium|strong",
+      "population": "HURDLE/N",
+      "gate": "medium",
+      "eligibility": "8 to 11 verified starters",
+      "selection": "strong",
+      "betRule": "Top score must be at least 0.55",
+      "terms": [
+        {
+          "feature": "trend",
+          "weight": 1
+        },
+        {
+          "feature": "classMove",
+          "weight": 1
+        }
+      ],
+      "minPresent": 2
+    },
+    {
+      "precedence": 8,
+      "id": "R0462|AW/H|small|strong",
+      "population": "AW/H",
+      "gate": "small",
+      "eligibility": "2 to 7 verified starters",
+      "selection": "strong",
+      "betRule": "Top score must be at least 0.55",
+      "terms": [
+        {
+          "feature": "lastFinish",
+          "weight": -1
+        },
+        {
+          "feature": "recentWins",
+          "weight": 1
+        }
+      ],
+      "minPresent": 2
+    },
+    {
+      "precedence": 9,
+      "id": "R0402|HURDLE/H|good|gap",
+      "population": "HURDLE/H",
+      "gate": "good",
+      "eligibility": "Going mentions good without soft, heavy, yielding or firm",
+      "selection": "gap",
+      "betRule": "Top score must lead runner-up by at least 0.15",
+      "terms": [
+        {
+          "feature": "form",
+          "weight": -1
+        },
+        {
+          "feature": "trainer",
+          "weight": 1
+        }
+      ],
+      "minPresent": 2
+    },
+    {
+      "precedence": 10,
+      "id": "R0132|AW/H|class1-3|strong",
+      "population": "AW/H",
+      "gate": "class1-3",
+      "eligibility": "Official classes 1 to 3",
+      "selection": "strong",
+      "betRule": "Top score must be at least 0.55",
+      "terms": [
+        {
+          "feature": "best",
+          "weight": -1
+        },
+        {
+          "feature": "trend",
+          "weight": 1
+        }
+      ],
+      "minPresent": 2
+    },
+    {
+      "precedence": 11,
+      "id": "R0576|HURDLE/H|class4-large|top",
+      "population": "HURDLE/H",
+      "gate": "class4-large",
+      "eligibility": "Class 4 and at least 12 starters",
+      "selection": "top",
+      "betRule": "Back the top-ranked eligible runner",
+      "terms": [
+        {
+          "feature": "classMove",
+          "weight": 1
+        },
+        {
+          "feature": "surfaceForm",
+          "weight": -1
+        }
+      ],
+      "minPresent": 2
+    },
+    {
+      "precedence": 12,
+      "id": "R0044|AW/N|all|gap",
+      "population": "AW/N",
+      "gate": "all",
+      "eligibility": "All races in population",
+      "selection": "gap",
+      "betRule": "Top score must lead runner-up by at least 0.15",
+      "terms": [
+        {
+          "feature": "tissue",
+          "weight": -1
+        }
+      ],
+      "minPresent": 1
+    },
+    {
+      "precedence": 13,
+      "id": "R0556|TURF/H|soft|quoted-long",
+      "population": "TURF/H",
+      "gate": "soft",
+      "eligibility": "Going mentions soft, heavy, or yielding",
+      "selection": "quoted-long",
+      "betRule": "Top selection must have captured decimal odds of at least 8 and score at least 0.20",
+      "terms": [
+        {
+          "feature": "classMove",
+          "weight": 1
+        },
+        {
+          "feature": "jockey",
+          "weight": -1
+        }
+      ],
+      "minPresent": 2
+    },
+    {
+      "precedence": 14,
+      "id": "R0585|CHASE/N|class-unknown|strong",
+      "population": "CHASE/N",
+      "gate": "class-unknown",
+      "eligibility": "Official class missing or outside 1 to 7",
+      "selection": "strong",
+      "betRule": "Top score must be at least 0.55",
+      "terms": [
+        {
+          "feature": "trainer",
+          "weight": 1
+        },
+        {
+          "feature": "experience",
+          "weight": 2
+        }
+      ],
+      "minPresent": 2
+    },
+    {
+      "precedence": 15,
+      "id": "R0651|CHASE/N|staying|strong",
+      "population": "CHASE/N",
+      "gate": "staying",
+      "eligibility": "Flat from 2,200 yd; jumps from 4,840 yd",
+      "selection": "strong",
+      "betRule": "Top score must be at least 0.55",
+      "terms": [
+        {
+          "feature": "hidden",
+          "weight": 1
+        },
+        {
+          "feature": "surfaceForm",
+          "weight": -1
+        }
+      ],
+      "minPresent": 2
+    },
+    {
+      "precedence": 16,
+      "id": "R0382|CHASE/H|preoff-board|top",
+      "population": "CHASE/H",
+      "gate": "preoff-board",
+      "eligibility": "Complete verified pre-off quote board",
+      "selection": "top",
+      "betRule": "Back the top-ranked eligible runner",
+      "terms": [
+        {
+          "feature": "form",
+          "weight": -1
+        },
+        {
+          "feature": "lastFinish",
+          "weight": 1
+        }
+      ],
+      "minPresent": 2
+    }
+  ],
+  "featuresBasis": "Verified starter race midranks −1 to +1. Ranking = sum of present ranks × signed weights / total absolute weight. Missing = neutral only when minimum present passes. At least two rankable starters. Ties ascending runner UUID. No SP in scoring or gating.",
+  "historicalPortfolio": "Profit champion and distinct ROI champion per population with >=100 bets and positive net. Order by searched SP profit, ROI, terms then rule ID. First nomination wins. No stake on uncovered fields. Union sensitivity counts each unique race/runner once.",
+  "settlement": "£1 per picked verified starter. Gross = final SP × fractional winner credit; net = gross − £1; expected = normalized inverse final SP.",
+  "fieldSource": "The original used the verified final starter roster and GB/Irish AW, turf, hurdle or chase with handicap status.",
+  "requiredRaceInputs": {
+    "population": "Race code and handicap classification",
+    "trip": "Distance in yards",
+    "cls": "Official race class",
+    "ground": "Going description",
+    "field": "Verified final starter count",
+    "quoted": "Complete verified captured pre-off board with each declared price greater than 1"
+  },
+  "runnerIdentity": "Stable runner UUID for field join and ascending tie-break",
+  "featureSources": {
+    "trend": "Foundation trend, from the prior-dated retained speed cache",
+    "experience": "log1p(retained earlier starts) from foundation",
+    "trainer": "Foundation trainer90, (fractional wins + 1) / (runs + 10) over earlier retained 90-day starts, null at zero runs",
+    "jockey": "Foundation jockey90, same window and shrinkage as trainer",
+    "latest": "Foundation latest, named qualifying archived vector then retained speed-cache latest",
+    "best": "Foundation best, named qualifying archived best-of-three vector then retained speed-cache best",
+    "recentWins": "Mean fractional winner credit in up to three earlier retained verified same-code races",
+    "form": "Foundation form, mean normalized finish of up to three earlier same-code results",
+    "hidden": "Foundation hidden, within-field best-speed midrank minus recent-finish midrank before challenger ranking",
+    "going": "Foundation going, mean form of matching going-group runs among eight most recent earlier same-code starts",
+    "surfaceForm": "Controlled-distance same-surface evidence form, as pinned in discovery specification",
+    "classMove": "Foundation classDrop, target numerical class minus last same-code numerical class",
+    "lastFinish": "Foundation recentFinish, negative most recent same-code placing",
+    "tissue": "Exact tier A archived field and time. All valid p preferred, otherwise all valid ranks negated, otherwise missing"
+  },
+  "sourcePins": {
+    "data/research/unrestricted-historical-profitability-discovery-v1/race-dictionary.ndjson.gz": "0ec10125e0e3c885b3b065d9437ce881f52f0092050f0925eb5b611acc052c3a",
+    "data/research/unrestricted-historical-profitability-discovery-v1/features.ndjson.gz": "8089d9065d3b38422aa3d92a38117a91d747662a08aa7241247fb6493526bf1b",
+    "data/research/unrestricted-historical-profitability-discovery-v1/combined-selections.ndjson.gz": "a7ef192166acd25aede105d5476cb520ff30b8f5e3fcfbe2d1b979a72f63a67c",
+    "docs/all-racing-t1-t2-historical-pattern-discovery.ndjson.gz": "5133539ca6a0ae1adb14f95802b5595cc72cc89af119245fefb29d79254b3e2c",
+    "scripts/research/unrestricted-historical-profitability-discovery/config.mjs": "208172ef50917351a6ced4c284dc5d76b3f1718ad7527f945311f179e6b490d2",
+    "scripts/research/unrestricted-historical-profitability-discovery/engine.mjs": "ffb3cdd6b80c10af52e12d771dc0e4ebb8b16b15f7e61e1e54cd81bd7a714fe2",
+    "scripts/research/unrestricted-historical-profitability-discovery/search.mjs": "ba43e9c303c9ad103dff3275f18d63d01c41329bc5c9b73d2e9d43f9027cf719",
+    "data/research/unrestricted-historical-profitability-discovery-v1/summary.json": "5bbc27b9dd0ce9d35b497e7f72e860bb02c0949814395c79c3a426001aa6d28d",
+    "data/research/unrestricted-historical-profitability-discovery-v1/shortlist.json": "7ea7757f0ce8c502a973bd82d1c54306c6e1e323a76c6f5045c3b12cf148670d",
+    "data/research/unrestricted-historical-profitability-discovery-v1/specification.json": "3818a371e4c31029dab97e71c221a65fa19332c51371ede5013d9de849ca138f",
+    "src/lib/racing/todays-racing.ts": "5fbb1a05d82d92d8bed818808d8632ffc527db09818425d5a579935da7776be1",
+    "src/lib/racing/forward-value.ts": "44990bc6485817af8aeb70f02d65b3f87f95f413c1afe2b7d2378c0af037aeb4",
+    "scripts/export-full-history-profitability.sql": "040db825a13bf7e91819f9390a821c77e2f9a9ea5f2cff3dd9685d69ffe908ac",
+    "release-materials/2026-12-04-backup-registration/preserved/data/research/backtest-cache/full-history-profitability-v1/source.ndjson": "f94b8dce3d2d92f2732f802d5e6e0f21ce43d330841c7f630905898e5f835160"
+  }
+}
