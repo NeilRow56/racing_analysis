@@ -1,0 +1,135 @@
+import {orderedBlend, blend, normalize} from "/Users/neilrowland/racing-analysis-dev/scripts/research/tissue-probability-v5.ts"
+import {validGenerationCapture, generationRaceSchema} from "/Users/neilrowland/racing-analysis-dev/src/lib/racing/tissue-generation-forward.ts"
+import {calculateValueMetrics} from "/Users/neilrowland/racing-analysis-dev/src/lib/racing/tissue-value-metrics.ts"
+const modelId="HURDLE_MARKET_OFFSET_EXPERIMENT_V1"
+const read=p=>Bun.file(p).json()
+const old=await read("/tmp/hurdle-offset-books.json")
+const matched=(await read("/tmp/market-forward.json")).filter(x=>x.fam==="HURDLE" && x.complete)
+const idx=new Map((await read(process.env.HOME+"/racing-analysis/data/research/tissue-generation-forward-2026-11.json")).races.filter(r=>r.family==="HURDLE").map(r=>[r.raceId,r]))
+const later=[]
+const sum=x=>x.reduce((a,b)=>a+b,0)
+const close=(a,b)=>Math.abs(a-b)<1e-10
+for(const m of matched){
+ const r=idx.get(m.race)
+ if(r.runners.length!==m.field.length)continue
+ const outcomes=new Map(m.field.map(x=>[x.id,x.y]))
+ if(r.runners.some(x=>!outcomes.has(x.runnerId)))continue
+ if(!r.runners.every(x=>m.book.some(z=>z.id===x.runnerId&&z.rank===x.rank&&z.quote===x.capturedPrice&&close(z.p,x.probability))))throw Error("Source book mismatch "+m.race)
+ later.push(["test",r,r.runners.map(x=>outcomes.get(x.runnerId))])
+}
+const clip=(x,lo,hi)=>Math.max(lo,Math.min(hi,x))
+function prep([partition,r,y]){
+ if(!generationRaceSchema.safeParse(r).success||!validGenerationCapture(r)||!close(sum(y),1)||!r.completeMarket)throw Error("Invalid book "+r.raceId)
+ const names=r.featureNames
+ const i=names.indexOf("best_l3_jump_speed"), missing=names.indexOf("best_l3_jump_speed_missing")
+ if(i<0||missing<0)throw Error("Missing frozen Speed definition")
+ const speeds=r.runners.map(x=>x.modelInputs[missing]===0?x.modelInputs[i]:null)
+ const available=speeds.filter(x=>x!==null)
+ const ss=speeds.map(x=>x===null||available.length<2?0:
+  (available.filter(v=>v<x).length-available.filter(v=>v>x).length)/(available.length-1))
+ const q=r.runners.map(x=>x.capturedPrice), m=normalize(q.map(x=>1/x)), o=r.runners.map(x=>x.probability)
+ const raw=blend(o,m,.10), v5=orderedBlend(o,raw)
+ const fx=ss.map((s,j)=>[s,clip(Math.log(Math.max(o[j],1e-15)/m[j])/Math.log(4),-1,1)])
+ return {partition,r,y,available:available.length,q,m,o,raw,v5,fx}
+}
+const all=[...old,...later].map(prep)
+if(new Set(all.map(x=>x.r.raceId)).size!==all.length)throw Error("Pools overlap")
+const mixed=all.filter(x=>x.partition==="train")
+const training=all.filter(x=>x.partition==="eval")
+const testing=all.filter(x=>x.partition==="test")
+if(training.length!==84||testing.length!==89||mixed.length!==68)throw Error("Recheck coverage")
+const morning=testing.filter(x=>x.r.capturedAt.slice(11,13)==="08")
+const noon=testing.filter(x=>x.r.capturedAt.slice(11,13)==="12")
+if(training.some(x=>x.r.capturedAt.slice(11,13)!=="08")||morning.length+noon.length!==testing.length)throw Error("Morning clock mismatch")
+if(Math.max(...training.map(x=>Date.parse(x.r.scheduledOff)))>=Math.min(...testing.map(x=>Date.parse(x.r.capturedAt))))throw Error("Chronology overlap")
+function predict(x,b){
+ return normalize(x.m.map((v,j)=>v*Math.exp(b[0]*x.fx[j][0]+b[1]*x.fx[j][1])))
+}
+// Mean race log loss + 0.10 * sum(beta squared)/2. Limit total absolute weights to 0.25.
+const penalty=.10,budget=.25
+function project(v){
+ if(sum(v.map(Math.abs))<=budget)return v
+ const [a,b]=v.map(Math.abs).sort((a,b)=>b-a)
+ const threshold=a-b>=budget?a-budget:(a+b-budget)/2
+ return v.map(x=>Math.sign(x)*Math.max(Math.abs(x)-threshold,0))
+}
+const loss=(rs,b)=>sum(rs.map(x=>-sum(predict(x,b).map((p,j)=>x.y[j]*Math.log(Math.max(p,1e-15))))))/rs.length+penalty*sum(b.map(x=>x*x))/2
+function fit(rs){
+ let b=[0,0],converged=false,steps=0
+ for(;steps<2000;steps++){
+  const g=[0,0]
+  for(const x of rs){
+   const p=predict(x,b)
+   for(let j=0;j<p.length;j++)for(let k=0;k<2;k++)g[k]+=(p[j]-x.y[j])*x.fx[j][k]/rs.length
+  }
+  for(let k=0;k<2;k++)g[k]+=penalty*b[k]
+  const next=project(b.map((v,k)=>v-.5*g[k]))
+  if(loss(rs,next)>loss(rs,b)+1e-12)throw Error("Nonmonotonic fit")
+  if(Math.max(...next.map((x,k)=>Math.abs(x-b[k])))<1e-10){b=next;converged=true;break}
+  b=next
+ }
+ if(!converged||sum(b.map(Math.abs))>budget+1e-12)throw Error("Fit does not satisfy bounds")
+ return {b,steps}
+}
+const primary=fit(training), sensitivity=fit(mixed)
+const rank=(x,p)=>p.map((_,j)=>j).sort((a,b)=>p[b]-p[a]||x.r.runners[a].runnerId.localeCompare(x.r.runners[b].runnerId))
+const valuePick=(x,p)=>{
+ const options=p.map((v,j)=>({j,id:x.r.runners[j].runnerId,p:v,q:x.q[j],...(v>0?calculateValueMetrics(v,x.q[j],x.m[j]):{probabilityEdge:-1,expectedReturn:-1})}))
+ return options.filter(z=>z.q>=2&&z.q<=21&&z.probabilityEdge>=.02&&z.expectedReturn>=.10)
+ .sort((a,b)=>b.expectedReturn-a.expectedReturn||b.p-a.p||a.id.localeCompare(b.id))[0]?.j
+}
+const score=(x,p)=>[-sum(x.y.map((y,j)=>y*Math.log(Math.max(p[j],1e-15)))),sum(x.y.map((y,j)=>(p[j]-y)**2))]
+function tally(rs,method){
+ const metrics={log:0,brier:0,win:[0,0,0],me:[0,0,0],pe:[0,0,0],changed:[0,0,0],changedWins:[[0,0],[0,0],[0,0]],differentTwo:0,changedTwoHits:[0,0],newT1Only:0,marketT1Only:0,bets:0,pl:0,credit:0,selectedMarketE:0,bins:Array.from({length:5},()=>[0,0,0])}
+ const days=new Map()
+ for(const x of rs){
+  const p=method(x)
+  if(!close(sum(p),1))throw Error("Probability mass")
+  const [l,b]=score(x,p),[ml,mb]=score(x,x.m)
+  metrics.log+=l;metrics.brier+=b
+  const a=rank(x,p),m=rank(x,x.m)
+  const sameTwo=m.slice(0,2).every(j=>a.slice(0,2).includes(j))
+  if(!sameTwo){
+   metrics.differentTwo++
+   if(a.slice(0,2).some(j=>x.y[j]>0))metrics.changedTwoHits[0]++
+   if(m.slice(0,2).some(j=>x.y[j]>0))metrics.changedTwoHits[1]++
+  }
+  for(let k=0;k<3;k++){
+   const j=a[k],c=m[k]
+   metrics.win[k]+=x.y[j];metrics.me[k]+=x.m[j];metrics.pe[k]+=p[j]
+   if(j!==c){metrics.changed[k]++;metrics.changedWins[k][0]+=x.y[j];metrics.changedWins[k][1]+=x.y[c]}
+  }
+  const t=valuePick(x,p)
+  let pl=0, bet=0
+  if(t!==undefined){bet=1;pl=x.q[t]*x.y[t]-1;metrics.bets++;metrics.pl+=pl;metrics.credit+=x.y[t];metrics.selectedMarketE+=x.m[t]}
+  for(const [j,v] of p.entries()){
+   const b=metrics.bins[[.05,.10,.20,.40].filter(c=>v>=c).length]
+   b[0]++;b[1]+=x.y[j];b[2]+=v
+  }
+  const day=days.get(x.r.raceDate)??[0,0,0,0,0]
+  day[0]++;day[1]+=ml-l;day[2]+=mb-b;day[3]+=pl;day[4]+=bet;days.set(x.r.raceDate,day)
+ }
+ metrics.log/=rs.length;metrics.brier/=rs.length
+ metrics.ece=sum(metrics.bins.map(([,a,e])=>Math.abs(a-e)))/sum(metrics.bins.map(x=>x[0]))
+ return {...metrics,days:[...days.values()]}
+}
+function interval(rows){
+ let seed=4242127
+ const next=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
+ const values=Array.from({length:10000},()=>{
+  const sums=[0,0,0,0,0]
+  for(let k=0;k<rows.length;k++){const z=rows[Math.floor(next()*rows.length)];for(let j=0;j<5;j++)sums[j]+=z[j]}
+  return [sums[1]/sums[0],sums[2]/sums[0],sums[4]?sums[3]/sums[4]:null]
+ })
+ return [0,1,2].map(k=>{const v=values.map(x=>x[k]).filter(x=>x!==null).sort((a,b)=>a-b);return [v[Math.floor(v.length*.025)],v[Math.floor(v.length*.975)]]})
+}
+const methods={Market:x=>x.m,"Hurdle V2":x=>x.o,V5:x=>x.v5,"90/10":x=>x.raw,[modelId]:x=>predict(x,primary.b)}
+const output={modelId,penalty,budget,primary,sensitivity,periods:{}}
+for(const [label,rs] of Object.entries({training,morning,testing,noon,mixedToMorning:training,mixedToLater:morning})){
+ const meth=label.startsWith("mixed")?{sensitivity:x=>predict(x,sensitivity.b)}:methods
+ output.periods[label]={races:rs.length,days:new Set(rs.map(x=>x.r.raceDate)).size,runners:sum(rs.map(x=>x.y.length)),speed:sum(rs.map(x=>x.available)),
+  methods:Object.fromEntries(Object.entries(meth).map(([name,method])=>{const a=tally(rs,method);return [name,{...a,ci:interval(a.days)}]}))}
+}
+output.timing=Object.fromEntries(["earlier","08","09"].map(k=>[k,mixed.filter(x=>{const h=Number(x.r.capturedAt.slice(11,13));return k==="earlier"?h<8:h===Number(k)}).length]))
+await Bun.write("/tmp/hurdle-market-offset-result.json",JSON.stringify(output,null,2))
+console.log(modelId,primary,sensitivity,output.timing, Object.entries(output.periods).map(([k,v])=>[k,v.races,v.runners,v.speed]))

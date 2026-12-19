@@ -1,0 +1,4349 @@
+{
+  "source": {
+    "ledgerPath": "/tmp/independent-t2-v1-capture.json",
+    "ledgerHash": "94a78f430bf6f8530caa3475f333944ae980e3d458e2a82123cf0f9e96903631",
+    "archivePath": "data/research/16-rule-pre-race-adapter-stage-1/result-timestamps.ndjson.gz",
+    "archiveHash": "e869a17810b354d9869ec849a98586d8947c1c34d1d2a8e6ed48755bc25b87a9",
+    "modelHashes": [
+      "e106fadd07263b1fcc4ece821a4bfcad645faeae873db026433a4902eabbe3fe",
+      "c8f75faa0aeacc88ba76f100e7d154a872bc9b2ee31a5a42d18e611e3e64f9a5",
+      "53defc50d717aba63c80c9f3c01c4df4360b709f6f4a21509a514179e23cce90",
+      "be65702490403f6a287d11ecb19307a67b58ca975ee7bd9ece71b4e0d759aa81"
+    ],
+    "codeHashes": [
+      "86c06b20d8b35ed2821032ca63681de04ad8f12b5776a45b6a2ba48412723dc5",
+      "af7d8534c787ad5820bd1a339402c7f45361d73d682f1a7af5cee752f3425745"
+    ],
+    "developmentEnd": "2026-11-24",
+    "archiveEnd": "2026-12-04",
+    "settings": [
+      {
+        "component": "rating",
+        "multiplier": 0.9
+      },
+      {
+        "component": "rating",
+        "multiplier": 1.1
+      },
+      {
+        "component": "rating",
+        "multiplier": 0
+      },
+      {
+        "component": "performance",
+        "multiplier": 0.9
+      },
+      {
+        "component": "performance",
+        "multiplier": 1.1
+      },
+      {
+        "component": "performance",
+        "multiplier": 0
+      },
+      {
+        "component": "speed",
+        "multiplier": 0.9
+      },
+      {
+        "component": "speed",
+        "multiplier": 1.1
+      },
+      {
+        "component": "speed",
+        "multiplier": 0
+      },
+      {
+        "component": "todays_rating",
+        "multiplier": 0.9
+      },
+      {
+        "component": "todays_rating",
+        "multiplier": 1.1
+      },
+      {
+        "component": "todays_rating",
+        "multiplier": 0
+      },
+      {
+        "component": "trainer",
+        "multiplier": 0.9
+      },
+      {
+        "component": "trainer",
+        "multiplier": 1.1
+      },
+      {
+        "component": "trainer",
+        "multiplier": 0
+      },
+      {
+        "component": "jockey",
+        "multiplier": 0.9
+      },
+      {
+        "component": "jockey",
+        "multiplier": 1.1
+      },
+      {
+        "component": "jockey",
+        "multiplier": 0
+      },
+      {
+        "component": "experience",
+        "multiplier": 0.9
+      },
+      {
+        "component": "experience",
+        "multiplier": 1.1
+      },
+      {
+        "component": "experience",
+        "multiplier": 0
+      },
+      {
+        "component": "recency",
+        "multiplier": 0.9
+      },
+      {
+        "component": "recency",
+        "multiplier": 1.1
+      },
+      {
+        "component": "recency",
+        "multiplier": 0
+      },
+      {
+        "component": "age_weight",
+        "multiplier": 0.9
+      },
+      {
+        "component": "age_weight",
+        "multiplier": 1.1
+      },
+      {
+        "component": "age_weight",
+        "multiplier": 0
+      },
+      {
+        "component": "conditions",
+        "multiplier": 0.9
+      },
+      {
+        "component": "conditions",
+        "multiplier": 1.1
+      },
+      {
+        "component": "conditions",
+        "multiplier": 0
+      },
+      {
+        "component": "draw",
+        "multiplier": 0.9
+      },
+      {
+        "component": "draw",
+        "multiplier": 1.1
+      },
+      {
+        "component": "draw",
+        "multiplier": 0
+      },
+      {
+        "component": "surface",
+        "multiplier": 0.9
+      },
+      {
+        "component": "surface",
+        "multiplier": 1.1
+      },
+      {
+        "component": "surface",
+        "multiplier": 0
+      },
+      {
+        "component": "comments",
+        "multiplier": 0.9
+      },
+      {
+        "component": "comments",
+        "multiplier": 1.1
+      },
+      {
+        "component": "comments",
+        "multiplier": 0
+      },
+      {
+        "component": "speed_rank",
+        "multiplier": 0.9
+      },
+      {
+        "component": "speed_rank",
+        "multiplier": 1.1
+      },
+      {
+        "component": "speed_rank",
+        "multiplier": 0
+      },
+      {
+        "component": "same_or_gap",
+        "multiplier": 0.9
+      },
+      {
+        "component": "same_or_gap",
+        "multiplier": 1.1
+      },
+      {
+        "component": "same_or_gap",
+        "multiplier": 0
+      },
+      {
+        "component": "completion",
+        "multiplier": 0.9
+      },
+      {
+        "component": "completion",
+        "multiplier": 1.1
+      },
+      {
+        "component": "completion",
+        "multiplier": 0
+      }
+    ]
+  },
+  "split": "2026-11-15",
+  "shortlist": [
+    "todays_rating × 0",
+    "speed × 0"
+  ],
+  "screening": [
+    {
+      "key": "rating × 0.9",
+      "i": 1,
+      "setting": {
+        "component": "rating",
+        "multiplier": 0.9
+      },
+      "subperiodROI": [
+        -0.007473841554559043,
+        -0.05451127819548872
+      ],
+      "worstBlock": -0.05451127819548872,
+      "all": {
+        "bets": 489,
+        "wins": 102,
+        "strike": 0.2085889570552147,
+        "pl": -40.568958818958805,
+        "roi": -0.0829631059692409,
+        "longest": 29,
+        "largest": [
+          {
+            "raceId": "c2508a16-81c2-4cad-ba0d-d5a990b09262",
+            "date": "2026-11-14",
+            "runnerId": "1e92d7db-afd9-40b1-935e-9268e2016df6",
+            "horse": "Rose Warrior",
+            "sp": 19,
+            "won": true,
+            "gross": 19,
+            "pl": 18
+          },
+          {
+            "raceId": "7efde834-ac5c-42d1-b13c-a492edd9cdd0",
+            "date": "2026-11-07",
+            "runnerId": "fc56ffbc-85ad-40c9-8eea-f193f5c6bdb5",
+            "horse": "Leading Times",
+            "sp": 17,
+            "won": true,
+            "gross": 17,
+            "pl": 16
+          },
+          {
+            "raceId": "74625af4-2c8a-4bb0-9ae8-a143de08edd5",
+            "date": "2026-11-09",
+            "runnerId": "7af57969-95bb-44cc-8e16-ae7a228bc82e",
+            "horse": "Westin Pimpernel",
+            "sp": 15,
+            "won": true,
+            "gross": 15,
+            "pl": 14
+          },
+          {
+            "raceId": "da57d299-3335-4e99-af00-997bba07a01b",
+            "date": "2026-11-20",
+            "runnerId": "62f58818-00db-488f-be7f-9ed540c52328",
+            "horse": "Jet Of Dreams",
+            "sp": 13,
+            "won": true,
+            "gross": 13,
+            "pl": 12
+          },
+          {
+            "raceId": "3d943230-4eff-42bb-bfda-641dead8d9be",
+            "date": "2026-11-14",
+            "runnerId": "393b29a0-5211-42cd-897e-56873fb3f7aa",
+            "horse": "Fasol",
+            "sp": 12,
+            "won": true,
+            "gross": 12,
+            "pl": 11
+          }
+        ],
+        "excludedWinnerPL": [
+          -58.568958818958805,
+          -74.5689588189588
+        ],
+        "matchedDeltaWithoutLargest": [
+          -16.166666666666664,
+          -16.166666666666664
+        ],
+        "changed": 4,
+        "deltaWins": -2,
+        "deltaPL": -16.166666666666664,
+        "deltaROI": -0.033060668029993176
+      },
+      "passes": false
+    },
+    {
+      "key": "rating × 1.1",
+      "i": 2,
+      "setting": {
+        "component": "rating",
+        "multiplier": 1.1
+      },
+      "subperiodROI": [
+        -0.0011210762331838565,
+        -0.008928571428571428
+      ],
+      "worstBlock": -0.008928571428571428,
+      "all": {
+        "bets": 489,
+        "wins": 103,
+        "strike": 0.21063394683026584,
+        "pl": -27.02729215229214,
+        "roi": -0.055270536098756935,
+        "longest": 29,
+        "largest": [
+          {
+            "raceId": "c2508a16-81c2-4cad-ba0d-d5a990b09262",
+            "date": "2026-11-14",
+            "runnerId": "1e92d7db-afd9-40b1-935e-9268e2016df6",
+            "horse": "Rose Warrior",
+            "sp": 19,
+            "won": true,
+            "gross": 19,
+            "pl": 18
+          },
+          {
+            "raceId": "7efde834-ac5c-42d1-b13c-a492edd9cdd0",
+            "date": "2026-11-07",
+            "runnerId": "fc56ffbc-85ad-40c9-8eea-f193f5c6bdb5",
+            "horse": "Leading Times",
+            "sp": 17,
+            "won": true,
+            "gross": 17,
+            "pl": 16
+          },
+          {
+            "raceId": "74625af4-2c8a-4bb0-9ae8-a143de08edd5",
+            "date": "2026-11-09",
+            "runnerId": "7af57969-95bb-44cc-8e16-ae7a228bc82e",
+            "horse": "Westin Pimpernel",
+            "sp": 15,
+            "won": true,
+            "gross": 15,
+            "pl": 14
+          },
+          {
+            "raceId": "da57d299-3335-4e99-af00-997bba07a01b",
+            "date": "2026-11-20",
+            "runnerId": "62f58818-00db-488f-be7f-9ed540c52328",
+            "horse": "Jet Of Dreams",
+            "sp": 13,
+            "won": true,
+            "gross": 13,
+            "pl": 12
+          },
+          {
+            "raceId": "ca2b6d77-599d-4106-90ac-f76ae6083e5f",
+            "date": "2026-11-24",
+            "runnerId": "e8809e60-4902-4ec6-9409-04e4e746bbdb",
+            "horse": "Le Midnightdancer",
+            "sp": 13,
+            "won": true,
+            "gross": 13,
+            "pl": 12
+          }
+        ],
+        "excludedWinnerPL": [
+          -45.02729215229214,
+          -61.02729215229214
+        ],
+        "matchedDeltaWithoutLargest": [
+          -2.625,
+          -2.625
+        ],
+        "changed": 5,
+        "deltaWins": -1,
+        "deltaPL": -2.625,
+        "deltaROI": -0.005368098159509203
+      },
+      "passes": false
+    },
+    {
+      "key": "rating × 0",
+      "i": 3,
+      "setting": {
+        "component": "rating",
+        "multiplier": 0
+      },
+      "subperiodROI": [
+        0.11411197173529011,
+        -0.03204887218045113
+      ],
+      "worstBlock": -0.03204887218045113,
+      "all": {
+        "bets": 489,
+        "wins": 102,
+        "strike": 0.2085889570552147,
+        "pl": -7.480322455322453,
+        "roi": -0.01529718293521974,
+        "longest": 26,
+        "largest": [
+          {
+            "raceId": "03e4a53d-e9fa-44ee-8ce5-4be27baebd39",
+            "date": "2026-11-05",
+            "runnerId": "40572e89-569f-4441-9433-f957a0c8c3a6",
+            "horse": "Berkshire Dream",
+            "sp": 29,
+            "won": true,
+            "gross": 29,
+            "pl": 28
+          },
+          {
+            "raceId": "c2508a16-81c2-4cad-ba0d-d5a990b09262",
+            "date": "2026-11-14",
+            "runnerId": "1e92d7db-afd9-40b1-935e-9268e2016df6",
+            "horse": "Rose Warrior",
+            "sp": 19,
+            "won": true,
+            "gross": 19,
+            "pl": 18
+          },
+          {
+            "raceId": "7efde834-ac5c-42d1-b13c-a492edd9cdd0",
+            "date": "2026-11-07",
+            "runnerId": "fc56ffbc-85ad-40c9-8eea-f193f5c6bdb5",
+            "horse": "Leading Times",
+            "sp": 17,
+            "won": true,
+            "gross": 17,
+            "pl": 16
+          },
+          {
+            "raceId": "74625af4-2c8a-4bb0-9ae8-a143de08edd5",
+            "date": "2026-11-09",
+            "runnerId": "7af57969-95bb-44cc-8e16-ae7a228bc82e",
+            "horse": "Westin Pimpernel",
+            "sp": 15,
+            "won": true,
+            "gross": 15,
+            "pl": 14
+          },
+          {
+            "raceId": "da57d299-3335-4e99-af00-997bba07a01b",
+            "date": "2026-11-20",
+            "runnerId": "62f58818-00db-488f-be7f-9ed540c52328",
+            "horse": "Jet Of Dreams",
+            "sp": 13,
+            "won": true,
+            "gross": 13,
+            "pl": 12
+          }
+        ],
+        "excludedWinnerPL": [
+          -35.48032245532245,
+          -53.48032245532245
+        ],
+        "matchedDeltaWithoutLargest": [
+          -12.078030303030303,
+          -12.078030303030303
+        ],
+        "changed": 49,
+        "deltaWins": -2,
+        "deltaPL": 16.921969696969697,
+        "deltaROI": 0.03460525500402801
+      },
+      "passes": false
+    },
+    {
+      "key": "performance × 0.9",
+      "i": 4,
+      "setting": {
+        "component": "performance",
+        "multiplier": 0.9
+      },
+      "subperiodROI": [
+        0.005979073243647236,
+        0
+      ],
+      "worstBlock": 0,
+      "all": {
+        "bets": 489,
+        "wins": 104,
+        "strike": 0.21267893660531698,
+        "pl": -23.068958818958812,
+        "roi": -0.047175784905846244,
+        "longest": 29,
+        "largest": [
+          {
+            "raceId": "c2508a16-81c2-4cad-ba0d-d5a990b09262",
+            "date": "2026-11-14",
+            "runnerId": "1e92d7db-afd9-40b1-935e-9268e2016df6",
+            "horse": "Rose Warrior",
+            "sp": 19,
+            "won": true,
+            "gross": 19,
+            "pl": 18
+          },
+          {
+            "raceId": "7efde834-ac5c-42d1-b13c-a492edd9cdd0",
+            "date": "2026-11-07",
+            "runnerId": "fc56ffbc-85ad-40c9-8eea-f193f5c6bdb5",
+            "horse": "Leading Times",
+            "sp": 17,
+            "won": true,
+            "gross": 17,
+            "pl": 16
+          },
+          {
+            "raceId": "74625af4-2c8a-4bb0-9ae8-a143de08edd5",
+            "date": "2026-11-09",
+            "runnerId": "7af57969-95bb-44cc-8e16-ae7a228bc82e",
+            "horse": "Westin Pimpernel",
+            "sp": 15,
+            "won": true,
+            "gross": 15,
+            "pl": 14
+          },
+          {
+            "raceId": "da57d299-3335-4e99-af00-997bba07a01b",
+            "date": "2026-11-20",
+            "runnerId": "62f58818-00db-488f-be7f-9ed540c52328",
+            "horse": "Jet Of Dreams",
+            "sp": 13,
+            "won": true,
+            "gross": 13,
+            "pl": 12
+          },
+          {
+            "raceId": "ca2b6d77-599d-4106-90ac-f76ae6083e5f",
+            "date": "2026-11-24",
+            "runnerId": "e8809e60-4902-4ec6-9409-04e4e746bbdb",
+            "horse": "Le Midnightdancer",
+            "sp": 13,
+            "won": true,
+            "gross": 13,
+            "pl": 12
+          }
+        ],
+        "excludedWinnerPL": [
+          -41.06895881895881,
+          -57.06895881895881
+        ],
+        "matchedDeltaWithoutLargest": [
+          1.3333333333333335,
+          1.3333333333333335
+        ],
+        "changed": 10,
+        "deltaWins": 0,
+        "deltaPL": 1.3333333333333335,
+        "deltaROI": 0.0027266530334014998
+      },
+      "passes": false
+    },
+    {
+      "key": "performance × 1.1",
+      "i": 5,
+      "setting": {
+        "component": "performance",
+        "multiplier": 1.1
+      },
+      "subperiodROI": [
+        0,
+        -0.006109022556390977
+      ],
+      "worstBlock": -0.006109022556390977,
+      "all": {
+        "bets": 489,
+        "wins": 104,
+        "strike": 0.21267893660531698,
+        "pl": -26.02729215229214,
+        "roi": -0.05322554632370581,
+        "longest": 29,
+        "largest": [
+          {
+            "raceId": "c2508a16-81c2-4cad-ba0d-d5a990b09262",
+            "date": "2026-11-14",
+            "runnerId": "1e92d7db-afd9-40b1-935e-9268e2016df6",
+            "horse": "Rose Warrior",
+            "sp": 19,
+            "won": true,
+            "gross": 19,
+            "pl": 18
+          },
+          {
+            "raceId": "7efde834-ac5c-42d1-b13c-a492edd9cdd0",
+            "date": "2026-11-07",
+            "runnerId": "fc56ffbc-85ad-40c9-8eea-f193f5c6bdb5",
+            "horse": "Leading Times",
+            "sp": 17,
+            "won": true,
+            "gross": 17,
+            "pl": 16
+          },
+          {
+            "raceId": "74625af4-2c8a-4bb0-9ae8-a143de08edd5",
+            "date": "2026-11-09",
+            "runnerId": "7af57969-95bb-44cc-8e16-ae7a228bc82e",
+            "horse": "Westin Pimpernel",
+            "sp": 15,
+            "won": true,
+            "gross": 15,
+            "pl": 14
+          },
+          {
+            "raceId": "da57d299-3335-4e99-af00-997bba07a01b",
+            "date": "2026-11-20",
+            "runnerId": "62f58818-00db-488f-be7f-9ed540c52328",
+            "horse": "Jet Of Dreams",
+            "sp": 13,
+            "won": true,
+            "gross": 13,
+            "pl": 12
+          },
+          {
+            "raceId": "ca2b6d77-599d-4106-90ac-f76ae6083e5f",
+            "date": "2026-11-24",
+            "runnerId": "e8809e60-4902-4ec6-9409-04e4e746bbdb",
+            "horse": "Le Midnightdancer",
+            "sp": 13,
+            "won": true,
+            "gross": 13,
+            "pl": 12
+          }
+        ],
+        "excludedWinnerPL": [
+          -44.02729215229214,
+          -60.02729215229214
+        ],
+        "matchedDeltaWithoutLargest": [
+          -1.625,
+          -1.625
+        ],
+        "changed": 5,
+        "deltaWins": 0,
+        "deltaPL": -1.625,
+        "deltaROI": -0.0033231083844580778
+      },
+      "passes": false
+    },
+    {
+      "key": "performance × 0",
+      "i": 6,
+      "setting": {
+        "component": "performance",
+        "multiplier": 0
+      },
+      "subperiodROI": [
+        -0.16890881913303438,
+        0.018483709273182956
+      ],
+      "worstBlock": -0.16890881913303438,
+      "all": {
+        "bets": 489,
+        "wins": 101,
+        "strike": 0.2065439672801636,
+        "pl": -57.152292152292176,
+        "roi": -0.11687585307217215,
+        "longest": 29,
+        "largest": [
+          {
+            "raceId": "c2508a16-81c2-4cad-ba0d-d5a990b09262",
+            "date": "2026-11-14",
+            "runnerId": "1e92d7db-afd9-40b1-935e-9268e2016df6",
+            "horse": "Rose Warrior",
+            "sp": 19,
+            "won": true,
+            "gross": 19,
+            "pl": 18
+          },
+          {
+            "raceId": "74625af4-2c8a-4bb0-9ae8-a143de08edd5",
+            "date": "2026-11-09",
+            "runnerId": "7af57969-95bb-44cc-8e16-ae7a228bc82e",
+            "horse": "Westin Pimpernel",
+            "sp": 15,
+            "won": true,
+            "gross": 15,
+            "pl": 14
+          },
+          {
+            "raceId": "da57d299-3335-4e99-af00-997bba07a01b",
+            "date": "2026-11-20",
+            "runnerId": "62f58818-00db-488f-be7f-9ed540c52328",
+            "horse": "Jet Of Dreams",
+            "sp": 13,
+            "won": true,
+            "gross": 13,
+            "pl": 12
+          },
+          {
+            "raceId": "ca2b6d77-599d-4106-90ac-f76ae6083e5f",
+            "date": "2026-11-24",
+            "runnerId": "e8809e60-4902-4ec6-9409-04e4e746bbdb",
+            "horse": "Le Midnightdancer",
+            "sp": 13,
+            "won": true,
+            "gross": 13,
+            "pl": 12
+          },
+          {
+            "raceId": "3d943230-4eff-42bb-bfda-641dead8d9be",
+            "date": "2026-11-14",
+            "runnerId": "393b29a0-5211-42cd-897e-56873fb3f7aa",
+            "horse": "Fasol",
+            "sp": 12,
+            "won": true,
+            "gross": 12,
+            "pl": 11
+          }
+        ],
+        "excludedWinnerPL": [
+          -75.15229215229218,
+          -89.15229215229218
+        ],
+        "matchedDeltaWithoutLargest": [
+          -32.75,
+          -32.75
+        ],
+        "changed": 70,
+        "deltaWins": -3,
+        "deltaPL": -32.75,
+        "deltaROI": -0.06697341513292433
+      },
+      "passes": false
+    },
+    {
+      "key": "speed × 0.9",
+      "i": 7,
+      "setting": {
+        "component": "speed",
+        "multiplier": 0.9
+      },
+      "subperiodROI": [
+        0.03288490284005979,
+        -0.03383458646616541
+      ],
+      "worstBlock": -0.03383458646616541,
+      "all": {
+        "bets": 489,
+        "wins": 105,
+        "strike": 0.2147239263803681,
+        "pl": -26.068958818958805,
+        "roi": -0.0533107542309996,
+        "longest": 29,
+        "largest": [
+          {
+            "raceId": "c2508a16-81c2-4cad-ba0d-d5a990b09262",
+            "date": "2026-11-14",
+            "runnerId": "1e92d7db-afd9-40b1-935e-9268e2016df6",
+            "horse": "Rose Warrior",
+            "sp": 19,
+            "won": true,
+            "gross": 19,
+            "pl": 18
+          },
+          {
+            "raceId": "7efde834-ac5c-42d1-b13c-a492edd9cdd0",
+            "date": "2026-11-07",
+            "runnerId": "fc56ffbc-85ad-40c9-8eea-f193f5c6bdb5",
+            "horse": "Leading Times",
+            "sp": 17,
+            "won": true,
+            "gross": 17,
+            "pl": 16
+          },
+          {
+            "raceId": "74625af4-2c8a-4bb0-9ae8-a143de08edd5",
+            "date": "2026-11-09",
+            "runnerId": "7af57969-95bb-44cc-8e16-ae7a228bc82e",
+            "horse": "Westin Pimpernel",
+            "sp": 15,
+            "won": true,
+            "gross": 15,
+            "pl": 14
+          },
+          {
+            "raceId": "da57d299-3335-4e99-af00-997bba07a01b",
+            "date": "2026-11-20",
+            "runnerId": "62f58818-00db-488f-be7f-9ed540c52328",
+            "horse": "Jet Of Dreams",
+            "sp": 13,
+            "won": true,
+            "gross": 13,
+            "pl": 12
+          },
+          {
+            "raceId": "ca2b6d77-599d-4106-90ac-f76ae6083e5f",
+            "date": "2026-11-24",
+            "runnerId": "e8809e60-4902-4ec6-9409-04e4e746bbdb",
+            "horse": "Le Midnightdancer",
+            "sp": 13,
+            "won": true,
+            "gross": 13,
+            "pl": 12
+          }
+        ],
+        "excludedWinnerPL": [
+          -44.068958818958805,
+          -60.068958818958805
+        ],
+        "matchedDeltaWithoutLargest": [
+          -1.666666666666666,
+          -1.666666666666666
+        ],
+        "changed": 10,
+        "deltaWins": 1,
+        "deltaPL": -1.666666666666666,
+        "deltaROI": -0.0034083162917518733
+      },
+      "passes": false
+    },
+    {
+      "key": "speed × 1.1",
+      "i": 8,
+      "setting": {
+        "component": "speed",
+        "multiplier": 1.1
+      },
+      "subperiodROI": [
+        -0.08295964125560538,
+        -0.03383458646616541
+      ],
+      "worstBlock": -0.08295964125560538,
+      "all": {
+        "bets": 489,
+        "wins": 102,
+        "strike": 0.2085889570552147,
+        "pl": -51.902292152292155,
+        "roi": -0.10613965675315369,
+        "longest": 29,
+        "largest": [
+          {
+            "raceId": "c2508a16-81c2-4cad-ba0d-d5a990b09262",
+            "date": "2026-11-14",
+            "runnerId": "1e92d7db-afd9-40b1-935e-9268e2016df6",
+            "horse": "Rose Warrior",
+            "sp": 19,
+            "won": true,
+            "gross": 19,
+            "pl": 18
+          },
+          {
+            "raceId": "7efde834-ac5c-42d1-b13c-a492edd9cdd0",
+            "date": "2026-11-07",
+            "runnerId": "fc56ffbc-85ad-40c9-8eea-f193f5c6bdb5",
+            "horse": "Leading Times",
+            "sp": 17,
+            "won": true,
+            "gross": 17,
+            "pl": 16
+          },
+          {
+            "raceId": "da57d299-3335-4e99-af00-997bba07a01b",
+            "date": "2026-11-20",
+            "runnerId": "62f58818-00db-488f-be7f-9ed540c52328",
+            "horse": "Jet Of Dreams",
+            "sp": 13,
+            "won": true,
+            "gross": 13,
+            "pl": 12
+          },
+          {
+            "raceId": "3d943230-4eff-42bb-bfda-641dead8d9be",
+            "date": "2026-11-14",
+            "runnerId": "393b29a0-5211-42cd-897e-56873fb3f7aa",
+            "horse": "Fasol",
+            "sp": 12,
+            "won": true,
+            "gross": 12,
+            "pl": 11
+          },
+          {
+            "raceId": "46aaa6cc-7a2b-4da0-a19d-2ec6e4748481",
+            "date": "2026-11-22",
+            "runnerId": "e80b9f1e-d47d-4feb-b50b-7865cc6617f2",
+            "horse": "This Farh",
+            "sp": 11,
+            "won": true,
+            "gross": 11,
+            "pl": 10
+          }
+        ],
+        "excludedWinnerPL": [
+          -69.90229215229215,
+          -85.90229215229215
+        ],
+        "matchedDeltaWithoutLargest": [
+          -27.5,
+          -27.5
+        ],
+        "changed": 8,
+        "deltaWins": -2,
+        "deltaPL": -27.5,
+        "deltaROI": -0.05623721881390593
+      },
+      "passes": false
+    },
+    {
+      "key": "speed × 0",
+      "i": 9,
+      "setting": {
+        "component": "speed",
+        "multiplier": 0
+      },
+      "subperiodROI": [
+        0.016638194889315967,
+        0.011685463659147874
+      ],
+      "worstBlock": 0.011685463659147874,
+      "all": {
+        "bets": 489,
+        "wins": 107,
+        "strike": 0.21881390593047034,
+        "pl": -17.58364135864135,
+        "roi": -0.035958366786587634,
+        "longest": 38,
+        "largest": [
+          {
+            "raceId": "c2508a16-81c2-4cad-ba0d-d5a990b09262",
+            "date": "2026-11-14",
+            "runnerId": "1e92d7db-afd9-40b1-935e-9268e2016df6",
+            "horse": "Rose Warrior",
+            "sp": 19,
+            "won": true,
+            "gross": 19,
+            "pl": 18
+          },
+          {
+            "raceId": "7efde834-ac5c-42d1-b13c-a492edd9cdd0",
+            "date": "2026-11-07",
+            "runnerId": "fc56ffbc-85ad-40c9-8eea-f193f5c6bdb5",
+            "horse": "Leading Times",
+            "sp": 17,
+            "won": true,
+            "gross": 17,
+            "pl": 16
+          },
+          {
+            "raceId": "da57d299-3335-4e99-af00-997bba07a01b",
+            "date": "2026-11-20",
+            "runnerId": "62f58818-00db-488f-be7f-9ed540c52328",
+            "horse": "Jet Of Dreams",
+            "sp": 13,
+            "won": true,
+            "gross": 13,
+            "pl": 12
+          },
+          {
+            "raceId": "adea40af-32b7-4dfb-9ca8-3843d0f5dfbb",
+            "date": "2026-11-23",
+            "runnerId": "e615e72d-abaa-447c-81b2-5cbe0a1a2a87",
+            "horse": "Storm Esme",
+            "sp": 13,
+            "won": true,
+            "gross": 13,
+            "pl": 12
+          },
+          {
+            "raceId": "ca2b6d77-599d-4106-90ac-f76ae6083e5f",
+            "date": "2026-11-24",
+            "runnerId": "e8809e60-4902-4ec6-9409-04e4e746bbdb",
+            "horse": "Le Midnightdancer",
+            "sp": 13,
+            "won": true,
+            "gross": 13,
+            "pl": 12
+          }
+        ],
+        "excludedWinnerPL": [
+          -35.58364135864135,
+          -51.58364135864135
+        ],
+        "matchedDeltaWithoutLargest": [
+          6.818650793650793,
+          6.818650793650793
+        ],
+        "changed": 99,
+        "deltaWins": 3,
+        "deltaPL": 6.818650793650793,
+        "deltaROI": 0.013944071152660109
+      },
+      "passes": true
+    },
+    {
+      "key": "todays_rating × 0.9",
+      "i": 10,
+      "setting": {
+        "component": "todays_rating",
+        "multiplier": 0.9
+      },
+      "subperiodROI": [
+        0,
+        0.006109022556390977
+      ],
+      "worstBlock": 0,
+      "all": {
+        "bets": 489,
+        "wins": 104,
+        "strike": 0.21267893660531698,
+        "pl": -22.77729215229214,
+        "roi": -0.046579329554789654,
+        "longest": 29,
+        "largest": [
+          {
+            "raceId": "c2508a16-81c2-4cad-ba0d-d5a990b09262",
+            "date": "2026-11-14",
+            "runnerId": "1e92d7db-afd9-40b1-935e-9268e2016df6",
+            "horse": "Rose Warrior",
+            "sp": 19,
+            "won": true,
+            "gross": 19,
+            "pl": 18
+          },
+          {
+            "raceId": "7efde834-ac5c-42d1-b13c-a492edd9cdd0",
+            "date": "2026-11-07",
+            "runnerId": "fc56ffbc-85ad-40c9-8eea-f193f5c6bdb5",
+            "horse": "Leading Times",
+            "sp": 17,
+            "won": true,
+            "gross": 17,
+            "pl": 16
+          },
+          {
+            "raceId": "74625af4-2c8a-4bb0-9ae8-a143de08edd5",
+            "date": "2026-11-09",
+            "runnerId": "7af57969-95bb-44cc-8e16-ae7a228bc82e",
+            "horse": "Westin Pimpernel",
+            "sp": 15,
+            "won": true,
+            "gross": 15,
+            "pl": 14
+          },
+          {
+            "raceId": "da57d299-3335-4e99-af00-997bba07a01b",
+            "date": "2026-11-20",
+            "runnerId": "62f58818-00db-488f-be7f-9ed540c52328",
+            "horse": "Jet Of Dreams",
+            "sp": 13,
+            "won": true,
+            "gross": 13,
+            "pl": 12
+          },
+          {
+            "raceId": "ca2b6d77-599d-4106-90ac-f76ae6083e5f",
+            "date": "2026-11-24",
+            "runnerId": "e8809e60-4902-4ec6-9409-04e4e746bbdb",
+            "horse": "Le Midnightdancer",
+            "sp": 13,
+            "won": true,
+            "gross": 13,
+            "pl": 12
+          }
+        ],
+        "excludedWinnerPL": [
+          -40.77729215229214,
+          -56.77729215229214
+        ],
+        "matchedDeltaWithoutLargest": [
+          1.625,
+          1.625
+        ],
+        "changed": 3,
+        "deltaWins": 0,
+        "deltaPL": 1.625,
+        "deltaROI": 0.0033231083844580778
+      },
+      "passes": false
+    },
+    {
+      "key": "todays_rating × 1.1",
+      "i": 11,
+      "setting": {
+        "component": "todays_rating",
+        "multiplier": 1.1
+      },
+      "subperiodROI": [
+        0,
+        0
+      ],
+      "worstBlock": 0,
+      "all": {
+        "bets": 489,
+        "wins": 104,
+        "strike": 0.21267893660531698,
+        "pl": -24.40229215229214,
+        "roi": -0.04990243793924773,
+        "longest": 29,
+        "largest": [
+          {
+            "raceId": "c2508a16-81c2-4cad-ba0d-d5a990b09262",
+            "date": "2026-11-14",
+            "runnerId": "1e92d7db-afd9-40b1-935e-9268e2016df6",
+            "horse": "Rose Warrior",
+            "sp": 19,
+            "won": true,
+            "gross": 19,
+            "pl": 18
+          },
+          {
+            "raceId": "7efde834-ac5c-42d1-b13c-a492edd9cdd0",
+            "date": "2026-11-07",
+            "runnerId": "fc56ffbc-85ad-40c9-8eea-f193f5c6bdb5",
+            "horse": "Leading Times",
+            "sp": 17,
+            "won": true,
+            "gross": 17,
+            "pl": 16
+          },
+          {
+            "raceId": "74625af4-2c8a-4bb0-9ae8-a143de08edd5",
+            "date": "2026-11-09",
+            "runnerId": "7af57969-95bb-44cc-8e16-ae7a228bc82e",
+            "horse": "Westin Pimpernel",
+            "sp": 15,
+            "won": true,
+            "gross": 15,
+            "pl": 14
+          },
+          {
+            "raceId": "da57d299-3335-4e99-af00-997bba07a01b",
+            "date": "2026-11-20",
+            "runnerId": "62f58818-00db-488f-be7f-9ed540c52328",
+            "horse": "Jet Of Dreams",
+            "sp": 13,
+            "won": true,
+            "gross": 13,
+            "pl": 12
+          },
+          {
+            "raceId": "ca2b6d77-599d-4106-90ac-f76ae6083e5f",
+            "date": "2026-11-24",
+            "runnerId": "e8809e60-4902-4ec6-9409-04e4e746bbdb",
+            "horse": "Le Midnightdancer",
+            "sp": 13,
+            "won": true,
+            "gross": 13,
+            "pl": 12
+          }
+        ],
+        "excludedWinnerPL": [
+          -42.40229215229214,
+          -58.40229215229214
+        ],
+        "matchedDeltaWithoutLargest": [
+          0,
+          0
+        ],
+        "changed": 5,
+        "deltaWins": 0,
+        "deltaPL": 0,
+        "deltaROI": 0
+      },
+      "passes": false
+    },
+    {
+      "key": "todays_rating × 0",
+      "i": 12,
+      "setting": {
+        "component": "todays_rating",
+        "multiplier": 0
+      },
+      "subperiodROI": [
+        0.01868460388639761,
+        0.11513157894736842
+      ],
+      "worstBlock": 0.01868460388639761,
+      "all": {
+        "bets": 489,
+        "wins": 107,
+        "strike": 0.21881390593047034,
+        "pl": 10.389374514374516,
+        "roi": 0.02124616465107263,
+        "longest": 34,
+        "largest": [
+          {
+            "raceId": "c2508a16-81c2-4cad-ba0d-d5a990b09262",
+            "date": "2026-11-14",
+            "runnerId": "1e92d7db-afd9-40b1-935e-9268e2016df6",
+            "horse": "Rose Warrior",
+            "sp": 19,
+            "won": true,
+            "gross": 19,
+            "pl": 18
+          },
+          {
+            "raceId": "7efde834-ac5c-42d1-b13c-a492edd9cdd0",
+            "date": "2026-11-07",
+            "runnerId": "fc56ffbc-85ad-40c9-8eea-f193f5c6bdb5",
+            "horse": "Leading Times",
+            "sp": 17,
+            "won": true,
+            "gross": 17,
+            "pl": 16
+          },
+          {
+            "raceId": "74625af4-2c8a-4bb0-9ae8-a143de08edd5",
+            "date": "2026-11-09",
+            "runnerId": "7af57969-95bb-44cc-8e16-ae7a228bc82e",
+            "horse": "Westin Pimpernel",
+            "sp": 15,
+            "won": true,
+            "gross": 15,
+            "pl": 14
+          },
+          {
+            "raceId": "268765da-c86e-42a4-a29c-40d6e22e9c8d",
+            "date": "2026-11-18",
+            "runnerId": "3472ca27-87f8-4f5c-afa6-9f9524185999",
+            "horse": "Tempted Angel",
+            "sp": 15,
+            "won": true,
+            "gross": 15,
+            "pl": 14
+          },
+          {
+            "raceId": "da57d299-3335-4e99-af00-997bba07a01b",
+            "date": "2026-11-20",
+            "runnerId": "62f58818-00db-488f-be7f-9ed540c52328",
+            "horse": "Jet Of Dreams",
+            "sp": 13,
+            "won": true,
+            "gross": 13,
+            "pl": 12
+          }
+        ],
+        "excludedWinnerPL": [
+          -7.610625485625484,
+          -23.610625485625484
+        ],
+        "matchedDeltaWithoutLargest": [
+          34.79166666666667,
+          34.79166666666667
+        ],
+        "changed": 32,
+        "deltaWins": 3,
+        "deltaPL": 34.79166666666667,
+        "deltaROI": 0.0711486025903204
+      },
+      "passes": true
+    },
+    {
+      "key": "trainer × 0.9",
+      "i": 13,
+      "setting": {
+        "component": "trainer",
+        "multiplier": 0.9
+      },
+      "subperiodROI": [
+        -0.0795964125560538,
+        -0.08552631578947369
+      ],
+      "worstBlock": -0.08552631578947369,
+      "all": {
+        "bets": 489,
+        "wins": 99,
+        "strike": 0.20245398773006135,
+        "pl": -64.90229215229218,
+        "roi": -0.13272452382881836,
+        "longest": 38,
+        "largest": [
+          {
+            "raceId": "c2508a16-81c2-4cad-ba0d-d5a990b09262",
+            "date": "2026-11-14",
+            "runnerId": "1e92d7db-afd9-40b1-935e-9268e2016df6",
+            "horse": "Rose Warrior",
+            "sp": 19,
+            "won": true,
+            "gross": 19,
+            "pl": 18
+          },
+          {
+            "raceId": "7efde834-ac5c-42d1-b13c-a492edd9cdd0",
+            "date": "2026-11-07",
+            "runnerId": "fc56ffbc-85ad-40c9-8eea-f193f5c6bdb5",
+            "horse": "Leading Times",
+            "sp": 17,
+            "won": true,
+            "gross": 17,
+            "pl": 16
+          },
+          {
+            "raceId": "da57d299-3335-4e99-af00-997bba07a01b",
+            "date": "2026-11-20",
+            "runnerId": "62f58818-00db-488f-be7f-9ed540c52328",
+            "horse": "Jet Of Dreams",
+            "sp": 13,
+            "won": true,
+            "gross": 13,
+            "pl": 12
+          },
+          {
+            "raceId": "3d943230-4eff-42bb-bfda-641dead8d9be",
+            "date": "2026-11-14",
+            "runnerId": "393b29a0-5211-42cd-897e-56873fb3f7aa",
+            "horse": "Fasol",
+            "sp": 12,
+            "won": true,
+            "gross": 12,
+            "pl": 11
+          },
+          {
+            "raceId": "46aaa6cc-7a2b-4da0-a19d-2ec6e4748481",
+            "date": "2026-11-22",
+            "runnerId": "e80b9f1e-d47d-4feb-b50b-7865cc6617f2",
+            "horse": "This Farh",
+            "sp": 11,
+            "won": true,
+            "gross": 11,
+            "pl": 10
+          }
+        ],
+        "excludedWinnerPL": [
+          -82.90229215229218,
+          -98.90229215229218
+        ],
+        "matchedDeltaWithoutLargest": [
+          -40.5,
+          -40.5
+        ],
+        "changed": 19,
+        "deltaWins": -5,
+        "deltaPL": -40.5,
+        "deltaROI": -0.08282208588957055
+      },
+      "passes": false
+    },
+    {
+      "key": "trainer × 1.1",
+      "i": 14,
+      "setting": {
+        "component": "trainer",
+        "multiplier": 1.1
+      },
+      "subperiodROI": [
+        -0.09753363228699552,
+        -0.002631578947368422
+      ],
+      "worstBlock": -0.09753363228699552,
+      "all": {
+        "bets": 489,
+        "wins": 102,
+        "strike": 0.2085889570552147,
+        "pl": -46.852292152292165,
+        "roi": -0.09581245838914554,
+        "longest": 29,
+        "largest": [
+          {
+            "raceId": "c2508a16-81c2-4cad-ba0d-d5a990b09262",
+            "date": "2026-11-14",
+            "runnerId": "1e92d7db-afd9-40b1-935e-9268e2016df6",
+            "horse": "Rose Warrior",
+            "sp": 19,
+            "won": true,
+            "gross": 19,
+            "pl": 18
+          },
+          {
+            "raceId": "7efde834-ac5c-42d1-b13c-a492edd9cdd0",
+            "date": "2026-11-07",
+            "runnerId": "fc56ffbc-85ad-40c9-8eea-f193f5c6bdb5",
+            "horse": "Leading Times",
+            "sp": 17,
+            "won": true,
+            "gross": 17,
+            "pl": 16
+          },
+          {
+            "raceId": "da57d299-3335-4e99-af00-997bba07a01b",
+            "date": "2026-11-20",
+            "runnerId": "62f58818-00db-488f-be7f-9ed540c52328",
+            "horse": "Jet Of Dreams",
+            "sp": 13,
+            "won": true,
+            "gross": 13,
+            "pl": 12
+          },
+          {
+            "raceId": "ca2b6d77-599d-4106-90ac-f76ae6083e5f",
+            "date": "2026-11-24",
+            "runnerId": "e8809e60-4902-4ec6-9409-04e4e746bbdb",
+            "horse": "Le Midnightdancer",
+            "sp": 13,
+            "won": true,
+            "gross": 13,
+            "pl": 12
+          },
+          {
+            "raceId": "3d943230-4eff-42bb-bfda-641dead8d9be",
+            "date": "2026-11-14",
+            "runnerId": "393b29a0-5211-42cd-897e-56873fb3f7aa",
+            "horse": "Fasol",
+            "sp": 12,
+            "won": true,
+            "gross": 12,
+            "pl": 11
+          }
+        ],
+        "excludedWinnerPL": [
+          -64.85229215229216,
+          -80.85229215229216
+        ],
+        "matchedDeltaWithoutLargest": [
+          -22.45,
+          -22.45
+        ],
+        "changed": 28,
+        "deltaWins": -2,
+        "deltaPL": -22.45,
+        "deltaROI": -0.04591002044989775
+      },
+      "passes": false
+    },
+    {
+      "key": "trainer × 0",
+      "i": 15,
+      "setting": {
+        "component": "trainer",
+        "multiplier": 0
+      },
+      "subperiodROI": [
+        -0.05473699195672291,
+        -0.07794004241372662
+      ],
+      "worstBlock": -0.07794004241372662,
+      "all": {
+        "bets": 489,
+        "wins": 97,
+        "strike": 0.1983640081799591,
+        "pl": -57.34069264069265,
+        "roi": -0.11726113014456575,
+        "longest": 28,
+        "largest": [
+          {
+            "raceId": "c2508a16-81c2-4cad-ba0d-d5a990b09262",
+            "date": "2026-11-14",
+            "runnerId": "1e92d7db-afd9-40b1-935e-9268e2016df6",
+            "horse": "Rose Warrior",
+            "sp": 19,
+            "won": true,
+            "gross": 19,
+            "pl": 18
+          },
+          {
+            "raceId": "7efde834-ac5c-42d1-b13c-a492edd9cdd0",
+            "date": "2026-11-07",
+            "runnerId": "fc56ffbc-85ad-40c9-8eea-f193f5c6bdb5",
+            "horse": "Leading Times",
+            "sp": 17,
+            "won": true,
+            "gross": 17,
+            "pl": 16
+          },
+          {
+            "raceId": "da57d299-3335-4e99-af00-997bba07a01b",
+            "date": "2026-11-20",
+            "runnerId": "62f58818-00db-488f-be7f-9ed540c52328",
+            "horse": "Jet Of Dreams",
+            "sp": 13,
+            "won": true,
+            "gross": 13,
+            "pl": 12
+          },
+          {
+            "raceId": "adea40af-32b7-4dfb-9ca8-3843d0f5dfbb",
+            "date": "2026-11-23",
+            "runnerId": "e615e72d-abaa-447c-81b2-5cbe0a1a2a87",
+            "horse": "Storm Esme",
+            "sp": 13,
+            "won": true,
+            "gross": 13,
+            "pl": 12
+          },
+          {
+            "raceId": "4c1387c7-bac9-4831-8e21-e1a859557884",
+            "date": "2026-11-12",
+            "runnerId": "655fcf53-40c8-467c-a347-38febbabc420",
+            "horse": "Moutarde",
+            "sp": 12,
+            "won": true,
+            "gross": 12,
+            "pl": 11
+          }
+        ],
+        "excludedWinnerPL": [
+          -75.34069264069265,
+          -91.34069264069265
+        ],
+        "matchedDeltaWithoutLargest": [
+          -32.93840048840049,
+          -32.93840048840049
+        ],
+        "changed": 247,
+        "deltaWins": -7,
+        "deltaPL": -32.93840048840049,
+        "deltaROI": -0.06735869220531797
+      },
+      "passes": false
+    },
+    {
+      "key": "jockey × 0.9",
+      "i": 16,
+      "setting": {
+        "component": "jockey",
+        "multiplier": 0.9
+      },
+      "subperiodROI": [
+        0.028961136023916294,
+        -0.030388471177944864
+      ],
+      "worstBlock": -0.030388471177944864,
+      "all": {
+        "bets": 489,
+        "wins": 106,
+        "strike": 0.2167689161554192,
+        "pl": -26.027292152292148,
+        "roi": -0.053225546323705825,
+        "longest": 38,
+        "largest": [
+          {
+            "raceId": "c2508a16-81c2-4cad-ba0d-d5a990b09262",
+            "date": "2026-11-14",
+            "runnerId": "1e92d7db-afd9-40b1-935e-9268e2016df6",
+            "horse": "Rose Warrior",
+            "sp": 19,
+            "won": true,
+            "gross": 19,
+            "pl": 18
+          },
+          {
+            "raceId": "7efde834-ac5c-42d1-b13c-a492edd9cdd0",
+            "date": "2026-11-07",
+            "runnerId": "fc56ffbc-85ad-40c9-8eea-f193f5c6bdb5",
+            "horse": "Leading Times",
+            "sp": 17,
+            "won": true,
+            "gross": 17,
+            "pl": 16
+          },
+          {
+            "raceId": "74625af4-2c8a-4bb0-9ae8-a143de08edd5",
+            "date": "2026-11-09",
+            "runnerId": "7af57969-95bb-44cc-8e16-ae7a228bc82e",
+            "horse": "Westin Pimpernel",
+            "sp": 15,
+            "won": true,
+            "gross": 15,
+            "pl": 14
+          },
+          {
+            "raceId": "da57d299-3335-4e99-af00-997bba07a01b",
+            "date": "2026-11-20",
+            "runnerId": "62f58818-00db-488f-be7f-9ed540c52328",
+            "horse": "Jet Of Dreams",
+            "sp": 13,
+            "won": true,
+            "gross": 13,
+            "pl": 12
+          },
+          {
+            "raceId": "3d943230-4eff-42bb-bfda-641dead8d9be",
+            "date": "2026-11-14",
+            "runnerId": "393b29a0-5211-42cd-897e-56873fb3f7aa",
+            "horse": "Fasol",
+            "sp": 12,
+            "won": true,
+            "gross": 12,
+            "pl": 11
+          }
+        ],
+        "excludedWinnerPL": [
+          -44.02729215229215,
+          -60.02729215229215
+        ],
+        "matchedDeltaWithoutLargest": [
+          -1.625,
+          -1.625
+        ],
+        "changed": 33,
+        "deltaWins": 2,
+        "deltaPL": -1.625,
+        "deltaROI": -0.0033231083844580778
+      },
+      "passes": false
+    },
+    {
+      "key": "jockey × 1.1",
+      "i": 17,
+      "setting": {
+        "component": "jockey",
+        "multiplier": 1.1
+      },
+      "subperiodROI": [
+        -0.09099402092675635,
+        0.01365914786967419
+      ],
+      "worstBlock": -0.09099402092675635,
+      "all": {
+        "bets": 489,
+        "wins": 104,
+        "strike": 0.21267893660531698,
+        "pl": -41.06062548562549,
+        "roi": -0.08396855927530776,
+        "longest": 29,
+        "largest": [
+          {
+            "raceId": "c2508a16-81c2-4cad-ba0d-d5a990b09262",
+            "date": "2026-11-14",
+            "runnerId": "1e92d7db-afd9-40b1-935e-9268e2016df6",
+            "horse": "Rose Warrior",
+            "sp": 19,
+            "won": true,
+            "gross": 19,
+            "pl": 18
+          },
+          {
+            "raceId": "7efde834-ac5c-42d1-b13c-a492edd9cdd0",
+            "date": "2026-11-07",
+            "runnerId": "fc56ffbc-85ad-40c9-8eea-f193f5c6bdb5",
+            "horse": "Leading Times",
+            "sp": 17,
+            "won": true,
+            "gross": 17,
+            "pl": 16
+          },
+          {
+            "raceId": "da57d299-3335-4e99-af00-997bba07a01b",
+            "date": "2026-11-20",
+            "runnerId": "62f58818-00db-488f-be7f-9ed540c52328",
+            "horse": "Jet Of Dreams",
+            "sp": 13,
+            "won": true,
+            "gross": 13,
+            "pl": 12
+          },
+          {
+            "raceId": "ca2b6d77-599d-4106-90ac-f76ae6083e5f",
+            "date": "2026-11-24",
+            "runnerId": "e8809e60-4902-4ec6-9409-04e4e746bbdb",
+            "horse": "Le Midnightdancer",
+            "sp": 13,
+            "won": true,
+            "gross": 13,
+            "pl": 12
+          },
+          {
+            "raceId": "3d943230-4eff-42bb-bfda-641dead8d9be",
+            "date": "2026-11-14",
+            "runnerId": "393b29a0-5211-42cd-897e-56873fb3f7aa",
+            "horse": "Fasol",
+            "sp": 12,
+            "won": true,
+            "gross": 12,
+            "pl": 11
+          }
+        ],
+        "excludedWinnerPL": [
+          -59.06062548562549,
+          -75.0606254856255
+        ],
+        "matchedDeltaWithoutLargest": [
+          -16.65833333333333,
+          -16.65833333333333
+        ],
+        "changed": 26,
+        "deltaWins": 0,
+        "deltaPL": -16.65833333333333,
+        "deltaROI": -0.03406612133605998
+      },
+      "passes": false
+    },
+    {
+      "key": "jockey × 0",
+      "i": 18,
+      "setting": {
+        "component": "jockey",
+        "multiplier": 0
+      },
+      "subperiodROI": [
+        -0.1332438737147257,
+        -0.1425162556741504
+      ],
+      "worstBlock": -0.1425162556741504,
+      "all": {
+        "bets": 489,
+        "wins": 98,
+        "strike": 0.20040899795501022,
+        "pl": -92.02499999999999,
+        "roi": -0.18819018404907975,
+        "longest": 23,
+        "largest": [
+          {
+            "raceId": "c2508a16-81c2-4cad-ba0d-d5a990b09262",
+            "date": "2026-11-14",
+            "runnerId": "1e92d7db-afd9-40b1-935e-9268e2016df6",
+            "horse": "Rose Warrior",
+            "sp": 19,
+            "won": true,
+            "gross": 19,
+            "pl": 18
+          },
+          {
+            "raceId": "da57d299-3335-4e99-af00-997bba07a01b",
+            "date": "2026-11-20",
+            "runnerId": "62f58818-00db-488f-be7f-9ed540c52328",
+            "horse": "Jet Of Dreams",
+            "sp": 13,
+            "won": true,
+            "gross": 13,
+            "pl": 12
+          },
+          {
+            "raceId": "cfc8ef0a-059f-43ee-8a5e-77ced2e1cba1",
+            "date": "2026-11-14",
+            "runnerId": "885dfa3c-07f0-4211-b269-fed87d4f8e17",
+            "horse": "Sommesky",
+            "sp": 11,
+            "won": true,
+            "gross": 11,
+            "pl": 10
+          },
+          {
+            "raceId": "c329aa8d-73e2-4733-992b-5501a559eea5",
+            "date": "2026-11-07",
+            "runnerId": "f47a8f5c-b470-4fb9-a75e-4cb52114e51a",
+            "horse": "Burning It Up",
+            "sp": 10,
+            "won": true,
+            "gross": 10,
+            "pl": 9
+          },
+          {
+            "raceId": "733bcc6d-5267-414f-b48e-0305d8a7276a",
+            "date": "2026-11-21",
+            "runnerId": "1cd37b00-325d-465a-94ce-eae9ccd00a88",
+            "horse": "Vallejo",
+            "sp": 10,
+            "won": true,
+            "gross": 10,
+            "pl": 9
+          }
+        ],
+        "excludedWinnerPL": [
+          -110.02499999999999,
+          -122.02499999999999
+        ],
+        "matchedDeltaWithoutLargest": [
+          -67.62270784770784,
+          -67.62270784770784
+        ],
+        "changed": 256,
+        "deltaWins": -6,
+        "deltaPL": -67.62270784770784,
+        "deltaROI": -0.138287746109832
+      },
+      "passes": false
+    },
+    {
+      "key": "experience × 0.9",
+      "i": 19,
+      "setting": {
+        "component": "experience",
+        "multiplier": 0.9
+      },
+      "subperiodROI": [
+        0,
+        0
+      ],
+      "worstBlock": 0,
+      "all": {
+        "bets": 489,
+        "wins": 104,
+        "strike": 0.21267893660531698,
+        "pl": -24.40229215229214,
+        "roi": -0.04990243793924773,
+        "longest": 29,
+        "largest": [
+          {
+            "raceId": "c2508a16-81c2-4cad-ba0d-d5a990b09262",
+            "date": "2026-11-14",
+            "runnerId": "1e92d7db-afd9-40b1-935e-9268e2016df6",
+            "horse": "Rose Warrior",
+            "sp": 19,
+            "won": true,
+            "gross": 19,
+            "pl": 18
+          },
+          {
+            "raceId": "7efde834-ac5c-42d1-b13c-a492edd9cdd0",
+            "date": "2026-11-07",
+            "runnerId": "fc56ffbc-85ad-40c9-8eea-f193f5c6bdb5",
+            "horse": "Leading Times",
+            "sp": 17,
+            "won": true,
+            "gross": 17,
+            "pl": 16
+          },
+          {
+            "raceId": "74625af4-2c8a-4bb0-9ae8-a143de08edd5",
+            "date": "2026-11-09",
+            "runnerId": "7af57969-95bb-44cc-8e16-ae7a228bc82e",
+            "horse": "Westin Pimpernel",
+            "sp": 15,
+            "won": true,
+            "gross": 15,
+            "pl": 14
+          },
+          {
+            "raceId": "da57d299-3335-4e99-af00-997bba07a01b",
+            "date": "2026-11-20",
+            "runnerId": "62f58818-00db-488f-be7f-9ed540c52328",
+            "horse": "Jet Of Dreams",
+            "sp": 13,
+            "won": true,
+            "gross": 13,
+            "pl": 12
+          },
+          {
+            "raceId": "ca2b6d77-599d-4106-90ac-f76ae6083e5f",
+            "date": "2026-11-24",
+            "runnerId": "e8809e60-4902-4ec6-9409-04e4e746bbdb",
+            "horse": "Le Midnightdancer",
+            "sp": 13,
+            "won": true,
+            "gross": 13,
+            "pl": 12
+          }
+        ],
+        "excludedWinnerPL": [
+          -42.40229215229214,
+          -58.40229215229214
+        ],
+        "matchedDeltaWithoutLargest": [
+          0,
+          0
+        ],
+        "changed": 4,
+        "deltaWins": 0,
+        "deltaPL": 0,
+        "deltaROI": 0
+      },
+      "passes": false
+    },
+    {
+      "key": "experience × 1.1",
+      "i": 20,
+      "setting": {
+        "component": "experience",
+        "multiplier": 1.1
+      },
+      "subperiodROI": [
+        0,
+        -0.04887218045112782
+      ],
+      "worstBlock": -0.04887218045112782,
+      "all": {
+        "bets": 489,
+        "wins": 103,
+        "strike": 0.21063394683026584,
+        "pl": -37.40229215229214,
+        "roi": -0.07648730501491235,
+        "longest": 29,
+        "largest": [
+          {
+            "raceId": "c2508a16-81c2-4cad-ba0d-d5a990b09262",
+            "date": "2026-11-14",
+            "runnerId": "1e92d7db-afd9-40b1-935e-9268e2016df6",
+            "horse": "Rose Warrior",
+            "sp": 19,
+            "won": true,
+            "gross": 19,
+            "pl": 18
+          },
+          {
+            "raceId": "7efde834-ac5c-42d1-b13c-a492edd9cdd0",
+            "date": "2026-11-07",
+            "runnerId": "fc56ffbc-85ad-40c9-8eea-f193f5c6bdb5",
+            "horse": "Leading Times",
+            "sp": 17,
+            "won": true,
+            "gross": 17,
+            "pl": 16
+          },
+          {
+            "raceId": "74625af4-2c8a-4bb0-9ae8-a143de08edd5",
+            "date": "2026-11-09",
+            "runnerId": "7af57969-95bb-44cc-8e16-ae7a228bc82e",
+            "horse": "Westin Pimpernel",
+            "sp": 15,
+            "won": true,
+            "gross": 15,
+            "pl": 14
+          },
+          {
+            "raceId": "da57d299-3335-4e99-af00-997bba07a01b",
+            "date": "2026-11-20",
+            "runnerId": "62f58818-00db-488f-be7f-9ed540c52328",
+            "horse": "Jet Of Dreams",
+            "sp": 13,
+            "won": true,
+            "gross": 13,
+            "pl": 12
+          },
+          {
+            "raceId": "3d943230-4eff-42bb-bfda-641dead8d9be",
+            "date": "2026-11-14",
+            "runnerId": "393b29a0-5211-42cd-897e-56873fb3f7aa",
+            "horse": "Fasol",
+            "sp": 12,
+            "won": true,
+            "gross": 12,
+            "pl": 11
+          }
+        ],
+        "excludedWinnerPL": [
+          -55.40229215229214,
+          -71.40229215229215
+        ],
+        "matchedDeltaWithoutLargest": [
+          -13,
+          -13
+        ],
+        "changed": 3,
+        "deltaWins": -1,
+        "deltaPL": -13,
+        "deltaROI": -0.026584867075664622
+      },
+      "passes": false
+    },
+    {
+      "key": "experience × 0",
+      "i": 21,
+      "setting": {
+        "component": "experience",
+        "multiplier": 0
+      },
+      "subperiodROI": [
+        -0.09160794362588086,
+        -0.042105263157894736
+      ],
+      "worstBlock": -0.09160794362588086,
+      "all": {
+        "bets": 489,
+        "wins": 101,
+        "strike": 0.2065439672801636,
+        "pl": -56.03086358086361,
+        "roi": -0.11458254311015054,
+        "longest": 29,
+        "largest": [
+          {
+            "raceId": "c2508a16-81c2-4cad-ba0d-d5a990b09262",
+            "date": "2026-11-14",
+            "runnerId": "1e92d7db-afd9-40b1-935e-9268e2016df6",
+            "horse": "Rose Warrior",
+            "sp": 19,
+            "won": true,
+            "gross": 19,
+            "pl": 18
+          },
+          {
+            "raceId": "7efde834-ac5c-42d1-b13c-a492edd9cdd0",
+            "date": "2026-11-07",
+            "runnerId": "fc56ffbc-85ad-40c9-8eea-f193f5c6bdb5",
+            "horse": "Leading Times",
+            "sp": 17,
+            "won": true,
+            "gross": 17,
+            "pl": 16
+          },
+          {
+            "raceId": "da57d299-3335-4e99-af00-997bba07a01b",
+            "date": "2026-11-20",
+            "runnerId": "62f58818-00db-488f-be7f-9ed540c52328",
+            "horse": "Jet Of Dreams",
+            "sp": 13,
+            "won": true,
+            "gross": 13,
+            "pl": 12
+          },
+          {
+            "raceId": "ca2b6d77-599d-4106-90ac-f76ae6083e5f",
+            "date": "2026-11-24",
+            "runnerId": "e8809e60-4902-4ec6-9409-04e4e746bbdb",
+            "horse": "Le Midnightdancer",
+            "sp": 13,
+            "won": true,
+            "gross": 13,
+            "pl": 12
+          },
+          {
+            "raceId": "46aaa6cc-7a2b-4da0-a19d-2ec6e4748481",
+            "date": "2026-11-22",
+            "runnerId": "e80b9f1e-d47d-4feb-b50b-7865cc6617f2",
+            "horse": "This Farh",
+            "sp": 11,
+            "won": true,
+            "gross": 11,
+            "pl": 10
+          }
+        ],
+        "excludedWinnerPL": [
+          -74.03086358086361,
+          -90.03086358086361
+        ],
+        "matchedDeltaWithoutLargest": [
+          -31.62857142857143,
+          -31.62857142857143
+        ],
+        "changed": 25,
+        "deltaWins": -3,
+        "deltaPL": -31.62857142857143,
+        "deltaROI": -0.06468010517090272
+      },
+      "passes": false
+    },
+    {
+      "key": "recency × 0.9",
+      "i": 22,
+      "setting": {
+        "component": "recency",
+        "multiplier": 0.9
+      },
+      "subperiodROI": [
+        0,
+        0.015037593984962405
+      ],
+      "worstBlock": 0,
+      "all": {
+        "bets": 489,
+        "wins": 105,
+        "strike": 0.2147239263803681,
+        "pl": -20.40229215229214,
+        "roi": -0.04172247883904323,
+        "longest": 29,
+        "largest": [
+          {
+            "raceId": "c2508a16-81c2-4cad-ba0d-d5a990b09262",
+            "date": "2026-11-14",
+            "runnerId": "1e92d7db-afd9-40b1-935e-9268e2016df6",
+            "horse": "Rose Warrior",
+            "sp": 19,
+            "won": true,
+            "gross": 19,
+            "pl": 18
+          },
+          {
+            "raceId": "7efde834-ac5c-42d1-b13c-a492edd9cdd0",
+            "date": "2026-11-07",
+            "runnerId": "fc56ffbc-85ad-40c9-8eea-f193f5c6bdb5",
+            "horse": "Leading Times",
+            "sp": 17,
+            "won": true,
+            "gross": 17,
+            "pl": 16
+          },
+          {
+            "raceId": "74625af4-2c8a-4bb0-9ae8-a143de08edd5",
+            "date": "2026-11-09",
+            "runnerId": "7af57969-95bb-44cc-8e16-ae7a228bc82e",
+            "horse": "Westin Pimpernel",
+            "sp": 15,
+            "won": true,
+            "gross": 15,
+            "pl": 14
+          },
+          {
+            "raceId": "da57d299-3335-4e99-af00-997bba07a01b",
+            "date": "2026-11-20",
+            "runnerId": "62f58818-00db-488f-be7f-9ed540c52328",
+            "horse": "Jet Of Dreams",
+            "sp": 13,
+            "won": true,
+            "gross": 13,
+            "pl": 12
+          },
+          {
+            "raceId": "ca2b6d77-599d-4106-90ac-f76ae6083e5f",
+            "date": "2026-11-24",
+            "runnerId": "e8809e60-4902-4ec6-9409-04e4e746bbdb",
+            "horse": "Le Midnightdancer",
+            "sp": 13,
+            "won": true,
+            "gross": 13,
+            "pl": 12
+          }
+        ],
+        "excludedWinnerPL": [
+          -38.40229215229214,
+          -54.40229215229214
+        ],
+        "matchedDeltaWithoutLargest": [
+          4,
+          4
+        ],
+        "changed": 4,
+        "deltaWins": 1,
+        "deltaPL": 4,
+        "deltaROI": 0.0081799591002045
+      },
+      "passes": false
+    },
+    {
+      "key": "recency × 1.1",
+      "i": 23,
+      "setting": {
+        "component": "recency",
+        "multiplier": 1.1
+      },
+      "subperiodROI": [
+        0,
+        -0.047462406015037595
+      ],
+      "worstBlock": -0.047462406015037595,
+      "all": {
+        "bets": 489,
+        "wins": 103,
+        "strike": 0.21063394683026584,
+        "pl": -37.02729215229214,
+        "roi": -0.07572043384926819,
+        "longest": 24,
+        "largest": [
+          {
+            "raceId": "c2508a16-81c2-4cad-ba0d-d5a990b09262",
+            "date": "2026-11-14",
+            "runnerId": "1e92d7db-afd9-40b1-935e-9268e2016df6",
+            "horse": "Rose Warrior",
+            "sp": 19,
+            "won": true,
+            "gross": 19,
+            "pl": 18
+          },
+          {
+            "raceId": "7efde834-ac5c-42d1-b13c-a492edd9cdd0",
+            "date": "2026-11-07",
+            "runnerId": "fc56ffbc-85ad-40c9-8eea-f193f5c6bdb5",
+            "horse": "Leading Times",
+            "sp": 17,
+            "won": true,
+            "gross": 17,
+            "pl": 16
+          },
+          {
+            "raceId": "74625af4-2c8a-4bb0-9ae8-a143de08edd5",
+            "date": "2026-11-09",
+            "runnerId": "7af57969-95bb-44cc-8e16-ae7a228bc82e",
+            "horse": "Westin Pimpernel",
+            "sp": 15,
+            "won": true,
+            "gross": 15,
+            "pl": 14
+          },
+          {
+            "raceId": "da57d299-3335-4e99-af00-997bba07a01b",
+            "date": "2026-11-20",
+            "runnerId": "62f58818-00db-488f-be7f-9ed540c52328",
+            "horse": "Jet Of Dreams",
+            "sp": 13,
+            "won": true,
+            "gross": 13,
+            "pl": 12
+          },
+          {
+            "raceId": "3d943230-4eff-42bb-bfda-641dead8d9be",
+            "date": "2026-11-14",
+            "runnerId": "393b29a0-5211-42cd-897e-56873fb3f7aa",
+            "horse": "Fasol",
+            "sp": 12,
+            "won": true,
+            "gross": 12,
+            "pl": 11
+          }
+        ],
+        "excludedWinnerPL": [
+          -55.02729215229214,
+          -71.02729215229215
+        ],
+        "matchedDeltaWithoutLargest": [
+          -12.625,
+          -12.625
+        ],
+        "changed": 7,
+        "deltaWins": -1,
+        "deltaPL": -12.625,
+        "deltaROI": -0.02581799591002045
+      },
+      "passes": false
+    },
+    {
+      "key": "recency × 0",
+      "i": 24,
+      "setting": {
+        "component": "recency",
+        "multiplier": 0
+      },
+      "subperiodROI": [
+        -0.15483308420528152,
+        -0.07005012531328321
+      ],
+      "worstBlock": -0.15483308420528152,
+      "all": {
+        "bets": 489,
+        "wins": 91,
+        "strike": 0.18609406952965235,
+        "pl": -77.56340326340327,
+        "roi": -0.15861636659182674,
+        "longest": 29,
+        "largest": [
+          {
+            "raceId": "c2508a16-81c2-4cad-ba0d-d5a990b09262",
+            "date": "2026-11-14",
+            "runnerId": "1e92d7db-afd9-40b1-935e-9268e2016df6",
+            "horse": "Rose Warrior",
+            "sp": 19,
+            "won": true,
+            "gross": 19,
+            "pl": 18
+          },
+          {
+            "raceId": "7efde834-ac5c-42d1-b13c-a492edd9cdd0",
+            "date": "2026-11-07",
+            "runnerId": "fc56ffbc-85ad-40c9-8eea-f193f5c6bdb5",
+            "horse": "Leading Times",
+            "sp": 17,
+            "won": true,
+            "gross": 17,
+            "pl": 16
+          },
+          {
+            "raceId": "da57d299-3335-4e99-af00-997bba07a01b",
+            "date": "2026-11-20",
+            "runnerId": "62f58818-00db-488f-be7f-9ed540c52328",
+            "horse": "Jet Of Dreams",
+            "sp": 13,
+            "won": true,
+            "gross": 13,
+            "pl": 12
+          },
+          {
+            "raceId": "ca2b6d77-599d-4106-90ac-f76ae6083e5f",
+            "date": "2026-11-24",
+            "runnerId": "e8809e60-4902-4ec6-9409-04e4e746bbdb",
+            "horse": "Le Midnightdancer",
+            "sp": 13,
+            "won": true,
+            "gross": 13,
+            "pl": 12
+          },
+          {
+            "raceId": "3d943230-4eff-42bb-bfda-641dead8d9be",
+            "date": "2026-11-14",
+            "runnerId": "393b29a0-5211-42cd-897e-56873fb3f7aa",
+            "horse": "Fasol",
+            "sp": 12,
+            "won": true,
+            "gross": 12,
+            "pl": 11
+          }
+        ],
+        "excludedWinnerPL": [
+          -95.56340326340327,
+          -111.56340326340327
+        ],
+        "matchedDeltaWithoutLargest": [
+          -53.16111111111111,
+          -53.16111111111111
+        ],
+        "changed": 55,
+        "deltaWins": -13,
+        "deltaPL": -53.16111111111111,
+        "deltaROI": -0.10871392865257896
+      },
+      "passes": false
+    },
+    {
+      "key": "age_weight × 0.9",
+      "i": 25,
+      "setting": {
+        "component": "age_weight",
+        "multiplier": 0.9
+      },
+      "subperiodROI": [
+        -0.09753363228699552,
+        -0.045112781954887216
+      ],
+      "worstBlock": -0.09753363228699552,
+      "all": {
+        "bets": 489,
+        "wins": 101,
+        "strike": 0.2065439672801636,
+        "pl": -58.152292152292176,
+        "roi": -0.11892084284722326,
+        "longest": 29,
+        "largest": [
+          {
+            "raceId": "c2508a16-81c2-4cad-ba0d-d5a990b09262",
+            "date": "2026-11-14",
+            "runnerId": "1e92d7db-afd9-40b1-935e-9268e2016df6",
+            "horse": "Rose Warrior",
+            "sp": 19,
+            "won": true,
+            "gross": 19,
+            "pl": 18
+          },
+          {
+            "raceId": "7efde834-ac5c-42d1-b13c-a492edd9cdd0",
+            "date": "2026-11-07",
+            "runnerId": "fc56ffbc-85ad-40c9-8eea-f193f5c6bdb5",
+            "horse": "Leading Times",
+            "sp": 17,
+            "won": true,
+            "gross": 17,
+            "pl": 16
+          },
+          {
+            "raceId": "da57d299-3335-4e99-af00-997bba07a01b",
+            "date": "2026-11-20",
+            "runnerId": "62f58818-00db-488f-be7f-9ed540c52328",
+            "horse": "Jet Of Dreams",
+            "sp": 13,
+            "won": true,
+            "gross": 13,
+            "pl": 12
+          },
+          {
+            "raceId": "3d943230-4eff-42bb-bfda-641dead8d9be",
+            "date": "2026-11-14",
+            "runnerId": "393b29a0-5211-42cd-897e-56873fb3f7aa",
+            "horse": "Fasol",
+            "sp": 12,
+            "won": true,
+            "gross": 12,
+            "pl": 11
+          },
+          {
+            "raceId": "46aaa6cc-7a2b-4da0-a19d-2ec6e4748481",
+            "date": "2026-11-22",
+            "runnerId": "e80b9f1e-d47d-4feb-b50b-7865cc6617f2",
+            "horse": "This Farh",
+            "sp": 11,
+            "won": true,
+            "gross": 11,
+            "pl": 10
+          }
+        ],
+        "excludedWinnerPL": [
+          -76.15229215229218,
+          -92.15229215229218
+        ],
+        "matchedDeltaWithoutLargest": [
+          -33.75,
+          -33.75
+        ],
+        "changed": 15,
+        "deltaWins": -3,
+        "deltaPL": -33.75,
+        "deltaROI": -0.06901840490797546
+      },
+      "passes": false
+    },
+    {
+      "key": "age_weight × 1.1",
+      "i": 26,
+      "setting": {
+        "component": "age_weight",
+        "multiplier": 1.1
+      },
+      "subperiodROI": [
+        0.013452914798206279,
+        -0.007518796992481203
+      ],
+      "worstBlock": -0.007518796992481203,
+      "all": {
+        "bets": 489,
+        "wins": 105,
+        "strike": 0.2147239263803681,
+        "pl": -23.40229215229214,
+        "roi": -0.047857448164196605,
+        "longest": 29,
+        "largest": [
+          {
+            "raceId": "c2508a16-81c2-4cad-ba0d-d5a990b09262",
+            "date": "2026-11-14",
+            "runnerId": "1e92d7db-afd9-40b1-935e-9268e2016df6",
+            "horse": "Rose Warrior",
+            "sp": 19,
+            "won": true,
+            "gross": 19,
+            "pl": 18
+          },
+          {
+            "raceId": "7efde834-ac5c-42d1-b13c-a492edd9cdd0",
+            "date": "2026-11-07",
+            "runnerId": "fc56ffbc-85ad-40c9-8eea-f193f5c6bdb5",
+            "horse": "Leading Times",
+            "sp": 17,
+            "won": true,
+            "gross": 17,
+            "pl": 16
+          },
+          {
+            "raceId": "74625af4-2c8a-4bb0-9ae8-a143de08edd5",
+            "date": "2026-11-09",
+            "runnerId": "7af57969-95bb-44cc-8e16-ae7a228bc82e",
+            "horse": "Westin Pimpernel",
+            "sp": 15,
+            "won": true,
+            "gross": 15,
+            "pl": 14
+          },
+          {
+            "raceId": "da57d299-3335-4e99-af00-997bba07a01b",
+            "date": "2026-11-20",
+            "runnerId": "62f58818-00db-488f-be7f-9ed540c52328",
+            "horse": "Jet Of Dreams",
+            "sp": 13,
+            "won": true,
+            "gross": 13,
+            "pl": 12
+          },
+          {
+            "raceId": "ca2b6d77-599d-4106-90ac-f76ae6083e5f",
+            "date": "2026-11-24",
+            "runnerId": "e8809e60-4902-4ec6-9409-04e4e746bbdb",
+            "horse": "Le Midnightdancer",
+            "sp": 13,
+            "won": true,
+            "gross": 13,
+            "pl": 12
+          }
+        ],
+        "excludedWinnerPL": [
+          -41.40229215229214,
+          -57.40229215229214
+        ],
+        "matchedDeltaWithoutLargest": [
+          1,
+          1
+        ],
+        "changed": 15,
+        "deltaWins": 1,
+        "deltaPL": 1,
+        "deltaROI": 0.002044989775051125
+      },
+      "passes": false
+    },
+    {
+      "key": "age_weight × 0",
+      "i": 27,
+      "setting": {
+        "component": "age_weight",
+        "multiplier": 0
+      },
+      "subperiodROI": [
+        -0.19067371343156098,
+        -0.09724310776942356
+      ],
+      "worstBlock": -0.19067371343156098,
+      "all": {
+        "bets": 489,
+        "wins": 94,
+        "strike": 0.19222903885480572,
+        "pl": -92.78919691419695,
+        "roi": -0.18975295892473815,
+        "longest": 28,
+        "largest": [
+          {
+            "raceId": "c2508a16-81c2-4cad-ba0d-d5a990b09262",
+            "date": "2026-11-14",
+            "runnerId": "1e92d7db-afd9-40b1-935e-9268e2016df6",
+            "horse": "Rose Warrior",
+            "sp": 19,
+            "won": true,
+            "gross": 19,
+            "pl": 18
+          },
+          {
+            "raceId": "da57d299-3335-4e99-af00-997bba07a01b",
+            "date": "2026-11-20",
+            "runnerId": "62f58818-00db-488f-be7f-9ed540c52328",
+            "horse": "Jet Of Dreams",
+            "sp": 13,
+            "won": true,
+            "gross": 13,
+            "pl": 12
+          },
+          {
+            "raceId": "3d943230-4eff-42bb-bfda-641dead8d9be",
+            "date": "2026-11-14",
+            "runnerId": "393b29a0-5211-42cd-897e-56873fb3f7aa",
+            "horse": "Fasol",
+            "sp": 12,
+            "won": true,
+            "gross": 12,
+            "pl": 11
+          },
+          {
+            "raceId": "8e278794-bf21-41ac-901a-c595ca454fec",
+            "date": "2026-11-18",
+            "runnerId": "88f2818a-1072-412c-bb49-64513d64a0a7",
+            "horse": "Amandari",
+            "sp": 11,
+            "won": true,
+            "gross": 11,
+            "pl": 10
+          },
+          {
+            "raceId": "46aaa6cc-7a2b-4da0-a19d-2ec6e4748481",
+            "date": "2026-11-22",
+            "runnerId": "e80b9f1e-d47d-4feb-b50b-7865cc6617f2",
+            "horse": "This Farh",
+            "sp": 11,
+            "won": true,
+            "gross": 11,
+            "pl": 10
+          }
+        ],
+        "excludedWinnerPL": [
+          -110.78919691419695,
+          -122.78919691419695
+        ],
+        "matchedDeltaWithoutLargest": [
+          -68.38690476190476,
+          -68.38690476190476
+        ],
+        "changed": 141,
+        "deltaWins": -10,
+        "deltaPL": -68.38690476190476,
+        "deltaROI": -0.1398505209854903
+      },
+      "passes": false
+    },
+    {
+      "key": "conditions × 0.9",
+      "i": 28,
+      "setting": {
+        "component": "conditions",
+        "multiplier": 0.9
+      },
+      "subperiodROI": [
+        0,
+        0
+      ],
+      "worstBlock": 0,
+      "all": {
+        "bets": 489,
+        "wins": 104,
+        "strike": 0.21267893660531698,
+        "pl": -24.40229215229214,
+        "roi": -0.04990243793924773,
+        "longest": 29,
+        "largest": [
+          {
+            "raceId": "c2508a16-81c2-4cad-ba0d-d5a990b09262",
+            "date": "2026-11-14",
+            "runnerId": "1e92d7db-afd9-40b1-935e-9268e2016df6",
+            "horse": "Rose Warrior",
+            "sp": 19,
+            "won": true,
+            "gross": 19,
+            "pl": 18
+          },
+          {
+            "raceId": "7efde834-ac5c-42d1-b13c-a492edd9cdd0",
+            "date": "2026-11-07",
+            "runnerId": "fc56ffbc-85ad-40c9-8eea-f193f5c6bdb5",
+            "horse": "Leading Times",
+            "sp": 17,
+            "won": true,
+            "gross": 17,
+            "pl": 16
+          },
+          {
+            "raceId": "74625af4-2c8a-4bb0-9ae8-a143de08edd5",
+            "date": "2026-11-09",
+            "runnerId": "7af57969-95bb-44cc-8e16-ae7a228bc82e",
+            "horse": "Westin Pimpernel",
+            "sp": 15,
+            "won": true,
+            "gross": 15,
+            "pl": 14
+          },
+          {
+            "raceId": "da57d299-3335-4e99-af00-997bba07a01b",
+            "date": "2026-11-20",
+            "runnerId": "62f58818-00db-488f-be7f-9ed540c52328",
+            "horse": "Jet Of Dreams",
+            "sp": 13,
+            "won": true,
+            "gross": 13,
+            "pl": 12
+          },
+          {
+            "raceId": "ca2b6d77-599d-4106-90ac-f76ae6083e5f",
+            "date": "2026-11-24",
+            "runnerId": "e8809e60-4902-4ec6-9409-04e4e746bbdb",
+            "horse": "Le Midnightdancer",
+            "sp": 13,
+            "won": true,
+            "gross": 13,
+            "pl": 12
+          }
+        ],
+        "excludedWinnerPL": [
+          -42.40229215229214,
+          -58.40229215229214
+        ],
+        "matchedDeltaWithoutLargest": [
+          0,
+          0
+        ],
+        "changed": 0,
+        "deltaWins": 0,
+        "deltaPL": 0,
+        "deltaROI": 0
+      },
+      "passes": false
+    },
+    {
+      "key": "conditions × 1.1",
+      "i": 29,
+      "setting": {
+        "component": "conditions",
+        "multiplier": 1.1
+      },
+      "subperiodROI": [
+        0,
+        0
+      ],
+      "worstBlock": 0,
+      "all": {
+        "bets": 489,
+        "wins": 104,
+        "strike": 0.21267893660531698,
+        "pl": -24.40229215229214,
+        "roi": -0.04990243793924773,
+        "longest": 29,
+        "largest": [
+          {
+            "raceId": "c2508a16-81c2-4cad-ba0d-d5a990b09262",
+            "date": "2026-11-14",
+            "runnerId": "1e92d7db-afd9-40b1-935e-9268e2016df6",
+            "horse": "Rose Warrior",
+            "sp": 19,
+            "won": true,
+            "gross": 19,
+            "pl": 18
+          },
+          {
+            "raceId": "7efde834-ac5c-42d1-b13c-a492edd9cdd0",
+            "date": "2026-11-07",
+            "runnerId": "fc56ffbc-85ad-40c9-8eea-f193f5c6bdb5",
+            "horse": "Leading Times",
+            "sp": 17,
+            "won": true,
+            "gross": 17,
+            "pl": 16
+          },
+          {
+            "raceId": "74625af4-2c8a-4bb0-9ae8-a143de08edd5",
+            "date": "2026-11-09",
+            "runnerId": "7af57969-95bb-44cc-8e16-ae7a228bc82e",
+            "horse": "Westin Pimpernel",
+            "sp": 15,
+            "won": true,
+            "gross": 15,
+            "pl": 14
+          },
+          {
+            "raceId": "da57d299-3335-4e99-af00-997bba07a01b",
+            "date": "2026-11-20",
+            "runnerId": "62f58818-00db-488f-be7f-9ed540c52328",
+            "horse": "Jet Of Dreams",
+            "sp": 13,
+            "won": true,
+            "gross": 13,
+            "pl": 12
+          },
+          {
+            "raceId": "ca2b6d77-599d-4106-90ac-f76ae6083e5f",
+            "date": "2026-11-24",
+            "runnerId": "e8809e60-4902-4ec6-9409-04e4e746bbdb",
+            "horse": "Le Midnightdancer",
+            "sp": 13,
+            "won": true,
+            "gross": 13,
+            "pl": 12
+          }
+        ],
+        "excludedWinnerPL": [
+          -42.40229215229214,
+          -58.40229215229214
+        ],
+        "matchedDeltaWithoutLargest": [
+          0,
+          0
+        ],
+        "changed": 0,
+        "deltaWins": 0,
+        "deltaPL": 0,
+        "deltaROI": 0
+      },
+      "passes": false
+    },
+    {
+      "key": "conditions × 0",
+      "i": 30,
+      "setting": {
+        "component": "conditions",
+        "multiplier": 0
+      },
+      "subperiodROI": [
+        0,
+        0
+      ],
+      "worstBlock": 0,
+      "all": {
+        "bets": 489,
+        "wins": 104,
+        "strike": 0.21267893660531698,
+        "pl": -24.40229215229214,
+        "roi": -0.04990243793924773,
+        "longest": 29,
+        "largest": [
+          {
+            "raceId": "c2508a16-81c2-4cad-ba0d-d5a990b09262",
+            "date": "2026-11-14",
+            "runnerId": "1e92d7db-afd9-40b1-935e-9268e2016df6",
+            "horse": "Rose Warrior",
+            "sp": 19,
+            "won": true,
+            "gross": 19,
+            "pl": 18
+          },
+          {
+            "raceId": "7efde834-ac5c-42d1-b13c-a492edd9cdd0",
+            "date": "2026-11-07",
+            "runnerId": "fc56ffbc-85ad-40c9-8eea-f193f5c6bdb5",
+            "horse": "Leading Times",
+            "sp": 17,
+            "won": true,
+            "gross": 17,
+            "pl": 16
+          },
+          {
+            "raceId": "74625af4-2c8a-4bb0-9ae8-a143de08edd5",
+            "date": "2026-11-09",
+            "runnerId": "7af57969-95bb-44cc-8e16-ae7a228bc82e",
+            "horse": "Westin Pimpernel",
+            "sp": 15,
+            "won": true,
+            "gross": 15,
+            "pl": 14
+          },
+          {
+            "raceId": "da57d299-3335-4e99-af00-997bba07a01b",
+            "date": "2026-11-20",
+            "runnerId": "62f58818-00db-488f-be7f-9ed540c52328",
+            "horse": "Jet Of Dreams",
+            "sp": 13,
+            "won": true,
+            "gross": 13,
+            "pl": 12
+          },
+          {
+            "raceId": "ca2b6d77-599d-4106-90ac-f76ae6083e5f",
+            "date": "2026-11-24",
+            "runnerId": "e8809e60-4902-4ec6-9409-04e4e746bbdb",
+            "horse": "Le Midnightdancer",
+            "sp": 13,
+            "won": true,
+            "gross": 13,
+            "pl": 12
+          }
+        ],
+        "excludedWinnerPL": [
+          -42.40229215229214,
+          -58.40229215229214
+        ],
+        "matchedDeltaWithoutLargest": [
+          0,
+          0
+        ],
+        "changed": 0,
+        "deltaWins": 0,
+        "deltaPL": 0,
+        "deltaROI": 0
+      },
+      "passes": false
+    },
+    {
+      "key": "draw × 0.9",
+      "i": 31,
+      "setting": {
+        "component": "draw",
+        "multiplier": 0.9
+      },
+      "subperiodROI": [
+        0,
+        0.015037593984962405
+      ],
+      "worstBlock": 0,
+      "all": {
+        "bets": 489,
+        "wins": 105,
+        "strike": 0.2147239263803681,
+        "pl": -20.40229215229214,
+        "roi": -0.04172247883904323,
+        "longest": 29,
+        "largest": [
+          {
+            "raceId": "c2508a16-81c2-4cad-ba0d-d5a990b09262",
+            "date": "2026-11-14",
+            "runnerId": "1e92d7db-afd9-40b1-935e-9268e2016df6",
+            "horse": "Rose Warrior",
+            "sp": 19,
+            "won": true,
+            "gross": 19,
+            "pl": 18
+          },
+          {
+            "raceId": "7efde834-ac5c-42d1-b13c-a492edd9cdd0",
+            "date": "2026-11-07",
+            "runnerId": "fc56ffbc-85ad-40c9-8eea-f193f5c6bdb5",
+            "horse": "Leading Times",
+            "sp": 17,
+            "won": true,
+            "gross": 17,
+            "pl": 16
+          },
+          {
+            "raceId": "74625af4-2c8a-4bb0-9ae8-a143de08edd5",
+            "date": "2026-11-09",
+            "runnerId": "7af57969-95bb-44cc-8e16-ae7a228bc82e",
+            "horse": "Westin Pimpernel",
+            "sp": 15,
+            "won": true,
+            "gross": 15,
+            "pl": 14
+          },
+          {
+            "raceId": "da57d299-3335-4e99-af00-997bba07a01b",
+            "date": "2026-11-20",
+            "runnerId": "62f58818-00db-488f-be7f-9ed540c52328",
+            "horse": "Jet Of Dreams",
+            "sp": 13,
+            "won": true,
+            "gross": 13,
+            "pl": 12
+          },
+          {
+            "raceId": "ca2b6d77-599d-4106-90ac-f76ae6083e5f",
+            "date": "2026-11-24",
+            "runnerId": "e8809e60-4902-4ec6-9409-04e4e746bbdb",
+            "horse": "Le Midnightdancer",
+            "sp": 13,
+            "won": true,
+            "gross": 13,
+            "pl": 12
+          }
+        ],
+        "excludedWinnerPL": [
+          -38.40229215229214,
+          -54.40229215229214
+        ],
+        "matchedDeltaWithoutLargest": [
+          4,
+          4
+        ],
+        "changed": 4,
+        "deltaWins": 1,
+        "deltaPL": 4,
+        "deltaROI": 0.0081799591002045
+      },
+      "passes": false
+    },
+    {
+      "key": "draw × 1.1",
+      "i": 32,
+      "setting": {
+        "component": "draw",
+        "multiplier": 1.1
+      },
+      "subperiodROI": [
+        0.013452914798206279,
+        0
+      ],
+      "worstBlock": 0,
+      "all": {
+        "bets": 489,
+        "wins": 105,
+        "strike": 0.2147239263803681,
+        "pl": -21.40229215229214,
+        "roi": -0.043767468614094356,
+        "longest": 29,
+        "largest": [
+          {
+            "raceId": "c2508a16-81c2-4cad-ba0d-d5a990b09262",
+            "date": "2026-11-14",
+            "runnerId": "1e92d7db-afd9-40b1-935e-9268e2016df6",
+            "horse": "Rose Warrior",
+            "sp": 19,
+            "won": true,
+            "gross": 19,
+            "pl": 18
+          },
+          {
+            "raceId": "7efde834-ac5c-42d1-b13c-a492edd9cdd0",
+            "date": "2026-11-07",
+            "runnerId": "fc56ffbc-85ad-40c9-8eea-f193f5c6bdb5",
+            "horse": "Leading Times",
+            "sp": 17,
+            "won": true,
+            "gross": 17,
+            "pl": 16
+          },
+          {
+            "raceId": "74625af4-2c8a-4bb0-9ae8-a143de08edd5",
+            "date": "2026-11-09",
+            "runnerId": "7af57969-95bb-44cc-8e16-ae7a228bc82e",
+            "horse": "Westin Pimpernel",
+            "sp": 15,
+            "won": true,
+            "gross": 15,
+            "pl": 14
+          },
+          {
+            "raceId": "da57d299-3335-4e99-af00-997bba07a01b",
+            "date": "2026-11-20",
+            "runnerId": "62f58818-00db-488f-be7f-9ed540c52328",
+            "horse": "Jet Of Dreams",
+            "sp": 13,
+            "won": true,
+            "gross": 13,
+            "pl": 12
+          },
+          {
+            "raceId": "ca2b6d77-599d-4106-90ac-f76ae6083e5f",
+            "date": "2026-11-24",
+            "runnerId": "e8809e60-4902-4ec6-9409-04e4e746bbdb",
+            "horse": "Le Midnightdancer",
+            "sp": 13,
+            "won": true,
+            "gross": 13,
+            "pl": 12
+          }
+        ],
+        "excludedWinnerPL": [
+          -39.40229215229214,
+          -55.40229215229214
+        ],
+        "matchedDeltaWithoutLargest": [
+          3,
+          3
+        ],
+        "changed": 3,
+        "deltaWins": 1,
+        "deltaPL": 3,
+        "deltaROI": 0.006134969325153374
+      },
+      "passes": false
+    },
+    {
+      "key": "draw × 0",
+      "i": 33,
+      "setting": {
+        "component": "draw",
+        "multiplier": 0
+      },
+      "subperiodROI": [
+        -0.017937219730941704,
+        0.005169172932330827
+      ],
+      "worstBlock": -0.017937219730941704,
+      "all": {
+        "bets": 489,
+        "wins": 103,
+        "strike": 0.21063394683026584,
+        "pl": -27.027292152292148,
+        "roi": -0.05527053609875695,
+        "longest": 29,
+        "largest": [
+          {
+            "raceId": "c2508a16-81c2-4cad-ba0d-d5a990b09262",
+            "date": "2026-11-14",
+            "runnerId": "1e92d7db-afd9-40b1-935e-9268e2016df6",
+            "horse": "Rose Warrior",
+            "sp": 19,
+            "won": true,
+            "gross": 19,
+            "pl": 18
+          },
+          {
+            "raceId": "7efde834-ac5c-42d1-b13c-a492edd9cdd0",
+            "date": "2026-11-07",
+            "runnerId": "fc56ffbc-85ad-40c9-8eea-f193f5c6bdb5",
+            "horse": "Leading Times",
+            "sp": 17,
+            "won": true,
+            "gross": 17,
+            "pl": 16
+          },
+          {
+            "raceId": "74625af4-2c8a-4bb0-9ae8-a143de08edd5",
+            "date": "2026-11-09",
+            "runnerId": "7af57969-95bb-44cc-8e16-ae7a228bc82e",
+            "horse": "Westin Pimpernel",
+            "sp": 15,
+            "won": true,
+            "gross": 15,
+            "pl": 14
+          },
+          {
+            "raceId": "da57d299-3335-4e99-af00-997bba07a01b",
+            "date": "2026-11-20",
+            "runnerId": "62f58818-00db-488f-be7f-9ed540c52328",
+            "horse": "Jet Of Dreams",
+            "sp": 13,
+            "won": true,
+            "gross": 13,
+            "pl": 12
+          },
+          {
+            "raceId": "adea40af-32b7-4dfb-9ca8-3843d0f5dfbb",
+            "date": "2026-11-23",
+            "runnerId": "e615e72d-abaa-447c-81b2-5cbe0a1a2a87",
+            "horse": "Storm Esme",
+            "sp": 13,
+            "won": true,
+            "gross": 13,
+            "pl": 12
+          }
+        ],
+        "excludedWinnerPL": [
+          -45.02729215229215,
+          -61.02729215229215
+        ],
+        "matchedDeltaWithoutLargest": [
+          -2.625,
+          -2.625
+        ],
+        "changed": 22,
+        "deltaWins": -1,
+        "deltaPL": -2.625,
+        "deltaROI": -0.005368098159509203
+      },
+      "passes": false
+    },
+    {
+      "key": "surface × 0.9",
+      "i": 34,
+      "setting": {
+        "component": "surface",
+        "multiplier": 0.9
+      },
+      "subperiodROI": [
+        0.013452914798206279,
+        0
+      ],
+      "worstBlock": 0,
+      "all": {
+        "bets": 489,
+        "wins": 105,
+        "strike": 0.2147239263803681,
+        "pl": -21.40229215229214,
+        "roi": -0.043767468614094356,
+        "longest": 29,
+        "largest": [
+          {
+            "raceId": "c2508a16-81c2-4cad-ba0d-d5a990b09262",
+            "date": "2026-11-14",
+            "runnerId": "1e92d7db-afd9-40b1-935e-9268e2016df6",
+            "horse": "Rose Warrior",
+            "sp": 19,
+            "won": true,
+            "gross": 19,
+            "pl": 18
+          },
+          {
+            "raceId": "7efde834-ac5c-42d1-b13c-a492edd9cdd0",
+            "date": "2026-11-07",
+            "runnerId": "fc56ffbc-85ad-40c9-8eea-f193f5c6bdb5",
+            "horse": "Leading Times",
+            "sp": 17,
+            "won": true,
+            "gross": 17,
+            "pl": 16
+          },
+          {
+            "raceId": "74625af4-2c8a-4bb0-9ae8-a143de08edd5",
+            "date": "2026-11-09",
+            "runnerId": "7af57969-95bb-44cc-8e16-ae7a228bc82e",
+            "horse": "Westin Pimpernel",
+            "sp": 15,
+            "won": true,
+            "gross": 15,
+            "pl": 14
+          },
+          {
+            "raceId": "da57d299-3335-4e99-af00-997bba07a01b",
+            "date": "2026-11-20",
+            "runnerId": "62f58818-00db-488f-be7f-9ed540c52328",
+            "horse": "Jet Of Dreams",
+            "sp": 13,
+            "won": true,
+            "gross": 13,
+            "pl": 12
+          },
+          {
+            "raceId": "ca2b6d77-599d-4106-90ac-f76ae6083e5f",
+            "date": "2026-11-24",
+            "runnerId": "e8809e60-4902-4ec6-9409-04e4e746bbdb",
+            "horse": "Le Midnightdancer",
+            "sp": 13,
+            "won": true,
+            "gross": 13,
+            "pl": 12
+          }
+        ],
+        "excludedWinnerPL": [
+          -39.40229215229214,
+          -55.40229215229214
+        ],
+        "matchedDeltaWithoutLargest": [
+          3,
+          3
+        ],
+        "changed": 5,
+        "deltaWins": 1,
+        "deltaPL": 3,
+        "deltaROI": 0.006134969325153374
+      },
+      "passes": false
+    },
+    {
+      "key": "surface × 1.1",
+      "i": 35,
+      "setting": {
+        "component": "surface",
+        "multiplier": 1.1
+      },
+      "subperiodROI": [
+        -0.017937219730941704,
+        0
+      ],
+      "worstBlock": -0.017937219730941704,
+      "all": {
+        "bets": 489,
+        "wins": 103,
+        "strike": 0.21063394683026584,
+        "pl": -28.402292152292148,
+        "roi": -0.05808239703945225,
+        "longest": 29,
+        "largest": [
+          {
+            "raceId": "c2508a16-81c2-4cad-ba0d-d5a990b09262",
+            "date": "2026-11-14",
+            "runnerId": "1e92d7db-afd9-40b1-935e-9268e2016df6",
+            "horse": "Rose Warrior",
+            "sp": 19,
+            "won": true,
+            "gross": 19,
+            "pl": 18
+          },
+          {
+            "raceId": "7efde834-ac5c-42d1-b13c-a492edd9cdd0",
+            "date": "2026-11-07",
+            "runnerId": "fc56ffbc-85ad-40c9-8eea-f193f5c6bdb5",
+            "horse": "Leading Times",
+            "sp": 17,
+            "won": true,
+            "gross": 17,
+            "pl": 16
+          },
+          {
+            "raceId": "74625af4-2c8a-4bb0-9ae8-a143de08edd5",
+            "date": "2026-11-09",
+            "runnerId": "7af57969-95bb-44cc-8e16-ae7a228bc82e",
+            "horse": "Westin Pimpernel",
+            "sp": 15,
+            "won": true,
+            "gross": 15,
+            "pl": 14
+          },
+          {
+            "raceId": "da57d299-3335-4e99-af00-997bba07a01b",
+            "date": "2026-11-20",
+            "runnerId": "62f58818-00db-488f-be7f-9ed540c52328",
+            "horse": "Jet Of Dreams",
+            "sp": 13,
+            "won": true,
+            "gross": 13,
+            "pl": 12
+          },
+          {
+            "raceId": "ca2b6d77-599d-4106-90ac-f76ae6083e5f",
+            "date": "2026-11-24",
+            "runnerId": "e8809e60-4902-4ec6-9409-04e4e746bbdb",
+            "horse": "Le Midnightdancer",
+            "sp": 13,
+            "won": true,
+            "gross": 13,
+            "pl": 12
+          }
+        ],
+        "excludedWinnerPL": [
+          -46.40229215229215,
+          -62.40229215229215
+        ],
+        "matchedDeltaWithoutLargest": [
+          -4,
+          -4
+        ],
+        "changed": 2,
+        "deltaWins": -1,
+        "deltaPL": -4,
+        "deltaROI": -0.0081799591002045
+      },
+      "passes": false
+    },
+    {
+      "key": "surface × 0",
+      "i": 36,
+      "setting": {
+        "component": "surface",
+        "multiplier": 0
+      },
+      "subperiodROI": [
+        0.013452914798206279,
+        0
+      ],
+      "worstBlock": 0,
+      "all": {
+        "bets": 489,
+        "wins": 105,
+        "strike": 0.2147239263803681,
+        "pl": -21.40229215229214,
+        "roi": -0.043767468614094356,
+        "longest": 29,
+        "largest": [
+          {
+            "raceId": "c2508a16-81c2-4cad-ba0d-d5a990b09262",
+            "date": "2026-11-14",
+            "runnerId": "1e92d7db-afd9-40b1-935e-9268e2016df6",
+            "horse": "Rose Warrior",
+            "sp": 19,
+            "won": true,
+            "gross": 19,
+            "pl": 18
+          },
+          {
+            "raceId": "7efde834-ac5c-42d1-b13c-a492edd9cdd0",
+            "date": "2026-11-07",
+            "runnerId": "fc56ffbc-85ad-40c9-8eea-f193f5c6bdb5",
+            "horse": "Leading Times",
+            "sp": 17,
+            "won": true,
+            "gross": 17,
+            "pl": 16
+          },
+          {
+            "raceId": "74625af4-2c8a-4bb0-9ae8-a143de08edd5",
+            "date": "2026-11-09",
+            "runnerId": "7af57969-95bb-44cc-8e16-ae7a228bc82e",
+            "horse": "Westin Pimpernel",
+            "sp": 15,
+            "won": true,
+            "gross": 15,
+            "pl": 14
+          },
+          {
+            "raceId": "da57d299-3335-4e99-af00-997bba07a01b",
+            "date": "2026-11-20",
+            "runnerId": "62f58818-00db-488f-be7f-9ed540c52328",
+            "horse": "Jet Of Dreams",
+            "sp": 13,
+            "won": true,
+            "gross": 13,
+            "pl": 12
+          },
+          {
+            "raceId": "ca2b6d77-599d-4106-90ac-f76ae6083e5f",
+            "date": "2026-11-24",
+            "runnerId": "e8809e60-4902-4ec6-9409-04e4e746bbdb",
+            "horse": "Le Midnightdancer",
+            "sp": 13,
+            "won": true,
+            "gross": 13,
+            "pl": 12
+          }
+        ],
+        "excludedWinnerPL": [
+          -39.40229215229214,
+          -55.40229215229214
+        ],
+        "matchedDeltaWithoutLargest": [
+          3,
+          3
+        ],
+        "changed": 17,
+        "deltaWins": 1,
+        "deltaPL": 3,
+        "deltaROI": 0.006134969325153374
+      },
+      "passes": false
+    },
+    {
+      "key": "comments × 0.9",
+      "i": 37,
+      "setting": {
+        "component": "comments",
+        "multiplier": 0.9
+      },
+      "subperiodROI": [
+        -0.04988789237668161,
+        -0.035526315789473684
+      ],
+      "worstBlock": -0.04988789237668161,
+      "all": {
+        "bets": 489,
+        "wins": 104,
+        "strike": 0.21267893660531698,
+        "pl": -44.97729215229215,
+        "roi": -0.09197810256092465,
+        "longest": 24,
+        "largest": [
+          {
+            "raceId": "c2508a16-81c2-4cad-ba0d-d5a990b09262",
+            "date": "2026-11-14",
+            "runnerId": "1e92d7db-afd9-40b1-935e-9268e2016df6",
+            "horse": "Rose Warrior",
+            "sp": 19,
+            "won": true,
+            "gross": 19,
+            "pl": 18
+          },
+          {
+            "raceId": "7efde834-ac5c-42d1-b13c-a492edd9cdd0",
+            "date": "2026-11-07",
+            "runnerId": "fc56ffbc-85ad-40c9-8eea-f193f5c6bdb5",
+            "horse": "Leading Times",
+            "sp": 17,
+            "won": true,
+            "gross": 17,
+            "pl": 16
+          },
+          {
+            "raceId": "da57d299-3335-4e99-af00-997bba07a01b",
+            "date": "2026-11-20",
+            "runnerId": "62f58818-00db-488f-be7f-9ed540c52328",
+            "horse": "Jet Of Dreams",
+            "sp": 13,
+            "won": true,
+            "gross": 13,
+            "pl": 12
+          },
+          {
+            "raceId": "ca2b6d77-599d-4106-90ac-f76ae6083e5f",
+            "date": "2026-11-24",
+            "runnerId": "e8809e60-4902-4ec6-9409-04e4e746bbdb",
+            "horse": "Le Midnightdancer",
+            "sp": 13,
+            "won": true,
+            "gross": 13,
+            "pl": 12
+          },
+          {
+            "raceId": "3d943230-4eff-42bb-bfda-641dead8d9be",
+            "date": "2026-11-14",
+            "runnerId": "393b29a0-5211-42cd-897e-56873fb3f7aa",
+            "horse": "Fasol",
+            "sp": 12,
+            "won": true,
+            "gross": 12,
+            "pl": 11
+          }
+        ],
+        "excludedWinnerPL": [
+          -62.97729215229215,
+          -78.97729215229215
+        ],
+        "matchedDeltaWithoutLargest": [
+          -20.575,
+          -20.575
+        ],
+        "changed": 36,
+        "deltaWins": 0,
+        "deltaPL": -20.575,
+        "deltaROI": -0.04207566462167689
+      },
+      "passes": false
+    },
+    {
+      "key": "comments × 1.1",
+      "i": 38,
+      "setting": {
+        "component": "comments",
+        "multiplier": 1.1
+      },
+      "subperiodROI": [
+        -0.03830343796711509,
+        -0.03164160401002506
+      ],
+      "worstBlock": -0.03830343796711509,
+      "all": {
+        "bets": 489,
+        "wins": 104,
+        "strike": 0.21267893660531698,
+        "pl": -41.36062548562547,
+        "roi": -0.08458205620782304,
+        "longest": 38,
+        "largest": [
+          {
+            "raceId": "c2508a16-81c2-4cad-ba0d-d5a990b09262",
+            "date": "2026-11-14",
+            "runnerId": "1e92d7db-afd9-40b1-935e-9268e2016df6",
+            "horse": "Rose Warrior",
+            "sp": 19,
+            "won": true,
+            "gross": 19,
+            "pl": 18
+          },
+          {
+            "raceId": "7efde834-ac5c-42d1-b13c-a492edd9cdd0",
+            "date": "2026-11-07",
+            "runnerId": "fc56ffbc-85ad-40c9-8eea-f193f5c6bdb5",
+            "horse": "Leading Times",
+            "sp": 17,
+            "won": true,
+            "gross": 17,
+            "pl": 16
+          },
+          {
+            "raceId": "da57d299-3335-4e99-af00-997bba07a01b",
+            "date": "2026-11-20",
+            "runnerId": "62f58818-00db-488f-be7f-9ed540c52328",
+            "horse": "Jet Of Dreams",
+            "sp": 13,
+            "won": true,
+            "gross": 13,
+            "pl": 12
+          },
+          {
+            "raceId": "adea40af-32b7-4dfb-9ca8-3843d0f5dfbb",
+            "date": "2026-11-23",
+            "runnerId": "e615e72d-abaa-447c-81b2-5cbe0a1a2a87",
+            "horse": "Storm Esme",
+            "sp": 13,
+            "won": true,
+            "gross": 13,
+            "pl": 12
+          },
+          {
+            "raceId": "3d943230-4eff-42bb-bfda-641dead8d9be",
+            "date": "2026-11-14",
+            "runnerId": "393b29a0-5211-42cd-897e-56873fb3f7aa",
+            "horse": "Fasol",
+            "sp": 12,
+            "won": true,
+            "gross": 12,
+            "pl": 11
+          }
+        ],
+        "excludedWinnerPL": [
+          -59.36062548562547,
+          -75.36062548562546
+        ],
+        "matchedDeltaWithoutLargest": [
+          -16.95833333333333,
+          -16.95833333333333
+        ],
+        "changed": 36,
+        "deltaWins": 0,
+        "deltaPL": -16.95833333333333,
+        "deltaROI": -0.03467961826857532
+      },
+      "passes": false
+    },
+    {
+      "key": "comments × 0",
+      "i": 39,
+      "setting": {
+        "component": "comments",
+        "multiplier": 0
+      },
+      "subperiodROI": [
+        -0.05947042494127696,
+        -0.08698830409356721
+      ],
+      "worstBlock": -0.08698830409356721,
+      "all": {
+        "bets": 489,
+        "wins": 96,
+        "strike": 0.19631901840490798,
+        "pl": -60.80308580308581,
+        "roi": -0.12434168875886668,
+        "longest": 26,
+        "largest": [
+          {
+            "raceId": "fb2b09dc-b207-453f-bb2a-cead2acbaadb",
+            "date": "2026-11-07",
+            "runnerId": "2c85216d-b245-401d-809a-6c6fbace1623",
+            "horse": "Lyrical Park",
+            "sp": 21,
+            "won": true,
+            "gross": 21,
+            "pl": 20
+          },
+          {
+            "raceId": "c2508a16-81c2-4cad-ba0d-d5a990b09262",
+            "date": "2026-11-14",
+            "runnerId": "1e92d7db-afd9-40b1-935e-9268e2016df6",
+            "horse": "Rose Warrior",
+            "sp": 19,
+            "won": true,
+            "gross": 19,
+            "pl": 18
+          },
+          {
+            "raceId": "499e565c-e3b1-41c1-9508-f302686efc3f",
+            "date": "2026-11-24",
+            "runnerId": "1ab5357f-bf9c-43a0-9bfd-38ac6bdf095d",
+            "horse": "Nordic Norm",
+            "sp": 13,
+            "won": true,
+            "gross": 13,
+            "pl": 12
+          },
+          {
+            "raceId": "094598b9-dd6d-49d9-8e3a-a9ad50423748",
+            "date": "2026-11-05",
+            "runnerId": "ad4a2be5-8d31-4919-8175-4a0eb1bf9b52",
+            "horse": "Courtbrack Boy",
+            "sp": 10,
+            "won": true,
+            "gross": 10,
+            "pl": 9
+          },
+          {
+            "raceId": "c329aa8d-73e2-4733-992b-5501a559eea5",
+            "date": "2026-11-07",
+            "runnerId": "f47a8f5c-b470-4fb9-a75e-4cb52114e51a",
+            "horse": "Burning It Up",
+            "sp": 10,
+            "won": true,
+            "gross": 10,
+            "pl": 9
+          }
+        ],
+        "excludedWinnerPL": [
+          -80.8030858030858,
+          -98.8030858030858
+        ],
+        "matchedDeltaWithoutLargest": [
+          -57.40079365079369,
+          -57.40079365079369
+        ],
+        "changed": 303,
+        "deltaWins": -8,
+        "deltaPL": -36.400793650793645,
+        "deltaROI": -0.0744392508196189
+      },
+      "passes": false
+    },
+    {
+      "key": "speed_rank × 0.9",
+      "i": 40,
+      "setting": {
+        "component": "speed_rank",
+        "multiplier": 0.9
+      },
+      "subperiodROI": [
+        0.013452914798206279,
+        0.01550751879699248
+      ],
+      "worstBlock": 0.013452914798206279,
+      "all": {
+        "bets": 489,
+        "wins": 104,
+        "strike": 0.21267893660531698,
+        "pl": -17.277292152292134,
+        "roi": -0.03533188579200845,
+        "longest": 29,
+        "largest": [
+          {
+            "raceId": "c2508a16-81c2-4cad-ba0d-d5a990b09262",
+            "date": "2026-11-14",
+            "runnerId": "1e92d7db-afd9-40b1-935e-9268e2016df6",
+            "horse": "Rose Warrior",
+            "sp": 19,
+            "won": true,
+            "gross": 19,
+            "pl": 18
+          },
+          {
+            "raceId": "7efde834-ac5c-42d1-b13c-a492edd9cdd0",
+            "date": "2026-11-07",
+            "runnerId": "fc56ffbc-85ad-40c9-8eea-f193f5c6bdb5",
+            "horse": "Leading Times",
+            "sp": 17,
+            "won": true,
+            "gross": 17,
+            "pl": 16
+          },
+          {
+            "raceId": "74625af4-2c8a-4bb0-9ae8-a143de08edd5",
+            "date": "2026-11-09",
+            "runnerId": "7af57969-95bb-44cc-8e16-ae7a228bc82e",
+            "horse": "Westin Pimpernel",
+            "sp": 15,
+            "won": true,
+            "gross": 15,
+            "pl": 14
+          },
+          {
+            "raceId": "da57d299-3335-4e99-af00-997bba07a01b",
+            "date": "2026-11-20",
+            "runnerId": "62f58818-00db-488f-be7f-9ed540c52328",
+            "horse": "Jet Of Dreams",
+            "sp": 13,
+            "won": true,
+            "gross": 13,
+            "pl": 12
+          },
+          {
+            "raceId": "adea40af-32b7-4dfb-9ca8-3843d0f5dfbb",
+            "date": "2026-11-23",
+            "runnerId": "e615e72d-abaa-447c-81b2-5cbe0a1a2a87",
+            "horse": "Storm Esme",
+            "sp": 13,
+            "won": true,
+            "gross": 13,
+            "pl": 12
+          }
+        ],
+        "excludedWinnerPL": [
+          -35.277292152292134,
+          -51.277292152292134
+        ],
+        "matchedDeltaWithoutLargest": [
+          7.125,
+          7.125
+        ],
+        "changed": 8,
+        "deltaWins": 0,
+        "deltaPL": 7.125,
+        "deltaROI": 0.014570552147239263
+      },
+      "passes": false
+    },
+    {
+      "key": "speed_rank × 1.1",
+      "i": 41,
+      "setting": {
+        "component": "speed_rank",
+        "multiplier": 1.1
+      },
+      "subperiodROI": [
+        -0.007473841554559043,
+        0
+      ],
+      "worstBlock": -0.007473841554559043,
+      "all": {
+        "bets": 489,
+        "wins": 103,
+        "strike": 0.21063394683026584,
+        "pl": -26.068958818958805,
+        "roi": -0.0533107542309996,
+        "longest": 29,
+        "largest": [
+          {
+            "raceId": "c2508a16-81c2-4cad-ba0d-d5a990b09262",
+            "date": "2026-11-14",
+            "runnerId": "1e92d7db-afd9-40b1-935e-9268e2016df6",
+            "horse": "Rose Warrior",
+            "sp": 19,
+            "won": true,
+            "gross": 19,
+            "pl": 18
+          },
+          {
+            "raceId": "7efde834-ac5c-42d1-b13c-a492edd9cdd0",
+            "date": "2026-11-07",
+            "runnerId": "fc56ffbc-85ad-40c9-8eea-f193f5c6bdb5",
+            "horse": "Leading Times",
+            "sp": 17,
+            "won": true,
+            "gross": 17,
+            "pl": 16
+          },
+          {
+            "raceId": "74625af4-2c8a-4bb0-9ae8-a143de08edd5",
+            "date": "2026-11-09",
+            "runnerId": "7af57969-95bb-44cc-8e16-ae7a228bc82e",
+            "horse": "Westin Pimpernel",
+            "sp": 15,
+            "won": true,
+            "gross": 15,
+            "pl": 14
+          },
+          {
+            "raceId": "da57d299-3335-4e99-af00-997bba07a01b",
+            "date": "2026-11-20",
+            "runnerId": "62f58818-00db-488f-be7f-9ed540c52328",
+            "horse": "Jet Of Dreams",
+            "sp": 13,
+            "won": true,
+            "gross": 13,
+            "pl": 12
+          },
+          {
+            "raceId": "ca2b6d77-599d-4106-90ac-f76ae6083e5f",
+            "date": "2026-11-24",
+            "runnerId": "e8809e60-4902-4ec6-9409-04e4e746bbdb",
+            "horse": "Le Midnightdancer",
+            "sp": 13,
+            "won": true,
+            "gross": 13,
+            "pl": 12
+          }
+        ],
+        "excludedWinnerPL": [
+          -44.068958818958805,
+          -60.068958818958805
+        ],
+        "matchedDeltaWithoutLargest": [
+          -1.6666666666666665,
+          -1.6666666666666665
+        ],
+        "changed": 7,
+        "deltaWins": -1,
+        "deltaPL": -1.6666666666666665,
+        "deltaROI": -0.003408316291751874
+      },
+      "passes": false
+    },
+    {
+      "key": "speed_rank × 0",
+      "i": 42,
+      "setting": {
+        "component": "speed_rank",
+        "multiplier": 0
+      },
+      "subperiodROI": [
+        -0.02952167414050822,
+        0.07249658236500342
+      ],
+      "worstBlock": -0.02952167414050822,
+      "all": {
+        "bets": 489,
+        "wins": 103,
+        "strike": 0.21063394683026584,
+        "pl": -11.70153457653457,
+        "roi": -0.02392951856142039,
+        "longest": 34,
+        "largest": [
+          {
+            "raceId": "c2508a16-81c2-4cad-ba0d-d5a990b09262",
+            "date": "2026-11-14",
+            "runnerId": "1e92d7db-afd9-40b1-935e-9268e2016df6",
+            "horse": "Rose Warrior",
+            "sp": 19,
+            "won": true,
+            "gross": 19,
+            "pl": 18
+          },
+          {
+            "raceId": "7efde834-ac5c-42d1-b13c-a492edd9cdd0",
+            "date": "2026-11-07",
+            "runnerId": "fc56ffbc-85ad-40c9-8eea-f193f5c6bdb5",
+            "horse": "Leading Times",
+            "sp": 17,
+            "won": true,
+            "gross": 17,
+            "pl": 16
+          },
+          {
+            "raceId": "74625af4-2c8a-4bb0-9ae8-a143de08edd5",
+            "date": "2026-11-09",
+            "runnerId": "7af57969-95bb-44cc-8e16-ae7a228bc82e",
+            "horse": "Westin Pimpernel",
+            "sp": 15,
+            "won": true,
+            "gross": 15,
+            "pl": 14
+          },
+          {
+            "raceId": "268765da-c86e-42a4-a29c-40d6e22e9c8d",
+            "date": "2026-11-18",
+            "runnerId": "3472ca27-87f8-4f5c-afa6-9f9524185999",
+            "horse": "Tempted Angel",
+            "sp": 15,
+            "won": true,
+            "gross": 15,
+            "pl": 14
+          },
+          {
+            "raceId": "da57d299-3335-4e99-af00-997bba07a01b",
+            "date": "2026-11-20",
+            "runnerId": "62f58818-00db-488f-be7f-9ed540c52328",
+            "horse": "Jet Of Dreams",
+            "sp": 13,
+            "won": true,
+            "gross": 13,
+            "pl": 12
+          }
+        ],
+        "excludedWinnerPL": [
+          -29.70153457653457,
+          -45.70153457653457
+        ],
+        "matchedDeltaWithoutLargest": [
+          12.700757575757576,
+          12.700757575757576
+        ],
+        "changed": 66,
+        "deltaWins": -1,
+        "deltaPL": 12.700757575757576,
+        "deltaROI": 0.025972919377827353
+      },
+      "passes": false
+    },
+    {
+      "key": "same_or_gap × 0.9",
+      "i": 43,
+      "setting": {
+        "component": "same_or_gap",
+        "multiplier": 0.9
+      },
+      "subperiodROI": [
+        0,
+        0.029448621553884714
+      ],
+      "worstBlock": 0,
+      "all": {
+        "bets": 489,
+        "wins": 106,
+        "strike": 0.2167689161554192,
+        "pl": -16.568958818958805,
+        "roi": -0.03388335136801392,
+        "longest": 29,
+        "largest": [
+          {
+            "raceId": "c2508a16-81c2-4cad-ba0d-d5a990b09262",
+            "date": "2026-11-14",
+            "runnerId": "1e92d7db-afd9-40b1-935e-9268e2016df6",
+            "horse": "Rose Warrior",
+            "sp": 19,
+            "won": true,
+            "gross": 19,
+            "pl": 18
+          },
+          {
+            "raceId": "7efde834-ac5c-42d1-b13c-a492edd9cdd0",
+            "date": "2026-11-07",
+            "runnerId": "fc56ffbc-85ad-40c9-8eea-f193f5c6bdb5",
+            "horse": "Leading Times",
+            "sp": 17,
+            "won": true,
+            "gross": 17,
+            "pl": 16
+          },
+          {
+            "raceId": "74625af4-2c8a-4bb0-9ae8-a143de08edd5",
+            "date": "2026-11-09",
+            "runnerId": "7af57969-95bb-44cc-8e16-ae7a228bc82e",
+            "horse": "Westin Pimpernel",
+            "sp": 15,
+            "won": true,
+            "gross": 15,
+            "pl": 14
+          },
+          {
+            "raceId": "da57d299-3335-4e99-af00-997bba07a01b",
+            "date": "2026-11-20",
+            "runnerId": "62f58818-00db-488f-be7f-9ed540c52328",
+            "horse": "Jet Of Dreams",
+            "sp": 13,
+            "won": true,
+            "gross": 13,
+            "pl": 12
+          },
+          {
+            "raceId": "ca2b6d77-599d-4106-90ac-f76ae6083e5f",
+            "date": "2026-11-24",
+            "runnerId": "e8809e60-4902-4ec6-9409-04e4e746bbdb",
+            "horse": "Le Midnightdancer",
+            "sp": 13,
+            "won": true,
+            "gross": 13,
+            "pl": 12
+          }
+        ],
+        "excludedWinnerPL": [
+          -34.568958818958805,
+          -50.568958818958805
+        ],
+        "matchedDeltaWithoutLargest": [
+          7.833333333333334,
+          7.833333333333334
+        ],
+        "changed": 3,
+        "deltaWins": 2,
+        "deltaPL": 7.833333333333334,
+        "deltaROI": 0.016019086571233812
+      },
+      "passes": false
+    },
+    {
+      "key": "same_or_gap × 1.1",
+      "i": 44,
+      "setting": {
+        "component": "same_or_gap",
+        "multiplier": 1.1
+      },
+      "subperiodROI": [
+        0,
+        -0.03430451127819549
+      ],
+      "worstBlock": -0.03430451127819549,
+      "all": {
+        "bets": 489,
+        "wins": 102,
+        "strike": 0.2085889570552147,
+        "pl": -33.52729215229214,
+        "roi": -0.06856296963658924,
+        "longest": 29,
+        "largest": [
+          {
+            "raceId": "c2508a16-81c2-4cad-ba0d-d5a990b09262",
+            "date": "2026-11-14",
+            "runnerId": "1e92d7db-afd9-40b1-935e-9268e2016df6",
+            "horse": "Rose Warrior",
+            "sp": 19,
+            "won": true,
+            "gross": 19,
+            "pl": 18
+          },
+          {
+            "raceId": "7efde834-ac5c-42d1-b13c-a492edd9cdd0",
+            "date": "2026-11-07",
+            "runnerId": "fc56ffbc-85ad-40c9-8eea-f193f5c6bdb5",
+            "horse": "Leading Times",
+            "sp": 17,
+            "won": true,
+            "gross": 17,
+            "pl": 16
+          },
+          {
+            "raceId": "74625af4-2c8a-4bb0-9ae8-a143de08edd5",
+            "date": "2026-11-09",
+            "runnerId": "7af57969-95bb-44cc-8e16-ae7a228bc82e",
+            "horse": "Westin Pimpernel",
+            "sp": 15,
+            "won": true,
+            "gross": 15,
+            "pl": 14
+          },
+          {
+            "raceId": "da57d299-3335-4e99-af00-997bba07a01b",
+            "date": "2026-11-20",
+            "runnerId": "62f58818-00db-488f-be7f-9ed540c52328",
+            "horse": "Jet Of Dreams",
+            "sp": 13,
+            "won": true,
+            "gross": 13,
+            "pl": 12
+          },
+          {
+            "raceId": "ca2b6d77-599d-4106-90ac-f76ae6083e5f",
+            "date": "2026-11-24",
+            "runnerId": "e8809e60-4902-4ec6-9409-04e4e746bbdb",
+            "horse": "Le Midnightdancer",
+            "sp": 13,
+            "won": true,
+            "gross": 13,
+            "pl": 12
+          }
+        ],
+        "excludedWinnerPL": [
+          -51.52729215229214,
+          -67.52729215229215
+        ],
+        "matchedDeltaWithoutLargest": [
+          -9.125,
+          -9.125
+        ],
+        "changed": 9,
+        "deltaWins": -2,
+        "deltaPL": -9.125,
+        "deltaROI": -0.018660531697341512
+      },
+      "passes": false
+    },
+    {
+      "key": "same_or_gap × 0",
+      "i": 45,
+      "setting": {
+        "component": "same_or_gap",
+        "multiplier": 0
+      },
+      "subperiodROI": [
+        0.004484304932735426,
+        0.002349624060150376
+      ],
+      "worstBlock": 0.002349624060150376,
+      "all": {
+        "bets": 489,
+        "wins": 101,
+        "strike": 0.2065439672801636,
+        "pl": -22.777292152292148,
+        "roi": -0.04657932955478967,
+        "longest": 24,
+        "largest": [
+          {
+            "raceId": "c2508a16-81c2-4cad-ba0d-d5a990b09262",
+            "date": "2026-11-14",
+            "runnerId": "1e92d7db-afd9-40b1-935e-9268e2016df6",
+            "horse": "Rose Warrior",
+            "sp": 19,
+            "won": true,
+            "gross": 19,
+            "pl": 18
+          },
+          {
+            "raceId": "7efde834-ac5c-42d1-b13c-a492edd9cdd0",
+            "date": "2026-11-07",
+            "runnerId": "fc56ffbc-85ad-40c9-8eea-f193f5c6bdb5",
+            "horse": "Leading Times",
+            "sp": 17,
+            "won": true,
+            "gross": 17,
+            "pl": 16
+          },
+          {
+            "raceId": "74625af4-2c8a-4bb0-9ae8-a143de08edd5",
+            "date": "2026-11-09",
+            "runnerId": "7af57969-95bb-44cc-8e16-ae7a228bc82e",
+            "horse": "Westin Pimpernel",
+            "sp": 15,
+            "won": true,
+            "gross": 15,
+            "pl": 14
+          },
+          {
+            "raceId": "da57d299-3335-4e99-af00-997bba07a01b",
+            "date": "2026-11-20",
+            "runnerId": "62f58818-00db-488f-be7f-9ed540c52328",
+            "horse": "Jet Of Dreams",
+            "sp": 13,
+            "won": true,
+            "gross": 13,
+            "pl": 12
+          },
+          {
+            "raceId": "adea40af-32b7-4dfb-9ca8-3843d0f5dfbb",
+            "date": "2026-11-23",
+            "runnerId": "e615e72d-abaa-447c-81b2-5cbe0a1a2a87",
+            "horse": "Storm Esme",
+            "sp": 13,
+            "won": true,
+            "gross": 13,
+            "pl": 12
+          }
+        ],
+        "excludedWinnerPL": [
+          -40.77729215229215,
+          -56.77729215229215
+        ],
+        "matchedDeltaWithoutLargest": [
+          1.625,
+          1.625
+        ],
+        "changed": 48,
+        "deltaWins": -3,
+        "deltaPL": 1.625,
+        "deltaROI": 0.0033231083844580778
+      },
+      "passes": false
+    },
+    {
+      "key": "completion × 0.9",
+      "i": 46,
+      "setting": {
+        "component": "completion",
+        "multiplier": 0.9
+      },
+      "subperiodROI": [
+        0.00822122571001495,
+        0
+      ],
+      "worstBlock": 0,
+      "all": {
+        "bets": 489,
+        "wins": 104,
+        "strike": 0.21267893660531698,
+        "pl": -22.568958818958812,
+        "roi": -0.04615329001832068,
+        "longest": 29,
+        "largest": [
+          {
+            "raceId": "c2508a16-81c2-4cad-ba0d-d5a990b09262",
+            "date": "2026-11-14",
+            "runnerId": "1e92d7db-afd9-40b1-935e-9268e2016df6",
+            "horse": "Rose Warrior",
+            "sp": 19,
+            "won": true,
+            "gross": 19,
+            "pl": 18
+          },
+          {
+            "raceId": "7efde834-ac5c-42d1-b13c-a492edd9cdd0",
+            "date": "2026-11-07",
+            "runnerId": "fc56ffbc-85ad-40c9-8eea-f193f5c6bdb5",
+            "horse": "Leading Times",
+            "sp": 17,
+            "won": true,
+            "gross": 17,
+            "pl": 16
+          },
+          {
+            "raceId": "74625af4-2c8a-4bb0-9ae8-a143de08edd5",
+            "date": "2026-11-09",
+            "runnerId": "7af57969-95bb-44cc-8e16-ae7a228bc82e",
+            "horse": "Westin Pimpernel",
+            "sp": 15,
+            "won": true,
+            "gross": 15,
+            "pl": 14
+          },
+          {
+            "raceId": "da57d299-3335-4e99-af00-997bba07a01b",
+            "date": "2026-11-20",
+            "runnerId": "62f58818-00db-488f-be7f-9ed540c52328",
+            "horse": "Jet Of Dreams",
+            "sp": 13,
+            "won": true,
+            "gross": 13,
+            "pl": 12
+          },
+          {
+            "raceId": "ca2b6d77-599d-4106-90ac-f76ae6083e5f",
+            "date": "2026-11-24",
+            "runnerId": "e8809e60-4902-4ec6-9409-04e4e746bbdb",
+            "horse": "Le Midnightdancer",
+            "sp": 13,
+            "won": true,
+            "gross": 13,
+            "pl": 12
+          }
+        ],
+        "excludedWinnerPL": [
+          -40.56895881895881,
+          -56.56895881895881
+        ],
+        "matchedDeltaWithoutLargest": [
+          1.833333333333334,
+          1.833333333333334
+        ],
+        "changed": 2,
+        "deltaWins": 0,
+        "deltaPL": 1.833333333333334,
+        "deltaROI": 0.0037491479209270633
+      },
+      "passes": false
+    },
+    {
+      "key": "completion × 1.1",
+      "i": 47,
+      "setting": {
+        "component": "completion",
+        "multiplier": 1.1
+      },
+      "subperiodROI": [
+        0,
+        0
+      ],
+      "worstBlock": 0,
+      "all": {
+        "bets": 489,
+        "wins": 104,
+        "strike": 0.21267893660531698,
+        "pl": -24.40229215229214,
+        "roi": -0.04990243793924773,
+        "longest": 29,
+        "largest": [
+          {
+            "raceId": "c2508a16-81c2-4cad-ba0d-d5a990b09262",
+            "date": "2026-11-14",
+            "runnerId": "1e92d7db-afd9-40b1-935e-9268e2016df6",
+            "horse": "Rose Warrior",
+            "sp": 19,
+            "won": true,
+            "gross": 19,
+            "pl": 18
+          },
+          {
+            "raceId": "7efde834-ac5c-42d1-b13c-a492edd9cdd0",
+            "date": "2026-11-07",
+            "runnerId": "fc56ffbc-85ad-40c9-8eea-f193f5c6bdb5",
+            "horse": "Leading Times",
+            "sp": 17,
+            "won": true,
+            "gross": 17,
+            "pl": 16
+          },
+          {
+            "raceId": "74625af4-2c8a-4bb0-9ae8-a143de08edd5",
+            "date": "2026-11-09",
+            "runnerId": "7af57969-95bb-44cc-8e16-ae7a228bc82e",
+            "horse": "Westin Pimpernel",
+            "sp": 15,
+            "won": true,
+            "gross": 15,
+            "pl": 14
+          },
+          {
+            "raceId": "da57d299-3335-4e99-af00-997bba07a01b",
+            "date": "2026-11-20",
+            "runnerId": "62f58818-00db-488f-be7f-9ed540c52328",
+            "horse": "Jet Of Dreams",
+            "sp": 13,
+            "won": true,
+            "gross": 13,
+            "pl": 12
+          },
+          {
+            "raceId": "ca2b6d77-599d-4106-90ac-f76ae6083e5f",
+            "date": "2026-11-24",
+            "runnerId": "e8809e60-4902-4ec6-9409-04e4e746bbdb",
+            "horse": "Le Midnightdancer",
+            "sp": 13,
+            "won": true,
+            "gross": 13,
+            "pl": 12
+          }
+        ],
+        "excludedWinnerPL": [
+          -42.40229215229214,
+          -58.40229215229214
+        ],
+        "matchedDeltaWithoutLargest": [
+          0,
+          0
+        ],
+        "changed": 0,
+        "deltaWins": 0,
+        "deltaPL": 0,
+        "deltaROI": 0
+      },
+      "passes": false
+    },
+    {
+      "key": "completion × 0",
+      "i": 48,
+      "setting": {
+        "component": "completion",
+        "multiplier": 0
+      },
+      "subperiodROI": [
+        -0.06552067762830094,
+        -0.05889724310776942
+      ],
+      "worstBlock": -0.06552067762830094,
+      "all": {
+        "bets": 489,
+        "wins": 99,
+        "strike": 0.20245398773006135,
+        "pl": -54.68006993006992,
+        "roi": -0.11182018390607346,
+        "longest": 28,
+        "largest": [
+          {
+            "raceId": "c2508a16-81c2-4cad-ba0d-d5a990b09262",
+            "date": "2026-11-14",
+            "runnerId": "1e92d7db-afd9-40b1-935e-9268e2016df6",
+            "horse": "Rose Warrior",
+            "sp": 19,
+            "won": true,
+            "gross": 19,
+            "pl": 18
+          },
+          {
+            "raceId": "7efde834-ac5c-42d1-b13c-a492edd9cdd0",
+            "date": "2026-11-07",
+            "runnerId": "fc56ffbc-85ad-40c9-8eea-f193f5c6bdb5",
+            "horse": "Leading Times",
+            "sp": 17,
+            "won": true,
+            "gross": 17,
+            "pl": 16
+          },
+          {
+            "raceId": "da57d299-3335-4e99-af00-997bba07a01b",
+            "date": "2026-11-20",
+            "runnerId": "62f58818-00db-488f-be7f-9ed540c52328",
+            "horse": "Jet Of Dreams",
+            "sp": 13,
+            "won": true,
+            "gross": 13,
+            "pl": 12
+          },
+          {
+            "raceId": "ca2b6d77-599d-4106-90ac-f76ae6083e5f",
+            "date": "2026-11-24",
+            "runnerId": "e8809e60-4902-4ec6-9409-04e4e746bbdb",
+            "horse": "Le Midnightdancer",
+            "sp": 13,
+            "won": true,
+            "gross": 13,
+            "pl": 12
+          },
+          {
+            "raceId": "3d943230-4eff-42bb-bfda-641dead8d9be",
+            "date": "2026-11-14",
+            "runnerId": "393b29a0-5211-42cd-897e-56873fb3f7aa",
+            "horse": "Fasol",
+            "sp": 12,
+            "won": true,
+            "gross": 12,
+            "pl": 11
+          }
+        ],
+        "excludedWinnerPL": [
+          -72.68006993006992,
+          -88.68006993006992
+        ],
+        "matchedDeltaWithoutLargest": [
+          -30.27777777777778,
+          -30.27777777777778
+        ],
+        "changed": 22,
+        "deltaWins": -5,
+        "deltaPL": -30.27777777777778,
+        "deltaROI": -0.06191774596682572
+      },
+      "passes": false
+    }
+  ]
+}

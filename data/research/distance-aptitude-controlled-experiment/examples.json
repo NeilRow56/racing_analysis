@@ -1,0 +1,480 @@
+{
+  "B": [
+    {
+      "id": "96de63a9-8577-41e3-b821-1dccec40a127",
+      "date": "2024-04-02",
+      "course": "Wolverhampton",
+      "title": "Tips For Every Race At raceday-ready.com Apprentice Handicap",
+      "pop": "AW/H",
+      "evidence": "partial reconstruction",
+      "tag": "B",
+      "type": "different horse",
+      "previous": {
+        "id": "c6069173-8fb3-479f-abfe-2dc54c7d76c2",
+        "sp": 6,
+        "y": 0,
+        "e": 0.14884430468281024,
+        "pl": -1
+      },
+      "next": {
+        "id": "b1030cc5-221f-4bb9-af8e-9193b96eda5f",
+        "sp": 4.333333333333334,
+        "y": 1,
+        "e": 0.20609211417619877,
+        "pl": 3.333333333333334
+      },
+      "oldEvidence": {
+        "id": "c6069173-8fb3-479f-abfe-2dc54c7d76c2",
+        "horse": "Pittsburg",
+        "material": "TAPETA",
+        "width": 330,
+        "priorStarts": 3,
+        "count": 1,
+        "knownForm": 1,
+        "knownSpeed": 0,
+        "form": 0.05000000000000002,
+        "speed": null,
+        "runs": [
+          {
+            "race": "5cd2f8ca-7783-435a-82a5-e85490784886",
+            "date": "2024-03-19",
+            "surface": "TAPETA",
+            "days": 14,
+            "yards": 2691,
+            "delta": 0,
+            "form": 0.7,
+            "speed": null,
+            "weight": 0.9603729450510042,
+            "evidence": "partial reconstruction"
+          }
+        ],
+        "missing": null
+      },
+      "newEvidence": {
+        "id": "b1030cc5-221f-4bb9-af8e-9193b96eda5f",
+        "horse": "Virtual Hug",
+        "material": "TAPETA",
+        "width": 330,
+        "priorStarts": 6,
+        "count": 2,
+        "knownForm": 2,
+        "knownSpeed": 0,
+        "form": 0.1351620128770369,
+        "speed": null,
+        "runs": [
+          {
+            "race": "4b9fc17b-3621-411e-baed-f4dfa762496a",
+            "date": "2024-01-15",
+            "surface": "TAPETA",
+            "days": 78,
+            "yards": 2691,
+            "delta": 0,
+            "form": 0.6666666666666667,
+            "speed": null,
+            "weight": 0.7982983863566498,
+            "evidence": "partial reconstruction"
+          },
+          {
+            "race": "8c9e35cc-7663-4a10-94d6-6e8e43e0d7e4",
+            "date": "2024-02-03",
+            "surface": "TAPETA",
+            "days": 59,
+            "yards": 2691,
+            "delta": 0,
+            "form": 1,
+            "speed": null,
+            "weight": 0.8433285297549471,
+            "evidence": "partial reconstruction"
+          }
+        ],
+        "missing": null
+      },
+      "drivers": [
+        {
+          "term": "distance",
+          "delta": -0.21016432100713453,
+          "oldEvidence": 0.85,
+          "newEvidence": 0.7744444444444445
+        },
+        {
+          "term": "distanceSpeed",
+          "delta": 0,
+          "oldEvidence": null,
+          "newEvidence": null
+        },
+        {
+          "term": "experience",
+          "delta": -0.04684334094765945,
+          "oldEvidence": 1.3862943611198906,
+          "newEvidence": 1.9459101490553132
+        },
+        {
+          "term": "surfaceForm",
+          "delta": 0.3055955070799114,
+          "oldEvidence": 0.05000000000000002,
+          "newEvidence": 0.1351620128770369
+        },
+        {
+          "term": "surfaceSpeed",
+          "delta": 0,
+          "oldEvidence": null,
+          "newEvidence": null
+        }
+      ]
+    },
+    {
+      "id": "eec81adf-4d63-424f-a84b-e9036c747c93",
+      "date": "2024-04-02",
+      "course": "Wolverhampton",
+      "title": "Get The Inside Track With raceday-ready.com Handicap",
+      "pop": "AW/H",
+      "evidence": "partial reconstruction",
+      "tag": "B",
+      "type": "different horse",
+      "previous": {
+        "id": "512600bf-0643-4159-bf52-91d40aa90a80",
+        "sp": 2.1,
+        "y": 1,
+        "e": 0.3970738390460551,
+        "pl": 1.1
+      },
+      "next": {
+        "id": "6bb01c55-772e-40e5-b1ca-0c9b34ef4652",
+        "sp": 5,
+        "y": 0,
+        "e": 0.16677101239934314,
+        "pl": -1
+      },
+      "oldEvidence": {
+        "id": "512600bf-0643-4159-bf52-91d40aa90a80",
+        "horse": "Tamaris",
+        "material": "TAPETA",
+        "width": 436.8,
+        "priorStarts": 1,
+        "count": 0,
+        "knownForm": 0,
+        "knownSpeed": 0,
+        "form": null,
+        "speed": null,
+        "runs": [],
+        "missing": "no comparable retained runs"
+      },
+      "newEvidence": {
+        "id": "6bb01c55-772e-40e5-b1ca-0c9b34ef4652",
+        "horse": "Baileys Warrior",
+        "material": "TAPETA",
+        "width": 436.8,
+        "priorStarts": 6,
+        "count": 1,
+        "knownForm": 1,
+        "knownSpeed": 0,
+        "form": 0.09722222222222221,
+        "speed": null,
+        "runs": [
+          {
+            "race": "91eec18b-b875-43ce-8d48-727ee68672f8",
+            "date": "2024-01-20",
+            "surface": "TAPETA",
+            "days": 73,
+            "yards": 3640,
+            "delta": 0,
+            "form": 0.8888888888888888,
+            "speed": null,
+            "weight": 0.809909903766292,
+            "evidence": "expansion without matched Tissue"
+          }
+        ],
+        "missing": null
+      },
+      "drivers": [
+        {
+          "term": "distance",
+          "delta": -0.1751369341726121,
+          "oldEvidence": 1,
+          "newEvidence": 0.9027777777777778
+        },
+        {
+          "term": "distanceSpeed",
+          "delta": 0,
+          "oldEvidence": null,
+          "newEvidence": null
+        },
+        {
+          "term": "experience",
+          "delta": -0.05365691781277355,
+          "oldEvidence": 0.6931471805599453,
+          "newEvidence": 1.9459101490553132
+        },
+        {
+          "term": "surfaceForm",
+          "delta": 0.28934327721311126,
+          "oldEvidence": null,
+          "newEvidence": 0.09722222222222221
+        },
+        {
+          "term": "surfaceSpeed",
+          "delta": 0,
+          "oldEvidence": null,
+          "newEvidence": null
+        }
+      ]
+    }
+  ],
+  "C": [
+    {
+      "id": "3fc3c5cf-1dd7-46a6-afe0-d86ab8991869",
+      "date": "2024-04-04",
+      "course": "Lingfield",
+      "title": "Get The Inside Track With raceday-ready.com Handicap",
+      "pop": "AW/H",
+      "evidence": "partial reconstruction",
+      "tag": "C",
+      "type": "different horse",
+      "previous": {
+        "id": "37106895-0918-4c5e-93ee-c4ff2b5c7288",
+        "sp": 3.25,
+        "y": 0,
+        "e": 0.2686815677137098,
+        "pl": -1
+      },
+      "next": {
+        "id": "69ba2432-6828-4466-bb33-e30ffdd15f16",
+        "sp": 4,
+        "y": 1,
+        "e": 0.21830377376738921,
+        "pl": 3
+      },
+      "oldEvidence": {
+        "id": "37106895-0918-4c5e-93ee-c4ff2b5c7288",
+        "horse": "Moulin Booj",
+        "material": "POLYTRACK",
+        "width": 330,
+        "priorStarts": 2,
+        "count": 1,
+        "knownForm": 1,
+        "knownSpeed": 0,
+        "form": 0.0625,
+        "speed": null,
+        "runs": [
+          {
+            "race": "cb985798-7e1c-48ad-868f-3e6e2276593e",
+            "date": "2024-02-15",
+            "surface": "POLYTRACK",
+            "days": 49,
+            "yards": 1100,
+            "delta": -6,
+            "form": 0.75,
+            "speed": null,
+            "weight": 0.852257397503816,
+            "evidence": "partial reconstruction"
+          }
+        ],
+        "missing": null
+      },
+      "newEvidence": {
+        "id": "69ba2432-6828-4466-bb33-e30ffdd15f16",
+        "horse": "Star Of Lady M",
+        "material": "POLYTRACK",
+        "width": 330,
+        "priorStarts": 4,
+        "count": 2,
+        "knownForm": 2,
+        "knownSpeed": 0,
+        "form": 0.17204735606646362,
+        "speed": null,
+        "runs": [
+          {
+            "race": "370b1ee6-7986-48f2-8f98-be96355bed91",
+            "date": "2024-01-24",
+            "surface": "POLYTRACK",
+            "days": 71,
+            "yards": 1106,
+            "delta": 0,
+            "form": 0.8571428571428572,
+            "speed": null,
+            "weight": 0.814601664109081,
+            "evidence": "partial reconstruction"
+          },
+          {
+            "race": "bd20ca05-0839-4fb5-9a1d-793e22b1fcc0",
+            "date": "2024-02-08",
+            "surface": "POLYTRACK",
+            "days": 56,
+            "yards": 1106,
+            "delta": 0,
+            "form": 1,
+            "speed": null,
+            "weight": 0.8506671609508557,
+            "evidence": "partial reconstruction"
+          }
+        ],
+        "missing": null
+      },
+      "drivers": [
+        {
+          "term": "distance",
+          "delta": -0.21016432100713453,
+          "oldEvidence": 0.875,
+          "newEvidence": 0.8219246031746033
+        },
+        {
+          "term": "distanceSpeed",
+          "delta": 0,
+          "oldEvidence": null,
+          "newEvidence": null
+        },
+        {
+          "term": "experience",
+          "delta": -0.014053002284297834,
+          "oldEvidence": 1.0986122886681098,
+          "newEvidence": 1.6094379124341003
+        },
+        {
+          "term": "surfaceForm",
+          "delta": 0.2642604020344292,
+          "oldEvidence": 0.0625,
+          "newEvidence": 0.17204735606646362
+        },
+        {
+          "term": "surfaceSpeed",
+          "delta": 0,
+          "oldEvidence": null,
+          "newEvidence": null
+        }
+      ]
+    },
+    {
+      "id": "95a80c4b-7203-4874-8028-7bf99762682f",
+      "date": "2024-04-13",
+      "course": "Chelmsford City",
+      "title": "Download The bet365 App Handicap",
+      "pop": "AW/H",
+      "evidence": "expansion without matched Tissue",
+      "tag": "C",
+      "type": "different horse",
+      "previous": {
+        "id": "b2a77a5a-b106-445f-b28b-aae05783a3d4",
+        "sp": 4.5,
+        "y": 1,
+        "e": 0.2436148084019071,
+        "pl": 3.5
+      },
+      "next": {
+        "id": "41cf8af7-dd20-4c52-806b-e4ccc1343075",
+        "sp": 7.5,
+        "y": 0,
+        "e": 0.14616888504114428,
+        "pl": -1
+      },
+      "oldEvidence": {
+        "id": "b2a77a5a-b106-445f-b28b-aae05783a3d4",
+        "horse": "Buraback",
+        "material": "POLYTRACK",
+        "width": 330,
+        "priorStarts": 7,
+        "count": 0,
+        "knownForm": 0,
+        "knownSpeed": 0,
+        "form": null,
+        "speed": null,
+        "runs": [],
+        "missing": "no comparable retained runs"
+      },
+      "newEvidence": {
+        "id": "41cf8af7-dd20-4c52-806b-e4ccc1343075",
+        "horse": "The Defiant",
+        "material": "POLYTRACK",
+        "width": 330,
+        "priorStarts": 6,
+        "count": 4,
+        "knownForm": 4,
+        "knownSpeed": 0,
+        "form": 0.157273743480798,
+        "speed": null,
+        "runs": [
+          {
+            "race": "569d235a-4d38-4c58-8372-a53bc57a667e",
+            "date": "2024-02-02",
+            "surface": "POLYTRACK",
+            "days": 71,
+            "yards": 1106,
+            "delta": 6,
+            "form": 0.7142857142857143,
+            "speed": null,
+            "weight": 0.7997907247616431,
+            "evidence": "partial reconstruction"
+          },
+          {
+            "race": "cb985798-7e1c-48ad-868f-3e6e2276593e",
+            "date": "2024-02-15",
+            "surface": "POLYTRACK",
+            "days": 58,
+            "yards": 1100,
+            "delta": 0,
+            "form": 0.5,
+            "speed": null,
+            "weight": 0.8457676786314485,
+            "evidence": "partial reconstruction"
+          },
+          {
+            "race": "31bcb99d-efcb-4a45-ac57-40314d4ef090",
+            "date": "2024-03-09",
+            "surface": "POLYTRACK",
+            "days": 35,
+            "yards": 1100,
+            "delta": 0,
+            "form": 1,
+            "speed": null,
+            "weight": 0.903857138391101,
+            "evidence": "partial reconstruction"
+          },
+          {
+            "race": "3fc3c5cf-1dd7-46a6-afe0-d86ab8991869",
+            "date": "2024-04-04",
+            "surface": "POLYTRACK",
+            "days": 9,
+            "yards": 1106,
+            "delta": 6,
+            "form": 0.8571428571428572,
+            "speed": null,
+            "weight": 0.9566265840889487,
+            "evidence": "partial reconstruction"
+          }
+        ],
+        "missing": null
+      },
+      "drivers": [
+        {
+          "term": "distance",
+          "delta": -0.15011737214795332,
+          "oldEvidence": 0.7222222222222222,
+          "newEvidence": 0.7002834467120181
+        },
+        {
+          "term": "distanceSpeed",
+          "delta": 0,
+          "oldEvidence": null,
+          "newEvidence": null
+        },
+        {
+          "term": "experience",
+          "delta": 0,
+          "oldEvidence": 2.1972245773362196,
+          "newEvidence": 2.1972245773362196
+        },
+        {
+          "term": "surfaceForm",
+          "delta": 0.2642604020344292,
+          "oldEvidence": null,
+          "newEvidence": 0.157273743480798
+        },
+        {
+          "term": "surfaceSpeed",
+          "delta": 0,
+          "oldEvidence": null,
+          "newEvidence": null
+        }
+      ]
+    }
+  ]
+}

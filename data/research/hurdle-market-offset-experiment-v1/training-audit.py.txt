@@ -1,0 +1,44 @@
+import json,gzip,collections as C,datetime as D,pathlib,math
+base=pathlib.Path('/Users/neilrowland/racing-analysis-dev')
+books=json.load((base/'release-materials/2026-12-04-backup-registration/preserved/data/research/tissue-generation-forward-2026-11.json').open())['races']
+books=[r for r in books if r['family']=='HURDLE' and r['modelVersion']=='HURDLE_TISSUE_V2']
+ids={r['raceId'] for r in books}
+with gzip.open(base/'data/research/16-rule-pre-race-adapter-stage-1/result-timestamps.ndjson.gz','rt') as f:
+ results={x['id']:x for line in f if (x:=json.loads(line))['id'] in ids}
+def t(s):return D.datetime.fromisoformat(s.replace('Z','+00:00'))
+c=C.Counter();chosen=[];seen=set()
+for r in sorted(books,key=lambda r:r['capturedAt']):
+ p='train' if r['raceDate']<='2026-11-20' else 'eval'
+ c[p,'raw']+=1
+ if r['marketSource']!='sporting_life_median_bookmaker_at_capture_v1' or not r['completeMarket']:
+  c[p,'market']+=1;continue
+ at=t(r['capturedAt']); off=t(r['scheduledOff']); cut=t(r['featureCutoffAt'])
+ if not(cut<=at<off and at.date().isoformat()==r['raceDate'] and at.hour<12):
+  c[p,'clock']+=1;continue
+ x=results.get(r['raceId'])
+ if not x or not x['proved'] or not(at<t(x['off'])<t(x['resultAt'])) or x['date']!=r['raceDate']:
+  c[p,'result']+=1;continue
+ st={z[0]:z for z in x['states'] if z[1]!='NR' and z[2] in ['win','loss']}
+ rr=r['runners']
+ bid={z['runnerId'] for z in rr}
+ if len(st)==x['actual'] and set(st)<=bid and bid-set(st)<={z[0] for z in x['states'] if z[1]=='NR'}:
+  c[p,'eligible if verified withdrawals allowed']+=1
+  if at.hour==8:c[p,'08 hour with verified withdrawals']+=1
+ if len(st)!=x['actual'] or set(st)!=bid:
+  c[p,'field']+=1;continue
+ if r['raceId'] in seen:c[p,'duplicate']+=1;continue
+ if not all(isinstance(z['capturedPrice'],(int,float)) and z['capturedPrice']>1 for z in rr):
+  c[p,'quote']+=1;continue
+ y=[1/st[z['runnerId']][5] if st[z['runnerId']][2]=='win' else 0 for z in rr]
+ if abs(sum(y)-1)>1e-8 or abs(sum(z['probability'] for z in rr)-1)>1e-8:
+  c[p,'mass']+=1;continue
+ seen.add(r['raceId']);c[p,'included']+=1
+ chosen.append((p,r,y))
+ if at.hour==8:c[p,'08 hour and unchanged roster']+=1
+print(c)
+for p in ['train','eval']:
+ rs=[r for k,r,y in chosen if k==p];d=sorted({r['raceDate'] for r in rs})
+ print(p,len(rs),sum(len(r['runners']) for r in rs),d)
+if chosen:
+ r=chosen[0][1];print('features',r['featureNames']); print('adjustments',r['adjustmentFeatureNames']);print('hashes',set(r['modelHash'] for _,r,_ in chosen))
+json.dump(chosen,open('/tmp/hurdle-offset-books.json','w'))
