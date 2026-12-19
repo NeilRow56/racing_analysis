@@ -1,3 +1,4 @@
+import { pendingResultRecovery } from "../../../scripts/settle-research-results";
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { mkdtemp, readFile, readdir, rm } from "node:fs/promises";
@@ -295,4 +296,20 @@ test("legacy frozen complete books project same-capture markets without mutation
   const active = attachTissueGeneration(input.meetings, { ...emptyTissueGeneration(), races: [incomplete] })[0].races[0].runners[0].activeTissue!;
   assert.equal(active.completeMarket, false); assert.equal(active.marketProbability, null);
   assert.ok(!renderToStaticMarkup(<FrozenRacecardRanks runner={{ activeTissue: active, tissueGenerationActive: true }} />).includes("data-tissue-market-state"));
+});
+
+
+test("scheduled recovery selects only unresolved older Tissue books", () => {
+  const [book] = capture();
+  const generation = { ...emptyTissueGeneration(), races: [book, book] };
+  const now = new Date(Date.parse(book.scheduledOff) + 86_400_000);
+  const official: TodayRace = { ...result(book), sourceId: "12345", raceStage: "WEIGHEDIN" };
+  const provisional: TodayRace = { ...official, raceStage: "RESULT" };
+  const pending = new Map([[book.raceId, provisional]]);
+  assert.deepEqual(pendingResultRecovery(generation, pending, now), { date: book.raceDate, ids: ["12345"] });
+  assert.equal(pendingResultRecovery(generation, pending, now, book.raceDate), undefined);
+  assert.equal(pendingResultRecovery(generation, new Map([[book.raceId, official]]), now), undefined);
+  const settled = settleTissueGeneration(generation, new Map([[book.raceId, official]]), now);
+  assert.equal(pendingResultRecovery(settled, pending, now), undefined);
+  assert.ok(generation.races.every(r => r.runners.every(runner => runner.outcome === null)));
 });
