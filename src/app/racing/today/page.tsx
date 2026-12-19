@@ -87,6 +87,8 @@ import { NonRedTissueDailyList, TissueDailyWatchList } from "./non-red-tissue-da
 import { loadTissueRaceTypes, type TissueRaceType } from "@/lib/racing/tissue-race-type-report";
 import { TissueRaceTypeBadge, TissueRaceTypeLegend } from "../tissue-race-type-badge";
 import { buildTissueDailyWatchList, formatTissueDailyWatchList } from "@/lib/racing/tissue-daily-watch-list";
+import { DailySelectionSchedule } from "./daily-selection-schedule";
+import { loadDailySchedule } from "./selection-schedule-data";
 import { isLiveRunnerEligible } from "@/lib/racing/live-runner-eligibility";
 
 export const dynamic = "force-dynamic";
@@ -94,11 +96,13 @@ export const dynamic = "force-dynamic";
 type PageProps = {
   searchParams?: Promise<{
     date?: string;
+    scheduleDate?: string;
   }>;
 };
 
 export default async function TodaysRacingPage(props: PageProps) {
-  return profileRequest("today.page", () => isReadOnlyDiagnostic()
+  const params = await props.searchParams;
+  return profileRequest("today.page", () => isReadOnlyDiagnostic() || params?.scheduleDate !== undefined
     ? renderTodaysRacingPage(props, false)
     : withOperationalAccess("web:today", available => renderTodaysRacingPage(props, available)));
 }
@@ -107,7 +111,7 @@ async function renderTodaysRacingPage({ searchParams }: PageProps, operationalAv
   const requestStartedAt = new Date();
   const params = await searchParams;
   const { raceDate, invalidDateParam } = resolveRacingDate({
-    dateParam: params?.date,
+    dateParam: params?.scheduleDate ?? params?.date,
   });
   const newTissueForDate = tissueGenerationActive() && raceDate >= TISSUE_GENERATION_EPOCH.slice(0, 10);
   let connection: ReturnType<typeof createDbConnection> | null = null;
@@ -206,6 +210,11 @@ async function renderTodaysRacingPage({ searchParams }: PageProps, operationalAv
     const raceTypes = await loadTissueRaceTypes(watchMeetings.flatMap(meeting => meeting.races.map(race => race.raceId)))
       .catch(() => new Map<string, TissueRaceType>());
 
+    const schedule = await loadDailySchedule(raceDate, watchMeetings, raceTypes, valueCohorts).catch((error: unknown) => {
+      console.error("Unable to read the Daily Selection Schedule", error);
+      return { rows: [], errors: ["Daily Selection Schedule"] };
+    });
+
     return profileSync("today.final_page_data", () => (
       <main className="min-h-full bg-stone-50 px-4 py-8 text-slate-950 sm:px-6 lg:px-8">
         <section className="mx-auto w-full max-w-7xl">
@@ -243,6 +252,8 @@ async function renderTodaysRacingPage({ searchParams }: PageProps, operationalAv
               <RefreshResultsButton />
             </form>
           </div>
+
+          <DailySelectionSchedule date={raceDate} {...schedule} />
 
           <WatchList
             date={new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/London" }).format(new Date(`${raceDate}T12:00:00Z`))}

@@ -11,6 +11,8 @@ import { sha } from "../specialist-system/ledger.mjs";
 export const version = "specialist-four-stored-paper-v1";
 export const suffix = "stored-canonical-730d-uncapped-v2";
 export const ruleIds = ["R0546", "R0462", "R0402", "R0576", "R0585", "R0651", "R0382"];
+export const retiredRuleIds = Object.freeze(["R0382"]);
+export const activeSpecialistRules = armed => armed.filter(id => !retiredRuleIds.includes(id));
 export const pricePolicyId = "captured-quote-uncapped-v2";
 export const shortPriceLimit = 26;
 export const historyDays = 730;
@@ -20,7 +22,7 @@ export const ruleVersion = id => id.split("|")[0] + "@" + (id.split("|")[0] === 
 
 export function ruleGate(raw, frozen, cutoff) {
   const card = projectCard(raw);
-  const same = frozen.rules.filter(rule => ruleIds.includes(code(rule)) && (
+  const same = frozen.rules.filter(rule => ruleIds.includes(code(rule)) && !retiredRuleIds.includes(code(rule)) && (
     card.population === null || card.population === rule.population));
   if (!same.length) return { card, rules: [], candidates: [] };
   let rosterEvidence;
