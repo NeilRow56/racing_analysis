@@ -105,6 +105,9 @@ export default async function ResearchPage({
   const filterOptions = data?.filterOptions ?? emptyFilterOptions();
   const savedRules = exploratory ? [] : await loadSavedRules();
   const [probabilityV5, specialistFour] = await Promise.all([TissueProbabilityV5(), SpecialistFour()]);
+  const retiredPaperPanel = <Suspense fallback={<p className="mb-6 text-sm text-slate-600">Loading retired paper ledger…</p>}>
+    <SpecialistSelections />
+  </Suspense>;
 
   return (
     <main className="min-h-screen bg-stone-50 px-5 py-6 text-slate-950">
@@ -137,14 +140,13 @@ export default async function ResearchPage({
           </nav>
         </header>
 
-        <Suspense fallback={<p className="mb-6 text-sm text-slate-600">Loading specialist selections…</p>}>
-          <SpecialistSelections />
-        </Suspense>
+        {exploratory && retiredPaperPanel}
         {specialistFour}
         {probabilityV5}
         <Suspense fallback={<p className="my-6 text-sm text-slate-600">Loading hurdle market-offset research…</p>}>
           <HurdleMarketOffsetMonitor params={params} />
         </Suspense>
+        {!exploratory && retiredPaperPanel}
         <ModelPerformanceWorkspace params={params} rule={displayRule} />
 
         {!exploratory ? <details className="mt-6" open={params.has("rule") || params.has("family")}>

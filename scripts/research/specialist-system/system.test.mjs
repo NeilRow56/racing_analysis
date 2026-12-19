@@ -5,6 +5,7 @@ import { join } from 'node:path'
 import { Database } from 'bun:sqlite'
 import { frozenRules } from '../specialist-selection-engine/engine.mjs'
 import { openLedger } from './ledger.mjs'
+import { localSql } from './local-source.mjs'
 import { exportHistory } from './export-history.mjs'
 import { prepareCollection,projectCard } from './workflow.mjs'
 import { settleRunner } from './settlement.mjs'
@@ -20,6 +21,11 @@ function temporary(fn){
   try{return fn(join(directory,'specialist-fixture.sqlite'))}
   finally{rmSync(directory,{recursive:true,force:true})}
 }
+
+test('rejects an invalid local database name before opening a connection',()=>{
+  expect(()=>localSql('./capture-cards.sql',{}, {database:'invalid database name'}))
+    .toThrow('Expected a local PostgreSQL database name')
+})
 
 test('all 16 rules run on the real cutoff path and expose three distinct statuses',()=>{
   const r=run()

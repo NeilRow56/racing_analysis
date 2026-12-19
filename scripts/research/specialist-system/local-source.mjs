@@ -6,6 +6,9 @@ import { fileURLToPath } from 'node:url'
 const tissueLock=join(homedir(),'Library/Logs/RacingAnalysis/workflow.lock')
 
 export function localSql(name,parameters={}, {timeoutMs=8000,database='racing_analysis'}={}){
+  if(typeof database!=='string'||!/^[a-z_][a-z0-9_]*$/.test(database)){
+    throw new Error('Expected a local PostgreSQL database name')
+  }
   try{
     lstatSync(tissueLock)
     throw new Error('Read deferred because a production workflow owns the operational lock')

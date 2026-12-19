@@ -6,6 +6,8 @@ Racing Research displays today’s immutable snapshots and verified results. The
 
 Each matched race contributes equally to each score, including in the pooled overall result. Winner probability is the probability assigned to the winner, weighted by fractional winner credit for dead heats. Multiclass Brier is the sum of squared differences between probabilities and winner credits across the field. Log loss is the negative sum of winner credits times natural log probabilities, with probabilities floored at 1e-15 only inside the logarithm. Lower Brier and log loss are better. Small samples can produce unstable differences. Captured-price profit is a paper quote benchmark. Original T1 and T2 are tracked at captured odds and final SP.
 
+Earlier reporting views continue to display the per-family matched accuracy summary until a cumulative view is available.
+
 The worker makes verified standalone SQLite companion backups under `backups/tissue-v5`. Its database stores activation, model pins and frozen configuration. The weekly backup uploader verifies the latest companion by restoring it in a temporary directory and includes its checksum in the upload manifest. Preserve the source release and LaunchAgent alongside the weekly and companion archives.
 
 From a compatible checkout, rehearse restoration to a new private path.

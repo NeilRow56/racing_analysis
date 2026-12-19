@@ -7,7 +7,9 @@ type Runner = { id: string; horse: string; rank: number; original: number; adjus
 type Race = { book: { id: string; course: string; off: string; family: string; sourceCapturedAt: string;
   recordedAt: string; marketStatus: string; runners: Runner[] };
   result: { runners: { id: string; state: string; placing: number | null; sp: number | null }[] } | null };
-type Metric = { logLoss: number | null; brier: number | null; winnerProbability: number | null };
+type LegacyMetric = { logLoss: number | null; brier: number | null };
+type Metric = LegacyMetric & { winnerProbability: number | null };
+type LegacyAccuracy = Record<string, { comparable: number; metrics: Record<string, LegacyMetric> }>;
 const sources = { original: "Original Tissue", adjusted: "V5", market: "Captured market" } as const;
 type AccuracyGroup = {
   verified: number;
@@ -17,7 +19,7 @@ type AccuracyGroup = {
   metrics: Record<keyof typeof sources, Metric>;
 };
 type View = { date: string; updatedAt: string; settlementStatus: string; races: Race[];
-  accuracy?: Record<string, AccuracyGroup> };
+  accuracy?: LegacyAccuracy | Record<string, AccuracyGroup> };
 const ukClock = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", hour: "2-digit", minute: "2-digit" });
 const clock = (date: string) => ukClock.format(new Date(date));
 const pct = (p: number | null) => p === null ? "—" : (100 * p).toFixed(1) + "%";
@@ -37,59 +39,75 @@ async function load(): Promise<View | null> {
 const summaryGroups = { overall: "Overall", AW: "All Weather", HURDLE: "Hurdles", CHASE: "Chases" };
 const scoreColumns = { winnerProbability: "Avg. winner probability", brier: "Brier score", logLoss: "Log loss" } as const;
 
+function hasCumulativeAccuracy(accuracy: View["accuracy"]): accuracy is Record<string, AccuracyGroup> {
+  return Boolean(accuracy?.overall && "excluded" in accuracy.overall);
+}
+
 function ProbabilitySummary({ accuracy }: { accuracy: View["accuracy"] }) {
-  const ready = accuracy?.overall;
+  if (!hasCumulativeAccuracy(accuracy)) {
+    if (!accuracy) {
+      return <p className="mt-4 text-sm text-slate-600">The cumulative summary is unavailable until the reporting view is refreshed.</p>;
+    }
+    return <details className="mt-4 border-t border-slate-200 pt-3 text-sm">
+      <summary className="cursor-pointer font-medium">Matched probability accuracy by family</summary>
+      {Object.entries(accuracy).map(([family, group]) => <p className="mt-2" key={family}>
+        {title[family] ?? family} · {group.comparable} verified matched fields
+        {Object.entries(group.metrics).map(([label, metric]) => <span key={label}>
+          {" · "}{label === "adjusted" ? "V5" : label} log loss {num(metric.logLoss, 3)}, Brier {num(metric.brier, 3)}
+        </span>)}
+      </p>)}
+    </details>;
+  }
+
   return <div className="mt-4 border-t border-slate-200 pt-3">
     <h3 className="font-semibold">Cumulative prospective performance</h3>
-    {!ready ? <p className="mt-1 text-sm text-slate-600">The cumulative summary is unavailable until the reporting view is refreshed.</p> : <>
-      <p className="mt-1 text-sm text-slate-600">
-        Lower Brier scores and log loss are better. Negative changes in these scores mean V5 improved over Original Tissue.
-        Winner probability changes are in percentage points.
-      </p>
-      <p className="mt-1 text-sm text-amber-900">
-        Small samples can produce unstable differences. The overall scores weight each matched race equally.
-      </p>
-      {ready.comparable === 0 && <p className="mt-2 text-sm text-slate-600">No verified races qualify for the matched comparison yet.</p>}
-      <div className="mt-3 overflow-x-auto">
-        <table aria-label="Matched prospective probability accuracy" className="w-full text-left text-sm">
-          <thead><tr className="border-b border-slate-200">
-            {["Discipline and sample", "Probability source", ...Object.values(scoreColumns)]
-              .map(label => <th key={label} scope="col" className="px-2 py-2">{label}</th>)}
-          </tr></thead>
-          {Object.entries(summaryGroups).map(([family, label]) => {
-            const group = accuracy[family];
-            if (!group) return null;
-            return <tbody key={family} className="border-b border-slate-200">
-              {(Object.keys(sources) as (keyof typeof sources)[]).map((source, index) => <tr key={source}>
-                {index === 0 && <th scope="rowgroup" rowSpan={3} className="px-2 py-2 align-top font-semibold">
-                  {label}
-                  <span className="block font-normal text-slate-600">
-                    {group.verified} verified settled · {group.comparable} matched · {group.runners} runners
-                  </span>
-                  <span className="block font-normal text-slate-600">
-                    Excluded: {group.excluded.probabilities} incomplete or invalid probability fields · {group.excluded.results} void or ineligible results
-                  </span>
-                </th>}
-                <th scope="row" className="px-2 py-1 font-medium">{sources[source]}</th>
-                {(Object.keys(scoreColumns) as (keyof Metric)[]).map(key => {
-                  const value = group.metrics[source][key];
-                  const baseline = group.metrics.original[key];
-                  const isWinnerProbability = key === "winnerProbability";
-                  const delta = source === "adjusted" && value !== null && baseline !== null ? value - baseline : null;
-                  const displayedDelta = delta === null ? null : Number((delta * (isWinnerProbability ? 100 : 1)).toFixed(isWinnerProbability ? 2 : 4));
-                  const signedDelta = displayedDelta === null ? null :
-                    new Intl.NumberFormat("en-GB", { signDisplay: "exceptZero", minimumFractionDigits: isWinnerProbability ? 2 : 4 }).format(displayedDelta);
-                  return <td key={key} className="whitespace-nowrap px-2 py-1 tabular-nums">
-                    {isWinnerProbability ? pct(value) : num(value, 4)}
-                    {signedDelta !== null && <span className="ml-1 text-slate-600">({signedDelta}{isWinnerProbability ? " pp" : ""})</span>}
-                  </td>;
-                })}
-              </tr>)}
-            </tbody>;
-          })}
-        </table>
-      </div>
-    </>}
+    <p className="mt-1 text-sm text-slate-600">
+      Lower Brier scores and log loss are better. Negative changes in these scores mean V5 improved over Original Tissue.
+      Winner probability changes are in percentage points.
+    </p>
+    <p className="mt-1 text-sm text-amber-900">
+      Small samples can produce unstable differences. The overall scores weight each matched race equally.
+    </p>
+    {accuracy.overall.comparable === 0 && <p className="mt-2 text-sm text-slate-600">No verified races qualify for the matched comparison yet.</p>}
+    <div className="mt-3 overflow-x-auto">
+      <table aria-label="Matched prospective probability accuracy" className="w-full text-left text-sm">
+        <thead><tr className="border-b border-slate-200">
+          {["Discipline and sample", "Probability source", ...Object.values(scoreColumns)]
+            .map(label => <th key={label} scope="col" className="px-2 py-2">{label}</th>)}
+        </tr></thead>
+        {Object.entries(summaryGroups).map(([family, label]) => {
+          const group = accuracy[family];
+          if (!group) return null;
+          return <tbody key={family} className="border-b border-slate-200">
+            {(Object.keys(sources) as (keyof typeof sources)[]).map((source, index) => <tr key={source}>
+              {index === 0 && <th scope="rowgroup" rowSpan={3} className="px-2 py-2 align-top font-semibold">
+                {label}
+                <span className="block font-normal text-slate-600">
+                  {group.verified} verified settled · {group.comparable} matched · {group.runners} runners
+                </span>
+                <span className="block font-normal text-slate-600">
+                  Excluded: {group.excluded.probabilities} incomplete or invalid probability fields · {group.excluded.results} void or ineligible results
+                </span>
+              </th>}
+              <th scope="row" className="px-2 py-1 font-medium">{sources[source]}</th>
+              {(Object.keys(scoreColumns) as (keyof Metric)[]).map(key => {
+                const value = group.metrics[source][key];
+                const baseline = group.metrics.original[key];
+                const isWinnerProbability = key === "winnerProbability";
+                const delta = source === "adjusted" && value !== null && baseline !== null ? value - baseline : null;
+                const displayedDelta = delta === null ? null : Number((delta * (isWinnerProbability ? 100 : 1)).toFixed(isWinnerProbability ? 2 : 4));
+                const signedDelta = displayedDelta === null ? null :
+                  new Intl.NumberFormat("en-GB", { signDisplay: "exceptZero", minimumFractionDigits: isWinnerProbability ? 2 : 4 }).format(displayedDelta);
+                return <td key={key} className="whitespace-nowrap px-2 py-1 tabular-nums">
+                  {isWinnerProbability ? pct(value) : num(value, 4)}
+                  {signedDelta !== null && <span className="ml-1 text-slate-600">({signedDelta}{isWinnerProbability ? " pp" : ""})</span>}
+                </td>;
+              })}
+            </tr>)}
+          </tbody>;
+        })}
+      </table>
+    </div>
   </div>;
 }
 
