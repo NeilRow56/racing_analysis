@@ -78,7 +78,10 @@ def main() -> None:
         action="store_true",
         help="Skip full-result payloads already recorded in source_imports.",
     )
+    parser.add_argument("--pending-race-id", action="append", default=[])
     args = parser.parse_args()
+    if len(args.pending_race_id) > 4 or any(not value.isascii() or not value.isdecimal() for value in args.pending_race_id):
+        parser.error("Provide at most four numeric pending race IDs.")
 
     load_dotenv(REPO_ROOT / ".env.local")
     database_url = os.getenv("DATABASE_URL")
@@ -90,6 +93,7 @@ def main() -> None:
         database_url=database_url,
         request_delay_seconds=args.request_delay_seconds,
         skip_existing_full_results=args.skip_existing_full_results,
+        pending_race_ids=frozenset(args.pending_race_id),
     )
     print_import_day_result(result)
 
@@ -101,37 +105,43 @@ def import_sporting_life_day(
     request_delay_seconds: float | None = None,
     skip_existing_full_results: bool = False,
     client: TextClient | None = None,
+    pending_race_ids: frozenset[str] = frozenset(),
 ) -> ImportDayResult:
     started_at = time.monotonic()
     client = client or SportingLifeClient(request_delay_seconds=request_delay_seconds)
     index = fetch_results_index(race_date, client)
     links = discover_uk_ire_result_links(index)
 
-    index_file = write_raw_payload(
-        raw_dir=RAW_OUTPUT_DIR,
-        race_date=race_date.isoformat(),
-        course_name="results-index",
-        race_id=race_date.isoformat(),
-        payload_type="next-data",
-        payload=index.payload,
-    )
+    if pending_race_ids:
+        unique_links = {link.race_id: link for link in links if link.race_id in pending_race_ids}
+        links = list(unique_links.values())
+    else:
+        write_raw_payload(
+            raw_dir=RAW_OUTPUT_DIR,
+            race_date=race_date.isoformat(),
+            course_name="results-index",
+            race_id=race_date.isoformat(),
+            payload_type="next-data",
+            payload=index.payload,
+        )
 
     observations = ObservationCollector()
     observations.add_index(index.payload, links)
     totals: Counter[str] = Counter()
-    raw_files = 1
+    raw_files = 0 if pending_race_ids else 1
     imported_links: list[ResultLink] = []
     skipped_full_results = 0
     skipped_no_race_payloads = 0
 
     with psycopg.connect(database_url) as connection:
-        with connection.cursor() as cursor:
-            import_results_index(
-                cursor,
-                race_date=race_date.isoformat(),
-                payload=index.payload,
-            )
-        connection.commit()
+        if not pending_race_ids:
+            with connection.cursor() as cursor:
+                import_results_index(
+                    cursor,
+                    race_date=race_date.isoformat(),
+                    payload=index.payload,
+                )
+            connection.commit()
 
         if not links:
             print(f"NO_UK_IRE_RESULTS date={race_date.isoformat()}", flush=True)
@@ -168,6 +178,16 @@ def import_sporting_life_day(
                 raise
 
             race = full_result.race_payload
+            if pending_race_ids and (
+                race is None
+                or str(race["race_summary"]["race_summary_reference"]["id"]) != link.race_id
+                or race["race_summary"].get("date") != race_date.isoformat()
+                or race["race_summary"].get("race_stage") not in {
+                    "WEIGHEDIN", "OFFICIAL", "COMPLETED", "ABANDONED", "CANCELLED", "VOID",
+                }
+            ):
+                print(f"PENDING_RESULT_UNVERIFIED race_id={link.race_id}", flush=True)
+                continue
             if race is None:
                 write_raw_payload(
                     raw_dir=RAW_OUTPUT_DIR,
