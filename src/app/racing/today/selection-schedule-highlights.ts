@@ -1,10 +1,11 @@
+import { AW_PROFIT_V1 } from "@/lib/racing/aw-profit-policy";
 import type { TissueRaceType } from "@/lib/racing/tissue-race-type-report";
 import type { ScheduleBadge, ScheduleRow } from "./selection-schedule-data";
 
 export type ScheduleHighlight = "Preferred selection" | "Historical course";
 
 // profitable-both-years-20-plus.csv in the 20 December 2026 Hurdle V2 course review.
-const historicalCourseRanks = {
+export const historicalCourseRanks = {
   Handicap: new Map([
     ["ffos las", 2], ["stratford", 1], ["kelso", 3], ["huntingdon", 1],
     ["limerick", 2], ["plumpton", 2], ["fairyhouse", 1], ["newton abbot", 2],
@@ -12,6 +13,15 @@ const historicalCourseRanks = {
   ]),
   "Non-handicap": new Map([["chepstow", 2], ["market rasen", 1], ["wexford", 2]]),
 };
+
+export const normalizeHighlightCourse = (course: string) => course.trim().replace(/\s+/g, " ").toLowerCase();
+
+export function highlightedAwProfitRunner<T extends {runnerId: string}>(race: {
+  picks: Record<typeof AW_PROFIT_V1, string | null>;
+  runners: readonly T[];
+}) {
+  return race.runners.find(runner => runner.runnerId === race.picks[AW_PROFIT_V1]);
+}
 
 export function originalTissueHighlight(
   family: string, modelVersion: string, rank: number,
@@ -23,7 +33,7 @@ export function originalTissueHighlight(
   if (family !== "HURDLE" || modelVersion !== "HURDLE_TISSUE_V2" || !canonicalCourse ||
     (verifiedRaceType !== "Handicap" && verifiedRaceType !== "Non-handicap")) return;
 
-  const course = canonicalCourse.trim().replace(/\s+/g, " ").toLowerCase();
+  const course = normalizeHighlightCourse(canonicalCourse);
   if (historicalCourseRanks[verifiedRaceType].get(course) === rank) return "Historical course";
 }
 
