@@ -1,0 +1,162 @@
+import { createDbConnection } from "@/db";
+import { loadAwProfitShadow } from "@/lib/racing/aw-profit-shadow";
+import { latestPreOffCaptures } from "@/lib/racing/frozen-capture-selection";
+import { loadVerifiedFinalSpResults, verifyFrozenFinalSp } from "@/lib/racing/hurdle-final-sp";
+import { loadTissueGeneration } from "@/lib/racing/tissue-generation-forward";
+import { loadTissueRaceTypes } from "@/lib/racing/tissue-race-type-report";
+import { getLocalRacingDate } from "@/lib/racing/todays-racing";
+import { winGrossReturn } from "@/lib/racing/win-settlement";
+import { highlightedAwProfitRunner, historicalCourseRanks, normalizeHighlightCourse, originalTissueHighlight } from "../today/selection-schedule-highlights";
+
+export const purpleStartDate = "2026-12-20";
+type Group = "AW Profit V1" | "Chase Tissue 2" | "Handicap" | "Non-handicap";
+type Finish = { winner: boolean | null; deadHeatDivisor: number };
+type Nomination = {
+  group: Group;
+  combination?: string;
+  raceId: string;
+  runnerId: string;
+  horseId: string;
+  capturedPrice: number | null;
+  result: Finish | "NR" | "void" | null;
+  spProfit: number | null;
+};
+type StoredNomination = Nomination & {
+  raceDate: string;
+  course: string;
+  off: string;
+  horse: string;
+  settledAt: string | null;
+};
+
+async function loadCanonicalCourses(ids: string[]) {
+  if (!ids.length) return new Map<string, string>();
+  const { client } = createDbConnection();
+  try {
+    const rows = await client.begin("read only", query => query<{ raceId: string; course: string }[]>`
+      select r.id as "raceId", c.display_name as course
+      from races r join courses c on c.id = r.course_id
+      where r.id in ${query(ids)}
+    `);
+    return new Map(rows.map(row => [row.raceId, row.course]));
+  } finally {
+    await client.end();
+  }
+}
+
+export function summarizePurpleNominations(rows: readonly Nomination[]) {
+  let settled = 0, pending = 0, winners = 0, refunds = 0;
+  let capturedStakes = 0, capturedProfit = 0, spStakes = 0, spProfit = 0;
+  for (const row of rows) {
+    if (row.result === null) {
+      pending++;
+      continue;
+    }
+    if (typeof row.result === "string") {
+      refunds++;
+      continue;
+    }
+    settled++;
+    if (row.result.winner) winners++;
+    if (row.result.winner !== null && row.capturedPrice !== null) {
+      capturedStakes++;
+      capturedProfit += winGrossReturn({
+        won: row.result.winner, decimalOdds: row.capturedPrice, deadHeatDivisor: row.result.deadHeatDivisor,
+      }) - 1;
+    }
+    if (row.spProfit !== null) {
+      spStakes++;
+      spProfit += row.spProfit;
+    }
+  }
+  return { nominations: rows.length, settled, pending, winners, refunds,
+    strike: settled ? winners / settled : null,
+    capturedStakes, capturedProfit: capturedStakes ? capturedProfit : null,
+    capturedRoi: capturedStakes ? capturedProfit / capturedStakes : null,
+    spStakes, spProfit: spStakes ? spProfit : null, spRoi: spStakes ? spProfit / spStakes : null };
+}
+
+export async function loadPurpleSelectionReport(todayDate = getLocalRacingDate()) {
+  const [generation, aw] = await Promise.all([loadTissueGeneration(), loadAwProfitShadow()]);
+  const books = latestPreOffCaptures(generation.races.filter(race =>
+    race.raceDate >= purpleStartDate && (race.family === "CHASE" || race.family === "HURDLE")));
+  const hurdleIds = books.filter(race => race.family === "HURDLE").map(race => race.raceId);
+  const awPicks = (aw?.races ?? []).flatMap(race => {
+    if (race.raceDate < purpleStartDate) return [];
+    const runner = highlightedAwProfitRunner(race);
+    return runner ? [{ race, runner }] : [];
+  });
+  const [courses, raceTypes, verified] = await Promise.allSettled([
+    loadCanonicalCourses(hurdleIds),
+    loadTissueRaceTypes(hurdleIds),
+    loadVerifiedFinalSpResults([...books.map(race => race.raceId), ...awPicks.map(({race}) => race.raceId)]),
+  ]);
+  const results = verified.status === "fulfilled" ? verified.value : undefined;
+  const rows: StoredNomination[] = [];
+  let unclassifiedHurdles = 0;
+
+  for (const race of books) {
+    const course = courses.status === "fulfilled" ? courses.value.get(race.raceId) : undefined;
+    // Match the schedule’s verified race classification. Finishing positions and SP are settlement evidence only.
+    const type = raceTypes.status === "fulfilled" ? raceTypes.value.get(race.raceId) : undefined;
+    if (race.family === "HURDLE" && (!course || !type || type === "Unclassified")) {
+      unclassifiedHurdles++;
+      continue;
+    }
+    for (const runner of race.runners) {
+      const highlight = originalTissueHighlight(race.family, race.modelVersion, runner.rank, course, type);
+      if (!highlight) continue;
+      const outcome = runner.outcome;
+      const field = results?.get(race.raceId);
+      const official = field?.get(runner.runnerId);
+      const finish = outcome?.status === "settled" ? outcome : !outcome && official
+        ? { winner: official.state === "win", deadHeatDivisor: official.deadHeatDivisor, finishPosition: official.finishingPosition }
+        : null;
+      rows.push({ raceId: race.raceId, runnerId: runner.runnerId, horseId: runner.horseId,
+        raceDate: race.raceDate, horse: runner.horseName, course: course ?? race.course, off: race.scheduledOff,
+        settledAt: outcome?.settledAt ?? null,
+        group: type === "Handicap" || type === "Non-handicap" ? type : "Chase Tissue 2",
+        combination: course ? normalizeHighlightCourse(course) : undefined,
+        capturedPrice: runner.capturedPrice,
+        result: outcome && outcome.status !== "settled" ? outcome.status : finish,
+        spProfit: finish ? verifyFrozenFinalSp(field, runner.runnerId, finish).settlement?.profitLoss ?? null : null });
+    }
+  }
+  for (const {race, runner} of awPicks) {
+    const outcome = race.outcomes[runner.runnerId];
+    const field = results?.get(race.raceId);
+    const official = field?.get(runner.runnerId);
+    const verifiedFinish = official && {
+      winner: official.state === "win", finishPosition: official.finishingPosition, deadHeatDivisor: official.deadHeatDivisor,
+    };
+    rows.push({ raceId: race.raceId, runnerId: runner.runnerId, horseId: runner.horseId, group: "AW Profit V1",
+      raceDate: race.raceDate, horse: runner.horseName, course: race.course, off: race.scheduledOff,
+      settledAt: outcome?.settledAt ?? null,
+      capturedPrice: runner.medianBookmakerDecimal,
+      result: outcome?.status === "settled" ? { winner: outcome.won, deadHeatDivisor: outcome.deadHeatDivisor }
+        : outcome ? outcome.status : verifiedFinish ?? null,
+      spProfit: outcome?.status === "settled" ? outcome.profitLoss : !outcome && verifiedFinish
+        ? verifyFrozenFinalSp(field, runner.runnerId, verifiedFinish).settlement?.profitLoss ?? null : null });
+  }
+  const groups = ["AW Profit V1", "Chase Tissue 2", "Handicap", "Non-handicap"] as const;
+  const combinations = (["Handicap", "Non-handicap"] as const).flatMap(type =>
+    [...historicalCourseRanks[type]].map(([course, rank]) => ({
+      label: `${course.replace(/\b\w/g, letter => letter.toUpperCase())} · ${type} · T${rank}`,
+      stats: summarizePurpleNominations(rows.filter(row => row.group === type && row.combination === course)),
+    })));
+  const today = rows.filter(row => row.raceDate === todayDate)
+    .sort((a, b) => Date.parse(a.off) - Date.parse(b.off) || a.course.localeCompare(b.course) || a.horse.localeCompare(b.horse));
+  const latestSettlement = rows.reduce<string | null>((latest, { settledAt }) =>
+    settledAt && (!latest || Date.parse(settledAt) > Date.parse(latest)) ? settledAt : latest, null);
+  return {
+    todayDate, today, todayTotal: summarizePurpleNominations(today), latestSettlement,
+    subtotals: groups.map(group => ({
+      label: group === "Handicap" || group === "Non-handicap" ? `${group} hurdle highlights` : group,
+      stats: summarizePurpleNominations(rows.filter(row => row.group === group)),
+    })),
+    combinations, total: summarizePurpleNominations(rows),
+    uniqueHorses: new Set(rows.map(row => row.horseId)).size,
+    distinctStarts: new Set(rows.map(row => JSON.stringify([row.raceId, row.runnerId]))).size,
+    unclassifiedHurdles, awLedgerMissing: aw === null, spUnavailable: verified.status === "rejected",
+  };
+}

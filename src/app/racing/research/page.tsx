@@ -1,3 +1,4 @@
+import { PurpleSelectionMonitor } from "./purple-selection-monitor";
 import { SpecialistFour } from "./specialist-four";
 import { Suspense } from "react";
 import { SpecialistSelections } from "./specialist-selections";
@@ -136,6 +137,10 @@ export default async function ResearchPage({
             </Link>
           </nav>
         </header>
+
+        <Suspense fallback={<p className="my-6 text-sm text-slate-600">Loading purple selection profitability…</p>}>
+          <PurpleSelectionMonitor />
+        </Suspense>
 
         {specialistFour}
         {probabilityV5}

@@ -7,7 +7,6 @@ import { loadTissueGeneration } from "@/lib/racing/tissue-generation-forward";
 import { loadActiveAwTissueForward } from "@/lib/racing/aw-tissue-v2";
 import { loadJumpTissueForward } from "@/lib/racing/jump-tissue-forward";
 import { loadAwProfitShadow } from "@/lib/racing/aw-profit-shadow";
-import { AW_PROFIT_V1 } from "@/lib/racing/aw-profit-policy";
 import { latestPreOffCaptures } from "@/lib/racing/frozen-capture-selection";
 import { loadHurdleV3Shadow } from "@/lib/racing/hurdle-v3-shadow";
 import { loadContextWeightShadow, latestContextWeightShadows } from "@/lib/racing/context-weight-shadow-forward";
@@ -21,7 +20,7 @@ import type { ValueCohortSnapshot } from "@/lib/racing/tissue-value-readers";
 import { settlementOutcomeState } from "@/lib/racing/settlement-outcome";
 import { scoreResearchForecasts, selectFrozenCaptures } from "../../../../data/research/hurdle-market-offset-experiment-v1/evaluation.mjs";
 import { rankBook } from "../../../../data/research/hurdle-market-offset-experiment-v1/score.mjs";
-import { originalTissueHighlight, type ScheduleHighlight } from "./selection-schedule-highlights";
+import { highlightedAwProfitRunner, originalTissueHighlight, type ScheduleHighlight } from "./selection-schedule-highlights";
 
 export type ScheduleBadge = {
   system: string;
@@ -146,7 +145,7 @@ export async function loadDailySchedule(date: string, meetings: readonly TodayMe
     }
   }
   for (const race of awProfit?.races ?? []) {
-    const runner = race.runners.find(x => x.runnerId === race.picks[AW_PROFIT_V1]);
+    const runner = highlightedAwProfitRunner(race);
     if (!runner) continue;
     const result = race.outcomes[runner.runnerId];
     add(race.raceId, runner.runnerId, runner.horseName, race.course, race.scheduledOff, "AW",
