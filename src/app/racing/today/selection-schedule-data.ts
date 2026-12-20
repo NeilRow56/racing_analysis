@@ -21,12 +21,14 @@ import type { ValueCohortSnapshot } from "@/lib/racing/tissue-value-readers";
 import { settlementOutcomeState } from "@/lib/racing/settlement-outcome";
 import { scoreResearchForecasts, selectFrozenCaptures } from "../../../../data/research/hurdle-market-offset-experiment-v1/evaluation.mjs";
 import { rankBook } from "../../../../data/research/hurdle-market-offset-experiment-v1/score.mjs";
+import { originalTissueHighlight, type ScheduleHighlight } from "./selection-schedule-highlights";
 
 export type ScheduleBadge = {
   system: string;
   category: "Selection" | "Ranking" | "Experiment" | "Paper" | "Archived";
   rank?: number;
   price?: number | null;
+  highlight?: ScheduleHighlight;
 };
 export type ScheduleResult = { state: string; position?: number | null; sp?: number | null };
 type ScheduleHorse = {
@@ -94,6 +96,7 @@ export async function loadDailySchedule(date: string, meetings: readonly TodayMe
   const generation = value(reads[0]), awProfit = value(reads[1]), specialist = value(reads[2]);
   const legacyAw = value(reads[3]), legacyJump = value(reads[4]), hurdle = value(reads[5]), context = value(reads[6]);
   const racecard = new Map(meetings.flatMap(m => m.races.map(r => [r.raceId, r] as const)));
+  const canonicalCourses = new Map(meetings.flatMap(m => m.races.map(r => [r.raceId, m.courseName] as const)));
   const byRunner = new Map(meetings.flatMap(m => m.races.flatMap(r =>
     r.runners.map(h => [JSON.stringify([r.raceId, h.runnerId]), { r, h }] as const))));
   const entries: ScheduleEntry[] = [];
@@ -117,7 +120,9 @@ export async function loadDailySchedule(date: string, meetings: readonly TodayMe
   for (const race of tissue) for (const runner of race.runners.filter(r => r.rank <= 3)) {
     const outcome = runner.outcome;
     add(race.raceId, runner.runnerId, runner.horseName, race.course, race.scheduledOff, race.family,
-      { system: "Tissue " + race.family, category: runner.rank === 1 ? "Selection" : "Ranking", rank: runner.rank, price: runner.capturedPrice },
+      { system: "Tissue " + race.family, category: runner.rank === 1 ? "Selection" : "Ranking", rank: runner.rank,
+        price: runner.capturedPrice, highlight: originalTissueHighlight(race.family, race.modelVersion, runner.rank,
+          canonicalCourses.get(race.raceId), raceTypes.get(race.raceId)) },
       outcome ? { state: outcome.status === "settled" ? outcome.winner ? "win" : "loss" : outcome.status, position: outcome.finishPosition } : undefined);
   }
   for (const race of [...(legacyAw?.races ?? []), ...(legacyJump?.races ?? [])]) {
@@ -145,7 +150,8 @@ export async function loadDailySchedule(date: string, meetings: readonly TodayMe
     if (!runner) continue;
     const result = race.outcomes[runner.runnerId];
     add(race.raceId, runner.runnerId, runner.horseName, race.course, race.scheduledOff, "AW",
-      { system: "AW Profit V1", category: "Paper", rank: runner.rank, price: runner.medianBookmakerDecimal },
+      { system: "AW Profit V1", category: "Paper", rank: runner.rank, price: runner.medianBookmakerDecimal,
+        highlight: "Preferred selection" },
       result ? { state: result.status === "settled" ? result.won ? "win" : "loss" : result.status,
         sp: result.status === "settled" ? result.decimalSP : null } : undefined);
   }

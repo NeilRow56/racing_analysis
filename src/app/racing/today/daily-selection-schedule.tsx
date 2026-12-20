@@ -3,11 +3,13 @@
 import { useState, useSyncExternalStore } from "react";
 import { TissueRaceTypeBadge } from "../tissue-race-type-badge";
 import type { ScheduleRow } from "./selection-schedule-data";
+import { filterSchedule } from "./selection-schedule-highlights";
 
 const clock = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
 
 const preferenceKey = "racing-analysis.preferred-schedule-system";
 const preferenceChanged = "preferred-schedule-system-changed";
+const disciplines = [["TURF", "Turf"], ["AW", "All Weather"], ["HURDLE", "Hurdles"], ["CHASE", "Chases"]] as const;
 
 function readPreferredSystem() {
   try {
@@ -34,11 +36,11 @@ export function DailySelectionSchedule({ rows, date, errors }: { rows: ScheduleR
   const [raceType, setRaceType] = useState("");
   const [systemOverride, setSystemOverride] = useState<string | null>(null);
   const [preferenceError, setPreferenceError] = useState(false);
+  const [highlightsOnly, setHighlightsOnly] = useState(false);
   const preferredSystem = useSyncExternalStore(subscribeToPreferredSystem, readPreferredSystem, () => "");
   const systems = [...new Set(rows.flatMap(row => row.badges.map(badge => badge.system)))].sort();
   const system = systemOverride ?? (systems.includes(preferredSystem) ? preferredSystem : "");
-  const visible = rows.filter(row => (!discipline || row.family === discipline) &&
-    (!raceType || row.raceType === raceType) && (!system || row.badges.some(badge => badge.system === system)));
+  const visible = filterSchedule(rows, { discipline, raceType, system, highlightsOnly });
 
   function savePreferredSystem(value: string) {
     try {
@@ -51,7 +53,6 @@ export function DailySelectionSchedule({ rows, date, errors }: { rows: ScheduleR
     setPreferenceError(false);
     window.dispatchEvent(new Event(preferenceChanged));
   }
-  const disciplines = [...new Set(rows.map(row => row.family))].sort();
   return <section aria-labelledby="daily-schedule-heading" className="my-6 rounded border border-slate-200 bg-white p-4 sm:p-5">
     <div className="flex flex-wrap items-end justify-between gap-3">
       <div>
@@ -69,7 +70,7 @@ export function DailySelectionSchedule({ rows, date, errors }: { rows: ScheduleR
       <label className="grid gap-1">Discipline
         <select value={discipline} onChange={e => setDiscipline(e.target.value)} className="rounded border border-slate-300 px-2 py-1">
           <option value="">All disciplines</option>
-          {disciplines.map(value => <option key={value}>{value}</option>)}
+          {disciplines.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
         </select>
       </label>
       <label className="grid gap-1">Race type
@@ -84,6 +85,11 @@ export function DailySelectionSchedule({ rows, date, errors }: { rows: ScheduleR
           {systems.map(value => <option key={value}>{value}</option>)}
         </select>
       </label>
+      <label className="flex items-center gap-2 self-end py-1">
+        <input type="checkbox" checked={highlightsOnly} onChange={e => setHighlightsOnly(e.target.checked)}
+          className="accent-purple-700" />
+        Show highlighted selections only
+      </label>
       <div className="flex flex-wrap items-end gap-2">
         {system && system !== preferredSystem && <button type="button" onClick={() => savePreferredSystem(system)}
           className="rounded border border-slate-300 bg-slate-50 px-2 py-1 font-medium">Save as preferred system</button>}
@@ -92,6 +98,8 @@ export function DailySelectionSchedule({ rows, date, errors }: { rows: ScheduleR
       </div>
     </div>
     {preferredSystem && <p className="mb-2 text-sm text-slate-600">Preferred system: {preferredSystem}</p>}
+    {visible.some(row => row.badges.some(badge => badge.highlight === "Historical course")) &&
+      <p className="mb-2 text-sm text-slate-600">Historical course marks retrospective research on the course, race type and rank.</p>}
     {preferenceError && <p role="status" className="mb-2 text-sm text-amber-800">Browser storage is unavailable.</p>}
     {errors.length > 0 && <p role="status" className="mb-2 text-sm text-amber-800">Stored records unavailable for {errors.join(", ")}.</p>}
     {visible.length ? <div className="overflow-x-auto">
@@ -117,6 +125,11 @@ export function DailySelectionSchedule({ rows, date, errors }: { rows: ScheduleR
               <li key={JSON.stringify(badge)} className="rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5">
                 <span className="text-xs text-slate-600">{badge.category} · </span>{badge.system}
                 {badge.rank != null ? <> · R{badge.rank}</> : null}
+                {badge.highlight && <span
+                  title={badge.highlight === "Historical course" ? "Retrospective course and rank research" : undefined}
+                  className="ml-1 inline-flex items-center gap-1 rounded-full border border-purple-200 bg-purple-50 px-1.5 py-0.5 text-xs font-semibold text-purple-800">
+                  <span aria-hidden="true">★</span> {badge.highlight}
+                </span>}
                 {badge.price != null ? <> · {badge.price.toFixed(2)}</> : null}
               </li>)}</ul></td>
             <td className={`whitespace-nowrap px-2 py-2 tabular-nums ${state === "loss" ? "text-red-700" : ""}`}>
