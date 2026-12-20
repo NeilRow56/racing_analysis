@@ -58,6 +58,9 @@ data/research/backtest-cache/
 /release-materials/
 
 # Generated research exports and private evidence preserved in the local research backup
+/data/research/hurdle-v2-course-profitability-2026-12-20/*.csv
+/data/research/hurdle-v2-course-profitability-2026-12-20/preceding-review/*.csv
+/data/research/hurdle-v2-course-profitability-2026-12-20/preceding-review/tickets.json.gz
 /data/research/16-rule-current-card-feasibility/*.ndjson
 /data/research/16-rule-pre-race-adapter-stage-1/*.ndjson.gz
 /data/research/distance-aptitude-controlled-experiment/*.ndjson.gz
