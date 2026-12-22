@@ -6,11 +6,13 @@ import { join } from "node:path";
 import { frozenRules } from "../specialist-selection-engine/engine.mjs";
 import { localSql } from "../specialist-system/local-source.mjs";
 import { openLedger, sha } from "../specialist-system/ledger.mjs";
-import { projectTissueEvidence } from "../specialist-system/workflow.mjs";
+import { projectCard, projectTissueEvidence } from "../specialist-system/workflow.mjs";
+import { activeRunners } from "../specialist-selection-engine/features.mjs";
+import { shape } from "../unrestricted-historical-profitability-discovery/engine.mjs";
 import { latestPreOffCaptures } from "../../../src/lib/racing/frozen-capture-selection.ts";
 import { officialEvidence, settleRunner } from "../specialist-system/settlement.mjs";
 import { getLocalRacingDate } from "../../../src/lib/racing/todays-racing.ts";
-import { activeSpecialistRules, cutoffFor, evaluate, historyDays, retiredRuleIds, ruleGate, ruleIds, pricePolicyId, shortPriceLimit, version } from "./profile.mjs";
+import { activeSpecialistRules, cutoffFor, evaluate, historyDays, retiredRuleIds, ruleGate, ruleIds, ruleVersion, pricePolicyId, shortPriceLimit, version } from "./profile.mjs";
 import { monitorPaper, paperRulesSha256, paperTables, paperVersion } from "./phase-two-paper.mjs";
 
 import { readMorningRuns, morningCard, morningPolicyId, morningSpeedBook, openMorningSnapshots, morningDeadline, morningCoverage, morningSnapshotTable, morningResearchTable } from "./morning.mjs";
@@ -155,14 +157,69 @@ export function ruleComparison(decisions, individual) {
   }]));
 }
 
-function viewRows(rows, individual, official = []) {
+function raceGateExplanation(row, rule, frozen, snapshot) {
+  const fallback = "Race eligibility gate failed. Verified frozen morning evidence or matching rule details are unavailable.";
+  const link = row.captureEvidence?.morningSnapshot;
+  if (!link || !snapshot || link.digest !== snapshot.digest || link.committedAt !== snapshot.committedAt ||
+      row.candidateSha256 !== frozen?.checksum) return fallback;
+  const raw = snapshot.raw;
+  if (raw.id !== row.id || raw.provider !== row.provider || raw.scheduled !== row.off ||
+      raw.captured !== row.capturedAt) return fallback;
+  const original = frozen.rules.find(candidate => ruleVersion(candidate.id) === rule.id);
+  if (!original) return fallback;
+
+  const card = projectCard(raw);
+  if (card.population !== original.population) return fallback;
+  const active = activeRunners(card);
+  const dimensions = shape({
+    ...card, starterCount: active.length, inputs: active.map(({ quote }) => ({ quote, features: {} })),
+  });
+  if (original.gateTest(dimensions)) return fallback;
+
+  const failures = [];
+  const add = (condition, actual, required) =>
+    failures.push(`${condition} captured as ${actual}. Requires ${required}.`);
+  switch (original.gate) {
+    case "good":
+      if (card.going?.trim()) {
+        add("Going", card.going, "going containing ‘good’ without ‘soft’, ‘heavy’, ‘yield’ or ‘firm’");
+      }
+      break;
+    case "class5-small":
+    case "class4-large": {
+      const small = original.gate === "class5-small";
+      const requiredClass = small ? 5 : 4;
+      if (!dimensions.cls) return fallback;
+      if (dimensions.cls !== requiredClass) add("Race class", `Class ${card.class}`, `Class ${requiredClass}`);
+      if (!small && dimensions.field < 12) add("Field size", `${dimensions.field} active runners`, "at least 12 active runners");
+      if (small && dimensions.field > 7) add("Field size", `${dimensions.field} active runners`, "2–7 active runners");
+      break;
+    }
+    case "small":
+      add("Field size", `${dimensions.field} active runners`, "2–7 active runners");
+      break;
+    case "class-unknown":
+      add("Race class", `Class ${card.class}`, "a class outside 1–7 or an unclassified race");
+      break;
+    case "staying":
+      if (card.distanceYards > 0) {
+        add("Trip", `${raw.card.trip} (${card.distanceYards} yd)`, "at least 2m 6f (4,840 yd)");
+      }
+      break;
+  }
+  return failures.join(" ") || fallback;
+}
+
+export function viewRows(rows, individual, official = [], frozen, snapshots) {
   const results = new Map(individual.map(r => [JSON.stringify([r.race, r.rule]), r]));
   const resultsByRace = new Map(official.map(record => [record.result.id, record.result.runners]));
   return rows.map(row => ({ id: row.id, off: row.off, course: row.course, population: row.population, generatedAt: row.generatedAt, capturedAt: row.capturedAt, decisionPolicy: row.decisionPolicy,
     rules: row.rules.map(r => {
       const result = r.status === "SELECTED" ? results.get(JSON.stringify([row.id, r.id])) : null;
       const position = resultsByRace.get(row.id)?.find(x => x[0] === r.runner)?.[6] ?? null;
-      return { ...r, horse: row.roster.find(x => x.id === r.runner)?.name ?? null,
+      const reason = r.status === "NO SELECTION" && r.reason === "original race gate failed"
+        ? { reason: raceGateExplanation(row, r, frozen, snapshots?.get(row.id)) } : {};
+      return { ...r, ...reason, horse: row.roster.find(x => x.id === r.runner)?.name ?? null,
         result: result ? { ...result, finishingPosition: position } : null };
     }) }));
 }
@@ -475,8 +532,13 @@ export async function main([command, root, dest]) {
       let research;
       try { research = store?.research(); }
       catch (error) { console.error("Specialist morning research evidence unavailable:", error.message); }
+      let snapshots;
+      try { snapshots = new Map(store?.read(date).map(snapshot => [snapshot.raw.id, snapshot])); }
+      catch (error) { console.error("Specialist gate reporting evidence unavailable:", error.message); }
       view = { date, updatedAt: iso(), sourceStatus, settlement, settlementCheckedAt,
-        armed: config.armed, retired: retiredRuleIds, decisionPolicy: policy, pricePolicy: config.pricePolicy, decisions: viewRows(ordered.filter(r => getLocalRacingDate(new Date(r.off)) === date), individual, resultEvidence),
+        armed: config.armed, retired: retiredRuleIds, decisionPolicy: policy, pricePolicy: config.pricePolicy,
+        decisions: viewRows(ordered.filter(r => getLocalRacingDate(new Date(r.off)) === date),
+          individual, resultEvidence, frozen, snapshots),
         schedule: viewRows(ordered.filter(row => row.nominations?.length), individual, resultEvidence).map(row => ({
           ...row, rules: row.rules.filter(rule => rule.status === "SELECTED"),
         })),
