@@ -1,0 +1,21 @@
+--- run.mjs
++++ run.mjs
+@@ -1 +1 @@
+-import { access } from "node:fs/promises";
++import { access, readFile } from "node:fs/promises";
+@@ -3,2 +3,2 @@
+-import { isAbsolute, join } from "node:path";
+-import { pathToFileURL } from "node:url";
++import { dirname, isAbsolute, join } from "node:path";
++import { fileURLToPath, pathToFileURL } from "node:url";
+@@ -18,0 +19,4 @@
++  const archive = join(dirname(fileURLToPath(import.meta.url)), "development-research.tar.gz");
++  const registered = /^([0-9a-f]{64})  development-research\.tar\.gz\n$/.exec(await readFile(archive + ".sha256", "utf8"));
++  if (!registered) throw new Error("Missing reviewed development research checksum receipt");
++  const developmentResearch = { archive, sha256: registered[1] };
+@@ -49 +53 @@
+-    await createWeeklyBackup({ root, env, dryRun: true });
++    await createWeeklyBackup({ root, env, dryRun: true, developmentResearch });
+@@ -54 +58 @@
+-      try { await createWeeklyBackup({ root, env }); }
++      try { await createWeeklyBackup({ root, env, developmentResearch }); }

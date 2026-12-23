@@ -1,0 +1,65 @@
+--- scripts/backup-weekly.test.ts
++++ scripts/backup-weekly.test.ts
+@@ -11 +11 @@
+-import { backupName, buildManifest, createWeeklyBackup, databaseConfig, destinations, inspectArtifact, inspectRecoverySources, inspectTracker, sha256, verifyExtracted, type VerifiableManifest } from "./backup-weekly";
++import { backupName, buildManifest, chasePurpleRecovery, createWeeklyBackup, databaseConfig, destinations, inspectArtifact, inspectRecoverySources, inspectTracker, sha256, verifyExtracted, type VerifiableManifest } from "./backup-weekly";
+@@ -663,0 +664,59 @@
++
++test("v10 round-trips the Chase ledger and registered development payload and rejects damage", async () => {
++  const { armChaseOffset, CHASE_OFFSET_PATH, loadChaseOffset } = await import("../src/lib/racing/chase-market-offset");
++  const root = await fixture();
++  const sourceLedger = join(root, CHASE_OFFSET_PATH);
++  const armed = await armChaseOffset(sourceLedger, new Date("2026-12-23T10:05:17.797Z"));
++  assert(armed);
++  armed.races.push({ status: "excluded", reason: "Incomplete frozen bookmaker market", raceId: "fixture",
++    date: "2026-12-24", course: "Fixture", off: "2026-12-24T12:00:00.000Z", decidedAt: "2026-12-24T08:05:00.000Z" });
++  await writeFile(sourceLedger, JSON.stringify(armed));
++  for (const path of [...chasePurpleRecovery, "src/lib/racing/chase-market-offset.ts"]) {
++    const target = join(root, path);
++    await mkdir(dirname(target), { recursive: true });
++    await copyFile(path, target);
++  }
++  const archive = join(root, "development-research.tar.gz");
++  await exec("tar", ["-czf", archive, "-C", root, "docs"]);
++  const developmentResearch = { archive, sha256: await sha256(archive) };
++  const postgresUrl = process.env.WEEKLY_TEST_PG_URL;
++  const options = { root, now, env: { ...env, ...(postgresUrl ? { DATABASE_URL: postgresUrl } : {}) },
++    developmentResearch, run: (command: string,args: string[],processEnv?: NodeJS.ProcessEnv) => {
++      if (postgresUrl && ["pg_dump","pg_restore"].includes(command)) return exec(command,args,{env:{...process.env,...processEnv}}).then(x=>x.stdout.trim());
++      return runner(command,args);
++    } };
++  await assert.rejects(createWeeklyBackup({ ...options, dryRun: true, developmentResearch: { archive, sha256: "0".repeat(64) } }), /research archive checksum/);
++  const result = await createWeeklyBackup(options);
++  assert(result);
++  assert.equal(result.manifest.backupVersion,10);
++  const verifiedArchive = join(root, "backups", result.manifest.archiveFilename);
++  const sealed = await sha256(verifiedArchive);
++  await assert.rejects(createWeeklyBackup(options), /EEXIST/);
++  assert.equal(await sha256(verifiedArchive), sealed);
++
++  const restored = join(root, "restored");
++  await mkdir(restored);
++  await exec("tar", ["-xzf", verifiedArchive, "-C", restored]);
++  const directory = join(restored, backupName(now));
++  const manifest = JSON.parse(await readFile(join(directory, "manifest.json"), "utf8"));
++  const restoredLedger = join(directory, "research", CHASE_OFFSET_PATH.replace("data/research/", ""));
++  assert.deepEqual(await loadChaseOffset(restoredLedger), armed);
++  const extractedResearch = join(directory, "recovery/development-research/2026-12-23.tar.gz");
++  assert.equal(await sha256(extractedResearch), developmentResearch.sha256);
++  await verifyExtracted(directory,manifest);
++  if (postgresUrl) {
++    const destination = new URL(postgresUrl);
++    destination.pathname = "/weekly_restore";
++    await exec("pg_restore", ["--exit-on-error", "--dbname", destination.toString(), join(directory, "postgres.dump")]);
++    const {stdout} = await exec("psql", ["-XwAt", destination.toString(), "-c", "select value from weekly_backup_fixture"]);
++    assert.equal(stdout.trim(), "restore-confirmed");
++  }
++  const ledgerBytes=await readFile(restoredLedger,"utf8");
++  await writeFile(restoredLedger, JSON.stringify({...armed, fingerprint: "0".repeat(64)}));
++  await assert.rejects(verifyExtracted(directory,manifest),/checksum mismatch/);
++  await assert.rejects(loadChaseOffset(restoredLedger));
++  await writeFile(restoredLedger,ledgerBytes);
++  const reduced={...manifest,trackers:manifest.trackers.filter((x:{filename:string})=>!x.filename.includes("chase-market-offset-t2"))};
++  reduced.totalTrackerCount=reduced.trackers.length;
++  await assert.rejects(verifyExtracted(directory,reduced),/missing required Chase Market Offset tracker/);
++});

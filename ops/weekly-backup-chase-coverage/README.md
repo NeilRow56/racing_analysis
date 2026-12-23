@@ -1,0 +1,9 @@
+# Weekly backup coverage candidate for Chase Market Offset and Purple reporting
+
+This source-only overlay extends the Stage A4 writer and reader for archive version 10. Rebuild it in an isolated checkout by restoring the Stage A4 text overlays to scripts/backup-weekly.ts, scripts/backup-weekly.test.ts and run.mjs, then applying the three patches. Bundle the utility with Bun for the Bun target. Copy the Stage A4 agent byte for byte.
+
+Version 10 requires the validated Chase Market Offset ledger, which stores the arming timestamp and frozen fingerprint. It preserves the frozen implementation, collector hook, settlement source, and live Chase and Purple display and projection sources. The original Hurdle frozen definitions, scorer and book-selection source accompany the existing generation and AW comparison trackers. The archive also retains the existing Git source bundle and canonical database dump. Readers continue to accept version 9 and earlier archives.
+
+The runner takes the reviewed 23 December development research archive and adjacent SHA-256 receipt. The archive carries the four completed studies, ignored exports and the adopted methodology. Raw external provider inputs and unrelated operational archives stay in the separate local recovery snapshot. Absent or mismatched registered inputs stop the candidate before publication. Later studies need a separately registered research snapshot.
+
+Before cutover verify source bytes, active pins, the frozen ledger, existing archive inventory, schedule and rollback material. Run the existing native probe with PostgreSQL 17 and the live production root. Activate only after separate installed-utility approval. Observe the first regular overnight run and independently verify its archive. Keep existing archives and compatible readers available. The candidate changes no schedule, lock path, retention rule or archive destination.

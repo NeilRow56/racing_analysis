@@ -1,0 +1,82 @@
+--- scripts/backup-weekly.ts
++++ scripts/backup-weekly.ts
+@@ -26,0 +27,27 @@
++
++import { CHASE_OFFSET_PATH, loadChaseOffset } from "../src/lib/racing/chase-market-offset";
++
++const chaseOffsetTracker = [CHASE_OFFSET_PATH.replace("data/research/", ""), "src/lib/racing/chase-market-offset.ts"] as const;
++const developmentResearchArchive = "development-research/2026-12-23.tar.gz";
++export const chasePurpleRecovery = [
++  "scripts/track-chase-market-offset.ts",
++  "scripts/track-chase-t3-class46-handicap.ts",
++  "scripts/export-full-history-profitability.sql",
++  "scripts/build-full-history-profitability.ts",
++  "scripts/research/tissue-probability-v5.ts",
++  "src/lib/racing/chase-market-offset-report.ts",
++  "src/app/racing/research/chase-market-offset-monitor.tsx",
++  "src/app/racing/research/page.tsx",
++  "src/app/racing/research/hurdle-market-offset-monitor.tsx",
++  "src/app/racing/research/hurdle-offset-profitability.ts",
++  "src/app/racing/research/purple-selection-report.ts",
++  "src/app/racing/research/purple-selection-monitor.tsx",
++  "src/app/racing/today/experimental-purple-selections.ts",
++  "src/app/racing/today/selection-schedule-data.ts",
++  "src/app/racing/today/selection-schedule-highlights.ts",
++  "src/app/racing/today/daily-selection-schedule.tsx",
++  "src/app/racing/today/page.tsx",
++  "data/research/hurdle-market-offset-experiment-v1/freeze.json",
++  "data/research/hurdle-market-offset-experiment-v1/evaluation.mjs",
++  "data/research/hurdle-market-offset-experiment-v1/score.mjs",
++] as const;
+@@ -124,0 +152,3 @@
++  if (filename === chaseOffsetTracker[0] && !await loadChaseOffset(path)) {
++    throw new Error("Required Chase Market Offset ledger missing or unreadable");
++  }
+@@ -326 +356 @@
+-export function buildManifest(input: { createdAt: string; name: string; database: string; dump: { bytes: number; sha256: string }; trackers: Tracker[]; artifacts?: Artifact[]; recoverySources?: RecoverySource[]; historicalSources?: HistoricalSource[]; references?: Awaited<ReturnType<typeof inspectRecoverySources>>["references"]; commit: string; branch: string; pgDumpVersion: string; epochIds?: string[]; sourceBundle?: { bytes: number; sha256: string } }) {
++export function buildManifest(input: { createdAt: string; name: string; database: string; dump: { bytes: number; sha256: string }; trackers: Tracker[]; artifacts?: Artifact[]; recoverySources?: RecoverySource[]; historicalSources?: HistoricalSource[]; references?: Awaited<ReturnType<typeof inspectRecoverySources>>["references"]; commit: string; branch: string; pgDumpVersion: string; chasePurpleCoverage?: boolean; epochIds?: string[]; sourceBundle?: { bytes: number; sha256: string } }) {
+@@ -328 +358 @@
+-    backupVersion: 9,
++    backupVersion: input.chasePurpleCoverage ? 10 : 9,
+@@ -382 +412 @@
+-  if (![2, 3, 4, 5, 6, 7, 8, 9].includes(manifest.backupVersion)) throw new Error(`Unsupported backup version: ${manifest.backupVersion}`);
++  if (![2, 3, 4, 5, 6, 7, 8, 9, 10].includes(manifest.backupVersion)) throw new Error(`Unsupported backup version: ${manifest.backupVersion}`);
+@@ -400,0 +431,9 @@
++  if (manifest.backupVersion >= 10) {
++    const chase = manifest.trackers.find(file => file.filename === chaseOffsetTracker[0]);
++    if (!chase || chase.source !== chaseOffsetTracker[1]) throw new Error("Manifest missing required Chase Market Offset tracker");
++    for (const filename of [chaseOffsetTracker[1], ...chasePurpleRecovery, developmentResearchArchive]) {
++      if (!manifest.recoverySources!.some(file => file.filename === filename)) {
++        throw new Error(`Manifest missing registered Chase/Purple recovery payload: ${filename}`);
++      }
++    }
++  }
+@@ -468 +507 @@
+-type WeeklyBackupOptions = { dryRun?: boolean; root?: string; env?: NodeJS.ProcessEnv; now?: Date; run?: Command };
++type WeeklyBackupOptions = { dryRun?: boolean; root?: string; env?: NodeJS.ProcessEnv; now?: Date; run?: Command; developmentResearch?: { archive: string; sha256: string } };
+@@ -521 +560 @@
+-  const trackers = await Promise.all([...BACKUP_TRACKERS_V8, ...shadowTrackers, ...extraTrackers, ...trainerTrackers,
++  const trackers = await Promise.all([...BACKUP_TRACKERS_V8, ...(options.developmentResearch ? [chaseOffsetTracker] : []), ...shadowTrackers, ...extraTrackers, ...trainerTrackers,
+@@ -528,0 +568,14 @@
++  if (options.developmentResearch) {
++    const { archive, sha256: expected } = options.developmentResearch;
++    const source = await stat(archive);
++    if (!source.isFile() || !source.size || !/^[0-9a-f]{64}$/.test(expected) || await sha256(archive) !== expected) {
++      throw new Error("Registered development research archive checksum mismatch");
++    }
++    const known = new Set(recoverySources.map(file => file.filename));
++    for (const filename of chasePurpleRecovery) {
++      if (known.has(filename)) continue;
++      const path = join(root, filename);
++      recoverySources.push({ filename, bytes: (await stat(path)).size, sha256: await sha256(path) });
++    }
++    recoverySources.push({ filename: developmentResearchArchive, bytes: source.size, sha256: expected });
++  }
+@@ -567 +620,3 @@
+-        await copyFile(join(root, source.filename), target, constants.COPYFILE_EXCL);
++        const original = source.filename === developmentResearchArchive
++          ? options.developmentResearch!.archive : join(root, source.filename);
++        await copyFile(original, target, constants.COPYFILE_EXCL);
+@@ -580 +635 @@
+-      manifest = buildManifest({ createdAt: now.toISOString(), name, database: config.database, dump: { bytes: (await stat(dumpPath)).size, sha256: await sha256(dumpPath) }, trackers, artifacts, recoverySources, historicalSources, references, commit, branch, pgDumpVersion, epochIds: successors.length ? chain.map(e => e.id) : undefined, sourceBundle });
++      manifest = buildManifest({ createdAt: now.toISOString(), name, database: config.database, dump: { bytes: (await stat(dumpPath)).size, sha256: await sha256(dumpPath) }, trackers, artifacts, recoverySources, historicalSources, references, commit, branch, pgDumpVersion, chasePurpleCoverage: options.developmentResearch !== undefined, epochIds: successors.length ? chain.map(e => e.id) : undefined, sourceBundle });
