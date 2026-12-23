@@ -107,6 +107,19 @@ type PageProps = {
 
 const cachedFiles = createResearchCache<Awaited<ReturnType<typeof readResearchFiles>>>();
 const cachedGeneration = createResearchCache<Awaited<ReturnType<typeof loadTissueGeneration>>>();
+const cachedTissueSp = createResearchCache<Awaited<ReturnType<typeof loadVerifiedFinalSpResults>>>(30_000);
+
+async function VerifiedTissuePerformance({ generation, fileIdentity }: {
+  generation: Awaited<ReturnType<typeof loadTissueGeneration>>;
+  fileIdentity: string;
+}) {
+  const verifiedSp = await cachedTissueSp(fileIdentity, () => researchStage("load cumulative Tissue final SP", () =>
+    loadVerifiedFinalSpResults(generation.races.filter(race =>
+      race.runners.some(pick => pick.rank <= 2 && pick.outcome?.status === "settled")).map(race => race.raceId))))
+    .catch(() => undefined);
+  return <TissuePerformance generation={generation} verifiedSp={verifiedSp} />;
+}
+
 const cachedValueCohorts = createResearchCache<Awaited<ReturnType<typeof loadAllTissueValue>>>();
 async function readResearchFiles() {
   return Promise.all([
@@ -188,7 +201,9 @@ async function prepareForwardValuePage({ searchParams }: PageProps) {
       historyLoaded={historyLoaded}
       daily={<DailyProfitability date={raceDate} report={dailyReport} raceTypes={types} />}
       tissue={<>
-        <TissuePerformance generation={generation} />
+        <Suspense fallback={<p className="mt-2 text-xs text-slate-600">Loading cumulative Tissue profitability…</p>}>
+          <VerifiedTissuePerformance generation={generation} fileIdentity={fileIdentity} />
+        </Suspense>
         <Suspense fallback={<p className="mt-2 text-xs text-slate-600">Loading Tissue race-type results…</p>}>
           <TissueRaceTypeReport observations={ranked} />
         </Suspense>
