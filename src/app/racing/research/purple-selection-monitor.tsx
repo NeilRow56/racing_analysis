@@ -6,7 +6,7 @@ type Report = Awaited<ReturnType<typeof loadPurpleSelectionReport>>;
 type Stats = Report["total"];
 
 const columns = ["System or course combination", "Nominations", "Settled", "Pending", "NR / void", "Winners",
-  "Strike rate", "Captured stakes", "Captured P/L", "Captured ROI", "SP stakes", "Final-SP P/L", "Final-SP ROI"];
+  "Strike rate", "Final-SP stakes", "Final-SP P/L", "Final-SP ROI", "Captured stakes", "Captured P/L", "Captured ROI"];
 const dailyColumns = ["Off", "Course", "Horse", "System", "Result", "Captured P/L", "Final-SP P/L"];
 const offTime = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", hour: "2-digit", minute: "2-digit" });
 
@@ -20,8 +20,8 @@ function ProfitabilityTable({ rows, totalLabel }: {
       <tbody>{rows.map(({ label, stats }) => <tr key={label} className={label === totalLabel ? "border-t border-purple-200 bg-purple-50 font-semibold" : ""}>
         <th scope="row" className="p-2 text-left">{label}</th>
         {[stats.nominations, stats.settled, stats.pending, stats.refunds, stats.winners, profitPercent(stats.strike),
-          stats.capturedStakes, profitMoney(stats.capturedProfit), profitPercent(stats.capturedRoi),
-          stats.spStakes, profitMoney(stats.spProfit), profitPercent(stats.spRoi)].map((value, index) =>
+          stats.spStakes, profitMoney(stats.spProfit), profitPercent(stats.spRoi),
+          stats.capturedStakes, profitMoney(stats.capturedProfit), profitPercent(stats.capturedRoi)].map((value, index) =>
           <td key={columns[index + 1]} className="p-2">{value}</td>)}
       </tr>)}</tbody>
     </table>
@@ -79,7 +79,7 @@ export async function PurpleSelectionMonitor() {
         {report.total.nominations} system nominations across {report.distinctStarts} distinct horse–race entries and {report.uniqueHorses} unique horses.
         The overall return includes each qualifying system stake, including multiple stakes on the same horse.
       </p>
-      <p className="mt-1 text-xs text-slate-600">Strike rate uses settled starters. Non-runners and voids carry zero stake. Each ROI uses its own priced stake count.</p>
+      <p className="mt-1 text-xs text-slate-600">Strike rate uses settled starters. Non-runners and voids carry zero stake. Final SP is the primary return. Captured returns are before Rule 4 deductions. Each ROI uses its own priced stake count.</p>
       {report.unclassifiedHurdles > 0 && <p className="mt-2 text-sm text-amber-800">
         {report.unclassifiedHurdles} hurdle races lack a verified course or race type and could not be checked for highlights.
       </p>}
