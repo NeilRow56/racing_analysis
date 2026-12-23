@@ -6,6 +6,7 @@ import type { DbRace } from "../../../../scripts/build-full-history-profitabilit
 import spec from "../../../../data/research/hurdle-market-offset-experiment-v1/freeze.json";
 import { assessFrozenCaptures, scoreResearchForecasts, selectFrozenCaptures } from "../../../../data/research/hurdle-market-offset-experiment-v1/evaluation.mjs";
 import { paperSelection, rankBook } from "../../../../data/research/hurdle-market-offset-experiment-v1/score.mjs";
+import { supplementaryProfitability } from "./hurdle-offset-profitability";
 
 const clock = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", hour: "2-digit", minute: "2-digit" });
 const money = new Intl.NumberFormat("en-GB", { style: "currency", currency: "GBP", signDisplay: "exceptZero" });
@@ -247,17 +248,87 @@ function RankProfitability({ results }: { results: Record<typeof profitabilityKe
   );
 }
 
+export function SupplementaryProfitability({ data }: { data: ReturnType<typeof supplementaryProfitability> }) {
+  const paired = <T,>(sp: T, capture: T, format: (value: T) => string) =>
+    `${format(sp)} / ${format(capture)}`;
+  const number = (value: number) => value.toLocaleString("en-GB");
+  const percentage = (value: number | null) => value === null ? "—" : pct.format(value);
+  const decimal = (value: number | null) => value === null ? "—" : value.toFixed(2);
+  const currency = (value: number | null) => value === null ? "—" : money.format(value);
+  const reviewed = data.audit.filter(row => row.originalStatus || row.unavailable);
+  return <section className="mt-6 border-t border-slate-200 pt-4" aria-labelledby="hurdle-offset-supplementary">
+    <h3 id="hurdle-offset-supplementary" className="font-semibold">Supplementary morning profitability</h3>
+    <p className="mt-2 text-sm text-slate-600">
+      Separate from the 150-race experiment. Original morning ranks, £1 per starter and zero stake on refunded non-runners.
+      Final SP is the primary profitability measure. Paired figures show final SP / captured quote before Rule 4 deductions.
+      Captured returns for winners may be lower after deductions.
+    </p>
+    {data.cohorts.map((cohort, index) => <details key={cohort.name} className="mt-3" open={index === 0}>
+      <summary className="cursor-pointer text-sm font-semibold">{cohort.name} · {cohort.races}</summary>
+      {cohort.races === 0 ? <p className="mt-2 text-sm text-slate-600">No verified results in this group.</p> :
+        <div className="overflow-x-auto">
+          <table className="mt-2 w-full whitespace-nowrap text-left text-sm tabular-nums">
+            <caption className="sr-only">{cohort.name}. Paired values show final SP first, followed by captured quote before Rule 4 deductions.</caption>
+            <thead><tr className="border-b border-slate-200">
+              {["Forecast", "Rank", "Nominations", "Refunds", "Settled bets", "Winners", "Strike rate", "Mean winning odds",
+                "Final SP P/L / ROI", "Captured P/L / ROI before Rule 4", "Max drawdown"].map(label =>
+                <th key={label} scope="col" className="px-2 py-2">{label}</th>)}
+            </tr></thead>
+            <tbody>{cohort.rows.map(({ forecast, rank, nominations, refunds, capture, sp }) => <tr key={`${forecast}-${rank}`}>
+              <th scope="row" className="px-2 py-1 font-medium">{labels[forecast]}</th>
+              <td className="px-2 py-1">T{rank}</td>
+              {[number(nominations), number(refunds), paired(sp.bets, capture.bets, number),
+                paired(sp.winners, capture.winners, number), paired(sp.strikeRate, capture.strikeRate, percentage),
+                paired(sp.meanWinningOdds, capture.meanWinningOdds, decimal),
+                sp.bets ? `${money.format(sp.profit)} / ${percentage(sp.roi)}` : "—",
+                capture.bets ? `${money.format(capture.profit)} / ${percentage(capture.roi)}` : "—",
+                paired(sp.maxDrawdown, capture.maxDrawdown, currency),
+              ].map((value, i) => <td key={i} className="px-2 py-1">{value}</td>)}
+            </tr>)}</tbody>
+          </table>
+        </div>}
+    </details>)}
+    {reviewed.length > 0 && <details className="mt-3">
+      <summary className="cursor-pointer text-sm font-semibold">Race eligibility and exclusions · {reviewed.length}</summary>
+      <div className="overflow-x-auto">
+        <table className="mt-2 w-full text-left text-sm">
+          <thead><tr>
+            <th scope="col" className="px-2 py-1">Race</th>
+            <th scope="col" className="px-2 py-1">Original experiment</th>
+            <th scope="col" className="px-2 py-1">Supplementary comparison</th>
+            <th scope="col" className="px-2 py-1">Verified non-runners</th>
+          </tr></thead>
+          <tbody>{[...reviewed].reverse().map(row => <tr key={row.raceId}>
+            <th scope="row" className="whitespace-nowrap px-2 py-1 font-medium">
+              {row.off.slice(0, 10)} · {clock.format(new Date(row.off))} {row.course}
+            </th>
+            <td className="px-2 py-1">{row.originalStatus ?? "Included"}</td>
+            <td className="px-2 py-1">{row.unavailable ?? row.field}</td>
+            <td className="px-2 py-1">{row.withdrawals.join(", ") || "—"}</td>
+          </tr>)}</tbody>
+        </table>
+      </div>
+    </details>}
+  </section>;
+}
+
 async function loadMonitor() {
   try {
     const ledger = await loadTissueGeneration();
     const captures: Map<string, GenerationRace> = selectFrozenCaptures(ledger.races);
     const books = [...captures.values()].sort((a, b) => a.scheduledOff.localeCompare(b.scheduledOff));
     try {
-      const report = assessFrozenCaptures(captures, await canonicalResults([...captures.keys()]), true);
-      return { books, report };
+      const results = await canonicalResults([...captures.keys()]);
+      const report = assessFrozenCaptures(captures, results, true);
+      try {
+        return { books, report, supplement: supplementaryProfitability(captures, results, report) };
+      } catch (error) {
+        console.error("Hurdle market-offset supplementary evidence unavailable", error);
+        return { books, report, supplement: null };
+      }
     } catch (error) {
       console.error("Hurdle market-offset settlement evidence unavailable", error);
-      return { books, report: null };
+      return { books, report: null, supplement: null };
     }
   } catch (error) {
     console.error("Hurdle market-offset capture evidence unavailable", error);
@@ -313,6 +384,8 @@ export async function HurdleMarketOffsetMonitor({ params }: { params: URLSearchP
         {report.t3ByRaceType && <T3RaceTypeProfitability results={report.t3ByRaceType as RaceTypeReturns} />}
         <CumulativeResults scores={report.scores as Record<Forecast, SettledScore>} />
       </div> : report && <p className="mt-3 text-sm text-slate-600">No qualifying races have settled into the evaluation cohort.</p>}
+      {data.supplement ? <SupplementaryProfitability data={data.supplement} /> :
+        <p className="mt-4 text-sm text-slate-600">Supplementary settlement evidence is unavailable.</p>}
     </section>
   );
 }
