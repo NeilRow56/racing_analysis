@@ -7,7 +7,7 @@ type Stats = Report["total"];
 
 const columns = ["System or course combination", "Nominations", "Settled", "Pending", "NR / void", "Winners",
   "Strike rate", "Final-SP stakes", "Final-SP P/L", "Final-SP ROI", "Captured stakes", "Captured P/L", "Captured ROI"];
-const dailyColumns = ["Off", "Course", "Horse", "System", "Result", "Captured P/L", "Final-SP P/L"];
+const dailyColumns = ["Off", "Course", "Horse", "System", "Result", "Final-SP P/L", "Captured P/L"];
 const offTime = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", hour: "2-digit", minute: "2-digit" });
 
 function ProfitabilityTable({ rows, totalLabel }: {
@@ -34,7 +34,7 @@ function TodaySelections({ report }: { report: Report }) {
     <h3 id="purple-today-heading" className="font-semibold">Today’s selections · {report.todayDate}</h3>
     <p className="mt-1 text-sm tabular-nums">
       {totals.nominations} nominations · {totals.settled} settled · {totals.winners} winners · {totals.pending} pending · {totals.refunds} NR / void.
-      {" "}Captured P/L {profitMoney(totals.capturedProfit)} ({totals.capturedStakes} stakes) · Final-SP P/L {profitMoney(totals.spProfit)} ({totals.spStakes} stakes).
+      {" "}Final-SP P/L {profitMoney(totals.spProfit)} ({totals.spStakes} stakes) · Captured P/L {profitMoney(totals.capturedProfit)} ({totals.capturedStakes} stakes, before Rule 4).
     </p>
     {report.today.length ? <div className="mt-2 overflow-x-auto">
       <table className="w-full whitespace-nowrap text-left text-xs tabular-nums">
@@ -50,8 +50,8 @@ function TodaySelections({ report }: { report: Report }) {
             <th scope="row" className="p-2">{row.horse}</th>
             <td className="p-2">{row.combination ? `${row.group} hurdle highlight` : row.group}</td>
             <td className="p-2">{result}</td>
-            <td className="p-2">{profitMoney(stats.capturedProfit)}</td>
             <td className="p-2">{profitMoney(stats.spProfit)}</td>
+            <td className="p-2">{profitMoney(stats.capturedProfit)}</td>
           </tr>;
         })}</tbody>
       </table>
@@ -85,7 +85,9 @@ export async function PurpleSelectionMonitor() {
       </p>}
       {report.awLedgerMissing && <p className="mt-2 text-sm text-amber-800">The AW Profit V1 ledger is unavailable.</p>}
       {report.spUnavailable && <p className="mt-2 text-sm text-amber-800">Verified result lookup is unavailable. Retained settlements are shown where available.</p>}
-      <ProfitabilityTable rows={[...report.subtotals, { label: "Overall system stakes", stats: report.total }]} totalLabel="Overall system stakes" />
+      {report.chaseOffsetUnavailable && <p className="mt-2 text-sm text-amber-800">The Chase Market Offset ledger is unavailable.</p>}
+      <p className="mt-2 text-sm">Additional categories are experimental research interests monitored from 24 December 2026.</p>
+      <ProfitabilityTable rows={[...report.subtotals, ...report.experiments.map(row => ({ ...row, label: `${row.label} · experimental` })), { label: "Overall system stakes", stats: report.total }]} totalLabel="Overall system stakes" />
       <details className="mt-3">
         <summary className="cursor-pointer text-sm font-semibold text-purple-800">All {report.combinations.length} hurdle course combinations</summary>
         <ProfitabilityTable rows={report.combinations} />

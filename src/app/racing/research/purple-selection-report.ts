@@ -1,7 +1,9 @@
+import { loadChaseOffset } from "@/lib/racing/chase-market-offset";
+import { experimentalPurplePicks, experimentalPurpleSystems, type ExperimentalPurplePick, type ExperimentalPurpleSystem } from "../today/experimental-purple-selections";
 import { createDbConnection } from "@/db";
 import { loadAwProfitShadow } from "@/lib/racing/aw-profit-shadow";
 import { latestPreOffCaptures } from "@/lib/racing/frozen-capture-selection";
-import { loadVerifiedFinalSpResults, verifyFrozenFinalSp } from "@/lib/racing/hurdle-final-sp";
+import { loadVerifiedFinalSpResults, verifyFrozenFinalSp, type HurdleFinalSpResults } from "@/lib/racing/hurdle-final-sp";
 import { loadTissueGeneration } from "@/lib/racing/tissue-generation-forward";
 import { loadTissueRaceTypes } from "@/lib/racing/tissue-race-type-report";
 import { getLocalRacingDate } from "@/lib/racing/todays-racing";
@@ -9,7 +11,7 @@ import { winGrossReturn } from "@/lib/racing/win-settlement";
 import { highlightedAwProfitRunner, historicalCourseRanks, normalizeHighlightCourse, originalTissueHighlight } from "../today/selection-schedule-highlights";
 
 export const purpleStartDate = "2026-12-20";
-type Group = "AW Profit V1" | "Chase Tissue 2" | "Handicap" | "Non-handicap";
+type Group = "AW Profit V1" | "Chase Tissue 2" | "Handicap" | "Non-handicap" | ExperimentalPurpleSystem;
 type Finish = { winner: boolean | null; deadHeatDivisor: number };
 type Nomination = {
   group: Group;
@@ -76,8 +78,37 @@ export function summarizePurpleNominations(rows: readonly Nomination[]) {
     spStakes, spProfit: spStakes ? spProfit : null, spRoi: spStakes ? spProfit / spStakes : null };
 }
 
+export function experimentalPurpleNomination({ book, runner, system, chaseOffset }: ExperimentalPurplePick,
+  results?: HurdleFinalSpResults): StoredNomination {
+  const field = results?.get(book.raceId);
+  const official = field?.get(runner.runnerId);
+  const stored = runner.outcome;
+  const finish = stored?.status === "settled" ? stored : !stored && official
+    ? { winner: official.state === "win", finishPosition: official.finishingPosition, deadHeatDivisor: official.deadHeatDivisor }
+    : null;
+  const refund = stored?.status === "NR" || stored?.status === "void" ? stored.status : null;
+  const offsetResult = chaseOffset?.result;
+  const offsetFinish = offsetResult && (offsetResult.state === "win" || offsetResult.state === "loss")
+    ? { winner: offsetResult.state === "win", deadHeatDivisor: offsetResult.divisor } : null;
+  const offsetRefund = offsetResult?.state === "NR" || offsetResult?.state === "void" ? offsetResult.state : null;
+  const sp = offsetResult?.sp ?? null;
+  return {
+    group: system, raceId: book.raceId, runnerId: runner.runnerId, horseId: runner.horseId, raceDate: book.raceDate,
+    horse: runner.horseName, course: book.course, off: book.scheduledOff, capturedPrice: runner.capturedPrice,
+    settledAt: stored?.settledAt ?? null,
+    result: chaseOffset ? offsetRefund ?? offsetFinish : refund ?? finish,
+    spProfit: chaseOffset ? (offsetFinish && sp !== null ? winGrossReturn({
+      won: offsetFinish.winner, decimalOdds: sp, deadHeatDivisor: offsetFinish.deadHeatDivisor,
+    }) - 1 : null)
+      : finish ? verifyFrozenFinalSp(field, runner.runnerId, finish).settlement?.profitLoss ?? null : null,
+  };
+}
+
 export async function loadPurpleSelectionReport(todayDate = getLocalRacingDate()) {
-  const [generation, aw] = await Promise.all([loadTissueGeneration(), loadAwProfitShadow()]);
+  const [generation, aw, [chaseOffset]] = await Promise.all([
+    loadTissueGeneration(), loadAwProfitShadow(), Promise.allSettled([loadChaseOffset()] as const),
+  ]);
+  const experimental = experimentalPurplePicks(generation.races, chaseOffset.status === "fulfilled" ? chaseOffset.value : null);
   const books = latestPreOffCaptures(generation.races.filter(race =>
     race.raceDate >= purpleStartDate && (race.family === "CHASE" || race.family === "HURDLE")));
   const hurdleIds = books.filter(race => race.family === "HURDLE").map(race => race.raceId);
@@ -89,7 +120,7 @@ export async function loadPurpleSelectionReport(todayDate = getLocalRacingDate()
   const [courses, raceTypes, verified] = await Promise.allSettled([
     loadCanonicalCourses(hurdleIds),
     loadTissueRaceTypes(hurdleIds),
-    loadVerifiedFinalSpResults([...books.map(race => race.raceId), ...awPicks.map(({race}) => race.raceId)]),
+    loadVerifiedFinalSpResults([...books.map(race => race.raceId), ...awPicks.map(({race}) => race.raceId), ...experimental.filter(p => !p.chaseOffset).map(p => p.book.raceId)]),
   ]);
   const results = verified.status === "fulfilled" ? verified.value : undefined;
   const rows: StoredNomination[] = [];
@@ -138,6 +169,7 @@ export async function loadPurpleSelectionReport(todayDate = getLocalRacingDate()
       spProfit: outcome?.status === "settled" ? outcome.profitLoss : !outcome && verifiedFinish
         ? verifyFrozenFinalSp(field, runner.runnerId, verifiedFinish).settlement?.profitLoss ?? null : null });
   }
+  rows.push(...experimental.map(pick => experimentalPurpleNomination(pick, results)));
   const groups = ["AW Profit V1", "Chase Tissue 2", "Handicap", "Non-handicap"] as const;
   const combinations = (["Handicap", "Non-handicap"] as const).flatMap(type =>
     [...historicalCourseRanks[type]].map(([course, rank]) => ({
@@ -154,6 +186,8 @@ export async function loadPurpleSelectionReport(todayDate = getLocalRacingDate()
       label: group === "Handicap" || group === "Non-handicap" ? `${group} hurdle highlights` : group,
       stats: summarizePurpleNominations(rows.filter(row => row.group === group)),
     })),
+    experiments: experimentalPurpleSystems.map(system => ({ label: system, stats: summarizePurpleNominations(rows.filter(row => row.group === system)) })),
+    chaseOffsetUnavailable: chaseOffset.status === "rejected",
     combinations, total: summarizePurpleNominations(rows),
     uniqueHorses: new Set(rows.map(row => row.horseId)).size,
     distinctStarts: new Set(rows.map(row => JSON.stringify([row.raceId, row.runnerId]))).size,

@@ -3,6 +3,8 @@ import { homedir } from "node:os";
 import { join } from "node:path";
 import type { TodayMeeting } from "@/lib/racing/todays-racing";
 import { getLocalRacingDate } from "@/lib/racing/todays-racing";
+import { loadChaseOffset } from "@/lib/racing/chase-market-offset";
+import { experimentalPurplePicks } from "./experimental-purple-selections";
 import { loadTissueGeneration } from "@/lib/racing/tissue-generation-forward";
 import { loadActiveAwTissueForward } from "@/lib/racing/aw-tissue-v2";
 import { loadJumpTissueForward } from "@/lib/racing/jump-tissue-forward";
@@ -86,11 +88,11 @@ export async function loadDailySchedule(date: string, meetings: readonly TodayMe
   const reads = await Promise.allSettled([
     loadTissueGeneration(), loadAwProfitShadow(), readSpecialistView(), loadActiveAwTissueForward(),
     loadJumpTissueForward(), loadHurdleV3Shadow(), loadContextWeightShadow(),
-    loadAwSameOrShadow(), loadChaseClass46(), loadHurdleClass4(), loadHurdleT2Filter(), loadPositiveNeutral(),
+    loadAwSameOrShadow(), loadChaseClass46(), loadHurdleClass4(), loadHurdleT2Filter(), loadPositiveNeutral(), loadChaseOffset(),
   ] as const);
   const errors = reads.flatMap((x, i) => x.status === "rejected"
     ? [["Tissue", "AW Profit", "Specialist and Phase 2", "Legacy AW Tissue", "Legacy Jump Tissue", "Hurdle V3", "Context weight",
-      "AW same OR", "Chase Class 4–6", "Hurdle Class 4", "Hurdle T2", "Tissue positive and neutral"][i]] : []);
+      "AW same OR", "Chase Class 4–6", "Hurdle Class 4", "Hurdle T2", "Tissue positive and neutral", "Chase Market Offset"][i]] : []);
   const value = <T,>(read: PromiseSettledResult<T>) => read.status === "fulfilled" ? read.value : null;
   const generation = value(reads[0]), awProfit = value(reads[1]), specialist = value(reads[2]);
   const legacyAw = value(reads[3]), legacyJump = value(reads[4]), hurdle = value(reads[5]), context = value(reads[6]);
@@ -123,6 +125,17 @@ export async function loadDailySchedule(date: string, meetings: readonly TodayMe
         price: runner.capturedPrice, highlight: originalTissueHighlight(race.family, race.modelVersion, runner.rank,
           canonicalCourses.get(race.raceId), raceTypes.get(race.raceId)) },
       outcome ? { state: outcome.status === "settled" ? outcome.winner ? "win" : "loss" : outcome.status, position: outcome.finishPosition } : undefined);
+  }
+  for (const { book, runner, system, rank, chaseOffset } of experimentalPurplePicks(
+    (generation?.races ?? []).filter(r => r.raceDate === date), value(reads[12]),
+  )) {
+    const outcome = runner.outcome;
+    const offsetResult = chaseOffset?.result;
+    const result = offsetResult ? { state: offsetResult.state, sp: offsetResult.sp }
+      : outcome ? { state: outcome.status === "settled" ? outcome.winner ? "win" : "loss" : outcome.status,
+        position: outcome.finishPosition } : undefined;
+    add(book.raceId, runner.runnerId, runner.horseName, book.course, book.scheduledOff, book.family,
+      { system, category: "Experiment", rank, price: runner.capturedPrice, highlight: "Experimental research interest" }, result);
   }
   for (const race of [...(legacyAw?.races ?? []), ...(legacyJump?.races ?? [])]) {
     if (generated.has(race.raceId) || !race.recordedPreRace || race.raceDate !== date) continue;
