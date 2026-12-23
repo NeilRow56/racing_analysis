@@ -1,3 +1,4 @@
+import { ChaseMarketOffsetMonitor } from "./chase-market-offset-monitor";
 import { PurpleSelectionMonitor } from "./purple-selection-monitor";
 import { SpecialistFour } from "./specialist-four";
 import { Suspense } from "react";
@@ -146,6 +147,9 @@ export default async function ResearchPage({
         {probabilityV5}
         <Suspense fallback={<p className="my-6 text-sm text-slate-600">Loading hurdle market-offset research…</p>}>
           <HurdleMarketOffsetMonitor params={params} />
+        </Suspense>
+        <Suspense fallback={<p className="my-6 text-sm text-slate-600">Loading Chase Market Offset research…</p>}>
+          <ChaseMarketOffsetMonitor />
         </Suspense>
         <Suspense fallback={<p>Loading retired paper ledger…</p>}><SpecialistSelections /></Suspense>
         <ModelPerformanceWorkspace params={params} rule={displayRule} />
