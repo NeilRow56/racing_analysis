@@ -55,6 +55,14 @@ export async function main([action = "summary", sinceText, ...extra]: string[]) 
     }
   }
   console.log(JSON.stringify({ armedAt: updated.armedAt, ...summarizeChaseClass46(updated) }, null, 2));
+  if (action === "capture" || action === "settle") {
+    try {
+      const { runChaseOffset } = await import("./track-chase-market-offset");
+      await runChaseOffset(action, sinceText ? new Date(sinceText) : undefined);
+    } catch (error) {
+      console.warn("Chase Market Offset research warning; existing Class 4–6 result retained:", error);
+    }
+  }
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) await main(process.argv.slice(2));
