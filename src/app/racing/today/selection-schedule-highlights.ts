@@ -2,7 +2,7 @@ import { AW_PROFIT_V1 } from "@/lib/racing/aw-profit-policy";
 import type { TissueRaceType } from "@/lib/racing/tissue-race-type-report";
 import type { ScheduleBadge, ScheduleRow } from "./selection-schedule-data";
 
-export type ScheduleHighlight = "Preferred selection" | "Historical course";
+export type ScheduleHighlight = "Preferred selection" | "Historical course" | "Experimental research interest";
 
 // profitable-both-years-20-plus.csv in the 20 December 2026 Hurdle V2 course review.
 export const historicalCourseRanks = {
