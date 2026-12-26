@@ -7,6 +7,8 @@ import spec from "../../../../data/research/hurdle-market-offset-experiment-v1/f
 import { assessFrozenCaptures, scoreResearchForecasts, selectFrozenCaptures } from "../../../../data/research/hurdle-market-offset-experiment-v1/evaluation.mjs";
 import { paperSelection, rankBook } from "../../../../data/research/hurdle-market-offset-experiment-v1/score.mjs";
 import { supplementaryProfitability } from "./hurdle-offset-profitability";
+import { formalForecasts, formalValueReport } from "./hurdle-formal-value";
+import { FormalValueSelections } from "./hurdle-formal-value-view";
 
 const clock = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", hour: "2-digit", minute: "2-digit" });
 const money = new Intl.NumberFormat("en-GB", { style: "currency", currency: "GBP", signDisplay: "exceptZero" });
@@ -23,7 +25,6 @@ const labels = {
 type Forecast = keyof typeof labels;
 const forecasts = Object.keys(labels) as Forecast[];
 const dailyForecasts = ["experimental", "speedOnly", "original", "market"] as const;
-const valueForecasts = forecasts.filter(key => key !== "speedOnly");
 
 type SettledScore = {
   rankBets: number[];
@@ -33,10 +34,6 @@ type SettledScore = {
   rankRoi: (number | null)[];
   brier: number;
   logLoss: number;
-  bets: number;
-  betWins: number;
-  profit: number;
-  roi: number | null;
 };
 
 async function canonicalResults(ids: string[]) {
@@ -130,26 +127,6 @@ function CumulativeResults({ scores }: { scores: Record<Forecast, SettledScore> 
           })}
         </table>
       </div>
-      <details className="mt-4">
-        <summary className="cursor-pointer font-semibold">Formal value selections</summary>
-        <div className="overflow-x-auto">
-          <table className="mt-2 w-full text-left text-sm">
-            <thead><tr className="border-b border-slate-200">
-              {["Forecast", "Bets", "Wins / strike rate", "Paper P/L / ROI"].map(label =>
-                <th key={label} scope="col" className="px-2 py-2">{label}</th>)}
-            </tr></thead>
-            <tbody>{valueForecasts.map(key => {
-              const s = scores[key];
-              return <tr key={key} className="border-b border-slate-100 tabular-nums">
-                <th scope="row" className="px-2 py-1 font-medium">{labels[key]}</th>
-                <td className="px-2 py-1">{s.bets}</td>
-                <td className="px-2 py-1">{s.bets ? `${s.betWins.toLocaleString("en-GB", { maximumFractionDigits: 2 })} / ${pct.format(s.betWins / s.bets)}` : "—"}</td>
-                <td className="whitespace-nowrap px-2 py-1">{s.roi === null ? "—" : `${money.format(s.profit)} / ${pct.format(s.roi)}`}</td>
-              </tr>;
-            })}</tbody>
-          </table>
-        </div>
-      </details>
     </>
   );
 }
@@ -321,14 +298,14 @@ async function loadMonitor() {
       const results = await canonicalResults([...captures.keys()]);
       const report = assessFrozenCaptures(captures, results, true);
       try {
-        return { books, report, supplement: supplementaryProfitability(captures, results, report) };
+        return { books, report, results, supplement: supplementaryProfitability(captures, results, report) };
       } catch (error) {
         console.error("Hurdle market-offset supplementary evidence unavailable", error);
-        return { books, report, supplement: null };
+        return { books, report, results, supplement: null };
       }
     } catch (error) {
       console.error("Hurdle market-offset settlement evidence unavailable", error);
-      return { books, report: null, supplement: null };
+      return { books, report: null, results: new Map<string, DbRace>(), supplement: null };
     }
   } catch (error) {
     console.error("Hurdle market-offset capture evidence unavailable", error);
@@ -384,6 +361,12 @@ export async function HurdleMarketOffsetMonitor({ params }: { params: URLSearchP
         {report.t3ByRaceType && <T3RaceTypeProfitability results={report.t3ByRaceType as RaceTypeReturns} />}
         <CumulativeResults scores={report.scores as Record<Forecast, SettledScore>} />
       </div> : report && <p className="mt-3 text-sm text-slate-600">No qualifying races have settled into the evaluation cohort.</p>}
+      {date && <FormalValueSelections
+        date={date}
+        races={formalValueReport(books, data.results, report?.raceIds ?? [])}
+        forecasts={formalForecasts}
+        labels={labels}
+      />}
       {data.supplement ? <SupplementaryProfitability data={data.supplement} /> :
         <p className="mt-4 text-sm text-slate-600">Supplementary settlement evidence is unavailable.</p>}
     </section>

@@ -14,7 +14,7 @@ type OriginalCohort = {
   complete: boolean;
 };
 
-function reconcileBook(book: GenerationRace, result: DbRace | undefined) {
+export function reconcileBook(book: GenerationRace, result: DbRace | undefined) {
   if (!result) return { reason: "Official result unavailable" } as const;
   if (result.date !== book.raceDate) return { reason: "Result date mismatch" } as const;
   const family = historyFamily(result);
@@ -24,6 +24,7 @@ function reconcileBook(book: GenerationRace, result: DbRace | undefined) {
 
   const starters = new Map(canonical.race.runners.map((runner, i) => [runner.id, {
     horse: runner.horse, credit: canonical.outcomes[i].credit, sp: canonical.outcomes[i].sp,
+    position: canonical.outcomes[i].position,
   }]));
   const frozen = new Map(book.runners.map(runner => [runner.runnerId, runner.horseId]));
   if ([...starters].some(([id, runner]) => frozen.get(id) !== runner.horse)) {
@@ -45,7 +46,7 @@ function reconcileBook(book: GenerationRace, result: DbRace | undefined) {
 type Ticket = { refund: boolean; credit: number; capture: number | null; sp: number | null };
 type RankTicket = Ticket & { forecast: Forecast; rank: number; field: Cohort };
 
-function priceReturns(tickets: Ticket[], basis: "capture" | "sp") {
+export function priceReturns(tickets: Ticket[], basis: "capture" | "sp") {
   let bets = 0, winners = 0, credit = 0, odds = 0, profit = 0, peak = 0, drawdown = 0;
   for (const ticket of tickets) {
     const price = ticket[basis];
