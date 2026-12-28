@@ -68,6 +68,6 @@ test("highlight, system, discipline and race type filters intersect at the nomin
 
   const html = renderToStaticMarkup(<DailySelectionSchedule rows={rows} date="2026-12-10" errors={[]} />);
   for (const label of ["All disciplines", "Turf", "All Weather", "Hurdles", "Chases", "Show highlighted selections only",
-    "Preferred selection", "Retrospective course and rank research"]) assert(html.includes(label), label);
-  assert.equal(html.match(/bg-purple-50/g)?.length, 2);
+    "No frozen Top Six highlight snapshot"]) assert(html.includes(label), label);
+  assert.equal(html.match(/bg-purple-50/g)?.length ?? 0, 0);
 });

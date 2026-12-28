@@ -1,0 +1,57 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { renderToStaticMarkup } from "react-dom/server";
+import { appendDailyResearchPicks, buildDailyResearchSnapshot } from "../research/daily-research-highlights";
+import type { SystemCohort } from "../research/research-system-rankings";
+import { DailySelectionSchedule } from "./daily-selection-schedule";
+import { applyResearchHighlights } from "./research-highlight-display";
+
+const date = "2026-12-27";
+const at = date + "T08:00:00.000Z";
+const historical = (prefix: string, n: number) => Array.from({ length: n }, (_, i) => ({
+  raceId: prefix + i, runnerId: "historic", date: "2026-12-26",
+  settlement: { at: "2026-12-26T19:00:00.000Z", won: i === 0, profit: i === 0 ? 35 : -1 },
+}));
+const display = { horse: "Second-ranked horse", course: "Example", off: date + "T13:00:00.000Z" };
+const ticket = { raceId: "handicap", runnerId: "T2", date, display };
+const chase: SystemCohort = { id: "chase-t2", method: "chase-t2", label: "Original Chase T2", family: "CHASE", handicap: "Handicap", href: "#chase",
+  tickets: [...historical("c", 30), ticket] };
+
+test("the daily ranking excludes current-date and late settlements and suppresses overlapping versions of one method", () => {
+  const late = historical("L", 30).map(t => ({ ...t, settlement: { ...t.settlement, at: date + "T08:01:00Z" } }));
+  const snapshot = buildDailyResearchSnapshot(date, at, [
+    chase,
+    { ...chase, id: "chase-t2-both", handicap: "Both", tickets: [...chase.tickets, historical("other", 2)[1]] },
+    { ...chase, id: "late", method: "late", tickets: late },
+    { ...chase, id: "today-only", method: "today-only", tickets: historical("t", 30).map(t => ({ ...t, date })) },
+  ], [], true);
+  assert.deepEqual(snapshot.systems.map(row => [row.id, row.bets]), [["chase-t2", 30]]);
+  assert.equal(snapshot.through, "2026-12-26");
+});
+
+test("two qualifying nominations render one accessible badge and keep both audited stakes", () => {
+  const other: SystemCohort = { ...chase, id: "offset-t2", method: undefined, label: "Chase Market Offset T2",
+    tickets: [...historical("o", 30), ticket] };
+  const formal: SystemCohort = { ...chase, id: "hurdle-V5", method: undefined, family: "HURDLE", handicap: "Both", label: "Hurdle V5 formal value",
+    tickets: [...historical("v", 30), { ...ticket, raceId: "hurdle", runnerId: "actual-value-pick",
+      display: { ...display, horse: "V5 value nomination" } }] };
+  const initial = buildDailyResearchSnapshot(date, at, [chase, other, formal], []);
+  const snapshot = appendDailyResearchPicks(initial, [chase, other, formal]);
+  const rows = applyResearchHighlights([], snapshot);
+  assert.equal(snapshot.picks.length, 3);
+  assert.deepEqual(rows.map(row => row.runnerId), ["T2", "actual-value-pick"]);
+  const html = renderToStaticMarkup(<DailySelectionSchedule rows={rows} date={date} errors={[]} performanceThrough={snapshot.through} />);
+  assert.equal(html.match(/bg-purple-50/g)?.length, 2);
+  assert.match(html, /Research highlight/);
+  assert.match(html, /Original Chase T2, Chase Market Offset T2|Chase Market Offset T2, Original Chase T2/);
+  const intraday = { ...chase, tickets: [{ ...ticket, runnerId: "replacement", settlement: { profit: 100, won: true, at: date + "T14:00Z" } }] };
+  assert.deepEqual(appendDailyResearchPicks(snapshot, [intraday]), snapshot);
+});
+
+test("a verified non-handicap racecard does not display a handicap-only badge", () => {
+  const snapshot = appendDailyResearchPicks(buildDailyResearchSnapshot(date, at, [chase], []), [chase]);
+  const [row] = applyResearchHighlights([], snapshot);
+  const [nonHandicap] = applyResearchHighlights([{ ...row, raceType: "Non-handicap" }], snapshot);
+  assert.deepEqual(nonHandicap.researchHighlights, []);
+  assert.equal(snapshot.picks[0].runnerId, "T2");
+});

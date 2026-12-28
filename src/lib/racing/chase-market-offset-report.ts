@@ -7,7 +7,7 @@ export function chaseOffsetTicket(race: ChaseOffsetRace, method: ChaseOffsetMeth
   const id = race.nominations[method];
   return { runner: race.book.runners.find(r => r.runnerId === id)!, result: race.outcomes[id] };
 }
-function returns(race: ChaseOffsetRace, method: ChaseOffsetMethod, basis: "sp" | "capture") {
+export function returns(race: ChaseOffsetRace, method: ChaseOffsetMethod, basis: "sp" | "capture") {
   const { runner, result } = chaseOffsetTicket(race, method);
   if (!result) return null;
   if (result.state === "NR" || result.state === "void") return { stake: 0, profit: 0, winner: false, odds: null };

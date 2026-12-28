@@ -46,7 +46,12 @@ export function filterSchedule(
   const matchesSystem = (badge: ScheduleBadge) => !system || badge.system === system;
   return rows.flatMap(row => {
     if ((discipline && row.family !== discipline) || (raceType && row.raceType !== raceType)) return [];
-    if (!highlightsOnly) return row.badges.some(matchesSystem) ? [row] : [];
+    const matchingResearch = row.researchHighlights?.some(label => !system || label === system);
+    if (!highlightsOnly) return row.badges.some(matchesSystem) || matchingResearch ? [row] : [];
+    if (row.researchHighlights) {
+      if (!row.researchHighlights.length) return [];
+      return matchingResearch ? [row] : [];
+    }
 
     const badges = row.badges.filter(badge => badge.highlight && matchesSystem(badge));
     return badges.length ? [{ ...row, badges }] : [];

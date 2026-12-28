@@ -43,7 +43,7 @@ type ScheduleHorse = {
   result?: ScheduleResult;
 };
 export type ScheduleEntry = ScheduleHorse & { badge: ScheduleBadge };
-export type ScheduleRow = ScheduleHorse & { badges: ScheduleBadge[] };
+export type ScheduleRow = ScheduleHorse & { badges: ScheduleBadge[]; researchHighlights?: string[] };
 
 export function consolidateSchedule(entries: readonly ScheduleEntry[]): ScheduleRow[] {
   const groups = new Map<string, ScheduleRow>();

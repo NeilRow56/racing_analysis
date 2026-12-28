@@ -44,7 +44,7 @@ test("eight experimental categories share the same frozen nominations across pur
   assert(schedule.length < picks.length);
   const highlights = filterSchedule(schedule,{ discipline:"", raceType:"", system:"", highlightsOnly:true });
   assert.equal(highlights.flatMap(row=>row.badges).length,8);
-  assert.match(renderToStaticMarkup(<DailySelectionSchedule rows={highlights} date={chase.raceDate} errors={[]} />), /Experimental research interest/);
+  assert.doesNotMatch(renderToStaticMarkup(<DailySelectionSchedule rows={highlights} date={chase.raceDate} errors={[]} />), /bg-purple-50/);
   const rows = picks.map(pick => experimentalPurpleNomination(pick));
   assert.deepEqual(rows.map(row=>[row.group,row.runnerId]),picks.map(pick=>[pick.system,pick.runner.runnerId]));
   assert.equal(summarizePurpleNominations(rows).refunds,1);

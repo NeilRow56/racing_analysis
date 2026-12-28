@@ -44,7 +44,9 @@ export function reconcileBook(book: GenerationRace, result: DbRace | undefined) 
 }
 
 type Ticket = { refund: boolean; credit: number; capture: number | null; sp: number | null };
-type RankTicket = Ticket & { forecast: Forecast; rank: number; field: Cohort };
+type RankTicket = Ticket & {
+  forecast: Forecast; rank: number; field: Cohort; raceId: string; runnerId: string; settledAt: string | null;
+};
 
 export function priceReturns(tickets: Ticket[], basis: "capture" | "sp") {
   let bets = 0, winners = 0, credit = 0, odds = 0, profit = 0, peak = 0, drawdown = 0;
@@ -90,7 +92,9 @@ export function supplementaryProfitability(
         order.slice(0, 3).forEach((position, slot) => {
           const runner = book.runners[position];
           const starter = result.starters.get(runner.runnerId);
-          tickets.push({ forecast, rank: slot + 1, field, refund: !starter, credit: starter?.credit ?? 0,
+          tickets.push({ forecast, rank: slot + 1, field, raceId: book.raceId, runnerId: runner.runnerId,
+            settledAt: runner.outcome?.status === "settled" ? runner.outcome.settledAt : null,
+            refund: !starter, credit: starter?.credit ?? 0,
             capture: runner.capturedPrice, sp: starter?.sp ?? null });
         });
       }
@@ -107,5 +111,5 @@ export function supplementaryProfitability(
         capture: priceReturns(picks, "capture"), sp: priceReturns(picks, "sp") };
     })),
   }));
-  return { cohorts, audit };
+  return { cohorts, audit, tickets };
 }

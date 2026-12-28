@@ -73,7 +73,7 @@ export function FormalValueSelections({ date, races, forecasts, labels }: {
     { name: "Month", key: (pick: FormalPick) => pick.month, keys: () =>
       [...new Set(races.map(race => race.book.raceDate.slice(0, 7)))].sort(), label: String },
   ];
-  return <details className="mt-4">
+  return <details id="hurdle-formal-value" className="mt-4">
     <summary className="cursor-pointer font-semibold">Formal value selections</summary>
     <h3 className="mt-4 font-semibold">Daily selections · {date}</h3>
     <p className="text-sm text-slate-600">Change the capture date in Morning rankings to review another day. The daily list includes every qualifying morning book for the selected date.</p>

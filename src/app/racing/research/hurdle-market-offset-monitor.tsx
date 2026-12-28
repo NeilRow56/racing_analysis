@@ -1,7 +1,9 @@
+import { readResearchTissue } from "./research-report-ledgers";
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
+import { cache } from "react";
 import { createDbConnection } from "@/db";
-import { loadTissueGeneration, type GenerationRace } from "@/lib/racing/tissue-generation-forward";
+import { type GenerationRace } from "@/lib/racing/tissue-generation-forward";
 import type { DbRace } from "../../../../scripts/build-full-history-profitability";
 import spec from "../../../../data/research/hurdle-market-offset-experiment-v1/freeze.json";
 import { assessFrozenCaptures, scoreResearchForecasts, selectFrozenCaptures } from "../../../../data/research/hurdle-market-offset-experiment-v1/evaluation.mjs";
@@ -100,15 +102,22 @@ function DailyRaces({ books }: { books: GenerationRace[] }) {
   );
 }
 
-function CumulativeResults({ scores }: { scores: Record<Forecast, SettledScore> }) {
+function CumulativeResults({ scores, complete }: { scores: Record<Forecast, SettledScore>; complete: boolean }) {
   return (
-    <>
+    <section aria-labelledby="hurdle-offset-cumulative" className="border-y border-slate-200 py-4">
+      <h3 id="hurdle-offset-cumulative" className="font-semibold">Cumulative T1, T2 and T3 ranking performance</h3>
+      <p id="hurdle-offset-cumulative-note" className="mb-2 mt-1 text-sm text-slate-600">
+        {complete ? "The first 150 qualifying races are complete." : "Interim results from the verified chronological cohort."}
+        {" Paper returns use £1 per ranked runner. Brier and log loss are reported once per forecast and score the full field."}
+      </p>
       <div className="overflow-x-auto">
-        <table className="w-full text-left text-sm">
-          <caption className="mb-2 text-left font-semibold">Cumulative settled rankings</caption>
+        <table aria-labelledby="hurdle-offset-cumulative" aria-describedby="hurdle-offset-cumulative-note" className="w-full text-left text-sm">
           <thead><tr className="border-b border-slate-200">
-            {["Forecast", "Rank", "Wins / bets · strike rate", "Paper P/L / ROI", "Brier", "Log loss"].map(label =>
-              <th key={label} scope="col" className="whitespace-nowrap px-2 py-2">{label}</th>)}
+            {["Forecast", "Rank", "Wins / bets · strike rate", "Paper P/L / ROI", "Brier (full field)", "Log loss (full field)"].map(label =>
+              <th key={label} scope="col" className="whitespace-nowrap px-2 py-2">
+                {label}
+                {label === "Paper P/L / ROI" && <span className="block text-xs font-normal text-slate-600">Captured-price returns before Rule 4</span>}
+              </th>)}
           </tr></thead>
           {forecasts.map(key => {
             const s = scores[key];
@@ -127,7 +136,7 @@ function CumulativeResults({ scores }: { scores: Record<Forecast, SettledScore> 
           })}
         </table>
       </div>
-    </>
+    </section>
   );
 }
 
@@ -155,7 +164,7 @@ type RaceTypeReturns = Record<keyof typeof raceTypeLabels, Record<typeof profita
 
 function T3RaceTypeProfitability({ results }: { results: RaceTypeReturns }) {
   return (
-    <details className="mt-4">
+    <details className="mt-4 border border-slate-200 bg-slate-50 p-3">
       <summary className="cursor-pointer font-semibold">T3 profitability by race type (exploratory)</summary>
       <p className="mt-2 text-sm text-slate-600">
         Same matched T3 bets as the combined table. Unknown means the source has no explicit handicap classification.
@@ -289,9 +298,9 @@ export function SupplementaryProfitability({ data }: { data: ReturnType<typeof s
   </section>;
 }
 
-async function loadMonitor() {
+export const loadHurdleMarketOffsetMonitor = cache(async () => {
   try {
-    const ledger = await loadTissueGeneration();
+    const ledger = await readResearchTissue();
     const captures: Map<string, GenerationRace> = selectFrozenCaptures(ledger.races);
     const books = [...captures.values()].sort((a, b) => a.scheduledOff.localeCompare(b.scheduledOff));
     try {
@@ -311,10 +320,10 @@ async function loadMonitor() {
     console.error("Hurdle market-offset capture evidence unavailable", error);
     return null;
   }
-}
+});
 
 export async function HurdleMarketOffsetMonitor({ params }: { params: URLSearchParams }) {
-  const data = await loadMonitor();
+  const data = await loadHurdleMarketOffsetMonitor();
   if (!data) {
     return <section className="my-6 border border-slate-200 bg-white p-5">
       <h2 className="text-xl font-semibold">Hurdle market-offset experiment</h2>
@@ -353,13 +362,9 @@ export async function HurdleMarketOffsetMonitor({ params }: { params: URLSearchP
         Cumulative results pause at the first unresolved race in the evaluation order.
       </p>}
       {report?.scores ? <div className="mt-5">
-        <p className="mb-2 text-sm text-slate-600">
-          £1 at the captured quote. Brier and log loss score the full field.
-          {report.complete ? " The first 150 qualifying races are complete." : " Interim results from the verified chronological cohort."}
-        </p>
+        <CumulativeResults scores={report.scores as Record<Forecast, SettledScore>} complete={report.complete} />
         {report.profitability && <RankProfitability results={report.profitability as Record<typeof profitabilityKeys[number], RankReturns[]>} />}
         {report.t3ByRaceType && <T3RaceTypeProfitability results={report.t3ByRaceType as RaceTypeReturns} />}
-        <CumulativeResults scores={report.scores as Record<Forecast, SettledScore>} />
       </div> : report && <p className="mt-3 text-sm text-slate-600">No qualifying races have settled into the evaluation cohort.</p>}
       {date && <FormalValueSelections
         date={date}

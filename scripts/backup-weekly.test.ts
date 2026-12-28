@@ -179,6 +179,14 @@ test("dry run validates without writes or dump", async () => {
 });
 test("complete archive, extracted checksums, offsite copy, and no overwrite", async () => {
   const root = await fixture();
+  const highlightFilename = "daily-research-highlights/2026-11-22.json";
+  const highlight = JSON.stringify({ date: "2026-11-22", through: "2026-11-21", frozenAt: "2026-11-22T08:00:00.000Z",
+    unavailable: [], systems: [], picks: [] });
+  await mkdir(join(root, "data/research/daily-research-highlights"));
+  await writeFile(join(root, "data/research", highlightFilename), highlight);
+  await mkdir(join(root, "data/research/daily-research-highlights/.freeze-interrupted"));
+  await mkdir(join(root, "src/app/racing/research"), { recursive: true });
+  await writeFile(join(root, "src/app/racing/research/daily-research-highlight-store.ts"), "snapshot store fixture");
   const shadowDirectory = join(root, "data/research/chase-speed-reliability-shadow-v1");
   await writeFile(join(shadowDirectory, "frozen.json"), '{"cohort":"primary","runners":[]}\n');
   await writeFile(join(shadowDirectory, "incomplete.tmp"), "incomplete");
@@ -212,7 +220,8 @@ test("complete archive, extracted checksums, offsite copy, and no overwrite", as
   await mkdir(offsite);
   const options = { root, env: { ...env, RACING_BACKUP_OFFSITE_DIR: offsite }, now: new Date("2026-11-22T16:00:00Z"), run: runner };
   const result = (await createWeeklyBackup(options))!;
-  assert.equal(result.manifest.totalTrackerCount, BACKUP_TRACKERS_V8.length + 1);
+  assert.equal(result.manifest.totalTrackerCount, BACKUP_TRACKERS_V8.length + 2);
+  assert.ok(result.manifest.trackers.some(t => t.filename === highlightFilename));
   assert.ok(result.manifest.trackers.some(t => t.filename === "chase-speed-reliability-shadow-v1/frozen.json"));
   assert.equal((await stat(result.archivePath)).mode & 0o777, 0o600);
   assert.equal(result.offsiteStatus, "COPIED");
@@ -222,6 +231,11 @@ test("complete archive, extracted checksums, offsite copy, and no overwrite", as
   await runner("tar", ["-xzf", result.archivePath, "-C", extracted]);
   const directory = join(extracted, backupName(options.now));
   await verifyExtracted(directory, result.manifest);
+  const recoveredHighlight = join(directory, "research", highlightFilename);
+  assert.equal(await readFile(recoveredHighlight, "utf8"), highlight);
+  await writeFile(recoveredHighlight, highlight + " ");
+  await assert.rejects(verifyExtracted(directory, result.manifest), /Backup checksum mismatch: .*daily-research-highlights/);
+  await writeFile(recoveredHighlight, highlight);
   assert.equal(result.manifest.backupVersion, 8);
   assert.equal(await readFile(join(directory, "research", sameOrFilename), "utf8"), populatedSameOr);
   for (const filename of [sameOrWriter, ...AW_SAME_OR_RECOVERY_SOURCES]) {

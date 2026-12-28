@@ -3,6 +3,7 @@ import { test } from "node:test";
 import type { DbRace } from "../../../../scripts/build-full-history-profitability";
 import { assessFrozenCaptures } from "../../../../data/research/hurdle-market-offset-experiment-v1/evaluation.mjs";
 import type { GenerationRace } from "@/lib/racing/tissue-generation-forward";
+import { formalValueReport } from "./hurdle-formal-value";
 import { supplementaryProfitability } from "./hurdle-offset-profitability";
 
 function race(id: string, time: string) {
@@ -94,4 +95,17 @@ test("the supplement continues after the original 150-race tranche closes", () =
   assert.equal(original.complete, true);
   assert.equal(supplement.cohorts[1].races, 151);
   assert.equal(supplement.audit.at(-1)?.originalStatus, "After the original 150-race tranche");
+});
+
+test("formal V5 value exposes the frozen nomination even when it is outside T1–T3", () => {
+  const { book } = race("formal-value", "12:30");
+  book.runners.forEach((runner, i) => {
+    runner.probability = [0.27, 0.25, 0.245, 0.235][i];
+    runner.capturedPrice = [2, 2, 3, 21][i];
+  });
+  const [report] = formalValueReport([book], new Map(), []);
+  const v5 = report.picks.find(pick => pick.forecast === "v5");
+  assert.equal(v5?.runnerId, book.runners[3].runnerId);
+  assert.equal(v5.rank, 4);
+  assert.equal(v5.status, "Result pending");
 });

@@ -3,6 +3,7 @@ import { PurpleSelectionMonitor } from "./purple-selection-monitor";
 import { SpecialistFour } from "./specialist-four";
 import { TissueProbabilityV5 } from "./tissue-probability-v5";
 import { HurdleMarketOffsetMonitor } from "./hurdle-market-offset-monitor";
+import { CurrentResearchSystems } from "./current-research-systems";
 import Link from "next/link";
 import { Suspense } from "react";
 import { SpecialistSelections } from "./specialist-selections";
@@ -142,6 +143,9 @@ export default async function ResearchPage({
           </nav>
         </header>
 
+        <Suspense fallback={<p className="mb-6 text-sm text-slate-600">Loading current research systems…</p>}>
+          <CurrentResearchSystems />
+        </Suspense>
         <Suspense fallback={<p className="my-6 text-sm text-slate-600">Loading purple selection profitability…</p>}>
           <PurpleSelectionMonitor />
         </Suspense>

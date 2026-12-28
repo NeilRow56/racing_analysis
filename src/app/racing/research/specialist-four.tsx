@@ -1,14 +1,15 @@
 import { readFile } from "node:fs/promises";
 import { homedir } from "node:os";
 import { join } from "node:path";
+import { cache } from "react";
 
 type Return = { bets: number; pl: number; roi: number | null };
 type Performance = { bets: number; wins: number; longest: number; strike: number | null; captured: Return; sp: Return };
 type RuleComparison = Performance & { selections: number; pending: number };
 type DecisionPolicy = { id: string; effectiveAt: string };
 type Race = { id: string; course: string; off: string; generatedAt?: string; previewAt?: string; capturedAt?: string; decisionPolicy?: DecisionPolicy;
-  rules?: { id: string; horse: string | null; status: string; price?: number; above25To1?: boolean; excludedByCap?: boolean; missing?: string[]; reason?: string;
-    result?: { state: string; capturedProfit: number | null; spProfit: number | null } | null }[] };
+  rules?: { id: string; horse: string | null; status: string; runner?: string; label?: string; price?: number; above25To1?: boolean; excludedByCap?: boolean; missing?: string[]; reason?: string;
+    result?: { state: string; capturedProfit: number | null; spProfit: number | null; stake?: number; settledAt?: string; resultFetchedAt?: string } | null }[] };
 type Cohorts = { all: Performance; upTo25To1: Performance };
 type Results = { combined: Cohorts; individual: Record<string, Cohorts> };
 type CoverageIssue = { provider: string; course?: string; off?: string; reason: string };
@@ -31,7 +32,7 @@ type PaperView = {
     captured: PaperReturn; sp: PaperReturn;
   }>;
 };
-type FourView = { armed: string[]; date: string; updatedAt?: string; sourceStatus: string; settlement: string; decisions: Race[]; previews: Race[];
+type FourView = { armed: string[]; date: string; updatedAt?: string; sourceStatus: string; settlement: string; decisions: Race[]; previews: Race[]; schedule?: Race[];
   upcoming: Race[]; pricePolicy?: { id: string; effectiveAt: string }; decisionPolicy?: DecisionPolicy; morningResults?: Results;
   comparison?: Record<string, RuleComparison>; coverage?: Coverage;
   geography?: Record<string, GeographyRow[]>; speedAvailability?: SpeedRow[]; goingShadow?: GoingShadow;
@@ -257,13 +258,18 @@ function SpeedAvailability({ rows }: { rows: SpeedRow[] }) {
   </div>;
 }
 
-export async function SpecialistFour() {
+export const loadSpecialistFourView = cache(async () => {
   const path = process.env.SPECIALIST_FOUR_VIEW ?? join(homedir(), "Library", "Application Support", "RacingAnalysisSpecialistFour", "view.json");
   let view: FourView | null = null;
   try { view = JSON.parse(await readFile(path, "utf8")) as FourView; }
   catch (error) {
     if ((error as NodeJS.ErrnoException).code !== "ENOENT") console.error("Four Specialist Systems view unavailable", error);
   }
+  return view;
+});
+
+export async function SpecialistFour() {
+  const view = await loadSpecialistFourView();
   const now = new Date();
   const today = view?.date === dateKey.format(now) ? view : null;
   const morningActive = view?.decisionPolicy && Date.parse(view.decisionPolicy.effectiveAt) <= now.getTime();

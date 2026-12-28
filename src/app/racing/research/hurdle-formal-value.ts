@@ -42,7 +42,7 @@ export function formalValueReport(
       const sp = starter?.sp ?? null;
       const credit = starter?.credit ?? 0;
       return [{
-        forecast, horse: runner.horseName, rank: runner.rank, raceType, month: book.raceDate.slice(0, 7),
+        forecast, runnerId: runner.runnerId, horse: runner.horseName, rank: runner.rank, raceType, month: book.raceDate.slice(0, 7),
         originalProbability: probabilities.original[index] as number, v5Probability: probabilities.v5[index] as number,
         expectedReturn: calculateValueMetrics(probabilities[forecast][index], capture, probabilities.market[index]).expectedReturn,
         capture, sp, credit, refund, status, spProfit: refund ? 0 : sp === null ? null : sp * credit - 1,

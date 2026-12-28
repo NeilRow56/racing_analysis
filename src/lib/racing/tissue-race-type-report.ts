@@ -13,14 +13,19 @@ export async function loadTissueRaceTypes(raceIds: readonly string[]): Promise<M
   const { client } = createDbConnection();
   try {
     const rows = await client.begin("read only", query => query<{ raceId: string; flags: boolean[] }[]>`
-      select r.id as "raceId", array_agg((summary ->> 'has_handicap')::boolean) as flags
+      select r.id as "raceId", array_agg((e.summary ->> 'has_handicap')::boolean) as flags
       from races r
-      join source_imports si on si.source = r.source and si.source_id = r.source_id
-        and si.source_type in ('racecard-next-data', 'full-result-next-data')
-      cross join lateral (select si.payload #> '{props,pageProps,race,race_summary}' as summary) evidence
+      cross join (values ('racecard-next-data'), ('full-result-next-data')) as kind(name)
+      cross join lateral (
+        select si.payload #> '{props,pageProps,race,race_summary}' as summary
+        from source_imports si
+        where si.source = r.source and si.source_id = r.source_id and si.source_type = kind.name
+        -- Each import key is unique. Probe the index before reading the large JSON payload.
+        limit 1
+      ) e
       where r.source = 'sporting_life' and r.id in ${query(ids)}
-        and summary #>> '{race_summary_reference,id}' = r.source_id
-        and jsonb_typeof(summary -> 'has_handicap') = 'boolean'
+        and e.summary #>> '{race_summary_reference,id}' = r.source_id
+        and jsonb_typeof(e.summary -> 'has_handicap') = 'boolean'
       group by r.id
     `);
     return new Map(rows.map(({ raceId, flags }) => [raceId,

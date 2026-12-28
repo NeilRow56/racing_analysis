@@ -31,14 +31,14 @@ function subscribeToPreferredSystem(listener: () => void) {
   };
 }
 
-export function DailySelectionSchedule({ rows, date, errors }: { rows: ScheduleRow[]; date: string; errors: string[] }) {
+export function DailySelectionSchedule({ rows, date, errors, performanceThrough }: { rows: ScheduleRow[]; date: string; errors: string[]; performanceThrough?: string }) {
   const [discipline, setDiscipline] = useState("");
   const [raceType, setRaceType] = useState("");
   const [systemOverride, setSystemOverride] = useState<string | null>(null);
   const [preferenceError, setPreferenceError] = useState(false);
   const [highlightsOnly, setHighlightsOnly] = useState(false);
   const preferredSystem = useSyncExternalStore(subscribeToPreferredSystem, readPreferredSystem, () => "");
-  const systems = [...new Set(rows.flatMap(row => row.badges.map(badge => badge.system)))].sort();
+  const systems = [...new Set(rows.flatMap(row => [...row.badges.map(badge => badge.system), ...(row.researchHighlights ?? [])]))].sort();
   const system = systemOverride ?? (systems.includes(preferredSystem) ? preferredSystem : "");
   const visible = filterSchedule(rows, { discipline, raceType, system, highlightsOnly });
 
@@ -98,8 +98,9 @@ export function DailySelectionSchedule({ rows, date, errors }: { rows: ScheduleR
       </div>
     </div>
     {preferredSystem && <p className="mb-2 text-sm text-slate-600">Preferred system: {preferredSystem}</p>}
-    {visible.some(row => row.badges.some(badge => badge.highlight === "Historical course")) &&
-      <p className="mb-2 text-sm text-slate-600">Historical course marks retrospective research on the course, race type and rank.</p>}
+    <p className="mb-2 text-sm text-slate-600">{performanceThrough
+      ? <>Research highlights use the frozen Top Six and verified performance through race date <time dateTime={performanceThrough}>{performanceThrough}</time>. For research review only.</>
+      : "No frozen Top Six highlight snapshot is available for this date."}</p>
     {preferenceError && <p role="status" className="mb-2 text-sm text-amber-800">Browser storage is unavailable.</p>}
     {errors.length > 0 && <p role="status" className="mb-2 text-sm text-amber-800">Stored records unavailable for {errors.join(", ")}.</p>}
     {visible.length ? <div className="overflow-x-auto">
@@ -120,16 +121,18 @@ export function DailySelectionSchedule({ rows, date, errors }: { rows: ScheduleR
           return <tr key={JSON.stringify([row.raceId, row.runnerId])} className={rowClass}>
             <td className="whitespace-nowrap px-2 py-2 font-medium tabular-nums">{clock.format(new Date(row.off))} {row.course}</td>
             <td className="whitespace-nowrap px-2 py-2">{row.family} <TissueRaceTypeBadge type={row.raceType} /></td>
-            <td className="px-2 py-2 font-medium">{row.horse}</td>
+            <td className="px-2 py-2 font-medium">
+              {row.horse}
+              {!!row.researchHighlights?.length && <details className="mt-1 text-xs">
+                <summary className="inline-flex cursor-pointer items-center rounded-full border border-purple-200 bg-purple-50 px-1.5 py-0.5 font-semibold text-purple-800"
+                  title={row.researchHighlights.join(", ")}>Research highlight</summary>
+                <ul className="mt-1 space-y-0.5">{row.researchHighlights.map(label => <li key={label}>{label}</li>)}</ul>
+              </details>}
+            </td>
             <td className="px-2 py-2"><ul className="flex flex-wrap gap-1.5">{row.badges.map(badge =>
               <li key={JSON.stringify(badge)} className="rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5">
                 <span className="text-xs text-slate-600">{badge.category} · </span>{badge.system}
                 {badge.rank != null ? <> · R{badge.rank}</> : null}
-                {badge.highlight && <span
-                  title={badge.highlight === "Historical course" ? "Retrospective course and rank research" : undefined}
-                  className="ml-1 inline-flex items-center gap-1 rounded-full border border-purple-200 bg-purple-50 px-1.5 py-0.5 text-xs font-semibold text-purple-800">
-                  <span aria-hidden="true">★</span> {badge.highlight}
-                </span>}
                 {badge.price != null ? <> · {badge.price.toFixed(2)}</> : null}
               </li>)}</ul></td>
             <td className={`whitespace-nowrap px-2 py-2 tabular-nums ${state === "loss" ? "text-red-700" : ""}`}>

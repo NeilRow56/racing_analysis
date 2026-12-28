@@ -1,5 +1,6 @@
+import { readResearchChaseOffset } from "./research-report-ledgers";
 import {
-  CHASE_OFFSET_START, CHASE_OFFSET_TARGET, chaseOffsetMethods, loadChaseOffset, type ChaseOffsetRace,
+  CHASE_OFFSET_START, CHASE_OFFSET_TARGET, chaseOffsetMethods, type ChaseOffsetRace,
 } from "@/lib/racing/chase-market-offset";
 import { chaseOffsetTicket, matchedChaseOffset, summarizeChaseOffset } from "@/lib/racing/chase-market-offset-report";
 import { getLocalRacingDate } from "@/lib/racing/todays-racing";
@@ -42,7 +43,7 @@ function Returns({ races, title }: { races: readonly ChaseOffsetRace[]; title: s
 
 export async function ChaseMarketOffsetMonitor() {
   let data;
-  try { data = await loadChaseOffset(); }
+  try { data = await readResearchChaseOffset(); }
   catch (error) { console.error("Chase Market Offset research ledger unavailable", error); }
   const races = data?.races.filter(r => r.status === "nominated") ?? [];
   const excluded = data?.races.filter(r => r.status === "excluded") ?? [];

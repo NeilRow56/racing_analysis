@@ -1,3 +1,4 @@
+import { DAILY_RESEARCH_HIGHLIGHTS_DIRECTORY, readSnapshot } from "../src/app/racing/research/daily-research-highlight-store";
 import { execFile, spawn } from "node:child_process";
 import { createHash } from "node:crypto";
 import { createReadStream, constants } from "node:fs";
@@ -121,7 +122,27 @@ const prospectivePolicyValidators = new Map<string, (path: string) => Promise<un
   [PROSPECTIVE_POLICY_BACKUP_TRACKERS[3][0], loadHurdleT2Filter],
 ]);
 
+const dailyHighlightStore = "src/app/racing/research/daily-research-highlight-store.ts";
+const dailyHighlightDate = /^\d{4}-\d{2}-\d{2}\.json$/;
+
+async function dailyHighlightTrackers(researchRoot: string) {
+  try {
+    const entries = await readdir(join(researchRoot, DAILY_RESEARCH_HIGHLIGHTS_DIRECTORY), { withFileTypes: true });
+    return entries.filter(entry => entry.isFile() && dailyHighlightDate.test(entry.name)).map(entry => entry.name).sort()
+      .map(name => [`${DAILY_RESEARCH_HIGHLIGHTS_DIRECTORY}/${name}`, dailyHighlightStore] as const);
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === "ENOENT") return [];
+    throw error;
+  }
+}
+
 async function validateActiveLedger(path: string, filename: string) {
+  if (filename.startsWith(`${DAILY_RESEARCH_HIGHLIGHTS_DIRECTORY}/`)) {
+    const snapshot = await readSnapshot(path);
+    if (!snapshot || filename !== `${DAILY_RESEARCH_HIGHLIGHTS_DIRECTORY}/${snapshot.date}.json`) {
+      throw new Error(`Daily research highlight snapshot date mismatch: ${filename}`);
+    }
+  }
   const validatePolicy = prospectivePolicyValidators.get(filename);
   if (validatePolicy && !await validatePolicy(path)) throw new Error(`Required tracker missing or unreadable: ${filename}`);
   const successor = filename.startsWith(SUCCESSOR_ROOT.replace("data/research/", "") + "/");
@@ -508,7 +529,7 @@ export async function createWeeklyBackup(options: WeeklyBackupOptions = {}) {
   const researchRoot = join(root, "data/research");
   const trainerTrackers = (await trainerTrackerNames(researchRoot)).map(name => [`${trainerDirectory}/${name}`, trainerSource] as const);
   await verifyTrainerTrackers(researchRoot, trainerTrackers.map(([filename]) => filename));
-  const trackers = await Promise.all([...BACKUP_TRACKERS_V8, ...shadowTrackers, ...extraTrackers, ...trainerTrackers,
+  const trackers = await Promise.all([...BACKUP_TRACKERS_V8, ...shadowTrackers, ...extraTrackers, ...trainerTrackers, ...await dailyHighlightTrackers(researchRoot),
     ...(successors.length ? [
       ["aw-t1-price-band-switch-v1.json", "src/lib/racing/aw-price-band-shadow.ts"],
       ["chase-t2-comment-reduced-v1.json", "src/lib/racing/chase-comment-shadow.ts"],
