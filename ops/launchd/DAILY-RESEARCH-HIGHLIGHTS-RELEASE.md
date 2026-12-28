@@ -5,7 +5,7 @@ This candidate adds a reporting preflight to the existing protected collection c
 ## Before approval
 
 - Verify the candidate patch against the protected source with `git apply --check ops/launchd/daily-research-highlight-integration.patch`. The working tree deliberately retains the original protected file.
-- Review the pinned `scripts/local-automation.ts` change through the approved source/epoch release procedure. The active manifest verifies the original bytes. Applying the patch to that checkout without an approved compatible pin would fail integrity checks.
+- Review the pinned `scripts/local-automation.ts` change through the approved source/epoch release procedure. The active manifest verifies the original bytes. The hook carries a type-only dependency on the freeze entry point so the successor pins the child code and its transitive local dependencies. Applying the patch to that checkout without an approved compatible pin would fail integrity checks.
 - Use an idle release window before 08:00 London time. Preserve the installed collection plist, original source revision and active pin configuration as the rollback baseline. Inspect the existing lease and journal using the status command.
 - Rehearse using isolated files and dummy commands. Use `bun test ./scripts/research-highlight-morning-hook.test.ts ./scripts/local-automation.test.ts` and the weekly backup archive test. Do not run an actual collection or settlement as a probe.
 
@@ -19,7 +19,7 @@ This candidate adds a reporting preflight to the existing protected collection c
 ## Rollback
 
 1. Wait for an idle interval. Restore the saved collection plist with the feature switch absent and `RunAtLoad` false. Validate the plist and compare its calendar entries to the saved baseline. Boot out and bootstrap only the collection job. This restores the original command path under the same installed source revision.
-2. For a source rollback as well, restore the original protected executable and its corresponding approved source-pin configuration together, as directed by the release procedure. In a candidate checkout, `git apply -R --check ops/launchd/daily-research-highlight-integration.patch` verifies the patch can be reversed. Verify the restored file hash against the pre-release copy.
+2. Before activation, the candidate patch is reversible. Use `git apply -R --check ops/launchd/daily-research-highlight-integration.patch` in the candidate and verify the restored file against the pre-release copy. After a successor is active, a source rollback requires a further approved forward-only successor pinning the prior source. Preserve all intervening manifests, ledger bindings and pending settlements.
 3. Preserve the daily snapshots, weekly backup inventory, journal and leases. Let the next scheduled trigger run normally. Monitor status without replaying any attempted morning. If the user-facing badge rendering also needs rolling back, restore the previously approved application release independently.
 
 ## Snapshot recovery

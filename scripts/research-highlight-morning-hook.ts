@@ -1,3 +1,4 @@
+export type { DailyResearchFreezeSource } from "./freeze-daily-research-highlights";
 import type { Command, CommandResult } from "./local-automation";
 
 type Run = (command: Command) => Promise<CommandResult>;
