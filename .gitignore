@@ -128,3 +128,18 @@ data/research/backtest-cache/
 /data/research/purple-aw-chase-profitability-review-2026-12-23/provenance.json
 /data/research/stamina-ground-handicap-jumps-2026-12-22/SHA256SUMS
 /data/research/stamina-ground-handicap-jumps-2026-12-22/run-manifest.json
+
+# December 27 study exports retained in the verified local recovery archive
+/data/research/aw-probability-feasibility-2026-12-27/*.csv
+/data/research/aw-probability-feasibility-2026-12-27/development-freeze.json
+/data/research/external-tipster-pattern-study-2026-12-27/*.csv
+/data/research/external-tipster-pattern-study-2026-12-27/provenance.json
+/data/research/hurdle-v5-interim-diagnostic-2026-12-27/*.csv
+/data/research/hurdle-v5-interim-diagnostic-2026-12-27/production-reconciliation.json
+/data/research/independent-tipster-comparison-2026-12-27/*.csv
+/data/research/independent-tipster-comparison-2026-12-27/provenance.json
+/data/research/long-priced-tipster-comparison-2026-12-27/*.csv
+/data/research/long-priced-tipster-comparison-2026-12-27/provenance.json
+
+# Operational daily snapshots are inventoried by the weekly backup
+/data/research/daily-research-highlights/
