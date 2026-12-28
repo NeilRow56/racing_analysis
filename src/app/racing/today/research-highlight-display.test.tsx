@@ -4,7 +4,8 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { appendDailyResearchPicks, buildDailyResearchSnapshot } from "../research/daily-research-highlights";
 import type { SystemCohort } from "../research/research-system-rankings";
 import { DailySelectionSchedule } from "./daily-selection-schedule";
-import { applyResearchHighlights } from "./research-highlight-display";
+import type { ScheduleRow } from "./selection-schedule-data";
+import { applyResearchHighlights, loadResearchHighlightDisplay } from "./research-highlight-display";
 
 const date = "2026-12-27";
 const at = date + "T08:00:00.000Z";
@@ -54,4 +55,47 @@ test("a verified non-handicap racecard does not display a handicap-only badge", 
   const [nonHandicap] = applyResearchHighlights([{ ...row, raceType: "Non-handicap" }], snapshot);
   assert.deepEqual(nonHandicap.researchHighlights, []);
   assert.equal(snapshot.picks[0].runnerId, "T2");
+});
+
+const guardedDate = "2026-12-29";
+const legacyRow: ScheduleRow = {
+  raceId: "handicap", runnerId: "T2", course: "Fixture", off: guardedDate + "T13:30:00Z",
+  family: "CHASE", raceType: "Handicap", horse: "Existing pick",
+  badges: [{ system: "Original Chase T2", category: "Ranking", rank: 2, highlight: "Preferred selection" }],
+};
+const guardedSnapshot = appendDailyResearchPicks(
+  buildDailyResearchSnapshot(guardedDate, guardedDate + "T08:00:00Z", [chase], []),
+  [{ ...chase, tickets: [{ ...ticket, date: guardedDate }] }],
+);
+
+test("pre-cutover dates preserve legacy badges and never read or create a snapshot", async () => {
+  for (const historicalDate of ["2026-12-26", "2026-12-28"]) {
+    const { rows, performanceThrough } = await loadResearchHighlightDisplay(historicalDate, [legacyRow], async () => {
+      assert.fail("Pre-cutover snapshot lookup");
+    });
+    assert.deepEqual(rows, [legacyRow]);
+    assert.equal(performanceThrough, undefined);
+    assert.match(renderToStaticMarkup(<DailySelectionSchedule rows={rows} date={historicalDate} errors={[]} />), /Preferred selection/);
+  }
+});
+
+test("missing, invalid, and failed snapshots retain the legacy highlighting", async () => {
+  for (const read of [
+    async () => null,
+    async () => ({ ...guardedSnapshot, date: "2026-12-30" }),
+    async () => ({ ...guardedSnapshot, frozenAt: "invalid" }),
+    async () => { throw new Error("read failure"); },
+  ]) {
+    const result = await loadResearchHighlightDisplay(guardedDate, [legacyRow], read);
+    assert.deepEqual(result.rows, [legacyRow]);
+    assert.equal(result.performanceThrough, undefined);
+  }
+});
+
+test("a valid same-day snapshot replaces the legacy marks and leaves nomination data intact", async () => {
+  const dateSnapshot = await loadResearchHighlightDisplay(guardedDate, [legacyRow], async () => guardedSnapshot);
+  assert.equal(dateSnapshot.performanceThrough, "2026-12-28");
+  assert.deepEqual(dateSnapshot.rows[0].researchHighlights, ["Original Chase T2"]);
+  assert.equal(dateSnapshot.rows[0].badges[0].highlight, undefined);
+  assert.equal(legacyRow.badges[0].highlight, "Preferred selection");
 });

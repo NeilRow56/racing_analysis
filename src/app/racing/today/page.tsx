@@ -88,7 +88,7 @@ import { loadTissueRaceTypes, type TissueRaceType } from "@/lib/racing/tissue-ra
 import { TissueRaceTypeBadge, TissueRaceTypeLegend } from "../tissue-race-type-badge";
 import { buildTissueDailyWatchList, formatTissueDailyWatchList } from "@/lib/racing/tissue-daily-watch-list";
 import { loadDailyResearchHighlights } from "../research/daily-research-highlights";
-import { applyResearchHighlights } from "./research-highlight-display";
+import { loadResearchHighlightDisplay } from "./research-highlight-display";
 import { DailySelectionSchedule } from "./daily-selection-schedule";
 import { loadDailySchedule } from "./selection-schedule-data";
 import { isLiveRunnerEligible } from "@/lib/racing/live-runner-eligibility";
@@ -217,11 +217,7 @@ async function renderTodaysRacingPage({ searchParams }: PageProps, operationalAv
       return { rows: [], errors: ["Daily Selection Schedule"] };
     });
 
-    const highlightSnapshot = await loadDailyResearchHighlights(raceDate).catch((error: unknown) => {
-      console.error("Daily research highlight snapshot unavailable", error);
-      return null;
-    });
-    const displayedSchedule = applyResearchHighlights(schedule.rows, highlightSnapshot);
+    const displayedSchedule = await loadResearchHighlightDisplay(raceDate, schedule.rows, loadDailyResearchHighlights);
 
     return profileSync("today.final_page_data", () => (
       <main className="min-h-full bg-stone-50 px-4 py-8 text-slate-950 sm:px-6 lg:px-8">
@@ -261,7 +257,7 @@ async function renderTodaysRacingPage({ searchParams }: PageProps, operationalAv
             </form>
           </div>
 
-          <DailySelectionSchedule date={raceDate} rows={displayedSchedule} errors={schedule.errors} performanceThrough={highlightSnapshot?.through} />
+          <DailySelectionSchedule date={raceDate} rows={displayedSchedule.rows} errors={schedule.errors} performanceThrough={displayedSchedule.performanceThrough} />
 
           <WatchList
             date={new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/London" }).format(new Date(`${raceDate}T12:00:00Z`))}

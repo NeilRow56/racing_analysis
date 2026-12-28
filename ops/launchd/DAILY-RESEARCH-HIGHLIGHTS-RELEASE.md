@@ -11,6 +11,8 @@ This candidate adds a reporting preflight to the existing protected collection c
 
 ## After separate publication approval
 
+The release guard starts on 29 December 2026. Earlier dates and dates without a validated snapshot render the existing legacy highlights. The guard never opens or creates a snapshot for earlier dates.
+
 1. Apply the reviewed integration patch to the release candidate and complete the approved source-pin transition before loading the new collection job. Confirm the active release passes its integrity check. Keep the settlement job on its existing configuration.
 2. In a copy of the installed **collection** plist, set `EnvironmentVariables:RACING_DAILY_HIGHLIGHTS` to `1` and keep `RunAtLoad` false. Compare the label, command, working directory and all calendar entries with the installed version. Validate with `plutil -lint`.
 3. While idle, boot out the collection job, install the validated copy and bootstrap that same job. Use the existing status command to verify registration. Wait for its next normal scheduled trigger. Keep journal and lock files.

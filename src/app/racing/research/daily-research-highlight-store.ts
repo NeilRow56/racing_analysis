@@ -18,6 +18,7 @@ export const snapshotSchema = z.object({
 });
 export type DailyResearchSnapshot = z.infer<typeof snapshotSchema>;
 
+export const FIRST_TOP_SIX_RACE_DATE = "2026-12-29";
 export const DAILY_RESEARCH_HIGHLIGHTS_DIRECTORY = "daily-research-highlights";
 export const dailySnapshotPath = (date: string) => join("data/research", DAILY_RESEARCH_HIGHLIGHTS_DIRECTORY, `${z.iso.date().parse(date)}.json`);
 

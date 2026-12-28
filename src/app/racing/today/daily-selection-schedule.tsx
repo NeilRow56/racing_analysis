@@ -98,9 +98,11 @@ export function DailySelectionSchedule({ rows, date, errors, performanceThrough 
       </div>
     </div>
     {preferredSystem && <p className="mb-2 text-sm text-slate-600">Preferred system: {preferredSystem}</p>}
-    <p className="mb-2 text-sm text-slate-600">{performanceThrough
-      ? <>Research highlights use the frozen Top Six and verified performance through race date <time dateTime={performanceThrough}>{performanceThrough}</time>. For research review only.</>
-      : "No frozen Top Six highlight snapshot is available for this date."}</p>
+    {performanceThrough && <p className="mb-2 text-sm text-slate-600">
+      Research highlights use the frozen Top Six and verified performance through race date <time dateTime={performanceThrough}>{performanceThrough}</time>. For research review only.
+    </p>}
+    {!performanceThrough && visible.some(row => row.badges.some(badge => badge.highlight === "Historical course")) &&
+      <p className="mb-2 text-sm text-slate-600">Historical course marks retrospective research on the course, race type and rank.</p>}
     {preferenceError && <p role="status" className="mb-2 text-sm text-amber-800">Browser storage is unavailable.</p>}
     {errors.length > 0 && <p role="status" className="mb-2 text-sm text-amber-800">Stored records unavailable for {errors.join(", ")}.</p>}
     {visible.length ? <div className="overflow-x-auto">
@@ -133,6 +135,11 @@ export function DailySelectionSchedule({ rows, date, errors, performanceThrough 
               <li key={JSON.stringify(badge)} className="rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5">
                 <span className="text-xs text-slate-600">{badge.category} · </span>{badge.system}
                 {badge.rank != null ? <> · R{badge.rank}</> : null}
+                {badge.highlight && <span
+                  title={badge.highlight === "Historical course" ? "Retrospective course and rank research" : undefined}
+                  className="ml-1 inline-flex items-center gap-1 rounded-full border border-purple-200 bg-purple-50 px-1.5 py-0.5 text-xs font-semibold text-purple-800">
+                  <span aria-hidden="true">★</span> {badge.highlight}
+                </span>}
                 {badge.price != null ? <> · {badge.price.toFixed(2)}</> : null}
               </li>)}</ul></td>
             <td className={`whitespace-nowrap px-2 py-2 tabular-nums ${state === "loss" ? "text-red-700" : ""}`}>

@@ -1,4 +1,4 @@
-import { dailySnapshotPath, publishDailySnapshot, readSnapshot, snapshotSchema, type DailyResearchSnapshot } from "./daily-research-highlight-store";
+import { FIRST_TOP_SIX_RACE_DATE, dailySnapshotPath, publishDailySnapshot, readSnapshot, snapshotSchema, type DailyResearchSnapshot } from "./daily-research-highlight-store";
 export type { DailyResearchSnapshot } from "./daily-research-highlight-store";
 import { getLocalRacingDate } from "@/lib/racing/todays-racing";
 import { mutateFrozenJson } from "@/lib/racing/frozen-json-store";
@@ -38,7 +38,7 @@ export function appendDailyResearchPicks(snapshot: DailyResearchSnapshot, cohort
 }
 
 export async function freezeDailyResearchHighlights(date: string) {
-  if (date !== getLocalRacingDate()) throw new Error("Daily freeze requires the current London race date");
+  if (date < FIRST_TOP_SIX_RACE_DATE || date !== getLocalRacingDate()) throw new Error("Daily freeze requires the current London race date");
   const path = dailySnapshotPath(date);
   const existing = await readSnapshot(path);
   if (existing) return existing;
@@ -52,6 +52,7 @@ export async function freezeDailyResearchHighlights(date: string) {
 }
 
 export async function loadDailyResearchHighlights(date: string) {
+  if (date < FIRST_TOP_SIX_RACE_DATE) return null;
   const path = dailySnapshotPath(date);
   const existing = await readSnapshot(path);
   if (!existing || existing.date !== date) return null;

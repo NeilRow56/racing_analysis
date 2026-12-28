@@ -1,7 +1,8 @@
-import type { DailyResearchSnapshot } from "../research/daily-research-highlights";
+import { FIRST_TOP_SIX_RACE_DATE, snapshotSchema, type DailyResearchSnapshot } from "../research/daily-research-highlight-store";
 import type { ScheduleRow } from "./selection-schedule-data";
 
 export function applyResearchHighlights(rows: readonly ScheduleRow[], snapshot: DailyResearchSnapshot | null): ScheduleRow[] {
+  if (!snapshot) return [...rows];
   const key = (raceId: string, runnerId: string) => JSON.stringify([raceId, runnerId]);
   const byRunner = new Map(rows.map(row => [key(row.raceId, row.runnerId), {
     ...row, badges: row.badges.map(badge => {
@@ -10,7 +11,6 @@ export function applyResearchHighlights(rows: readonly ScheduleRow[], snapshot: 
       return displayed;
     }), researchHighlights: [] as string[],
   }]));
-  if (!snapshot) return [...byRunner.values()];
   const systems = new Map(snapshot.systems.map(system => [system.id, system]));
   for (const pick of snapshot.picks) {
     const system = systems.get(pick.systemId);
@@ -27,4 +27,22 @@ export function applyResearchHighlights(rows: readonly ScheduleRow[], snapshot: 
     if (row && !row.researchHighlights.includes(system.label)) row.researchHighlights.push(system.label);
   }
   return [...byRunner.values()].sort((a, b) => a.off.localeCompare(b.off) || a.course.localeCompare(b.course) || a.horse.localeCompare(b.horse));
+}
+
+export async function loadResearchHighlightDisplay(
+  date: string,
+  rows: readonly ScheduleRow[],
+  loadSnapshot: (date: string) => Promise<DailyResearchSnapshot | null>,
+) {
+  if (date >= FIRST_TOP_SIX_RACE_DATE) {
+    try {
+      const result = snapshotSchema.safeParse(await loadSnapshot(date));
+      if (result.success && result.data.date === date) {
+        return { rows: applyResearchHighlights(rows, result.data), performanceThrough: result.data.through };
+      }
+    } catch (error) {
+      console.error("Daily research highlight snapshot unavailable", error);
+    }
+  }
+  return { rows: [...rows] };
 }
