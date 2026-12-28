@@ -1,0 +1,36 @@
+--- scripts/backup-weekly.test.ts
++++ scripts/backup-weekly.test.ts
+@@ -173,0 +174,8 @@
++  const highlightFilename = "daily-research-highlights/2026-11-22.json";
++  const highlight = JSON.stringify({ date: "2026-11-22", through: "2026-11-21", frozenAt: "2026-11-22T08:00:00.000Z",
++    unavailable: [], systems: [], picks: [] });
++  await mkdir(join(root, "data/research/daily-research-highlights"));
++  await writeFile(join(root, "data/research", highlightFilename), highlight);
++  await mkdir(join(root, "data/research/daily-research-highlights/.freeze-interrupted"));
++  await mkdir(join(root, "src/app/racing/research"), { recursive: true });
++  await writeFile(join(root, "src/app/racing/research/daily-research-highlight-store.ts"), "snapshot store fixture");
+@@ -207 +215,2 @@
+-  assert.equal(result.manifest.totalTrackerCount, BACKUP_TRACKERS_V8.length + 1);
++  assert.equal(result.manifest.totalTrackerCount, BACKUP_TRACKERS_V8.length + 2);
++  assert.ok(result.manifest.trackers.some(t => t.filename === highlightFilename));
+@@ -216,0 +226,5 @@
++  const recoveredHighlight = join(directory, "research", highlightFilename);
++  assert.equal(await readFile(recoveredHighlight, "utf8"), highlight);
++  await writeFile(recoveredHighlight, highlight + " ");
++  await assert.rejects(verifyExtracted(directory, result.manifest), /Backup checksum mismatch: .*daily-research-highlights/);
++  await writeFile(recoveredHighlight, highlight);
+@@ -667,0 +682,8 @@
++  const snapshotFilename = "daily-research-highlights/2026-12-24.json";
++  const snapshotBytes = JSON.stringify({ date: "2026-12-24", through: "2026-12-23", frozenAt: "2026-12-24T08:00:00Z",
++    systems: [], unavailable: [], picks: [] });
++  await mkdir(join(root, "data/research/daily-research-highlights"));
++  await writeFile(join(root, "data/research", snapshotFilename), snapshotBytes);
++  const snapshotStore = join(root, "src/app/racing/research/daily-research-highlight-store.ts");
++  await mkdir(dirname(snapshotStore), { recursive: true });
++  await copyFile("src/app/racing/research/daily-research-highlight-store.ts", snapshotStore);
+@@ -701,0 +724,5 @@
++  const snapshotRestored = join(directory, "research", snapshotFilename);
++  assert.equal(await readFile(snapshotRestored, "utf8"), snapshotBytes);
++  await writeFile(snapshotRestored, snapshotBytes + " ");
++  await assert.rejects(verifyExtracted(directory, manifest), /checksum mismatch: .*daily-research-highlights/);
++  await writeFile(snapshotRestored, snapshotBytes);

@@ -1,0 +1,29 @@
+--- scripts/backup-weekly.ts
++++ scripts/backup-weekly.ts
+@@ -0,0 +1 @@
++import { DAILY_RESEARCH_HIGHLIGHTS_DIRECTORY, readSnapshot } from "../src/app/racing/research/daily-research-highlight-store";
+@@ -150,0 +152,14 @@
++const dailyHighlightStore = "src/app/racing/research/daily-research-highlight-store.ts";
++const dailyHighlightDate = /^\d{4}-\d{2}-\d{2}\.json$/;
++
++async function dailyHighlightTrackers(researchRoot: string) {
++  try {
++    const entries = await readdir(join(researchRoot, DAILY_RESEARCH_HIGHLIGHTS_DIRECTORY), { withFileTypes: true });
++    return entries.filter(entry => entry.isFile() && dailyHighlightDate.test(entry.name)).map(entry => entry.name).sort()
++      .map(name => [`${DAILY_RESEARCH_HIGHLIGHTS_DIRECTORY}/${name}`, dailyHighlightStore] as const);
++  } catch (error) {
++    if ((error as NodeJS.ErrnoException).code === "ENOENT") return [];
++    throw error;
++  }
++}
++
+@@ -151,0 +167,6 @@
++  if (filename.startsWith(`${DAILY_RESEARCH_HIGHLIGHTS_DIRECTORY}/`)) {
++    const snapshot = await readSnapshot(path);
++    if (!snapshot || filename !== `${DAILY_RESEARCH_HIGHLIGHTS_DIRECTORY}/${snapshot.date}.json`) {
++      throw new Error(`Daily research highlight snapshot date mismatch: ${filename}`);
++    }
++  }
+@@ -560 +581 @@
+-  const trackers = await Promise.all([...BACKUP_TRACKERS_V8, ...(options.developmentResearch ? [chaseOffsetTracker] : []), ...shadowTrackers, ...extraTrackers, ...trainerTrackers,
++  const trackers = await Promise.all([...BACKUP_TRACKERS_V8, ...(options.developmentResearch ? [chaseOffsetTracker] : []), ...shadowTrackers, ...extraTrackers, ...trainerTrackers, ...await dailyHighlightTrackers(researchRoot),
