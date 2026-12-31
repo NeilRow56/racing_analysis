@@ -1,3 +1,4 @@
+import { awProfitV1DisplayName, originalTissueDisplayName } from "./research-system-display-names";
 import { loadResearchVerifiedFinalSp, readResearchAwProfit, readResearchChaseOffset, readResearchTissue } from "./research-report-ledgers";
 import { AW_PROFIT_V1 } from "@/lib/racing/aw-profit-policy";
 import { chaseOffsetMethods } from "@/lib/racing/chase-market-offset";
@@ -11,7 +12,7 @@ import { formalValueReport } from "./hurdle-formal-value";
 import { loadHurdleMarketOffsetMonitor } from "./hurdle-market-offset-monitor";
 import { priceReturns } from "./hurdle-offset-profitability";
 import { loadPurpleSelectionReport, purpleStartDate } from "./purple-selection-report";
-import { families, rankResearchSystems, type Family, type Handicap, type SystemCohort, type Ticket } from "./research-system-rankings";
+import { rankResearchSystems, type Family, type Handicap, type SystemCohort, type Ticket } from "./research-system-rankings";
 import { loadSpecialistFourView } from "./specialist-four";
 import { getLocalRacingDate } from "@/lib/racing/todays-racing";
 
@@ -48,7 +49,7 @@ async function tissueCohorts(onlyDate?: string) {
       for (const rank of ranks) {
         for (const handicap of handicapGroups) {
           cohorts.push({ id: `${model}-${rank}-${handicap}`, method: `${model}-${rank}`, family, handicap,
-            label: `Original ${families[family]} Tissue ${model.split("_").at(-1)} T${rank}`,
+            label: originalTissueDisplayName(family, model, rank),
             href: `${forward}#tissue-performance`,
             tickets: modelPicks.filter(pick => pick.rank === rank && (handicap === "Both" || pick.type === handicap)) });
         }
@@ -63,7 +64,7 @@ async function awCohorts(): Promise<SystemCohort[]> {
   const ledger = await readResearchAwProfit();
   if (!ledger) throw new Error("AW Profit V1 ledger unavailable");
   return [{
-    id: AW_PROFIT_V1, label: "AW Profit V1 · recent-performance filter", family: "AW", handicap: "Both",
+    id: AW_PROFIT_V1, label: awProfitV1DisplayName, family: "AW", handicap: "Both",
     start: getLocalRacingDate(new Date(ledger.armedAt)), href: `${forward}#active-research-heading`,
     tickets: ledger.races.flatMap(race => {
       const runnerId = race.picks[AW_PROFIT_V1];

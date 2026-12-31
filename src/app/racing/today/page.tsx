@@ -257,7 +257,7 @@ async function renderTodaysRacingPage({ searchParams }: PageProps, operationalAv
             </form>
           </div>
 
-          <DailySelectionSchedule date={raceDate} rows={displayedSchedule.rows} errors={schedule.errors} performanceThrough={displayedSchedule.performanceThrough} />
+          <DailySelectionSchedule date={raceDate} rows={displayedSchedule.rows} errors={schedule.errors} badgeSource={displayedSchedule.badgeSource} />
 
           <WatchList
             date={new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/London" }).format(new Date(`${raceDate}T12:00:00Z`))}

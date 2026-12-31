@@ -143,3 +143,21 @@ data/research/backtest-cache/
 
 # Operational daily snapshots are inventoried by the weekly backup
 /data/research/daily-research-highlights/
+
+# Independent Market-based TPR prospective evidence
+/data/research/market-tpr-specialist-captures-v1/
+/data/research/market-tpr-specialist-rehearsal/
+/data/research/market-tpr-non-handicap-chase/
+/data/research/market-tpr-non-handicap-hurdle/
+/data/research/market-tpr-winter-supplement/
+/data/research/market-tpr-aw-non-handicap/
+/data/research/market-tpr-handicap-chase/
+/data/research/market-tpr-*-forward-v1.json
+/data/research/market-tpr-*-approved-from
+/data/research/market-tpr-rehearsal-read-root
+
+# Local database dumps and ad hoc checkpoints
+*.dump
+*.dump.gz
+*.sql.gz
+*.tmp

@@ -35,16 +35,18 @@ export function ResearchPageLayout({ date, daily, tissue, active, historical, se
             <button className={button} type="submit">Refresh</button>
           </form>
         </div>
+        <p className="mt-2 text-xs text-slate-600">Reporting period · race date <time dateTime={date}>{date}</time></p>
         {daily}
       </section>
 
       <section className="mt-6 border-t border-slate-200 pt-4" aria-labelledby="tissue-performance">
-        <h2 id="tissue-performance" className="text-lg font-semibold">Frozen Tissue Model Performance</h2>
+        <h2 id="tissue-performance" className="text-lg font-semibold">Original Tissue model performance</h2>
         {tissue}
       </section>
 
       <section className="mt-6 border-t border-slate-200 pt-4" aria-labelledby="active-research-heading">
         <h2 id="active-research-heading" className="text-lg font-semibold">Active prospective research</h2>
+        <p className="mt-2 text-xs text-slate-600">These are the existing prospective research systems. <Link className="underline" href="/racing/specialist-models">Market-based TPR specialist models</Link> have a separate dashboard.</p>
         {active}
         <details open={secondaryOpen || undefined} id="secondary-monitoring" className="mt-3">
           <summary className="cursor-pointer text-sm font-medium text-emerald-800">Secondary monitoring · Same-OR, ratings and OR + Best L3 Speed</summary>

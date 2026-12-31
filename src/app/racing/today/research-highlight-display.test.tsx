@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { renderToStaticMarkup } from "react-dom/server";
 import { appendDailyResearchPicks, buildDailyResearchSnapshot } from "../research/daily-research-highlights";
+import { FrozenResearchSystemsTable } from "../research/todays-frozen-research-systems";
 import type { SystemCohort } from "../research/research-system-rankings";
 import { DailySelectionSchedule } from "./daily-selection-schedule";
 import type { ScheduleRow } from "./selection-schedule-data";
@@ -41,10 +42,15 @@ test("two qualifying nominations render one accessible badge and keep both audit
   const rows = applyResearchHighlights([], snapshot);
   assert.equal(snapshot.picks.length, 3);
   assert.deepEqual(rows.map(row => row.runnerId), ["T2", "actual-value-pick"]);
-  const html = renderToStaticMarkup(<DailySelectionSchedule rows={rows} date={date} errors={[]} performanceThrough={snapshot.through} />);
+  const html = renderToStaticMarkup(<DailySelectionSchedule rows={rows} date={date} errors={[]} badgeSource={{ kind: "frozen", snapshot }} />);
   assert.equal(html.match(/bg-purple-50/g)?.length, 2);
   assert.match(html, /Research highlight/);
   assert.match(html, /Original Chase T2, Chase Market Offset T2|Chase Market Offset T2, Original Chase T2/);
+  assert.match(html, /Frozen Top Six/);
+  assert.match(html, /08:00:00 GMT/);
+  assert.match(html, /Original Chase T2 <span[^>]*>\(Handicap only\)/);
+  assert.match(html, /Chase Market Offset T2 <span[^>]*>\(Handicap only\)/);
+  assert.match(html, /Hurdle V5 formal value <span[^>]*>\(Handicap and non-handicap\)/);
   const intraday = { ...chase, tickets: [{ ...ticket, runnerId: "replacement", settlement: { profit: 100, won: true, at: date + "T14:00Z" } }] };
   assert.deepEqual(appendDailyResearchPicks(snapshot, [intraday]), snapshot);
 });
@@ -70,12 +76,12 @@ const guardedSnapshot = appendDailyResearchPicks(
 
 test("pre-cutover dates preserve legacy badges and never read or create a snapshot", async () => {
   for (const historicalDate of ["2026-12-26", "2026-12-28"]) {
-    const { rows, performanceThrough } = await loadResearchHighlightDisplay(historicalDate, [legacyRow], async () => {
+    const { rows, badgeSource } = await loadResearchHighlightDisplay(historicalDate, [legacyRow], async () => {
       assert.fail("Pre-cutover snapshot lookup");
     });
     assert.deepEqual(rows, [legacyRow]);
-    assert.equal(performanceThrough, undefined);
-    assert.match(renderToStaticMarkup(<DailySelectionSchedule rows={rows} date={historicalDate} errors={[]} />), /Preferred selection/);
+    assert.deepEqual(badgeSource, { kind: "legacy", beforeCutover: true });
+    assert.match(renderToStaticMarkup(<DailySelectionSchedule rows={rows} date={historicalDate} errors={[]} badgeSource={badgeSource} />), /Preferred selection/);
   }
 });
 
@@ -88,14 +94,55 @@ test("missing, invalid, and failed snapshots retain the legacy highlighting", as
   ]) {
     const result = await loadResearchHighlightDisplay(guardedDate, [legacyRow], read);
     assert.deepEqual(result.rows, [legacyRow]);
-    assert.equal(result.performanceThrough, undefined);
+    assert.deepEqual(result.badgeSource, { kind: "legacy", beforeCutover: false });
+    const html = renderToStaticMarkup(<DailySelectionSchedule {...result} date={guardedDate} errors={[]} />);
+    assert.match(html, /Legacy fallback/);
+    assert.match(html, /Preferred selection/);
   }
 });
 
 test("a valid same-day snapshot replaces the legacy marks and leaves nomination data intact", async () => {
   const dateSnapshot = await loadResearchHighlightDisplay(guardedDate, [legacyRow], async () => guardedSnapshot);
-  assert.equal(dateSnapshot.performanceThrough, "2026-12-28");
-  assert.deepEqual(dateSnapshot.rows[0].researchHighlights, ["Original Chase T2"]);
+  assert.deepEqual(dateSnapshot.badgeSource, {
+    kind: "frozen", snapshot: { date: guardedDate, through: "2026-12-28", frozenAt: guardedDate + "T08:00:00Z" },
+  });
+  assert.deepEqual(dateSnapshot.rows[0].researchHighlights, [{ id: chase.id, label: chase.label, handicap: chase.handicap }]);
   assert.equal(dateSnapshot.rows[0].badges[0].highlight, undefined);
   assert.equal(legacyRow.badges[0].highlight, "Preferred selection");
+});
+
+test("the frozen Research table displays stored ranks and counts nominations independently from settlements", () => {
+  const snapshot = {
+    ...guardedSnapshot,
+    systems: [
+      guardedSnapshot.systems[0],
+      { ...guardedSnapshot.systems[0], id: "other", label: "Non-handicap system", rank: 2,
+        handicap: "Non-handicap" as const, bets: 39, profit: 3.9, roi: 0.1 },
+    ],
+  };
+  const html = renderToStaticMarkup(<FrozenResearchSystemsTable date={guardedDate} snapshot={snapshot} />);
+  assert.match(html, /Frozen Top Six/);
+  assert.match(html, /Current Top Six updates/);
+  assert.match(html, /Settled bets at freeze/);
+  assert.match(html, /08:00:00 GMT/);
+  assert.match(html, /<td[^>]*>1<\/td><th[^>]*>Original Chase T2<\/th>.*Handicap only.*>30<\/td>.*>1<\/td>/);
+  assert.match(html, /<td[^>]*>2<\/td><th[^>]*>Non-handicap system<\/th>.*Non-handicap only.*>39<\/td>.*>\+10.00%<\/td>.*>0<\/td>/);
+  assert.match(renderToStaticMarkup(<FrozenResearchSystemsTable date={guardedDate} snapshot={null} />), /is unavailable/);
+});
+
+test("stored system identities supply canonical labels without rewriting picks or restrictions", () => {
+  const original = { ...chase, id: "CHASE_TISSUE_V2-2-Handicap", label: "Chase Tissue 2" };
+  const aw = { ...chase, id: "AW_PROFIT_V1", method: undefined, label: "AW Profit V1 · recent-performance filter",
+    family: "AW" as const, handicap: "Both" as const, tickets: [...historical("aw", 30), ticket] };
+  const snapshot = appendDailyResearchPicks(buildDailyResearchSnapshot(date, at, [original, aw], []), [original, aw]);
+  const rows = applyResearchHighlights([], snapshot);
+  assert.deepEqual(rows[0].researchHighlights?.map(x => [x.id, x.label, x.handicap]).sort(), [
+    ["AW_PROFIT_V1", "AW Profit V1", "Both"],
+    ["CHASE_TISSUE_V2-2-Handicap", "Original Chase Tissue V2 T2", "Handicap"],
+  ]);
+  assert.equal(rows[0].runnerId, ticket.runnerId);
+  assert.ok(snapshot.systems.some(system => system.label === aw.label));
+  const html = renderToStaticMarkup(<FrozenResearchSystemsTable date={date} snapshot={snapshot} />);
+  assert.match(html, /Original Chase Tissue V2 T2/);
+  assert.doesNotMatch(html, /recent-performance filter/);
 });

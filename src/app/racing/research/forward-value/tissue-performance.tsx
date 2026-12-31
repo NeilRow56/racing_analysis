@@ -1,3 +1,4 @@
+import { originalTissueDisplayName } from "../research-system-display-names";
 import { verifyFrozenFinalSp, type HurdleFinalSpResults } from "@/lib/racing/hurdle-final-sp";
 import { summarizeTissueGeneration, type GenerationData } from "@/lib/racing/tissue-generation-forward";
 import { profitMoney, profitPercent } from "./aw-profitability";
@@ -48,7 +49,10 @@ function ProfitabilityTable({ caption, generation, verifiedSp }: {
       <tbody className="divide-y divide-slate-100">
         {Object.entries(labels).flatMap(([family, label]) => groups.map(({ rank, rows }) => {
           const row = rows.find(r => r.family === family)!;
-          return <tr key={`${family}-${rank}`}><th scope="row" className="whitespace-nowrap px-2 py-1.5 font-medium">{label}</th>
+          const models = [...new Set(generation.races.filter(book => book.family === family).map(book => book.modelVersion))];
+          return <tr key={`${family}-${rank}`}><th scope="row" className="whitespace-nowrap px-2 py-1.5 font-medium">
+            {models.length === 1 ? originalTissueDisplayName(family, models[0]) : `Original Tissue · ${label}`}
+          </th>
             {[`T${rank}`, row.settled, row.winners, profitPercent(row.strikeRate),
               verifiedSp ? row.spStakes : "—", profitMoney(row.spProfit), profitPercent(row.spRoi),
               row.priceN, profitMoney(row.profitLoss), profitPercent(row.roi),

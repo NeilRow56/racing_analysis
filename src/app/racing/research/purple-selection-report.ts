@@ -1,3 +1,4 @@
+import { awProfitV1DisplayName, experimentalResearchDisplayName, originalTissueDisplayName } from "./research-system-display-names";
 import { loadResearchVerifiedFinalSp, readResearchAwProfit, readResearchChaseOffset, readResearchTissue } from "./research-report-ledgers";
 import { cache } from "react";
 import { experimentalPurplePicks, experimentalPurpleSystems, type ExperimentalPurplePick, type ExperimentalPurpleSystem } from "../today/experimental-purple-selections";
@@ -23,6 +24,7 @@ type Nomination = {
   spProfit: number | null;
 };
 type StoredNomination = Nomination & {
+  displayName?: string;
   raceDate: string;
   course: string;
   off: string;
@@ -92,7 +94,7 @@ export function experimentalPurpleNomination({ book, runner, system, chaseOffset
   const offsetRefund = offsetResult?.state === "NR" || offsetResult?.state === "void" ? offsetResult.state : null;
   const sp = offsetResult?.sp ?? null;
   return {
-    group: system, raceId: book.raceId, runnerId: runner.runnerId, horseId: runner.horseId, raceDate: book.raceDate,
+    group: system, displayName: experimentalResearchDisplayName(system), raceId: book.raceId, runnerId: runner.runnerId, horseId: runner.horseId, raceDate: book.raceDate,
     horse: runner.horseName, course: book.course, off: book.scheduledOff, capturedPrice: runner.capturedPrice,
     settledAt: stored?.settledAt ?? null,
     result: chaseOffset ? offsetRefund ?? offsetFinish : refund ?? finish,
@@ -146,6 +148,7 @@ export const loadPurpleSelectionReport = cache(async (todayDate = getLocalRacing
         raceDate: race.raceDate, horse: runner.horseName, course: course ?? race.course, off: race.scheduledOff,
         settledAt: outcome?.settledAt ?? null,
         group: type === "Handicap" || type === "Non-handicap" ? type : "Chase Tissue 2",
+        displayName: originalTissueDisplayName(race.family, race.modelVersion, runner.rank),
         combination: course ? normalizeHighlightCourse(course) : undefined,
         capturedPrice: runner.capturedPrice,
         result: outcome && outcome.status !== "settled" ? outcome.status : finish,
@@ -172,7 +175,7 @@ export const loadPurpleSelectionReport = cache(async (todayDate = getLocalRacing
   const groups = ["AW Profit V1", "Chase Tissue 2", "Handicap", "Non-handicap"] as const;
   const combinations = (["Handicap", "Non-handicap"] as const).flatMap(type =>
     [...historicalCourseRanks[type]].map(([course, rank]) => ({
-      label: `${course.replace(/\b\w/g, letter => letter.toUpperCase())} · ${type} · T${rank}`,
+      label: `${course.replace(/\b\w/g, letter => letter.toUpperCase())} · ${type} · ${originalTissueDisplayName("HURDLE", "HURDLE_TISSUE_V2", rank)}`,
       stats: summarizePurpleNominations(rows.filter(row => row.group === type && row.combination === course)),
     })));
   const today = rows.filter(row => row.raceDate === todayDate)
@@ -182,10 +185,11 @@ export const loadPurpleSelectionReport = cache(async (todayDate = getLocalRacing
   return {
     todayDate, today, todayTotal: summarizePurpleNominations(today), latestSettlement, rows,
     subtotals: groups.map(group => ({
-      label: group === "Handicap" || group === "Non-handicap" ? `${group} hurdle highlights` : group,
+      label: group === "Handicap" || group === "Non-handicap" ? `${originalTissueDisplayName("HURDLE", "HURDLE_TISSUE_V2")} · ${group} course highlights`
+        : group === "Chase Tissue 2" ? originalTissueDisplayName("CHASE", "CHASE_TISSUE_V2", 2) : awProfitV1DisplayName,
       stats: summarizePurpleNominations(rows.filter(row => row.group === group)),
     })),
-    experiments: experimentalPurpleSystems.map(system => ({ label: system, stats: summarizePurpleNominations(rows.filter(row => row.group === system)) })),
+    experiments: experimentalPurpleSystems.map(system => ({ label: experimentalResearchDisplayName(system), stats: summarizePurpleNominations(rows.filter(row => row.group === system)) })),
     chaseOffsetUnavailable: chaseOffset.status === "rejected",
     combinations, total: summarizePurpleNominations(rows),
     uniqueHorses: new Set(rows.map(row => row.horseId)).size,

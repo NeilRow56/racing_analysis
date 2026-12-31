@@ -1,3 +1,5 @@
+import { awProfitV1DisplayName, experimentalResearchDisplayName, originalTissueDisplayName } from "../research/research-system-display-names";
+import type { FrozenResearchSystem } from "../research/frozen-research-display";
 import { readFile } from "node:fs/promises";
 import { homedir } from "node:os";
 import { join } from "node:path";
@@ -30,6 +32,8 @@ export type ScheduleBadge = {
   rank?: number;
   price?: number | null;
   highlight?: ScheduleHighlight;
+  specialist?: "official" | "paper";
+  settlement?: ScheduleResult & { profitLoss: number | null };
 };
 export type ScheduleResult = { state: string; position?: number | null; sp?: number | null };
 type ScheduleHorse = {
@@ -43,7 +47,7 @@ type ScheduleHorse = {
   result?: ScheduleResult;
 };
 export type ScheduleEntry = ScheduleHorse & { badge: ScheduleBadge };
-export type ScheduleRow = ScheduleHorse & { badges: ScheduleBadge[]; researchHighlights?: string[] };
+export type ScheduleRow = ScheduleHorse & { badges: ScheduleBadge[]; researchHighlights?: FrozenResearchSystem[] };
 
 export function consolidateSchedule(entries: readonly ScheduleEntry[]): ScheduleRow[] {
   const groups = new Map<string, ScheduleRow>();
@@ -64,7 +68,7 @@ export function consolidateSchedule(entries: readonly ScheduleEntry[]): Schedule
 }
 
 type FrozenPick = { id: string; label?: string; horse?: string | null; runner?: string; rank?: number; price?: number; status: string;
-  result?: { state: string; finalSP?: number | string | null; finishingPosition?: number | null } | null };
+  result?: { state: string; finalSP?: number | string | null; finishingPosition?: number | null; spProfit?: number | null } | null };
 type SpecialistRace = { id: string; off: string; course: string; population?: string; rules?: FrozenPick[] };
 type SpecialistView = { date: string; schedule?: SpecialistRace[]; decisions?: SpecialistRace[]; retired?: string[];
   paperResearch?: { races?: SpecialistRace[] } };
@@ -121,7 +125,7 @@ export async function loadDailySchedule(date: string, meetings: readonly TodayMe
   for (const race of tissue) for (const runner of race.runners.filter(r => r.rank <= 3)) {
     const outcome = runner.outcome;
     add(race.raceId, runner.runnerId, runner.horseName, race.course, race.scheduledOff, race.family,
-      { system: "Tissue " + race.family, category: runner.rank === 1 ? "Selection" : "Ranking", rank: runner.rank,
+      { system: originalTissueDisplayName(race.family, race.modelVersion, runner.rank), category: runner.rank === 1 ? "Selection" : "Ranking", rank: runner.rank,
         price: runner.capturedPrice, highlight: originalTissueHighlight(race.family, race.modelVersion, runner.rank,
           canonicalCourses.get(race.raceId), raceTypes.get(race.raceId)) },
       outcome ? { state: outcome.status === "settled" ? outcome.winner ? "win" : "loss" : outcome.status, position: outcome.finishPosition } : undefined);
@@ -135,7 +139,7 @@ export async function loadDailySchedule(date: string, meetings: readonly TodayMe
       : outcome ? { state: outcome.status === "settled" ? outcome.winner ? "win" : "loss" : outcome.status,
         position: outcome.finishPosition } : undefined;
     add(book.raceId, runner.runnerId, runner.horseName, book.course, book.scheduledOff, book.family,
-      { system, category: "Experiment", rank, price: runner.capturedPrice, highlight: "Experimental research interest" }, result);
+      { system: experimentalResearchDisplayName(system), category: "Experiment", rank, price: runner.capturedPrice, highlight: "Experimental research interest" }, result);
   }
   for (const race of [...(legacyAw?.races ?? []), ...(legacyJump?.races ?? [])]) {
     if (generated.has(race.raceId) || !race.recordedPreRace || race.raceDate !== date) continue;
@@ -145,7 +149,7 @@ export async function loadDailySchedule(date: string, meetings: readonly TodayMe
       const price = "firstCaptureMarket" in race ? race.firstCaptureMarket?.find(x => x.runnerId === runner.runnerId)?.price : null;
       const outcome = runner.outcome;
       add(race.raceId, runner.runnerId, runner.horseName, race.course, race.scheduledOffAt, family,
-        { system: "Tissue " + family, category: runner.rank === 1 ? "Selection" : "Ranking", rank: runner.rank, price },
+        { system: originalTissueDisplayName(family, undefined, runner.rank), category: runner.rank === 1 ? "Selection" : "Ranking", rank: runner.rank, price },
         outcome ? { state: outcome.won === true ? "win" : outcome.won === false ? "loss" : outcome.resultStatus ?? "unresolved",
           position: outcome.finishingPosition, sp: outcome.finalSp } : undefined);
     }
@@ -162,7 +166,7 @@ export async function loadDailySchedule(date: string, meetings: readonly TodayMe
     if (!runner) continue;
     const result = race.outcomes[runner.runnerId];
     add(race.raceId, runner.runnerId, runner.horseName, race.course, race.scheduledOff, "AW",
-      { system: "AW Profit V1", category: "Paper", rank: runner.rank, price: runner.medianBookmakerDecimal,
+      { system: awProfitV1DisplayName, category: "Paper", rank: runner.rank, price: runner.medianBookmakerDecimal,
         highlight: "Preferred selection" },
       result ? { state: result.status === "settled" ? result.won ? "win" : "loss" : result.status,
         sp: result.status === "settled" ? result.decimalSP : null } : undefined);
@@ -226,10 +230,13 @@ export async function loadDailySchedule(date: string, meetings: readonly TodayMe
       if (!id) continue;
       const code = pick.id.split("@")[0];
       const retired = specialist?.retired?.includes(code);
+      const settlement = pick.result ? { state: pick.result.state, position: pick.result.finishingPosition,
+        sp: spNumber(pick.result.finalSP), profitLoss: number(pick.result.spProfit) } : undefined;
       add(race.id, id, pick.horse, race.course, race.off, race.population?.split("/")[0] ?? books.get(race.id)?.family ?? "Unknown",
         { system: pick.label ?? code,
-          category: paper ? "Paper" : retired ? "Archived" : "Selection", rank: pick.rank, price: pick.price },
-        pick.result ? { state: pick.result.state, position: pick.result.finishingPosition, sp: spNumber(pick.result.finalSP) } : undefined, populationType(race.population));
+          category: paper ? "Paper" : retired ? "Archived" : "Selection", rank: pick.rank, price: pick.price,
+          specialist: paper ? "paper" : "official", settlement },
+        settlement, populationType(race.population));
     }
   }
   return { rows: consolidateSchedule(entries), errors };

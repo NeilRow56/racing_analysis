@@ -156,8 +156,8 @@ test("renders compact policy labels and preserves frozen evidence in expandable 
   const summaries = cards.map(card => card.split("<details>")[0] ?? "");
   assert.equal(summaries.length, 5);
   const retained = summaries[0]!;
-  assert.match(retained, /13:00 Same Course.*All Weather.*>SETTLED<.*Original Tissue.*>T1<.*>T2<.*>T3</);
-  for (const label of ["Profit V1", "Profit V3", "Same-OR", "Sprint", "T1 Price Band"]) {
+  assert.match(retained, /13:00 Same Course.*All Weather.*>SETTLED<.*Original AW Tissue.*>T1<.*>T2<.*>T3</);
+  for (const label of ["AW Profit V1", "Profit V3", "Same-OR", "Sprint", "T1 Price Band"]) {
     assert.match(retained, new RegExp(`>${label}<\/dt><dd[^>]*><span[^>]*>T2 <span[^>]*>RETAINED`));
   }
   for (const horse of ["First Horse", "Second Horse", "Third Horse"]) assert.equal(retained.split(horse).length, 2);

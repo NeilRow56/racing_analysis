@@ -48,7 +48,7 @@ function TodaySelections({ report }: { report: Report }) {
             <td className="p-2"><time dateTime={row.off}>{offTime.format(new Date(row.off))}</time></td>
             <td className="p-2">{row.course}</td>
             <th scope="row" className="p-2">{row.horse}</th>
-            <td className="p-2">{row.combination ? `${row.group} hurdle highlight` : row.group}</td>
+            <td className="p-2">{row.displayName ?? row.group}</td>
             <td className="p-2">{result}</td>
             <td className="p-2">{profitMoney(stats.spProfit)}</td>
             <td className="p-2">{profitMoney(stats.capturedProfit)}</td>
@@ -74,7 +74,7 @@ export async function PurpleSelectionMonitor() {
         {report.latestSettlement ? <CaptureTime value={report.latestSettlement} /> : "unavailable"}
       </p>
       <TodaySelections report={report} />
-      <h3 className="mt-4 font-semibold">Cumulative profitability since 20 December 2026</h3>
+      <h3 className="mt-4 font-semibold">Cumulative profitability · 20 December 2026 to {report.todayDate}</h3>
       <p className="mt-2 text-sm tabular-nums">
         {report.total.nominations} system nominations across {report.distinctStarts} distinct horse–race entries and {report.uniqueHorses} unique horses.
         The overall return includes each qualifying system stake, including multiple stakes on the same horse.
@@ -86,7 +86,7 @@ export async function PurpleSelectionMonitor() {
       {report.awLedgerMissing && <p className="mt-2 text-sm text-amber-800">The AW Profit V1 ledger is unavailable.</p>}
       {report.spUnavailable && <p className="mt-2 text-sm text-amber-800">Verified result lookup is unavailable. Retained settlements are shown where available.</p>}
       {report.chaseOffsetUnavailable && <p className="mt-2 text-sm text-amber-800">The Chase Market Offset ledger is unavailable.</p>}
-      <p className="mt-2 text-sm">Additional categories are experimental research interests monitored from 24 December 2026.</p>
+      <p className="mt-2 text-sm">Experimental categories cover 24 December 2026 to {report.todayDate}. The hurdle course combinations use the main reporting period.</p>
       <ProfitabilityTable rows={[...report.subtotals, ...report.experiments.map(row => ({ ...row, label: `${row.label} · experimental` })), { label: "Overall system stakes", stats: report.total }]} totalLabel="Overall system stakes" />
       <details className="mt-3">
         <summary className="cursor-pointer text-sm font-semibold text-purple-800">All {report.combinations.length} hurdle course combinations</summary>

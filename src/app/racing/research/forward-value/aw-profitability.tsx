@@ -1,3 +1,5 @@
+import { awProfitV1DisplayName } from "../research-system-display-names";
+import { AW_PROFIT_V1 } from "@/lib/racing/aw-profit-policy";
 import type { ReactNode } from "react";
 import { matchedAwDecisions, summarizeAwDecisions, type buildAwProfitabilityReport } from "@/lib/racing/aw-profitability-report";
 
@@ -43,7 +45,7 @@ export function AwDailyProfitability({ report }: { report: Report }) {
               : Array<string>(6).fill("—");
             return <tr key={policy.id} className="grid grid-cols-4 px-2 pb-2 sm:table-row sm:p-0">
               <th scope="row" className={`${cell} col-span-4 font-medium`}>
-                {policy.name} <Chip>{policyStatus(policy)}</Chip>
+                {policy.id === AW_PROFIT_V1 ? awProfitV1DisplayName : policy.name} <Chip>{policyStatus(policy)}</Chip>
                 {!s.recorded && <span className="mt-1 block font-normal text-slate-600">NO DATA · {policy.noCapture}</span>}
                 {s.recorded > 0 && policy.eligible !== null && s.recorded < policy.eligible && <span className="mt-1 block font-normal text-slate-600">
                   {policy.eligible - s.recorded} without a frozen decision · {policy.noCapture}
@@ -66,9 +68,12 @@ export function AwCumulativeProfitability({ policies }: { policies: Policy[] }) 
     {policies.filter(policy => policy.armedAt || policy.unavailable).map(policy => {
       const s = summarizeAwDecisions(policy.decisions.map(d => d.pick));
       const paired = matchedAwDecisions(policy);
+      const raceDates = policy.decisions.map(decision => decision.raceDate).sort();
+      const first = raceDates[0], last = raceDates.at(-1);
       return <article key={policy.id} className={`${raceCard} p-3 text-sm`}>
-        <h3 className="font-semibold">{policy.name} <Chip>{policyStatus(policy)}</Chip></h3>
+        <h3 className="font-semibold">{policy.id === AW_PROFIT_V1 ? awProfitV1DisplayName : policy.name} <Chip>{policyStatus(policy)}</Chip></h3>
         <p className="mt-1 text-xs text-slate-600">Activated <CaptureTime value={policy.armedAt} exact /><br />Latest frozen decision <CaptureTime value={policy.latest} exact /></p>
+        <p className="mt-1 text-xs text-slate-600">{first && last ? `Reporting period · race dates ${first} to ${last}` : "Reporting period · no recorded decisions"}</p>
         <p className="mt-2 tabular-nums">{s.recorded ? `${s.recorded} races · ${s.bets} bets · ${s.abstentions} no bet` : "NO DATA"}</p>
         {s.recorded > 0 && <p className="mt-1 text-xs tabular-nums text-slate-600">
           {s.pending} pending · {s.settled} settled · {s.winners} winners · {s.voids} NR / void

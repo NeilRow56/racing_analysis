@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>PATH</key>
+		<string>/Users/neilrowland/.bun/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+		<key>TZ</key>
+		<string>Europe/London</string>
+	</dict>
+	<key>Label</key>
+	<string>uk.racing-analysis.market-tpr-specialists</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/Users/neilrowland/.bun/bin/bun</string>
+		<string>--env-file=.env.local</string>
+		<string>scripts/tick-market-tpr-specialists.ts</string>
+	</array>
+	<key>StandardErrorPath</key>
+	<string>/Users/neilrowland/Library/Logs/RacingAnalysis/market-tpr-specialists-error.log</string>
+	<key>StandardOutPath</key>
+	<string>/Users/neilrowland/Library/Logs/RacingAnalysis/market-tpr-specialists.log</string>
+	<key>StartInterval</key>
+	<integer>15</integer>
+	<key>Umask</key>
+	<integer>63</integer>
+	<key>WorkingDirectory</key>
+	<string>/Users/neilrowland/racing-analysis</string>
+</dict>
+</plist>

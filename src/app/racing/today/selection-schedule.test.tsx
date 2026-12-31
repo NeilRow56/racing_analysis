@@ -16,9 +16,36 @@ test("schedule orders off times, merges only the same race and horse, and preser
   const rows = consolidateSchedule(entries);
   assert.deepEqual(rows.map(x => x.raceId), ["earlier", "later"]);
   assert.deepEqual(rows[1].badges.map(x => x.price), [8, 9]);
+  assert.deepEqual(rows[1].badges.map(x => x.rank), [1, 2]);
   const html = renderToStaticMarkup(<DailySelectionSchedule rows={rows} date="2026-07-01" errors={[]} />);
-  for (const text of ["Daily Selection Schedule", "13:20", "8.00", "9.00", "6.00", "scheduleDate", "All systems", "NH", "Paper"]) assert(html.includes(text), text);
+  assert.deepEqual([...html.matchAll(/<th[^>]*scope="col"[^>]*>([^<]+)<\/th>/g)].map(match => match[1]),
+    ["Race time", "Racecourse", "Horse", "Specialist system", "Captured odds", "Final SP", "Result", "P/L"]);
+  for (const text of ["Daily Selection Schedule", "13:20", "8.00", "9.00", "6.00", "scheduleDate", "All systems", "Paper"]) assert(html.includes(text), text);
+  assert.doesNotMatch(html, /· R[12]/);
   assert(html.includes("bg-emerald-50"));
+});
+
+test("the schedule shows frozen specialist P/L and combines only settled official system tickets", () => {
+  const horse = { raceId: "race", runnerId: "runner", horse: "Example horse", course: "Ascot",
+    off: "2026-07-01T12:20:00Z", family: "TURF", raceType: "Handicap" } as const;
+  const rows = consolidateSchedule([
+    { ...horse, badge: { system: "Turf specialist V9", category: "Selection", specialist: "official", rank: 4, price: 5,
+      settlement: { state: "win", sp: 5, profitLoss: 1.5 } } },
+    { ...horse, raceId: "loss", badge: { system: "Turf specialist V9", category: "Selection", specialist: "official",
+      settlement: { state: "loss", sp: 7, profitLoss: -1 } } },
+    { ...horse, raceId: "refund", badge: { system: "Turf specialist V9", category: "Selection", specialist: "official",
+      settlement: { state: "NR", profitLoss: 0 } } },
+    { ...horse, raceId: "pending", badge: { system: "Turf specialist V9", category: "Selection", specialist: "official" } },
+    { ...horse, badge: { system: "Turf paper", category: "Paper", specialist: "paper",
+      settlement: { state: "win", sp: 5, profitLoss: 4 } } },
+  ]);
+  const html = renderToStaticMarkup(<DailySelectionSchedule rows={rows} date="2026-07-01" errors={[]} />);
+  assert.match(html, /Combined specialists<\/dt><dd[^>]*>\+£0\.50 · 2 settled/);
+  assert.match(html, /Turf specialist<\/dt><dd[^>]*>\+£0\.50 · 2 settled/);
+  assert.match(html, /\+£1\.50/);
+  assert.match(html, /\+£4\.00/);
+  assert.match(html, /£0\.00/);
+  assert.doesNotMatch(html.split("<table")[1], /V9|· R4/);
 });
 
 test("original Hurdle V2 markers match all 15 course, race type and rank fixtures", () => {

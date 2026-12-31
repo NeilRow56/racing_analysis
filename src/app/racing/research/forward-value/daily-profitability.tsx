@@ -1,3 +1,4 @@
+import { awProfitV1DisplayName, originalTissueDisplayName } from "../research-system-display-names";
 import { TissueRaceTypeBadge, TissueRaceTypeLegend } from "../../tissue-race-type-badge";
 import type { TissueRaceType } from "@/lib/racing/tissue-race-type-report";
 import { AW_PRICE_BAND_LABEL, awPriceBandPicks, loadAwPriceBand } from "@/lib/racing/aw-price-band-shadow";
@@ -29,7 +30,7 @@ type Decision = {
 type Entry = { policy: string; armedAt: string | null; unavailable?: boolean; missing?: string; decision?: Decision };
 type Race = {
   raceId: string; raceDate: string; course: string; scheduledOff: string; family: Family;
-  original: (Ticket | null)[]; entries: Entry[]; sourceAt: string | null;
+  original: (Ticket | null)[]; originalModel?: string; entries: Entry[]; sourceAt: string | null;
   handicap: string; officialClass: number | null; yards: number | null; sourceMissing: boolean;
 };
 type Identity = Pick<Race, "raceId" | "raceDate" | "course" | "scheduledOff">;
@@ -222,7 +223,7 @@ export function buildDailyProfitability(date: string, generation: GenerationData
     const h = agreed("handicap"), f = agreed("distance_furlongs");
     return {
       ...r, scheduledOff: book?.scheduledOff ?? r.scheduledOff, course: book?.course ?? r.course,
-      original, sourceAt, sourceMissing: !book,
+      original, originalModel: book?.modelVersion, sourceAt, sourceMissing: !book,
       handicap: h === 1 ? "Handicap" : h === 0 ? "Non-handicap" : firstDecision?.details?.handicap ?? "Unknown",
       yards: f !== null && f > 0 && Math.abs(f * 220 - Math.round(f * 220)) < 1e-7 ? Math.round(f * 220) : firstDecision?.details?.yards ?? null,
       officialClass: agreed("class") ?? firstDecision?.details?.officialClass ?? null,
@@ -239,7 +240,7 @@ export function buildDailyProfitability(date: string, generation: GenerationData
 
 const clock = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", hour: "2-digit", minute: "2-digit" });
 const policyNames: Record<string, { short: string; full?: string }> = {
-  "Profit V1": { short: "Profit V1", full: "AW Profit V1" },
+  "Profit V1": { short: awProfitV1DisplayName, full: awProfitV1DisplayName },
   "Profit V3": { short: "Profit V3", full: "AW Profit V3" },
   "Same-OR Outsider V1": { short: "Same-OR", full: "AW Same-OR Outsider V1" },
   "Sprint Filter V1": { short: "Sprint" },
@@ -331,7 +332,7 @@ export function DailyProfitability({ report, date, raceTypes }: {
                 <Badge text={settlement} />
               </h4>
               <p className="mt-1 flex flex-wrap items-baseline gap-x-3 gap-y-1 rounded bg-slate-50 px-2 py-1 text-xs">
-                <strong>Original Tissue</strong>
+                <strong>{originalTissueDisplayName(family, r.originalModel)}</strong>
                 {r.original.map((p, i) => {
                   const rank = `T${i + 1}`;
                   if (!p) return family === "HURDLE" ? null : <span key={rank}><strong>{rank}</strong> <Badge text="NOT CAPTURED" /></span>;

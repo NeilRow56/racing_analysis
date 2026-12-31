@@ -13,7 +13,7 @@ export default function Home() {
           </h1>
         </header>
 
-        <div className="grid gap-4 md:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <Link
             className="block border border-slate-200 bg-white p-6 shadow-sm hover:border-emerald-300"
             href="/racing/today"
@@ -47,7 +47,24 @@ export default function Home() {
               Test historical rating and race filters against the 2025 development dataset.
             </p>
           </Link>
+          <Link
+            className="block border border-slate-200 bg-white p-6 shadow-sm hover:border-emerald-300"
+            href="/racing/specialist-models"
+          >
+            <h2 className="text-xl font-semibold text-emerald-800">
+              Specialist Models
+            </h2>
+            <p className="mt-2 text-sm leading-6 text-slate-600">
+              View today&apos;s new specialist selections and monitor their individual and combined financial performance.
+            </p>
+          </Link>
         </div>
+        <Link
+          className="mt-4 inline-block text-sm font-medium text-emerald-800 hover:underline"
+          href="/racing/profitability-research"
+        >
+          Profitability Research
+        </Link>
       </div>
     </main>
   );

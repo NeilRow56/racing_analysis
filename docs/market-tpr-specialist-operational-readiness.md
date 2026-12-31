@@ -1,0 +1,34 @@
+# Market-based TPR specialist operational readiness
+
+**Model development approved and frozen. Operational activation pending.** The application and workflows are prepared for review. No production deployment, collector schedule, forward ledger or monitoring activation was made during preparation.
+
+## Frozen decisions
+
+| Population | Frozen rule | Development reference |
+|---|---|---|
+| Handicap hurdle | Unrestricted market plus going at 1.10, revised rank five | 441 settled, £56.00 (+12.70% ROI), £65.50 ahead of equivalent market |
+| AW handicap | Unrestricted market plus Latest native AW Speed at 1.25 and declared official rating at 1.10, revised rank four | 648 settled on the final common comparison, £24.60 (+3.80% ROI), £108.06 ahead of equivalent market |
+
+Use reciprocal decimal prices from the complete archived median bookmaker book. Rank by the adjusted normalised weights, breaking exact market price ties by runner ID and exact adjusted ties by original market rank. Use the existing exact primary going and prior same-discipline comparative finish calculation, or the existing latest verified native AW Speed and archived-card OR as appropriate. Missing component values are neutral. Unknown population eligibility, unavailable book, incomplete runner identities or an unavailable target slot cannot produce a nomination. A valid qualifying race can yield one ticket or an abstention. No learned coefficient or course, field-size or price filter was added.
+
+## Collection and decision handoff
+
+- **Collection at T-35 through T-30.** After separate approval, run the guarded `collect` command in the proposed short polling window. It discovers named qualifying races from the local calendar and calls the existing Sporting Life client for the specific race. The isolated collector validates the provider race ID, London date and scheduled off. The receipt timestamp is after retrieval. It makes no racecard database writes. Write accepted evidence atomically to the dedicated capture directory. Keep the first available handoff for the race and scheduled clock. A rescheduled race uses a new handoff key.
+- **Decision at T-30.** Run guarded `capture` at the cutoff. It takes the latest valid local card evidence at or before the cutoff, using a five-minute freshness limit. Commit at most 60 seconds after cutoff to permit calculation and ledger writing. That allowance does not extend the input clock. Validate full active declarations and horse identities. Keep captured quote, original market rank, model rank, version, history identities, decision time and benchmark runners in the ledger. A late, stale or incomplete capture yields an abstention and cannot become a later nomination.
+- **Results after the race.** Run guarded `settle` after the official result importer. Its read-only verification matches official race, runner and horse identities and reconciles the raw result field, finishing position and fractional final SP with stored settlement evidence. Settle at £1 verified final SP, including the official dead-heat divisor. Withdrawals and void races return zero settled stake and P/L. Preserve original tickets and benchmarks through changes to the final roster. Unresolved or unverified results remain pending. Re-running the same settlement retains its earlier evidence timestamp. Contradictory financial evidence raises an error for review.
+- **Operations.** The CLI supports `status` and file-based `rehearse` without an approval instant. The `collect`, `capture` and `settle` actions require a separately authorised effective instant in `MARKET_TPR_SPECIALISTS_APPROVED_FROM`. The collection command uses the existing scraper interpreter at `scraper/.venv/bin/python`. Use one approved scheduling owner with reliable UTC time and London race-day timestamps. Point both the CLI and the dashboard at the same working directory and back up the separate evidence directory and ledger. No approval instant or scheduler is supplied by this change.
+
+## Display and benchmark accounting
+
+`/racing/specialist-models` reads only the dedicated `data/research/market-tpr-specialists-forward-v1.json` ledger. The daily screen shows time, course, horse, specialist, captured odds, final SP, result and P/L. The cumulative screen compares historical development with forward records and shows the combined forward portfolio separately. Pending and refunded selections do not contribute settled stakes, strike rate or losing sequences. Race-off chronology uses verified off time with scheduled fallback. Per-race top-two market comparisons keep actual £1 stakes even when an eligible specialist abstains. The equal-exposure market scales to the specialist’s settled stake. A race with no matchable market exposure is excluded from the equal-exposure denominator and can still contribute to actual level stakes. Equivalent market comparisons use equal settled stakes on common opportunities. The historical cohorts have distinct denominators and are not combined into a simulated forward result.
+
+## Reconciliation and approval gates
+
+- Temporary rehearsal ledgers verified one nomination or abstention, frozen rank identity, concurrent append, settlement retry and conflict handling, verified refunds, drawdown, individual and combined returns, two market exposures and read-only dashboard rendering.
+- A read-only archived result rehearsal reconciled the 5 December Sandown handicap hurdle ticket to **+£8.50** and the 12 September Lingfield AW handicap result to **+£7.00**. The hurdle selection also replayed from its retained timely quote. The AW check reconciles the published archived nomination’s settlement only.
+- The retained historical replay has **1 of 500** hurdle books and **0 of 738** AW books captured between T-35 and T-30. That archive cannot demonstrate fresh collection throughput. The dedicated collector is implemented and guarded. Live provider delivery, clock and latency for both populations, simultaneous races, non-runner updates and final result import latency still need a separately authorised timed rehearsal before activation. No live provider capture was attempted.
+- Before deployment and activation, review the frozen formulas and readiness results, approve the effective instant and collection schedule, verify the target environment can retrieve and retain fresh cards for both populations, and agree the independent paper evaluation window and decision criteria. Monitor missed and unverified books, unresolved settlements and contradictory evidence explicitly. A failed rehearsal leaves the monitoring gate closed. The production gate remains unset.
+
+The timed verification is tracked in the [dated rehearsal record](market-tpr-specialist-timed-rehearsal-2026-12-31.md).
+
+Include the Racing Workspace Specialist Models tile and the dashboard return link in the specialist monitoring release. Verify both links with monitoring disabled during installation.

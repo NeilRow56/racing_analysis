@@ -15,7 +15,7 @@ export async function CurrentResearchSystems() {
   return <section aria-labelledby="current-research-systems" className="mb-6 border border-slate-200 bg-white p-4">
     <h2 id="current-research-systems" className="text-xl font-semibold">Current Top Six – Research Systems</h2>
     <p className="mt-1 text-xs text-slate-600">
-      Latest recorded verified settlement (London time) <CaptureTime value={latestSettlement} />
+      Reporting period starts at the monitoring date shown for each system. Latest verified settlement across the displayed systems (London time) <CaptureTime value={latestSettlement} />
     </p>
     {rows.length > 0 ? <div className="mt-2 overflow-x-auto">
       <table aria-labelledby="current-research-systems" aria-describedby="current-research-note"
