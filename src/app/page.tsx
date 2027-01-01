@@ -1,4 +1,5 @@
 import Link from "next/link";
+import OperationalStatusPanel from "./operational-status-panel";
 
 export default function Home() {
   return (
@@ -59,6 +60,7 @@ export default function Home() {
             </p>
           </Link>
         </div>
+        <OperationalStatusPanel />
         <Link
           className="mt-4 inline-block text-sm font-medium text-emerald-800 hover:underline"
           href="/racing/profitability-research"

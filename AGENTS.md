@@ -50,3 +50,9 @@ These requirements apply unless the project owner explicitly overrides them.
 - Show historical development and independent prospective results alongside each other in the eventual specialist dashboard. Label historical strike rates, losing runs and drawdowns separately from forward-monitoring metrics. Retain absolute net P/L, ROI and market-relative returns as the primary objectives.
 - Reuse completed research and its matched populations, definitions and settlement records when they answer the question. Repeat only work needed to verify, correct or extend the evidence, and state why.
 - Before completing a Profitability Research report, check it against the [completion checklist](docs/system-discovery-research-methodology.md#profitability-research-completion-checklist). Report any unavailable evidence or explicit owner override.
+
+## Homepage operational health
+
+- Keep Operational Status directly below the four workspace navigation cards. Use the read-only status route and the existing evidence guard. Never launch production jobs, request provider data or modify ledgers from a homepage or status refresh.
+- Distinguish worker state, recorded completion, stale or unavailable evidence, and waiting before versus missing an approved window. Keep official specialist approval separate from rehearsal evidence. Require matching receipts before reporting off-device delivery or successful restoration.
+- Follow the [operational status methodology](docs/operational-status.md) and complete the [mandatory deployment verification checklist](docs/operational-deployment-checklist.md) for each live release. Verify failure states with isolated fixtures or a test endpoint. Deploy live application changes only with project-owner approval. Keep private operations receipts out of GitHub.
