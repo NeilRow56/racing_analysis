@@ -11,7 +11,8 @@ import { awNonHandicapActivationPath, handicapChaseActivationPath, nonHandicapCh
 import { awNonHandicapRehearsalPaths, morningRehearsalPaths, rehearsalPaths, rehearsalTargetsSchema } from "@/lib/racing/market-tpr-specialist-rehearsal";
 import { specialistSchedule, type Opportunity, type ScheduleEvidence } from "@/lib/racing/market-tpr-specialist-schedule";
 import { loadSpecialistScheduleInventory } from "@/lib/racing/market-tpr-specialist-source";
-import { LateMorning } from "./late-morning";
+import { LateMorning, loadLateMorning } from "./late-morning";
+import { specialistDailyMode } from "./daily-mode";
 import { SpecialistForwardDashboard } from "./dashboard";
 
 export const metadata: Metadata = { title: "Specialist Models – Forward Performance" };
@@ -57,16 +58,12 @@ export default async function SpecialistForwardPerformancePage({ searchParams }:
   const options = await searchParams;
   const requested = z.iso.date().safeParse(options.date);
   const date = requested.success ? requested.data : getLocalRacingDate(now);
-  if (options.mode === "late-morning") return <LateMorning date={date} />;
   const [effective,thirdEffective,chaseEffective,nonHandicapChaseEffective,hurdleEffective] = await Promise.all([readSpecialistActivation(),readSpecialistActivation(awNonHandicapActivationPath),readSpecialistActivation(handicapChaseActivationPath),readSpecialistActivation(nonHandicapChaseActivationPath),readSpecialistActivation(nonHandicapHurdleActivationPath)]);
-  const approved = effective !== undefined && Date.parse(effective) <= now.getTime();
-  const morning = options.mode === "morning";
-  const rehearsal = morning ? morningRehearsalPaths(date) : options.mode === "rehearsal" ? rehearsalPaths(date) : null;
   const readViewLedger = (path: string) => readSpecialistLedger(path).catch(error => {
     console.error("Market-based TPR ledger unavailable", path, error);
     return null;
   });
-  const rehearsalRoot = rehearsal ? await readFile("data/research/market-tpr-rehearsal-read-root", "utf8")
+  const rehearsalRoot = await readFile("data/research/market-tpr-rehearsal-read-root", "utf8")
     .then(value => {
       const root = value.trim();
       if (!isAbsolute(root)) throw new Error("Rehearsal read root must be absolute");
@@ -74,7 +71,28 @@ export default async function SpecialistForwardPerformancePage({ searchParams }:
     }).catch(error => {
       if ((error as NodeJS.ErrnoException).code==="ENOENT") return "";
       throw error;
-    }) : "";
+    });
+  const researchMorning = awNonHandicapRehearsalPaths(date);
+  const morningPaths = [morningRehearsalPaths(date).ledger, researchMorning.primary,
+    ...["handicap-chase", "non-handicap-chase", "non-handicap-hurdle"].map(model =>
+      `data/research/market-tpr-${model}/rehearsal/${date}/primary.json`)];
+  const hasRecords = async (paths: string[]) => (await Promise.all(paths.map(async path => {
+    const ledger = await readViewLedger(join(rehearsalRoot, path));
+    return Object.values(ledger?.records ?? {}).some(({decision}) =>
+      !decision.card.comparison && getLocalRacingDate(new Date(decision.card.scheduledOff)) === date);
+  }))).some(Boolean);
+  const late = () => loadLateMorning(rehearsalRoot, date);
+  let lateEvidence: Awaited<ReturnType<typeof loadLateMorning>> | undefined;
+  const activationTimes = [effective, thirdEffective, chaseEffective, nonHandicapChaseEffective, hurdleEffective];
+  const activeForDate = activationTimes.some(at => at && Date.parse(at) <= now.getTime() && getLocalRacingDate(new Date(at)) <= date);
+  const selected = await specialistDailyMode(options.mode, activeForDate, {
+    lateMorning: async () => (lateEvidence = await late())?.rows.some(row => row.file !== null) ?? false,
+    morning: () => hasRecords(morningPaths),
+    timed: () => hasRecords([rehearsalPaths(date).ledger]),
+  });
+  if (selected === "late-morning") return <LateMorning date={date} evidence={lateEvidence ?? await late()} detail={options.mode === "late-morning"} active={activeForDate} />;
+  const morning = selected === "morning";
+  const rehearsal = morning ? morningRehearsalPaths(date) : selected === "rehearsal" ? rehearsalPaths(date) : null;
   const research = morning ? awNonHandicapRehearsalPaths(date) : null;
   const chaseRoot = morning ? join(rehearsalRoot,"data/research/market-tpr-handicap-chase/rehearsal",date) : null;
   const newChaseRoot = morning ? join(rehearsalRoot,"data/research/market-tpr-non-handicap-chase/rehearsal",date) : null;
@@ -125,11 +143,11 @@ export default async function SpecialistForwardPerformancePage({ searchParams }:
     { label: "Restricted OR only", records: Object.values(orOnly?.records ?? {}) },
   ] : [];
   return <SpecialistForwardDashboard forward={specialistForwardView(primary, date)}
-    comparisons={[...comparisons,...newChaseControls,...hurdleControls]} schedule={schedule} inventoryUnavailable={inventory===null} date={date} approved={approved && !rehearsal}
+    comparisons={[...comparisons,...newChaseControls,...hurdleControls]} schedule={schedule} inventoryUnavailable={inventory===null} date={date} approved={activeForDate && !rehearsal}
     nonHandicapHurdleApproved={!!hurdleEffective && Date.parse(hurdleEffective)<=now.getTime()}
     nonHandicapChaseApproved={!!nonHandicapChaseEffective && Date.parse(nonHandicapChaseEffective)<=now.getTime()}
     chaseApproved={!!chaseEffective && Date.parse(chaseEffective)<=now.getTime()}
     thirdApproved={!!thirdEffective && Date.parse(thirdEffective) <= now.getTime()}
-    rehearsal={!!rehearsal} morning={morning} unavailableLedger={ledger === null || ((!rehearsal || morning) && third === null)
+    rehearsal={!!rehearsal} morning={morning} explicitMode={options.mode === selected ? selected : undefined} unavailableLedger={ledger === null || ((!rehearsal || morning) && third === null)
       || ((!rehearsal || morning) && (chase === null || newChase === null || hurdle === null)) || (morning && (!unrestricted || !orOnly))} />;
 }

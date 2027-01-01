@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { SpecialistDateForm, SpecialistNavigation } from "./navigation";
+import type { SpecialistPageMode } from "./daily-mode";
 import { historicalEvidence } from "./historical-evidence";
 import type { SpecialistScheduleRow } from "@/lib/racing/market-tpr-specialist-schedule";
 import { specialistCapturedTicket, specialistForwardSummary, type specialistForwardView } from "@/lib/racing/market-tpr-specialist-report";
@@ -27,28 +29,23 @@ function Headers({ labels }: { labels: readonly string[] }) {
     <th key={label} scope="col" className={`${cell} whitespace-nowrap font-medium`}>{label}</th>)}</tr></thead>;
 }
 
-function DailySelections({ selections, schedule, inventoryUnavailable, date, approved, rehearsal, morning }: {
+function DailySelections({ selections, schedule, inventoryUnavailable, date, approved, rehearsal, mode }: {
   selections: ForwardView["selections"]; schedule?: SpecialistScheduleRow[]; inventoryUnavailable?:boolean;
-  date: string; approved: boolean; rehearsal: boolean; morning: boolean;
+  date: string; approved: boolean; rehearsal: boolean; mode?: SpecialistPageMode;
 }) {
   const rows = schedule ?? selections.map(selection=>({...selection,sourceId:selection.raceId,name:null,
     status:selection.outcome?"Settled":"Pending result",reason:null}));
-  const columns = ["Race time", "Racecourse", "Horse", "Specialist system", "Captured odds", "Final SP", "Result", ...(rehearsal ? ["Captured-price P/L", "Final-SP P/L"] : ["P/L"]), ...(schedule ? ["Status"] : [])];
+  const columns = ["Race time", "Racecourse", "Horse", "Specialist system", "Captured odds", "Final SP", "Result", "Captured-price P/L", "Final-SP P/L", "Selection status"];
   return <section aria-labelledby="daily-selections" className={card}>
     <div className="flex flex-wrap items-end justify-between gap-3">
       <div>
         <h2 id="daily-selections" className="text-lg font-semibold">Daily selection schedule</h2>
         <p className="text-sm text-slate-600"><time dateTime={date}>{date}</time> · London race times</p>
       </div>
-      <form action="/racing/specialist-models" method="get" className="flex items-end gap-2 text-sm">
-        {rehearsal && <input type="hidden" name="mode" value={morning ? "morning" : "rehearsal"} />}
-        <label className="grid gap-1">Date<input name="date" type="date" required defaultValue={date}
-          className="rounded border border-slate-300 px-2 py-1" /></label>
-        <button className="rounded border border-slate-300 bg-slate-50 px-3 py-1">View date</button>
-      </form>
+      <SpecialistDateForm date={date} mode={mode} />
     </div>
     {inventoryUnavailable && <p className="mt-2 text-sm text-amber-900">Live racecard inventory is unavailable. Recorded and predeclared races are shown.</p>}
-    {rehearsal && <p className="mt-2 text-xs text-slate-600">Captured-price P/L is indicative and uses verified outcomes. Final-SP P/L uses verified settlement.</p>}
+    <p className="mt-2 text-xs text-slate-600">Captured-price P/L is indicative and uses verified outcomes. Final-SP P/L uses verified settlement.</p>
     <div className="mt-3 overflow-x-auto">
       <table className={table} aria-labelledby="daily-selections">
         <Headers labels={columns} />
@@ -64,11 +61,11 @@ function DailySelections({ selections, schedule, inventoryUnavailable, date, app
             <td className={cell}>{decimal(selection.price)}</td>
             <td className={cell}>{decimal(selection.outcome?.sp)}</td>
             <td className={cell}>{selection.outcome ? resultLabels[selection.outcome.status] : selection.horse ? "Pending" : unavailable}</td>
-            {rehearsal && <td className={cell}>{selection.capturedProfit == null ? unavailable : signedPounds.format(selection.capturedProfit)}</td>}
+            <td className={cell}>{selection.capturedProfit == null ? unavailable : signedPounds.format(selection.capturedProfit)}</td>
             <td className={cell}>{selection.outcome ? signedPounds.format(selection.outcome.profit) : unavailable}</td>
-            {schedule && <td className={cell}><span className="font-medium">{selection.status}</span>
+            <td className={cell}><span className="font-medium">{selection.status}</span>
               {rehearsal && "collectedAt" in selection && typeof selection.collectedAt==="string" && <span className="block text-xs text-slate-600">Collected {clock.format(new Date(selection.collectedAt))} London</span>}
-              {selection.reason && <span className="block text-xs text-slate-600">{selection.reason}</span>}</td>}
+              {selection.reason && <span className="block text-xs text-slate-600">{selection.reason}</span>}</td>
           </tr>)}
         </tbody>
       </table>
@@ -221,8 +218,8 @@ function MarketBenchmarks({ forward, rehearsal }: { forward: ForwardView; rehear
   </section>;
 }
 
-export function SpecialistForwardDashboard({ forward, date, approved, rehearsal = false, morning = false, thirdApproved = false, chaseApproved = false, nonHandicapChaseApproved = false, nonHandicapHurdleApproved = false, unavailableLedger = false, comparisons = [], schedule, inventoryUnavailable }: {
-  forward: ForwardView; date: string; approved: boolean; rehearsal?: boolean; morning?: boolean; thirdApproved?: boolean; chaseApproved?: boolean; nonHandicapChaseApproved?: boolean; nonHandicapHurdleApproved?: boolean; unavailableLedger?: boolean; comparisons?: Comparison[]; schedule?: SpecialistScheduleRow[]; inventoryUnavailable?:boolean;
+export function SpecialistForwardDashboard({ forward, date, approved, rehearsal = false, morning = false, thirdApproved = false, chaseApproved = false, nonHandicapChaseApproved = false, nonHandicapHurdleApproved = false, unavailableLedger = false, comparisons = [], schedule, inventoryUnavailable, explicitMode }: {
+  forward: ForwardView; date: string; approved: boolean; rehearsal?: boolean; morning?: boolean; thirdApproved?: boolean; chaseApproved?: boolean; nonHandicapChaseApproved?: boolean; nonHandicapHurdleApproved?: boolean; unavailableLedger?: boolean; comparisons?: Comparison[]; schedule?: SpecialistScheduleRow[]; inventoryUnavailable?:boolean; explicitMode?: SpecialistPageMode;
 }) {
   return <main className="min-h-screen bg-stone-50 px-4 py-8 text-slate-950 sm:px-6">
     <div className="mx-auto max-w-7xl space-y-5">
@@ -235,29 +232,19 @@ export function SpecialistForwardDashboard({ forward, date, approved, rehearsal 
         <p className="mt-2 text-sm text-slate-600">Market-based TPR specialist models</p>
         <p role="status" className="mt-3 rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-950">
           {rehearsal ? <strong>{morning ? "Morning collection rehearsal · separate evidence." : "Timed operational rehearsal · separate evidence."}</strong> : approved ? <strong>Prospective operation configured.</strong> : <>
-            <strong>Monitoring inactive.</strong> The four specialist model specifications are frozen. Activation awaits operational approval.
+            <strong>Monitoring inactive.</strong> The six specialist model specifications are frozen. Activation awaits operational approval.
           </>}
         </p>
         {!rehearsal && <p className="mt-2 text-sm text-slate-600">AW Non-Handicaps paper monitoring {thirdApproved ? "active" : "inactive pending morning operational verification"}.</p>}
         {!rehearsal && <p className="mt-1 text-sm text-slate-600">Handicap Chases paper monitoring {chaseApproved ? "active" : "inactive pending morning operational verification"}.</p>}
         {!rehearsal && <p className="mt-1 text-sm text-slate-600">Non-Handicap Chases paper monitoring {nonHandicapChaseApproved ? "active" : "inactive pending morning operational verification"}.</p>}
         {!rehearsal && <p className="mt-1 text-sm text-slate-600">Non-Handicap Hurdles paper monitoring {nonHandicapHurdleApproved ? "active" : "inactive pending morning operational verification"}.</p>}
-        {date === "2027-01-01" && <Link className="text-blue-700 underline" href={`/racing/specialist-models?mode=late-morning&date=${date}`}>
-          Late-morning rehearsal
-        </Link>}
-        <Link href={rehearsal ? `/racing/specialist-models?date=${date}` : `/racing/specialist-models?mode=rehearsal&date=${date}`}
-          className="mt-2 inline-block text-sm font-medium text-emerald-800 hover:underline">
-          {rehearsal ? "View official forward performance" : "View timed rehearsal"}
-        </Link>
-        <Link href={`/racing/specialist-models?mode=${morning ? "rehearsal" : "morning"}&date=${date}`}
-          className="ml-4 text-sm font-medium text-emerald-800 hover:underline">
-          {morning ? "View T−30 comparison" : "View morning rehearsal"}
-        </Link>
+        <SpecialistNavigation date={date} mode={explicitMode} />
       </header>
       {unavailableLedger && <p role="alert" className="rounded border border-red-200 bg-red-50 p-3 text-sm text-red-900">
         Forward records could not be verified from the specialist ledger.
       </p>}
-      <DailySelections selections={forward.selections} schedule={schedule} inventoryUnavailable={inventoryUnavailable} date={date} approved={approved} rehearsal={rehearsal} morning={morning} />
+      <DailySelections selections={forward.selections} schedule={schedule} inventoryUnavailable={inventoryUnavailable} date={date} approved={approved} rehearsal={rehearsal} mode={explicitMode} />
       <CumulativePerformance forward={forward} rehearsal={rehearsal} />
       <MarketBenchmarks forward={forward} rehearsal={rehearsal} />
       {forward["handicap-chase"].opportunities > 0 && <section className={card} aria-labelledby="chase-going">

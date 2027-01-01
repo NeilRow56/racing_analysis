@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { renderToStaticMarkup } from "react-dom/server";
+import { specialistDailyMode } from "./daily-mode";
+import { LateMorning } from "./late-morning";
 import { SpecialistForwardDashboard } from "./dashboard";
 import { specialistForwardView } from "@/lib/racing/market-tpr-specialist-report";
 import { freezeSpecialistDecision } from "@/lib/racing/market-tpr-specialists";
@@ -11,11 +13,11 @@ const blank = <SpecialistForwardDashboard date={date} forward={specialistForward
 test("the Market-based TPR page shows the approval gate and the dedicated daily columns", () => {
   const html = renderToStaticMarkup(blank);
   assert.match(html, /<h1[^>]*>Specialist Models – Forward Performance<\/h1>/);
-  assert.match(html, /Monitoring inactive.*Activation awaits operational approval/);
+  assert.match(html, /Monitoring inactive.*six specialist model specifications.*Activation awaits operational approval/);
   assert.match(html, /<a[^>]*href="\/"[^>]*>Racing Workspace<\/a>/);
   const dailyTable = html.match(/<table[^>]*aria-labelledby="daily-selections"[\s\S]*?<\/table>/)?.[0] ?? "";
   assert.deepEqual([...dailyTable.matchAll(/<th[^>]*scope="col"[^>]*>([^<]+)<\/th>/g)].map(match => match[1]),
-    ["Race time", "Racecourse", "Horse", "Specialist system", "Captured odds", "Final SP", "Result", "P/L"]);
+    ["Race time", "Racecourse", "Horse", "Specialist system", "Captured odds", "Final SP", "Result", "Captured-price P/L", "Final-SP P/L", "Selection status"]);
   assert.match(dailyTable, /Forward selections will appear here once monitoring is approved and active/);
   assert.doesNotMatch(dailyTable, /Model rank|Market rank|Model version/);
 });
@@ -74,7 +76,7 @@ test("a verified forward ticket appears in daily, individual, combined and marke
 });
 
 test("the rehearsal view is labelled separately and preserves the date filter", () => {
-  const html = renderToStaticMarkup(<SpecialistForwardDashboard date={date} forward={specialistForwardView([], date)} approved={false} rehearsal />);
+  const html = renderToStaticMarkup(<SpecialistForwardDashboard date={date} forward={specialistForwardView([], date)} approved={false} rehearsal explicitMode="rehearsal" />);
   assert.match(html, /Timed operational rehearsal · separate evidence/);
   assert.match(html, /Rehearsal benchmark results/);
   assert.match(html, /name="mode" value="rehearsal"/);
@@ -100,4 +102,40 @@ test("the timed schedule distinguishes waiting, missed and out-of-scope opportun
   assert.match(html,/11:40.*Lingfield.*Novice stakes.*Not scheduled for rehearsal/);
   assert.match(html,/Outside the declared rehearsal race list/);
   assert.match(html,/Awaiting timed rehearsal observations/);
+});
+
+test("the automatic daily list uses one source and gives approved official monitoring priority", async () => {
+  const called: string[] = [];
+  const sources = (late: boolean, morning: boolean, timed: boolean) => ({
+    lateMorning: async () => { called.push("late"); return late; },
+    morning: async () => { called.push("morning"); return morning; },
+    timed: async () => { called.push("timed"); return timed; },
+  });
+  assert.equal(await specialistDailyMode(undefined, true, sources(true, true, true)), "official");
+  assert.deepEqual(called.splice(0), []);
+  assert.equal(await specialistDailyMode(undefined, false, sources(true, true, true)), "late-morning");
+  assert.deepEqual(called.splice(0), ["late"]);
+  assert.equal(await specialistDailyMode(undefined, false, sources(false, true, true)), "morning");
+  assert.deepEqual(called.splice(0), ["late", "morning"]);
+  assert.equal(await specialistDailyMode(undefined, false, sources(false, false, true)), "rehearsal");
+  assert.deepEqual(called.splice(0), ["late", "morning", "timed"]);
+  assert.equal(await specialistDailyMode(undefined, false, sources(false, false, false)), "official");
+  assert.equal(await specialistDailyMode("late-morning", true, sources(false, false, false)), "late-morning");
+});
+
+test("the primary late-morning page labels the frozen cohort and keeps the date picker automatic", () => {
+  const date = "2027-01-01";
+  const race = { sourceId: "1", model: "handicap-chase" as const, name: "Example Chase", course: "Example Course", off: date + "T13:05:00Z" };
+  const capturedAt = date + "T09:44:02Z";
+  const evidence = { started: capturedAt, rows: [{ race, reason: "Race abandoned by provider",
+    file: { recordedAt: capturedAt, capturedAt }, decision: undefined, runner: undefined, outcome: undefined, capturedProfit: undefined }] };
+  const html = renderToStaticMarkup(<LateMorning date={date} evidence={evidence} detail={false} active={false} />);
+  assert.match(html, /Late-morning paper rehearsal/);
+  assert.match(html, /Captured approximately 09:44 GMT/);
+  assert.match(html, /1 classified opportunities.*0 nominations.*1 abstentions/);
+  assert.match(html, /13:05.*Example Course.*Abstained.*Race abandoned by provider/);
+  assert.match(html, /type="date"[^>]*|name="date"/);
+  assert.doesNotMatch(html, /name="mode"/);
+  for (const mode of ["morning", "late-morning", "rehearsal"]) assert.ok(html.includes(`mode=${mode}"`));
+  assert.match(renderToStaticMarkup(<LateMorning date={date} evidence={evidence} detail active={false} />), /name="mode" value="late-morning"/);
 });
