@@ -242,6 +242,9 @@ export function SpecialistForwardDashboard({ forward, date, approved, rehearsal 
         {!rehearsal && <p className="mt-1 text-sm text-slate-600">Handicap Chases paper monitoring {chaseApproved ? "active" : "inactive pending morning operational verification"}.</p>}
         {!rehearsal && <p className="mt-1 text-sm text-slate-600">Non-Handicap Chases paper monitoring {nonHandicapChaseApproved ? "active" : "inactive pending morning operational verification"}.</p>}
         {!rehearsal && <p className="mt-1 text-sm text-slate-600">Non-Handicap Hurdles paper monitoring {nonHandicapHurdleApproved ? "active" : "inactive pending morning operational verification"}.</p>}
+        {date === "2027-01-01" && <Link className="text-blue-700 underline" href={`/racing/specialist-models?mode=late-morning&date=${date}`}>
+          Late-morning rehearsal
+        </Link>}
         <Link href={rehearsal ? `/racing/specialist-models?date=${date}` : `/racing/specialist-models?mode=rehearsal&date=${date}`}
           className="mt-2 inline-block text-sm font-medium text-emerald-800 hover:underline">
           {rehearsal ? "View official forward performance" : "View timed rehearsal"}

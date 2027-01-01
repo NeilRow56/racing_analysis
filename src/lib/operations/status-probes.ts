@@ -18,9 +18,10 @@ import { awNonHandicapRehearsalPaths, morningRehearsalPaths, rehearsalPaths, reh
 import { specialistSchedule, type Opportunity, type ScheduleEvidence } from "@/lib/racing/market-tpr-specialist-schedule";
 import { specialistModels, specialistMorningPasses, winterSupplementaryDate, type SpecialistId } from "@/lib/racing/market-tpr-specialists";
 import {
-  archiveMissedSchedule, check, clock, exceptionReasons, nextSlot, racecardStatus, summarizeBacklog, unverifiedRecovery, workflowChecks,
+  archiveMissedSchedule, check, clock, londonTimestamp, exceptionReasons, nextSlot, racecardStatus, summarizeBacklog, unverifiedRecovery, workflowChecks,
   type Check, type Event, type PendingRecord, type Snapshot, type Slots, type Worker,
 } from "./status-model";
+import { lateMorningPresentation, readLateMorningStatus } from "./status-specialist-rehearsal";
 
 const run = promisify(execFile);
 const namespace = "uk.racing-analysis.";
@@ -224,6 +225,8 @@ async function specialistChecks(now: Date): Promise<Check[]> {
   const { day, minute } = clock(now);
   const readyFrom = await optionalText("data/research/market-tpr-rehearsal-read-root").catch(() => null);
   const rehearsalRoot = readyFrom?.trim() ?? "";
+  const late = day === winterSupplementaryDate && (!rehearsalRoot || isAbsolute(rehearsalRoot))
+    ? await readLateMorningStatus(rehearsalRoot, day, now).catch(() => null) : undefined;
   const sharedLedgers = new Map<string, ReturnType<typeof readSpecialistLedger>>();
   function ledger(path: string) {
     const existing = sharedLedgers.get(path);
@@ -240,6 +243,8 @@ async function specialistChecks(now: Date): Promise<Check[]> {
       const isActive = effective !== undefined && Date.parse(effective) <= now.getTime();
       const detail = isActive ? "Official monitoring is activated."
         : effective ? "Official monitoring starts at the approved future effective time." : "Official monitoring is inactive.";
+      if (late === null) return check(`specialist-${model}`, name, "red", "Late-morning inventory unverifiable", detail);
+      const recovered = late?.get(model);
       const rehearsal = day === winterSupplementaryDate && (!rehearsalRoot || isAbsolute(rehearsalRoot));
       if (rehearsal) {
         const original = model === "handicap-hurdle" || model === "aw-handicap";
@@ -280,6 +285,31 @@ async function specialistChecks(now: Date): Promise<Check[]> {
           const futurePass = passes.some(pass => pass.hour * 60 + pass.minute > minute);
           const status = !rows.length ? "Rehearsal targets unverified" : closed && missing.length ? "Rehearsal evidence incomplete"
             : missing.length ? "Rehearsal awaiting evidence" : waitingResult ? "Rehearsal awaiting results" : "Rehearsal evidence recorded";
+          if (recovered) {
+            const { tone: lateTone, state } = lateMorningPresentation(recovered, minute < 12 * 60);
+            const { capturedFrom, capturedThrough } = recovered;
+            const captureTime = capturedFrom && capturedThrough
+              ? `Actual collection: ${londonTimestamp.format(new Date(capturedFrom))} to ${londonTimestamp.format(new Date(capturedThrough))}.`
+              : "Actual collection time unverified.";
+            const officialState = isActive ? "Official active · Coverage unverified" : effective ? "Official activation scheduled" : "Official inactive";
+            const officialOverdue = isActive && Object.values((await ledger(officialPath)).records).some(item =>
+              item.decision.card.model === model && item.decision.selection && !item.outcomes[item.decision.selection]
+              && Date.parse(item.decision.card.scheduledOff) + 3_600_000 < now.getTime());
+            return { ...check(`specialist-${model}`, name, officialOverdue ? "red" : lateTone,
+              officialOverdue ? `Official settlements overdue · ${state}` : `${state} · ${officialState}`, detail,
+              `Original scheduled collection: ${resolved}/${rows.length} opportunities accounted for. ${closed && missing.length
+                ? `${missing.length} missed · Amber warning requiring investigation.`
+                : `${missing.length} awaiting evidence.`}`,
+              ...new Set(missing.flatMap(row => row.reason ?? [])),
+              "Latest collection cohort: Isolated late-morning rehearsal.",
+              captureTime,
+              `Late-morning totals: ${recovered.opportunities} opportunities, ${recovered.nominations} nominations, ${recovered.abstentions} abstentions, ${recovered.pendingSettlements} pending nomination settlements.`,
+              `Abstentions include ${recovered.abandoned} provider-confirmed abandonments and ${recovered.inputExceptions} input exceptions.`,
+              ...(recovered.missing || recovered.invalid ? [`${recovered.missing} missing and ${recovered.invalid} invalid evidence records.`] : [])),
+              lastSuccess: capturedThrough ?? recorded, lastAttempt: attempt,
+              unresolved: recovered.pendingSettlements + recovered.missing + recovered.invalid,
+            };
+          }
           return { ...check(`specialist-${model}`, name, tone, `${status}${isActive ? "" : " · Official inactive"}`, detail,
             `Isolated rehearsal: ${resolved}/${rows.length} opportunities accounted for, ${waitingResult} awaiting a result.`,
             ...new Set(missing.flatMap(row => row.reason ?? []))),

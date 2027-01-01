@@ -29,3 +29,9 @@ The route reads files, bounded database queries and launchd status. It never sta
 Run `node --import tsx --test src/lib/operations/status-model.test.ts` for the scheduling and status cases and targeted ESLint for the route, probes and panel. Typecheck the application with Next route types generated. On deployment verify the homepage and the live GET response, including London time, all six specialist names and separate archive/delivery/restore statuses. Use the manual diagnostic in `scripts/check-racing-operations.ts` for an independent read-only operator check where installed.
 
 Apply the [deployment verification checklist](operational-deployment-checklist.md) for every production change affecting this panel or its inputs.
+
+### Isolated late-morning specialist evidence
+
+For the approved 1 January 2027 pass, the panel reads the dated inventory, frozen decisions and nomination settlement receipts under `data/research/market-tpr-late-morning/` in the configured rehearsal root. It checks identity, timing and reproducibility against the frozen calculation. A provider-confirmed abandonment requires its matching capture receipt. Nomination settlements are counted separately from market benchmarks. The actual successful collection range uses retained capture timestamps.
+
+The original scheduled result and any missed-window warning remain visible after successful late collection. A verified pass with zero qualifying selections is a completed collection. Inactive official monitoring remains explicit. A completed late rehearsal remains amber while the historical warning applies. Missing evidence after the late window, invalid records, an entirely unverified collection or overdue official settlements can still show red. Homepage refresh only reads these files.

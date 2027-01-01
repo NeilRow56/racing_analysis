@@ -11,6 +11,7 @@ import { awNonHandicapActivationPath, handicapChaseActivationPath, nonHandicapCh
 import { awNonHandicapRehearsalPaths, morningRehearsalPaths, rehearsalPaths, rehearsalTargetsSchema } from "@/lib/racing/market-tpr-specialist-rehearsal";
 import { specialistSchedule, type Opportunity, type ScheduleEvidence } from "@/lib/racing/market-tpr-specialist-schedule";
 import { loadSpecialistScheduleInventory } from "@/lib/racing/market-tpr-specialist-source";
+import { LateMorning } from "./late-morning";
 import { SpecialistForwardDashboard } from "./dashboard";
 
 export const metadata: Metadata = { title: "Specialist Models – Forward Performance" };
@@ -56,6 +57,7 @@ export default async function SpecialistForwardPerformancePage({ searchParams }:
   const options = await searchParams;
   const requested = z.iso.date().safeParse(options.date);
   const date = requested.success ? requested.data : getLocalRacingDate(now);
+  if (options.mode === "late-morning") return <LateMorning date={date} />;
   const [effective,thirdEffective,chaseEffective,nonHandicapChaseEffective,hurdleEffective] = await Promise.all([readSpecialistActivation(),readSpecialistActivation(awNonHandicapActivationPath),readSpecialistActivation(handicapChaseActivationPath),readSpecialistActivation(nonHandicapChaseActivationPath),readSpecialistActivation(nonHandicapHurdleActivationPath)]);
   const approved = effective !== undefined && Date.parse(effective) <= now.getTime();
   const morning = options.mode === "morning";
