@@ -2,7 +2,8 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { renderToStaticMarkup } from "react-dom/server";
 import { consolidateSchedule, type ScheduleEntry } from "./selection-schedule-data";
-import { DailySelectionSchedule } from "./daily-selection-schedule";
+import { mergePrimaryNominations } from "./primary-nominations";
+import { DailySelectionSchedule, selectionScheduleRows } from "./daily-selection-schedule";
 import { filterSchedule, originalTissueHighlight } from "./selection-schedule-highlights";
 
 test("schedule orders off times, merges only the same race and horse, and preserves captured quotes", () => {
@@ -17,12 +18,12 @@ test("schedule orders off times, merges only the same race and horse, and preser
   assert.deepEqual(rows.map(x => x.raceId), ["earlier", "later"]);
   assert.deepEqual(rows[1].badges.map(x => x.price), [8, 9]);
   assert.deepEqual(rows[1].badges.map(x => x.rank), [1, 2]);
-  const html = renderToStaticMarkup(<DailySelectionSchedule rows={rows} date="2026-07-01" errors={[]} />);
+  const html = renderToStaticMarkup(<DailySelectionSchedule rows={rows} date="2026-07-01" errors={[]} initialView="all" />);
   assert.deepEqual([...html.matchAll(/<th[^>]*scope="col"[^>]*>([^<]+)<\/th>/g)].map(match => match[1]),
-    ["Race time", "Racecourse", "Horse", "Specialist system", "Captured odds", "Final SP", "Result", "P/L"]);
+    ["Race time", "Racecourse", "Horse", "System and result", "Captured odds", "Final SP", "Final-SP P/L"]);
   for (const text of ["Daily Selection Schedule", "13:20", "8.00", "9.00", "6.00", "scheduleDate", "All systems", "Paper"]) assert(html.includes(text), text);
   assert.doesNotMatch(html, /· R[12]/);
-  assert(html.includes("bg-emerald-50"));
+  assert.equal((html.match(/data-race-id=/g) ?? []).length, 2);
 });
 
 test("the schedule shows frozen specialist P/L and combines only settled official system tickets", () => {
@@ -39,13 +40,12 @@ test("the schedule shows frozen specialist P/L and combines only settled officia
     { ...horse, badge: { system: "Turf paper", category: "Paper", specialist: "paper",
       settlement: { state: "win", sp: 5, profitLoss: 4 } } },
   ]);
-  const html = renderToStaticMarkup(<DailySelectionSchedule rows={rows} date="2026-07-01" errors={[]} />);
-  assert.match(html, /Combined specialists<\/dt><dd[^>]*>\+£0\.50 · 2 settled/);
-  assert.match(html, /Turf specialist<\/dt><dd[^>]*>\+£0\.50 · 2 settled/);
+  const html = renderToStaticMarkup(<DailySelectionSchedule rows={rows} date="2026-07-01" errors={[]} initialView="all" />);
+  assert.match(html, /Official monitoring/);
   assert.match(html, /\+£1\.50/);
   assert.match(html, /\+£4\.00/);
   assert.match(html, /£0\.00/);
-  assert.doesNotMatch(html.split("<table")[1], /V9|· R4/);
+  assert.doesNotMatch(html.split("<table")[1], /· R4/);
 });
 
 test("original Hurdle V2 markers match all 15 course, race type and rank fixtures", () => {
@@ -93,8 +93,27 @@ test("highlight, system, discipline and race type filters intersect at the nomin
   assert.deepEqual(filterSchedule(rows, { ...hurdle, discipline: "AW" }), []);
   assert.equal(filterSchedule(rows, { ...hurdle, highlightsOnly: false }).length, 2);
 
-  const html = renderToStaticMarkup(<DailySelectionSchedule rows={rows} date="2026-12-10" errors={[]} />);
-  for (const label of ["All disciplines", "Turf", "All Weather", "Hurdles", "Chases", "Show highlighted selections only",
-    "Preferred selection", "Retrospective course and rank research"]) assert(html.includes(label), label);
-  assert.equal(html.match(/bg-purple-50/g)?.length, 2);
+  const html = renderToStaticMarkup(<DailySelectionSchedule rows={rows} date="2026-12-10" errors={[]} initialView="all" />);
+  for (const label of ["All disciplines", "Turf", "All Weather", "Hurdles", "Chases", "Top Six and Specialists", "All research systems", "Preferred selection", "Historical course"]) assert(html.includes(label), label);
+  assert.doesNotMatch(html, /Show highlighted selections only/);
+});
+
+test("the default merges both groups by race and runner and keeps their prices and returns distinct", () => {
+  const horse = { raceId: "r", runnerId: "h", horse: "Shared horse", course: "Ascot",
+    off: "2027-01-01T13:30:00Z", family: "CHASE", raceType: "Handicap" } as const;
+  const primary = mergePrimaryNominations([
+    { ...horse, tickets: [{ id: "top", group: "top-six", system: "Original Chase Tissue V2 T2", price: 8, profit: 5, result: { state: "win", sp: 6 } }] },
+    { ...horse, tickets: [{ id: "chase", group: "specialist", system: "Handicap Chases", cohort: "Late-morning paper rehearsal", price: 9, profit: 5, result: { state: "win", sp: 6 } }] },
+  ]);
+  const research = consolidateSchedule([{ ...horse, runnerId: "legacy", horse: "Shadow horse", badge: { system: "Shadow", category: "Experiment" } }]);
+  assert.equal(selectionScheduleRows(primary, research, "primary").length, 1);
+  assert.deepEqual(selectionScheduleRows(primary, research, "top-six")[0].tickets.map(t => t.price), [8]);
+  assert.deepEqual(selectionScheduleRows(primary, research, "specialist")[0].tickets.map(t => t.price), [9]);
+  assert.equal(selectionScheduleRows(primary, research, "all").length, 2);
+  const html = renderToStaticMarkup(<DailySelectionSchedule date="2027-01-01" rows={research} primary={primary} errors={[]} />);
+  assert.equal((html.match(/data-race-id=/g) ?? []).length, 1);
+  assert.match(html, /data-selection-group="top-six".*data-selection-group="specialist"/);
+  assert.match(html, /Original Chase Tissue V2 T2.*8\.00.*Handicap Chases.*9\.00/);
+  assert.match(html, /Late-morning paper rehearsal/);
+  assert.doesNotMatch(html, /Shadow horse/);
 });

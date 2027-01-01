@@ -87,6 +87,9 @@ import { NonRedTissueDailyList, TissueDailyWatchList } from "./non-red-tissue-da
 import { loadTissueRaceTypes, type TissueRaceType } from "@/lib/racing/tissue-race-type-report";
 import { TissueRaceTypeBadge, TissueRaceTypeLegend } from "../tissue-race-type-badge";
 import { buildTissueDailyWatchList, formatTissueDailyWatchList } from "@/lib/racing/tissue-daily-watch-list";
+import { dailySnapshotPath, readSnapshot } from "../research/daily-research-highlight-store";
+import { mergePrimaryNominations, nominationKey, specialistNominations, topSixNominations } from "./primary-nominations";
+import { NominationBadges, type NominationMarks } from "./nomination-badges";
 import { loadDailyResearchHighlights } from "../research/daily-research-highlights";
 import { loadResearchHighlightDisplay } from "./research-highlight-display";
 import { DailySelectionSchedule } from "./daily-selection-schedule";
@@ -217,7 +220,24 @@ async function renderTodaysRacingPage({ searchParams }: PageProps, operationalAv
       return { rows: [], errors: ["Daily Selection Schedule"] };
     });
 
-    const displayedSchedule = await loadResearchHighlightDisplay(raceDate, schedule.rows, loadDailyResearchHighlights);
+    const displayedSchedule = await loadResearchHighlightDisplay(raceDate, schedule.rows, operationalAvailable
+      ? loadDailyResearchHighlights : date => readSnapshot(dailySnapshotPath(date)));
+    const primarySources = await Promise.allSettled([
+      displayedSchedule.badgeSource.kind === "frozen"
+        ? readSnapshot(dailySnapshotPath(raceDate)).then(snapshot => topSixNominations(snapshot, schedule.rows)) : Promise.resolve([]),
+      specialistNominations(raceDate, requestStartedAt),
+    ]);
+    const primary = mergePrimaryNominations(primarySources.flatMap(source => source.status === "fulfilled" ? source.value : []));
+    const selectionErrors = primarySources.flatMap((source, index) => {
+      if (source.status === "fulfilled") return [];
+      console.error("Unable to display recorded primary nominations", source.reason);
+      return [index === 0 ? "Top Six" : "Market-based TPR specialists"];
+    });
+    const nominationMarks = new Map(primary.map(row => [nominationKey(row.raceId, row.runnerId), {
+      topSix: row.tickets.some(ticket => ticket.group === "top-six"),
+      specialist: row.tickets.some(ticket => ticket.group === "specialist"),
+      rehearsal: row.tickets.some(ticket => ticket.cohort === "Late-morning paper rehearsal"),
+    }]));
 
     return profileSync("today.final_page_data", () => (
       <main className="min-h-full bg-stone-50 px-4 py-8 text-slate-950 sm:px-6 lg:px-8">
@@ -257,7 +277,7 @@ async function renderTodaysRacingPage({ searchParams }: PageProps, operationalAv
             </form>
           </div>
 
-          <DailySelectionSchedule date={raceDate} rows={displayedSchedule.rows} errors={schedule.errors} badgeSource={displayedSchedule.badgeSource} />
+          <DailySelectionSchedule date={raceDate} rows={displayedSchedule.rows} primary={primary} errors={[...schedule.errors, ...selectionErrors]} badgeSource={displayedSchedule.badgeSource} />
 
           <WatchList
             date={new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/London" }).format(new Date(`${raceDate}T12:00:00Z`))}
@@ -278,6 +298,7 @@ async function renderTodaysRacingPage({ searchParams }: PageProps, operationalAv
               hurdleShadowByRace={hurdleShadowByRace}
               contextShadows={contextShadows}
               raceTypes={raceTypes}
+              nominationMarks={nominationMarks}
             />
           )}
           <details className="mt-8 border-t border-slate-200 py-4">
@@ -343,12 +364,14 @@ function TodaysRacing({
   hurdleShadowByRace,
   contextShadows,
   raceTypes,
+  nominationMarks,
 }: {
   meetings: TodayMeeting[];
   chaseShadowByRace: ReadonlyMap<string, ChaseShadowRace>;
   hurdleShadowByRace: ReadonlyMap<string, HurdleV3ShadowObservation>;
   contextShadows: ContextShadowViews;
   raceTypes: ReadonlyMap<string, TissueRaceType>;
+  nominationMarks: ReadonlyMap<string, NominationMarks>;
   shadowSummary: TurfPerformanceShadowSummary | null;
 }) {
   return (
@@ -398,6 +421,7 @@ function TodaysRacing({
               hurdleShadowByRace={hurdleShadowByRace}
               contextShadows={contextShadows}
               raceTypes={raceTypes}
+              nominationMarks={nominationMarks}
             />
           ))}
         </div>
@@ -406,11 +430,12 @@ function TodaysRacing({
   );
 }
 
-function MeetingSection({ meeting, chaseShadowByRace, hurdleShadowByRace, contextShadows, raceTypes }: {
+function MeetingSection({ meeting, chaseShadowByRace, hurdleShadowByRace, contextShadows, raceTypes, nominationMarks }: {
   chaseShadowByRace: ReadonlyMap<string, ChaseShadowRace>;
   hurdleShadowByRace: ReadonlyMap<string, HurdleV3ShadowObservation>;
   contextShadows: ContextShadowViews;
   raceTypes: ReadonlyMap<string, TissueRaceType>;
+  nominationMarks: ReadonlyMap<string, NominationMarks>;
   meeting: TodayMeeting;
 }) {
   return (
@@ -435,6 +460,7 @@ function MeetingSection({ meeting, chaseShadowByRace, hurdleShadowByRace, contex
             hurdleShadow={hurdleShadowByRace.get(race.raceId)}
             contextShadows={contextShadows}
             raceType={raceTypes.get(race.raceId)}
+            nominationMarks={nominationMarks}
           />
         ))}
       </div>
@@ -442,12 +468,13 @@ function MeetingSection({ meeting, chaseShadowByRace, hurdleShadowByRace, contex
   );
 }
 
-function RaceBlock({ race, chaseShadow, hurdleShadow, contextShadows, raceType }: {
+function RaceBlock({ race, chaseShadow, hurdleShadow, contextShadows, raceType, nominationMarks }: {
   chaseShadow?: ChaseShadowRace;
   hurdleShadow?: HurdleV3ShadowObservation;
   contextShadows: ContextShadowViews;
   race: TodayRace;
   raceType?: TissueRaceType;
+  nominationMarks: ReadonlyMap<string, NominationMarks>;
 }) {
   const isJumpRace = isJumpRaceForDisplay(race);
   const isAllWeatherRace = isAllWeatherRaceForDisplay(race);
@@ -531,6 +558,7 @@ function RaceBlock({ race, chaseShadow, hurdleShadow, contextShadows, raceType }
         shadowRanks={chaseShadowBadgeRanks(race, chaseShadow)}
         contextShadows={contextShadows}
         raceId={race.raceId}
+        nominationMarks={nominationMarks}
         runners={race.runners}
       />
       {/* TODO: The retired manual-comparator slot may host another prospective test later. */}
@@ -565,6 +593,7 @@ function RaceMeta({ race }: { race: TodayRace }) {
 function RunnerTable({
   shadowRanks,
   contextShadows,
+  nominationMarks,
   raceId,
   jumpSubtype,
   hasConclusiveResult,
@@ -588,6 +617,7 @@ function RunnerTable({
   shadowRanks: ReadonlyMap<string, 1 | 2>;
   contextShadows: ContextShadowViews;
   raceId: string;
+  nominationMarks: ReadonlyMap<string, NominationMarks>;
 }) {
   const speedEdges = isAllWeatherRace
     ? sameOrAwSpeedEdges(runners, isAllWeatherRace)
@@ -671,6 +701,7 @@ function RunnerTable({
               speedEdge={speedEdges.get(runner.runnerId)}
               orRank={orRanks.get(runner.runnerId)}
               runner={runner}
+              nominationMarks={nominationMarks.get(nominationKey(raceId, runner.runnerId))}
               shadowRank={shadowRanks.get(runner.runnerId)}
               contextShadow={contextShadows.get(`${raceId}|${runner.runnerId}`)}
             />
@@ -682,6 +713,7 @@ function RunnerTable({
 }
 
 function RunnerRow({
+  nominationMarks,
   shadowRank,
   contextShadow,
   jumpSubtype,
@@ -696,6 +728,7 @@ function RunnerRow({
   speedEdge,
   orRank,
 }: {
+  nominationMarks?: NominationMarks;
   jumpSubtype: JumpRaceSubtype;
   hasConclusiveResult: boolean;
   isAllWeatherRace: boolean;
@@ -728,6 +761,7 @@ function RunnerRow({
           >
             {runner.horseName}
           </Link>
+          {nominationMarks && <NominationBadges {...nominationMarks} />}
           <RunnerWinnerBadge runner={runner} hasConclusiveResult={hasConclusiveResult} />
           <HistoricalFormBadges flags={runner.historicalFormFlags} officialRating={runner.officialRating} />
           <RunnerNonRunnerBadge runner={runner} />

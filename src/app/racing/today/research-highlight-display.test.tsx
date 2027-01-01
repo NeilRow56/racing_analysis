@@ -4,6 +4,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { appendDailyResearchPicks, buildDailyResearchSnapshot } from "../research/daily-research-highlights";
 import { FrozenResearchSystemsTable } from "../research/todays-frozen-research-systems";
 import type { SystemCohort } from "../research/research-system-rankings";
+import { mergePrimaryNominations, topSixNominations } from "./primary-nominations";
 import { DailySelectionSchedule } from "./daily-selection-schedule";
 import type { ScheduleRow } from "./selection-schedule-data";
 import { applyResearchHighlights, loadResearchHighlightDisplay } from "./research-highlight-display";
@@ -31,7 +32,7 @@ test("the daily ranking excludes current-date and late settlements and suppresse
   assert.equal(snapshot.through, "2026-12-26");
 });
 
-test("two qualifying nominations render one accessible badge and keep both audited stakes", () => {
+test("two qualifying nominations render one accessible badge and keep both audited stakes", async () => {
   const other: SystemCohort = { ...chase, id: "offset-t2", method: undefined, label: "Chase Market Offset T2",
     tickets: [...historical("o", 30), ticket] };
   const formal: SystemCohort = { ...chase, id: "hurdle-V5", method: undefined, family: "HURDLE", handicap: "Both", label: "Hurdle V5 formal value",
@@ -42,15 +43,16 @@ test("two qualifying nominations render one accessible badge and keep both audit
   const rows = applyResearchHighlights([], snapshot);
   assert.equal(snapshot.picks.length, 3);
   assert.deepEqual(rows.map(row => row.runnerId), ["T2", "actual-value-pick"]);
-  const html = renderToStaticMarkup(<DailySelectionSchedule rows={rows} date={date} errors={[]} badgeSource={{ kind: "frozen", snapshot }} />);
+  const primary = mergePrimaryNominations(await topSixNominations(snapshot, rows));
+  const html = renderToStaticMarkup(<DailySelectionSchedule rows={rows} primary={primary} date={date} errors={[]} badgeSource={{ kind: "frozen", snapshot }} />);
   assert.equal(html.match(/bg-purple-50/g)?.length, 2);
-  assert.match(html, /Research highlight/);
-  assert.match(html, /Original Chase T2, Chase Market Offset T2|Chase Market Offset T2, Original Chase T2/);
+  assert.match(html, /research highlight/i);
+  assert.equal(primary[0].tickets.length, 2);
   assert.match(html, /Frozen Top Six/);
   assert.match(html, /08:00:00 GMT/);
-  assert.match(html, /Original Chase T2 <span[^>]*>\(Handicap only\)/);
-  assert.match(html, /Chase Market Offset T2 <span[^>]*>\(Handicap only\)/);
-  assert.match(html, /Hurdle V5 formal value <span[^>]*>\(Handicap and non-handicap\)/);
+  assert.match(html, /Original Chase T2 · Handicap/);
+  assert.match(html, /Chase Market Offset T2 · Handicap/);
+  assert.match(html, /Hurdle V5 formal value/);
   const intraday = { ...chase, tickets: [{ ...ticket, runnerId: "replacement", settlement: { profit: 100, won: true, at: date + "T14:00Z" } }] };
   assert.deepEqual(appendDailyResearchPicks(snapshot, [intraday]), snapshot);
 });
@@ -81,7 +83,7 @@ test("pre-cutover dates preserve legacy badges and never read or create a snapsh
     });
     assert.deepEqual(rows, [legacyRow]);
     assert.deepEqual(badgeSource, { kind: "legacy", beforeCutover: true });
-    assert.match(renderToStaticMarkup(<DailySelectionSchedule rows={rows} date={historicalDate} errors={[]} badgeSource={badgeSource} />), /Preferred selection/);
+    assert.match(renderToStaticMarkup(<DailySelectionSchedule rows={rows} date={historicalDate} errors={[]} initialView="all" badgeSource={badgeSource} />), /Preferred selection/);
   }
 });
 
@@ -95,8 +97,8 @@ test("missing, invalid, and failed snapshots retain the legacy highlighting", as
     const result = await loadResearchHighlightDisplay(guardedDate, [legacyRow], read);
     assert.deepEqual(result.rows, [legacyRow]);
     assert.deepEqual(result.badgeSource, { kind: "legacy", beforeCutover: false });
-    const html = renderToStaticMarkup(<DailySelectionSchedule {...result} date={guardedDate} errors={[]} />);
-    assert.match(html, /Legacy fallback/);
+    const html = renderToStaticMarkup(<DailySelectionSchedule {...result} date={guardedDate} errors={[]} initialView="all" />);
+    assert.match(html, /The Frozen Top Six snapshot is unavailable/);
     assert.match(html, /Preferred selection/);
   }
 });

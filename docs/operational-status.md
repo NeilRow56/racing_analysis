@@ -39,3 +39,7 @@ The original scheduled result and any missed-window warning remain visible after
 ### Primary daily Specialist Models view
 
 The default Specialist Models page picks one evidence cohort for the selected London racing date. Official daily monitoring takes precedence once an approval is effective for the date. Otherwise the page checks the recorded late-morning, scheduled morning and T−30 primary ledgers in that order. It does not fill gaps from a different pass or from comparison arms. The links keep each detailed cohort and its profitability separate. The daily date selector runs the same choice for the requested date.
+
+### Today's Racing selection schedule
+
+The default Today’s Racing schedule joins the dated Frozen Top Six snapshot and the single primary Market-based TPR cohort by canonical race and runner IDs. Purple identifies Top Six and green identifies Specialist. The schedule counts nominations by published system and distinct horses by race and runner. The Top Six display uses the original frozen capture when it can be matched to the published system and runner. Results and final-SP returns remain tied to each system’s verified ledger or canonical settlement evidence. All research systems remains an optional view. Racecards retain every runner.
