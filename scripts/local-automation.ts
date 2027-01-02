@@ -1,3 +1,4 @@
+import { withResearchHighlightFreeze } from "./research-highlight-morning-hook";
 import { legacyResearchRetirementAt } from "../src/lib/racing/research-retirement";
 import { acquireOperationalLock } from "../src/lib/racing/operational-lock";
 /** External orchestration only. Never imported by production or frozen collectors. */
@@ -34,6 +35,7 @@ export type Dependencies = {
   audit?: () => Promise<string[]>;
   awSprintArmed?: () => Promise<boolean>;
   awProfitArmed?: () => Promise<boolean>;
+  publishDailyHighlights?: boolean;
   chaseClass46Armed?: () => Promise<boolean>;
   hurdleClass4Armed?: () => Promise<boolean>;
   hurdleT2FilterArmed?: () => Promise<boolean>;
@@ -228,6 +230,20 @@ export async function runScheduled(role: Role, deps: Dependencies): Promise<numb
             shadowWarning = shadow.code !== 0 || shadow.timedOut || shadow.hookWarning;
           }
         } catch { shadowWarning = true; }
+      }
+      if (selected.mode === "morning" && deps.publishDailyHighlights && result.code === 0 &&
+          !result.timedOut && !result.hookWarning) {
+        try {
+          const publication = await deps.command({ executable: BUN,
+            args: ["--env-file=.env.local", "run", "scripts/freeze-daily-research-highlights.ts", selected.date, "--publish-picks"],
+            cwd: ROOT, env, timeoutMs: 25_000, graceMs: 1_000,
+            logPrefix: join(deps.logRoot, id), streamBytes: 64 * 1024 });
+          if (publication.code !== 0 || publication.timedOut || publication.hookWarning) throw new Error("daily_highlights_warning");
+        } catch {
+          await atomicOperationalJson(deps.logRoot, "last-daily-highlights-warning.json", {
+            id, at: deps.now().toISOString(), date: selected.date, reason: "daily_top_six_publication_warning",
+          }).catch(() => {});
+        }
       }
       let monitorWarning = false;
       try { monitorWarning = (await deps.audit?.() ?? []).some(gap => !gapsBefore.includes(gap)); } catch { monitorWarning = true; }
@@ -524,8 +540,11 @@ export async function main(args: string[]) {
   }
   if (args.length !== 2 || !["collection", "settlement"].includes(args[0]) || args[1] !== "--execute") throw new Error("Use status, or collection|settlement --execute (operational; not for Stage A validation)");
   if (resolve(process.cwd()) !== ROOT) throw new Error("Requires explicit project working directory");
+  const publishDailyHighlights = process.env.RACING_DAILY_HIGHLIGHTS === "1";
   process.exitCode = await runScheduled(args[0] as Role, {
-    now: () => new Date(), ready: databaseReady, command: runCommand, audit: auditGaps,
+    now: () => new Date(), ready: databaseReady, audit: auditGaps,
+    command: publishDailyHighlights ? withResearchHighlightFreeze(runCommand) : runCommand,
+    publishDailyHighlights,
     awProfitArmed: async () => {
       const { AW_PROFIT_SHADOW_PATH } = await import("../src/lib/racing/aw-profit-shadow");
       try { return (await stat(AW_PROFIT_SHADOW_PATH)).isFile(); }

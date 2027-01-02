@@ -62,3 +62,29 @@ test("concurrent and later attempts retain the originally published ranking byte
     await rm(root, { recursive: true, force: true });
   }
 });
+
+test("enabled morning job freezes before capture and publishes after retained AW capture", async () => {
+  const root = await mkdtemp(join(tmpdir(), "highlight-publish-"));
+  try {
+    const commands: Command[] = [];
+    const command = withResearchHighlightFreeze(async requested => {
+      commands.push(requested);
+      return ok;
+    });
+    const now = () => new Date("2027-01-03T08:00:00Z");
+    const deps = { now, ready: async () => {}, command, pause: async () => {},
+      awProfitArmed: async () => true, publishDailyHighlights: true, logRoot: root };
+    assert.equal(await runScheduled("collection", deps), 0);
+    assert.deepEqual(commands.map(item => item.args.slice(2)), [
+      ["scripts/freeze-daily-research-highlights.ts", "2027-01-03"],
+      ["research:morning", "2027-01-03"],
+      ["scripts/track-aw-profit-shadow.ts", "capture", "2027-01-03T08:00:00.000Z"],
+      ["scripts/freeze-daily-research-highlights.ts", "2027-01-03", "--publish-picks"],
+    ]);
+    assert.equal(commands[0].env.RACING_OPERATIONAL_OWNER, commands[3].env.RACING_OPERATIONAL_OWNER);
+    assert.equal(await runScheduled("collection", deps), 0);
+    assert.equal(commands.length, 4);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
