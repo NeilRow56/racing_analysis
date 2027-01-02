@@ -97,6 +97,7 @@ import { loadDailyResearchHighlights } from "../research/daily-research-highligh
 import { loadResearchHighlightDisplay } from "./research-highlight-display";
 import { DailySelectionSchedule } from "./daily-selection-schedule";
 import { loadDailySchedule, type ScheduleRow } from "./selection-schedule-data";
+import { markRecoveredTopSix, readRecoveredTopSix, RecoveredTopSix } from "./recovered-top-six";
 import { retainedScheduleHints } from "./retained-schedule";
 import { isVoidRaceOutcome, settlementOutcomeState } from "@/lib/racing/settlement-outcome";
 import { isLiveRunnerEligible } from "@/lib/racing/live-runner-eligibility";
@@ -145,6 +146,7 @@ async function RetainedHistoricalView(date: string, showResearch: boolean) {
       }),
     ]);
     const snapshot = recorded?.date === date ? recorded : null;
+    const recovery = snapshot ? null : await readRecoveredTopSix(date);
     const meetings = data.status === "ok" ? data.meetings : [];
     const raceIds = [...meetings.flatMap(meeting => meeting.races.map(race => race.raceId)),
       ...(snapshot?.picks.map(pick => pick.raceId) ?? [])];
@@ -181,11 +183,12 @@ async function RetainedHistoricalView(date: string, showResearch: boolean) {
     });
     const displayed = await loadResearchHighlightDisplay(date, showResearch ? rows : [], async () => snapshot);
     const primary = mergePrimaryNominations([...top, ...specialist.rows]);
-    const marks = new Map(primary.map(row => [nominationKey(row.raceId, row.runnerId), {
+    const marks = new Map<string, NominationMarks>(primary.map(row => [nominationKey(row.raceId, row.runnerId), {
       topSix: row.tickets.some(ticket => ticket.group === "top-six"),
       specialist: row.tickets.some(ticket => ticket.group === "specialist"),
       rehearsal: row.tickets.some(ticket => ticket.cohort === "Late-morning paper rehearsal"),
     }]));
+    markRecoveredTopSix(marks, recovery);
     const url = `/racing/today?scheduleDate=${date}`;
     const researchHref = `${url}&analysis=research`;
     return <main className="min-h-full bg-stone-50 px-4 py-8 text-slate-950 sm:px-6 lg:px-8">
@@ -200,6 +203,7 @@ async function RetainedHistoricalView(date: string, showResearch: boolean) {
         <DailySelectionSchedule key={`${date}:${showResearch}`} date={date} rows={showResearch ? displayed.rows : []}
           primary={primary} errors={errors} badgeSource={displayed.badgeSource} initialView={showResearch ? "all" : "primary"}
           allResearchHref={showResearch ? undefined : researchHref} />
+        {recovery && <RecoveredTopSix recovery={recovery} />}
         {data.status === "empty" ? <p role="status">{data.message}</p> : <>
           <nav aria-label="Meetings" className="sticky top-0 z-10 flex gap-3 overflow-x-auto border-b border-slate-200 bg-stone-50 py-3">
             {meetings.map(meeting => <a key={meeting.courseId} href={`#meeting-${meeting.courseId}`}
@@ -394,6 +398,7 @@ async function renderTodaysRacingPage({ searchParams }: PageProps, operationalAv
 
     const displayedSchedule = await loadResearchHighlightDisplay(raceDate, schedule.rows, operationalAvailable
       ? loadDailyResearchHighlights : date => readSnapshot(dailySnapshotPath(date)));
+    const recovery = displayedSchedule.badgeSource.kind === "frozen" ? null : await readRecoveredTopSix(raceDate);
     const primarySources = await Promise.allSettled([
       displayedSchedule.badgeSource.kind === "frozen"
         ? readSnapshot(dailySnapshotPath(raceDate)).then(snapshot => topSixNominations(snapshot, schedule.rows)) : Promise.resolve([]),
@@ -405,12 +410,13 @@ async function renderTodaysRacingPage({ searchParams }: PageProps, operationalAv
       console.error("Unable to display recorded primary nominations", source.reason);
       return [index === 0 ? "Top Six" : "Market-based TPR specialists"];
     });
-    const nominationMarks = new Map(primary.map(row => [nominationKey(row.raceId, row.runnerId), {
+    const nominationMarks = new Map<string, NominationMarks>(primary.map(row => [nominationKey(row.raceId, row.runnerId), {
       topSix: row.tickets.some(ticket => ticket.group === "top-six"),
       specialist: row.tickets.some(ticket => ticket.group === "specialist"),
       rehearsal: row.tickets.some(ticket => ticket.cohort === "Late-morning paper rehearsal"),
     }]));
 
+    markRecoveredTopSix(nominationMarks, recovery);
     return profileSync("today.final_page_data", () => (
       <main className="min-h-full bg-stone-50 px-4 py-8 text-slate-950 sm:px-6 lg:px-8">
         <section className="mx-auto w-full max-w-7xl">
@@ -451,6 +457,7 @@ async function renderTodaysRacingPage({ searchParams }: PageProps, operationalAv
           </div>
 
           <DailySelectionSchedule date={raceDate} rows={displayedSchedule.rows} primary={primary} errors={[...schedule.errors, ...selectionErrors]} badgeSource={displayedSchedule.badgeSource} />
+          {recovery && <RecoveredTopSix recovery={recovery} />}
 
           <WatchList
             date={new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/London" }).format(new Date(`${raceDate}T12:00:00Z`))}
