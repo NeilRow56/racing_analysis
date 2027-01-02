@@ -207,3 +207,7 @@ verification and isolated database restore procedure. Clone the supplied
 placing the research files in that checkout. Keep the original ledger paths.
 A published epoch is never reopened or deleted during rollback. Pause writers
 and register a later epoch after reviewing the rollback code revision.
+
+## Private Google Drive delivery policy
+
+Follow the [Drive delivery and recovery gates](backup-google-drive.md) for the approved retention policy, consent and content review, independent remote verification and restore tests. The scheduled local writer and its recovery inventory remain independently managed.

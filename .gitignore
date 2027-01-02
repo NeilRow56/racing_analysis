@@ -161,3 +161,6 @@ data/research/backtest-cache/
 *.dump.gz
 *.sql.gz
 *.tmp
+
+# Provider captures, frozen decisions, outcomes and runtime receipts for isolated late-morning rehearsals
+/data/research/market-tpr-late-morning/
