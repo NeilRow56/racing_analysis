@@ -1,8 +1,8 @@
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
-import { readSpecialistActivation } from "../src/lib/racing/market-tpr-specialist-activation";
+import { readPostImportSpecialistApproval, readSpecialistActivation } from "../src/lib/racing/market-tpr-specialist-activation";
 
-const effective = await readSpecialistActivation();
+const effective = await readPostImportSpecialistApproval() ? undefined : await readSpecialistActivation();
 if (effective && Date.parse(effective) <= Date.now()) {
   const run = promisify(execFile);
   const commands = ["capture", "collect"];

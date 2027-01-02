@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import {
-  freezeSpecialistDecision, normaliseSpecialistGoing, specialistGoingScore, specialistWeightedChaseSpeed, chaseNonCompletion,
+  freezePostImportSpecialistDecision, freezeSpecialistDecision, normaliseSpecialistGoing, specialistGoingScore, specialistWeightedChaseSpeed, chaseNonCompletion,
   type SpecialistCard, type SpecialistOutcome,
 } from "./market-tpr-specialists";
 import { nonHandicapHurdleOfficialLedgerPath, readSpecialistLedger, recordSpecialistDecisions, recordSpecialistSettlement } from "./market-tpr-specialist-ledger";
@@ -278,4 +278,29 @@ test("supplementary winter passes preserve timestamps and cannot enter the offic
   assert.equal(freezeSpecialistDecision(card,"2027-01-01T06:51:00Z",pass).reason,"invalid-capture");
   assert.equal(freezeSpecialistDecision({...card,model:"handicap-hurdle"},"2027-01-01T06:46:20Z",pass).reason,"invalid-capture");
   await assert.rejects(recordSpecialistDecisions(nonHandicapHurdleOfficialLedgerPath,[decision]),/Invalid official/);
+});
+
+
+test("post-import mode keeps frozen ranks, requires fresh post-import quotes and replays the receipt", async () => {
+  const receipt = { date: "2027-01-02", runId: "22222222-2222-4222-8222-222222222222",
+    completedAt: "2027-01-02T08:07:00Z" };
+  const card = { ...fixture(), scheduledOff: "2027-01-02T14:00:00Z", capturedAt: "2027-01-02T08:07:05Z" };
+  const recorded = "2027-01-02T08:07:30Z";
+  const decision = freezePostImportSpecialistDecision(card, recorded, receipt);
+  const control = freezeSpecialistDecision(fixture(), now);
+  assert.equal(decision.selection, control.selection);
+  assert.deepEqual(decision.ranks, control.ranks);
+  assert.deepEqual(decision.topTwo, control.topTwo);
+  assert.equal(freezePostImportSpecialistDecision({ ...card, capturedAt: "2027-01-02T08:06:59Z" }, recorded, receipt).reason, "invalid-capture");
+  assert.equal(freezePostImportSpecialistDecision(card, "2027-01-02T08:12:06Z", receipt).reason, "invalid-capture");
+  assert.equal(freezePostImportSpecialistDecision(card, recorded, { ...receipt, date: "2027-01-01" }).reason, "invalid-capture");
+  const directory = await mkdtemp(join(tmpdir(), "market-tpr-post-import-test-"));
+  try {
+    const ledgerPath = join(directory, "paper.json");
+    await recordSpecialistDecisions(ledgerPath, [decision]);
+    assert.deepEqual((await readSpecialistLedger(ledgerPath)).records[card.raceId].decision, decision);
+    await assert.rejects(recordSpecialistDecisions(ledgerPath, [
+      { ...decision, card: { ...card, raceId: "different" }, postImport: { ...receipt, completedAt: "2027-01-02T08:07:10Z" } },
+    ]));
+  } finally { await rm(directory, { recursive: true, force: true }); }
 });

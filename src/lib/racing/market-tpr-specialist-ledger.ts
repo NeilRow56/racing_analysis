@@ -43,8 +43,9 @@ function update(path: string, mutate: (ledger: SpecialistLedger) => SpecialistLe
 }
 
 const morningClock = new Intl.DateTimeFormat("en-GB", { timeZone:"Europe/London", hour:"2-digit", minute:"2-digit", hourCycle:"h23" });
-const officialMorning = (decision: SpecialistDecision) => decision.morningAttempt !== undefined &&
-  regularSpecialistMorningPasses.some(pass=>pass===morningClock.format(new Date(decision.morningAttempt!)));
+const officialMorning = (decision: SpecialistDecision) => Boolean(decision.postImport) ||
+  (decision.morningAttempt !== undefined && regularSpecialistMorningPasses.some(pass =>
+    pass === morningClock.format(new Date(decision.morningAttempt!))));
 
 export async function recordSpecialistDecisions(path: string, decisions: readonly SpecialistDecision[]) {
   if (path === nonHandicapHurdleOfficialLedgerPath && decisions.some(decision=>
@@ -65,6 +66,10 @@ export async function recordSpecialistDecisions(path: string, decisions: readonl
   }
   if (path === specialistLedgerPath && decisions.some(decision => decision.morningAttempt || decision.card.model === "aw-non-handicap" || decision.card.model === "handicap-chase" || decision.card.model === "non-handicap-chase" || decision.card.model === "non-handicap-hurdle")) {
     throw new Error("Morning rehearsal decision cannot enter the official ledger");
+  }
+  if (decisions.some(decision => decision.postImport &&
+    (decision.card.comparison || ["invalid-capture", "incomplete-book"].includes(decision.reason)))) {
+    throw new Error("Invalid post-import evidence");
   }
   return update(path, ledger => {
     for (const decision of decisions) {

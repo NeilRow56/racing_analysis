@@ -103,8 +103,8 @@ export async function syncTissueGeneration(connection: ReturnType<typeof createD
     error => console.error("Hurdle Shadow results unavailable; production unchanged", error));
   await contextShadowAfterProduction(production, () => collectEpochShadow(accepted, hurdleV3Inputs),
     error => console.error("New Hurdle research epoch unavailable; production unchanged", error));
-  await syncChaseCommentShadow(production, accepted);
-  await syncAwPriceBand(production, accepted);
+  await syncChaseCommentShadow(production);
+  await syncAwPriceBand(production);
   // Low Form retains its original Shadow settlement source. No new-epoch captures are routed into it.
-  return contextShadowAfterProduction(production, () => syncContextWeightShadow(accepted, results));
+  return contextShadowAfterProduction(production, () => syncContextWeightShadow([], results));
 }

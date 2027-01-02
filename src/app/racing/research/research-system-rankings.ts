@@ -21,6 +21,15 @@ export type SystemCohort = {
   tickets: readonly Ticket[];
 };
 
+export const continuingTopSixIds: ReadonlySet<string> = new Set([
+  "CHASE_TISSUE_V2-1-Non-handicap",
+  "CHASE_TISSUE_V2-2-Handicap",
+  "AW_TISSUE_V3-1-Handicap",
+  "AW_PROFIT_V1",
+  "HURDLE_TISSUE_V2-3-Handicap",
+  "CHASE_TISSUE_V2-2-Non-handicap",
+]);
+
 export function rankResearchSystems(cohorts: readonly SystemCohort[],
   cutoff?: { date: string; at: string; requireTimestamp?: boolean }) {
   const unique = new Map<string, {

@@ -51,6 +51,16 @@ describe("local scheduling without operational execution", () => {
       ["research:after", "2026-11-13"], ["scripts/track-aw-profit-shadow.ts", "settle"],
     ]);
   });
+  test("the retained AW Profit V1 capture survives retirement of the other scheduled research hooks", async () => {
+    const armed = async () => true;
+    const f = await fixture({ now: () => new Date("2027-01-02T08:00:00Z"), awProfitArmed: armed,
+      awSameOrArmed: armed, hurdleT2FilterArmed: armed, chaseClass46Armed: armed, hurdleClass4Armed: armed, awSprintArmed: armed });
+    assert.equal(await runScheduled("collection", f.deps), 0);
+    assert.deepEqual(f.calls.map(c => c.slice(2)), [
+      ["research:morning", "2027-01-02"],
+      ["scripts/track-aw-profit-shadow.ts", "capture", "2027-01-02T08:00:00.000Z"],
+    ]);
+  });
   test("AW profit shadow does not run after a failed collector or retry a missed shadow write", async () => {
     for (const failShadow of [false, true]) {
       let calls = 0;

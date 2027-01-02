@@ -1,3 +1,4 @@
+import { legacyResearchRetirementAt } from "../src/lib/racing/research-retirement";
 import { spawn } from "node:child_process";
 import { pathToFileURL } from "node:url";
 import { resolve } from "node:path";
@@ -66,6 +67,10 @@ export function workflowSteps(mode: WorkflowMode, date: string, now = new Date()
   const retired = new Set(["rank-one:sync", "tissue:sync", "jump-tissue:sync", "aw-tissue:sync", "hurdle-recency:sync",
     "hurdle-pair:sync", "chase-pair:sync", "aw-pair:sync", "sync:aw-shadow", "aw-pair:compact", "aw-pair:challenger",
     "hurdle-pair:today", "chase-pair:today", "aw-pair:results", "hurdle-pair:results", "chase-pair:results"]);
+  if (now.getTime() >= legacyResearchRetirementAt) {
+    for (const script of ["or-speed:capture", "tissue-value:sync", "disagreement:late", "disagreement:sync",
+      "todays-rating-weight:sync", "jump-g4:sync"]) retired.add(script);
+  }
   const retained = steps.filter(s => !retired.has(s.script));
   // Live/after already settle the new ledger through research:settle. Do not recapture.
   return [...retained, { label: "Clean Tissue generation", script: mode === "morning" || mode === "late" ? "tissue-generation:sync" : "tissue-generation:summary", args: [date] }];

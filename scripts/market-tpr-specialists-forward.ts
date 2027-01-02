@@ -1,3 +1,4 @@
+import { readPostImportSpecialistApproval } from "../src/lib/racing/market-tpr-specialist-activation";
 import { z } from "zod";
 import { readFile } from "node:fs/promises";
 import { execFile } from "node:child_process";
@@ -55,6 +56,7 @@ if (command === "rehearse") {
   console.log(JSON.stringify({ kind: "timed-rehearsal", date: requested, asOf: now.toISOString(), races,
     totals: specialistForwardView(Object.values(records), requested!).combined }, null, 2));
 } else if (command === "collect" || command === "capture" || command === "settle") {
+  if (!rehearsal && await readPostImportSpecialistApproval()) throw new Error("Official operations use the registered post-import worker");
   const approved = z.iso.datetime().safeParse(process.env.MARKET_TPR_SPECIALISTS_APPROVED_FROM);
   if (!rehearsal && (!approved.success || Date.parse(approved.data) > now.getTime())) {
     throw new Error("Prospective operation is inactive. Obtain owner approval before configuring an effective instant.");

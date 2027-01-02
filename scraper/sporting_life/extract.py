@@ -122,6 +122,7 @@ class ResultLink:
     race_time: str
     race_title: str
     url: str
+    abandoned: bool = False
 
 
 @dataclass(frozen=True)
@@ -218,8 +219,6 @@ def discover_uk_ire_result_links(index: ResultsIndexPayload) -> list[ResultLink]
         country = course.get("country", {})
         if not is_uk_or_ireland(country, meeting.get("races", [])):
             continue
-        if meeting_summary.get("abandoned"):
-            continue
 
         course_name = course["name"]
         course_slug = slugify(course_name)
@@ -227,7 +226,8 @@ def discover_uk_ire_result_links(index: ResultsIndexPayload) -> list[ResultLink]
         course_id = str(course["course_reference"]["id"])
 
         for race in meeting.get("races", []):
-            if race.get("hidden") or race.get("race_stage") == "ABANDONED":
+            abandoned = race.get("race_stage") in {"ABANDONED", "CANCELLED", "VOID"}
+            if race.get("hidden") or (meeting_summary.get("abandoned") and not abandoned):
                 continue
             race_reference = race["race_summary_reference"]
             race_id = str(race_reference["id"])
@@ -240,6 +240,7 @@ def discover_uk_ire_result_links(index: ResultsIndexPayload) -> list[ResultLink]
                     race_id=race_id,
                     race_time=race["time"],
                     race_title=race_title,
+                    abandoned=abandoned,
                     url=build_full_result_url(
                         race_date=race["date"],
                         course_slug=course_slug,

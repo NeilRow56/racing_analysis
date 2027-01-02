@@ -65,6 +65,54 @@ def import_full_result(
     }
 
 
+ABANDONED_RESULT_STAGES = frozenset({"ABANDONED", "CANCELLED", "VOID"})
+
+
+def import_abandoned_full_result(
+    cursor: ImportCursor,
+    *,
+    payload: dict[str, Any],
+    source_id: str,
+    race_date: str,
+    race_time: str,
+    course_name: str,
+) -> bool:
+    """Record the provider's terminal stage without replacing the frozen card or runner rows."""
+    race = payload["props"]["pageProps"]["race"]
+    summary = race["race_summary"]
+    scheduled = parse_time(race_time)
+    if (
+        str(summary["race_summary_reference"]["id"]) != source_id
+        or summary.get("date") != race_date
+        or scheduled is None
+        or parse_time(summary.get("time")) != scheduled
+        or str(summary.get("course_name", "")).casefold() != course_name.casefold()
+        or summary.get("race_stage") not in ABANDONED_RESULT_STAGES
+        or summary.get("winning_time")
+        or any(ride.get("finish_position") for ride in race.get("rides", []))
+    ):
+        raise ValueError(f"Unverified abandonment payload for Sporting Life race {source_id}")
+
+    cursor.execute(
+        """
+        insert into source_imports (source, source_id, source_type, payload)
+        select r.source, r.source_id, %s, %s
+        from races r join courses c on c.id=r.course_id
+        where r.source=%s and r.source_id=%s and r.race_date=%s
+          and r.scheduled_time=%s and lower(c.display_name)=lower(%s)
+          and r.off_time is null and r.winning_time is null
+          and not exists (
+            select 1 from race_runners runner
+            where runner.race_id=r.id and runner.finishing_position is not null
+          )
+        on conflict (source, source_type, source_id) do nothing
+        returning id
+        """,
+        (FULL_RESULT_SOURCE_TYPE, Jsonb(payload), SOURCE, source_id, race_date, scheduled, course_name),
+    )
+    return cursor.fetchone() is not None
+
+
 def import_racecard(
     cursor: ImportCursor,
     *,

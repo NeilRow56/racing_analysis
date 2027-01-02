@@ -429,7 +429,19 @@ export async function probeOperationalStatus(): Promise<Snapshot> {
     row.role === "collection" && row.status === "success" && row.date === clock(now).day)) workerRow.tone = "green";
   const scheduleRows = workflowChecks(journal, { collection: collectionWorker, settlement: worker("settlement") },
     { collection, settlement }, now, [db[0], integrity.row], recovery);
-  const [pending, backups] = await Promise.all([backlog(now, integrity.manifest), backupChecks(now, weekly)]);
+  const [pending, backups, retirement] = await Promise.all([
+    backlog(now, integrity.manifest), backupChecks(now, weekly),
+    readJson(join(operatorReceipts, "legacy-research-retirement.json")).then(value =>
+      z.object({ retiredAt: timestamp, programmes: z.array(z.enum(["specialist-four", "tissue-probability-v5"])) }).parse(value)
+    ).catch(() => null),
+  ]);
+  const historicalWorkers = (retirement?.programmes ?? []).map(id => {
+    const name = id === "specialist-four" ? "Specialist Four legacy research" : "Tissue Probability V5";
+    return agents?.has(id)
+      ? check(id, name, "red", "Retired worker unexpectedly loaded")
+      : check(id, name, "grey", agents ? "Retired · local research archive" : "Retired · worker state unverified",
+        "Historical evidence retained locally. Off-device delivery and restore require separate verification.");
+  });
   return { verifiedAt: new Date().toISOString(),
-    checks: [...db.slice(0, 1), integrity.row, ...db.slice(1), scheduleRows[0], workerRow, scheduleRows[1], pending, ...specialists, ...backups] };
+    checks: [...db.slice(0, 1), integrity.row, ...db.slice(1), scheduleRows[0], workerRow, scheduleRows[1], pending, ...specialists, ...historicalWorkers, ...backups] };
 }

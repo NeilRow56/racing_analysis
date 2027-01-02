@@ -586,3 +586,31 @@ test("isolated full evidence archive preserves historical and active epochs and 
   await assert.rejects(inspectRecoverySources(root, research), /Historical dependency unavailable/);
   assert.ok(historical.revision);
 });
+
+test("post-import monitoring backup includes approval, all official ledgers and capture evidence", async () => {
+  const root = await fixture();
+  const research = join(root, "data/research");
+  const approval = "market-tpr-post-import-approval.json";
+  const ledgers = ["market-tpr-specialists", "market-tpr-aw-non-handicap", "market-tpr-handicap-chase",
+    "market-tpr-non-handicap-chase", "market-tpr-non-handicap-hurdle"].map(name => `${name}-forward-v1.json`);
+  const directory = "market-tpr-post-import-evidence/2027-01-02";
+  const capture = `${directory}/123-1.capture.json`;
+  await mkdir(join(research, directory), { recursive: true });
+  await writeFile(join(research, approval), JSON.stringify({
+    effectiveAt: "2027-01-02T08:00:00Z", readinessVerifiedAt: "2027-01-02T07:00:00Z", registeredEpoch: "fixture",
+  }));
+  for (const ledger of ledgers) await writeFile(join(research, ledger), '{"protocol":"market-tpr-specialists-forward-v1","records":{}}');
+  await writeFile(join(research, capture), JSON.stringify({ sourceId: "123", capturedAt: "2027-01-02T08:10:00Z",
+    payload: { props: { pageProps: { race: { race_summary: { race_summary_reference: { id: 123 } }, rides: [] } } } } }));
+  for (const name of ["src/lib/racing/market-tpr-specialist-activation.ts", "src/lib/racing/market-tpr-specialist-ledger.ts",
+    "scripts/market-tpr-post-import.ts"]) {
+    await mkdir(dirname(join(root, name)), { recursive: true });
+    await copyFile(name, join(root, name));
+  }
+  const result = (await createWeeklyBackup({ root, env, now, run: runner }))!;
+  for (const filename of [approval, ...ledgers, capture]) {
+    assert.equal(result.manifest.trackers.find(item => item.filename === filename)?.sha256, await sha256(join(research, filename)));
+  }
+  await rm(join(research, ledgers[0]));
+  await assert.rejects(createWeeklyBackup({ root, env, now, run: runner }), /Required tracker missing or unreadable: market-tpr-specialists-forward-v1.json/);
+});

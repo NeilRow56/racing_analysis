@@ -3,7 +3,7 @@ import { test } from "node:test";
 import { renderToStaticMarkup } from "react-dom/server";
 import { specialistDailyMode } from "./daily-mode";
 import { LateMorning } from "./late-morning";
-import { SpecialistForwardDashboard } from "./dashboard";
+import { CumulativePerformance, SpecialistForwardDashboard } from "./dashboard";
 import { specialistForwardView } from "@/lib/racing/market-tpr-specialist-report";
 import { freezeSpecialistDecision } from "@/lib/racing/market-tpr-specialists";
 
@@ -67,6 +67,14 @@ test("a verified forward ticket appears in daily, individual, combined and marke
   assert.match(html, /Forward benchmark results/);
   assert.match(html, /\+£7\.00/);
   assert.doesNotMatch(html, /market-tpr-aw-speed-or-1/);
+  const nextDay = "2027-01-01";
+  const earlier = <CumulativePerformance forward={forward} rehearsal heading="Prospective paper rehearsals" />;
+  const nextDayHtml = renderToStaticMarkup(<SpecialistForwardDashboard date={nextDay} approved={false}
+    forward={specialistForwardView([], nextDay)} cumulative={earlier} />);
+  assert.match(nextDayHtml, /Prospective paper rehearsals/);
+  assert.match(nextDayHtml, /1 recorded race opportunities · 1 nominations · 0 pending/);
+  assert.match(nextDayHtml, /\+£5\.00/);
+  assert.doesNotMatch(nextDayHtml, /Example Horse 4/);
   for (const morning of [false,true]) {
     const rehearsal = renderToStaticMarkup(<SpecialistForwardDashboard date={date} forward={forward} approved={false} rehearsal morning={morning} />);
     const daily = rehearsal.match(/<table[^>]*aria-labelledby="daily-selections"[\s\S]*?<\/table>/)?.[0] ?? "";
@@ -128,7 +136,7 @@ test("the primary late-morning page labels the frozen cohort and keeps the date 
   const race = { sourceId: "1", model: "handicap-chase" as const, name: "Example Chase", course: "Example Course", off: date + "T13:05:00Z" };
   const capturedAt = date + "T09:44:02Z";
   const evidence = { started: capturedAt, rows: [{ race, reason: "Race abandoned by provider",
-    file: { recordedAt: capturedAt, capturedAt }, decision: undefined, runner: undefined, outcome: undefined, capturedProfit: undefined }] };
+    file: { recordedAt: capturedAt, capturedAt }, decision: undefined, runner: undefined, outcome: undefined, capturedProfit: undefined, record: undefined }] };
   const html = renderToStaticMarkup(<LateMorning date={date} evidence={evidence} detail={false} active={false} />);
   assert.match(html, /Late-morning paper rehearsal/);
   assert.match(html, /Captured approximately 09:44 GMT/);

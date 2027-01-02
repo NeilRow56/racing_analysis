@@ -29,10 +29,12 @@ from sporting_life.extract import (  # noqa: E402
     fetch_results_index,
 )
 from sporting_life.importing import (  # noqa: E402
+    ABANDONED_RESULT_STAGES,
     FULL_RESULT_SOURCE_TYPE,
     SOURCE,
     decimal_odds,
     distance_yards,
+    import_abandoned_full_result,
     import_full_result,
     import_no_race_payload,
     import_results_index,
@@ -213,6 +215,29 @@ def import_sporting_life_day(
                     f"page_props_keys={page_props_keys(full_result.payload)}",
                     flush=True,
                 )
+                continue
+
+            if link.abandoned or race["race_summary"].get("race_stage") in ABANDONED_RESULT_STAGES:
+                try:
+                    with connection.cursor() as cursor:
+                        registered = import_abandoned_full_result(
+                            cursor, payload=full_result.payload, source_id=link.race_id,
+                            race_date=race_date.isoformat(), race_time=link.race_time, course_name=link.course_name,
+                        )
+                except ValueError:
+                    print(f"ABANDONMENT_UNVERIFIED race_id={link.race_id}", flush=True)
+                    continue
+                if not registered:
+                    print(f"ABANDONMENT_CANONICAL_MATCH_REQUIRED_OR_ALREADY_RECORDED race_id={link.race_id}", flush=True)
+                    continue
+                write_raw_payload(
+                    raw_dir=RAW_OUTPUT_DIR, race_date=race_date.isoformat(), course_name=link.course_name,
+                    race_id=link.race_id, payload_type="full-result-next-data", payload=full_result.payload,
+                )
+                connection.commit()
+                raw_files += 1
+                imported_links.append(link)
+                print(f"ABANDONMENT_IMPORTED race_id={link.race_id}", flush=True)
                 continue
 
             race_summary = race["race_summary"]

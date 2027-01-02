@@ -1,3 +1,4 @@
+import { isVoidRaceOutcome } from "@/lib/racing/settlement-outcome";
 import { AwPriceBandMonitor } from "./aw-price-band-monitor";
 import { AW_SAME_OR_POLICY } from "@/lib/racing/aw-same-or-policy";
 import { ChaseCommentMonitor } from "./chase-comment-monitor";
@@ -1311,7 +1312,10 @@ function familyTissueHelp(family: ForwardValueRecord["family"]) {
   return "AW-D compares with AW Tissue";
 }
 function resultLabel(race: RecentProps["observations"][number], canonicalResultRaceIds: ReadonlySet<string>) {
-  if (race.settledAt !== null) return race.leaderResultStatus === "non_runner" ? "Non-runner" : race.leaderWon ? "Won" : "Lost";
+  if (race.settledAt !== null) {
+    if (isVoidRaceOutcome({ resultStatus: race.leaderResultStatus, finishingPosition: null })) return "Void";
+    return race.leaderResultStatus === "non_runner" ? "Non-runner" : race.leaderWon ? "Won" : "Lost";
+  }
   return canonicalResultRaceIds.has(race.raceId) ? "Pending - tracker sync required" : "Pending";
 }
 function classificationLabel(value: TurfModelDisagreementDiagnostic["classification"]) {

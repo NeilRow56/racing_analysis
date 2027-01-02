@@ -1,3 +1,4 @@
+import { isVoidRaceOutcome } from "./settlement-outcome";
 import {
   EDGE_BANDS,
   FORWARD_VALUE_PRICE_SNAPSHOT_SCHEDULE_VERSION,
@@ -707,7 +708,8 @@ type TissuePerformanceSelection = {
 
 function turfTissuePerformanceSelection(record: ForwardValueRecord): TissuePerformanceSelection {
   return {
-    voided: record.tissueValuePriceCapRule?.qualifyingOutcome === "VOID",
+    voided: record.tissueValuePriceCapRule?.qualifyingOutcome === "VOID" ||
+      isVoidRaceOutcome({ resultStatus: record.leaderResultStatus, finishingPosition: null }),
     won: record.settledAt === null || record.leaderWon === null
       ? null
       : record.tissueRunnerId !== null && record.winnerRunnerIds.includes(record.tissueRunnerId),
@@ -716,7 +718,9 @@ function turfTissuePerformanceSelection(record: ForwardValueRecord): TissuePerfo
 }
 
 export function turfTissueQualifyingPriceProfitLoss(record: ForwardValueRecord): number | null {
-  if (record.settledAt === null || record.leaderWon === null) return null;
+  if (record.settledAt === null) return null;
+  if (isVoidRaceOutcome({ resultStatus: record.leaderResultStatus, finishingPosition: null })) return 0;
+  if (record.leaderWon === null) return null;
   if (record.tissueValuePriceCapRule?.qualification) return record.tissueValuePriceCapRule.qualifyingPriceProfitLoss;
   const won = record.tissueRunnerId !== null && record.winnerRunnerIds.includes(record.tissueRunnerId);
   if (!won) return -1;

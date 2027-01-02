@@ -52,9 +52,17 @@ const ranked = z.object({
   id: z.string(), originalMarketRank: z.number().int().positive(), modelRank: z.number().int().positive(),
   adjustedProbability: finite,
 }).strict();
+export const specialistImportReceipt = z.object({
+  date: z.iso.date(), runId: z.uuid(), completedAt: time,
+}).strict();
+export type SpecialistImportReceipt = z.infer<typeof specialistImportReceipt>;
+const londonDay = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/London", year: "numeric", month: "2-digit", day: "2-digit" });
+const londonHour = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", hour: "2-digit", hourCycle: "h23" });
+
 const decisionSchema = z.object({
   card: specialistCardSchema, recordedAt: time, cutoff: time, version: z.string(),
   morningAttempt: time.optional(),
+  postImport: specialistImportReceipt.optional(),
   reason: z.enum(["selected", "invalid-capture", "incomplete-book", "unavailable-slot", "fewer-than-two-officially-rated-runners", "fewer-than-two-usable-speed-figures", "confirmed-good-going", "going-unconfirmed", "verified-prior-chase-non-completion", "fewer-than-two-course-scores", "fewer-than-two-going-scores"]),
   selection: z.string().nullable(), equivalent: z.string().nullable(), topTwo: z.array(z.string()).max(2),
   ranks: z.array(ranked),
@@ -135,6 +143,23 @@ export function specialistMorningPasses(model: SpecialistId, date: string, suppl
     ? winterSupplementaryPasses[model] : regularSpecialistMorningPasses;
 }
 const preOff = new Set(["DORMANT", "PARADING", "GOINGDOWN", "ATTHEPOST", "GOINGBEHIND"]);
+export function freezePostImportSpecialistDecision(input: SpecialistCard, recordedAt: string, receipt: SpecialistImportReceipt): SpecialistDecision {
+  const card = specialistCardSchema.parse(input);
+  const postImport = specialistImportReceipt.parse(receipt);
+  const recorded = new Date(time.parse(recordedAt));
+  const captured = Date.parse(card.capturedAt ?? "");
+  const completion = Date.parse(postImport.completedAt);
+  const cutoff = Date.parse(card.scheduledOff) - specialistClock.cutoffMinutes * 60_000;
+  const hour = Number(londonHour.format(recorded));
+  const timely = !card.comparison && londonDay.format(recorded) === postImport.date
+    && londonDay.format(new Date(card.scheduledOff)) === postImport.date
+    && londonDay.format(new Date(completion)) === postImport.date && hour >= 8 && hour < 12
+    && completion <= captured && captured <= recorded.getTime() && recorded.getTime() <= cutoff
+    && recorded.getTime() - captured <= specialistClock.quoteFreshnessMinutes * 60_000;
+  return scoreSpecialistCard(card, { card, recordedAt, cutoff: new Date(cutoff).toISOString(),
+    version: specialistModels[card.model].version, postImport }, timely);
+}
+
 export function freezeSpecialistDecision(input: SpecialistCard, recordedAt: string, morningAttempt?: string): SpecialistDecision {
   const card = specialistCardSchema.parse(input);
   const off = Date.parse(card.scheduledOff);
@@ -144,8 +169,6 @@ export function freezeSpecialistDecision(input: SpecialistCard, recordedAt: stri
   const model = specialistModels[card.model];
   const base = { card, recordedAt, cutoff: new Date(morningAttempt ?? cutoff).toISOString(), version: model.version,
     ...(morningAttempt ? { morningAttempt } : {}) };
-  const abstain = (reason: Exclude<SpecialistDecision["reason"],"selected">): SpecialistDecision =>
-    ({ ...base, reason, selection: null, equivalent: null, topTwo: [], ranks: [] });
   const start = Date.parse(morningAttempt ?? "");
   const morningClock = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
   const supplementary = morningAttempt?.startsWith(winterSupplementaryDate) &&
@@ -156,6 +179,19 @@ export function freezeSpecialistDecision(input: SpecialistCard, recordedAt: stri
       captured >= start && recorded >= captured && recorded < start + 300_000
     : captured <= cutoff && captured >= cutoff - specialistClock.quoteFreshnessMinutes * 60_000 &&
       recorded >= cutoff && recorded <= cutoff + specialistClock.decisionGraceMs;
+  return scoreSpecialistCard(card, base, Boolean(timely));
+}
+
+function scoreSpecialistCard(
+  card: SpecialistCard,
+  base: Pick<SpecialistDecision, "card" | "recordedAt" | "cutoff" | "version" | "morningAttempt" | "postImport">,
+  timely: boolean,
+): SpecialistDecision {
+  const model = specialistModels[card.model];
+  const off = Date.parse(card.scheduledOff);
+  const captured = Date.parse(card.capturedAt ?? "");
+  const abstain = (reason: Exclude<SpecialistDecision["reason"],"selected">): SpecialistDecision =>
+    ({ ...base, reason, selection: null, equivalent: null, topTwo: [], ranks: [] });
   if (!card.captureIdentity || !timely || !preOff.has(card.stage ?? "")) {
     return abstain("invalid-capture");
   }
@@ -233,7 +269,10 @@ export const specialistRecordSchema = z.object({
   decision: decisionSchema, actualOff: time.nullable(),
   outcomes: z.record(z.string(), specialistOutcomeSchema),
 }).strict().superRefine(({ decision, outcomes }, ctx) => {
-  if (JSON.stringify(decision) !== JSON.stringify(freezeSpecialistDecision(decision.card, decision.recordedAt, decision.morningAttempt))) {
+  const replay = decision.postImport
+    ? freezePostImportSpecialistDecision(decision.card, decision.recordedAt, decision.postImport)
+    : freezeSpecialistDecision(decision.card, decision.recordedAt, decision.morningAttempt);
+  if (JSON.stringify(decision) !== JSON.stringify(replay)) {
     ctx.addIssue({ code: "custom", message: "Decision differs from frozen calculation" });
   }
   const ids = new Set([decision.selection, decision.equivalent, ...decision.topTwo]);

@@ -1,3 +1,4 @@
+import { legacyResearchRetirementAt } from "../src/lib/racing/research-retirement";
 import { acquireOperationalLock } from "../src/lib/racing/operational-lock";
 /** External orchestration only. Never imported by production or frozen collectors. */
 import { spawn, spawnSync } from "node:child_process";
@@ -211,7 +212,9 @@ export async function runScheduled(role: Role, deps: Dependencies): Promise<numb
     }
     await record({ date: selected.date, mode: selected.mode, status: "started", reason: `caller=local_launchd_wrapper;london_minute=${londonClock(deps.now()).minute}` });
     try {
-      const startedAt = deps.now().toISOString();
+      const started = deps.now();
+      const startedAt = started.toISOString();
+      const runLegacyHooks = role === "settlement" || started.getTime() < legacyResearchRetirementAt;
       const env = { ...workflowEnvironment(), ...release.environment };
       const result = await deps.command({ executable: BUN, args: ["--env-file=.env.local", "run", `research:${selected.mode}`, selected.date], cwd: ROOT, env, timeoutMs: role === "collection" ? WORKFLOW_TIMEOUT_MS : SETTLEMENT_TIMEOUT_MS, logPrefix: join(deps.logRoot, id) });
       let shadowWarning = false;
@@ -235,7 +238,7 @@ export async function runScheduled(role: Role, deps: Dependencies): Promise<numb
       // The existing workflow and its journal result are complete before the independent shadow runs.
       if (result.code === 0 && !result.timedOut) {
         try {
-          if (await deps.awSameOrArmed?.()) {
+          if (runLegacyHooks && await deps.awSameOrArmed?.()) {
             const args = role === "collection" ? ["capture", startedAt] : ["settle"];
             const shadow = await deps.command({ executable: BUN,
               args: ["--env-file=.env.local", "run", "scripts/track-aw-same-or-shadow.ts", ...args],
@@ -250,7 +253,7 @@ export async function runScheduled(role: Role, deps: Dependencies): Promise<numb
       }
       if (result.code === 0 && !result.timedOut) {
         try {
-          if (await deps.hurdleT2FilterArmed?.()) {
+          if (runLegacyHooks && await deps.hurdleT2FilterArmed?.()) {
             const args = role === "collection" ? ["capture", startedAt] : ["settle"];
             const shadow = await deps.command({ executable: BUN,
               args: ["--env-file=.env.local", "run", "scripts/track-hurdle-t2-nonhandicap-filter.ts", ...args],
@@ -265,7 +268,7 @@ export async function runScheduled(role: Role, deps: Dependencies): Promise<numb
       }
       if (result.code === 0 && !result.timedOut) {
         try {
-          if (await deps.chaseClass46Armed?.()) {
+          if (runLegacyHooks && await deps.chaseClass46Armed?.()) {
             const args = role === "collection" ? ["capture", startedAt] : ["settle"];
             const shadow = await deps.command({ executable: BUN,
               args: ["--env-file=.env.local", "run", "scripts/track-chase-t3-class46-handicap.ts", ...args],
@@ -280,7 +283,7 @@ export async function runScheduled(role: Role, deps: Dependencies): Promise<numb
       }
       if (result.code === 0 && !result.timedOut) {
         try {
-          if (await deps.hurdleClass4Armed?.()) {
+          if (runLegacyHooks && await deps.hurdleClass4Armed?.()) {
             const args = role === "collection" ? ["capture", startedAt] : ["settle"];
             const shadow = await deps.command({ executable: BUN,
               args: ["--env-file=.env.local", "run", "scripts/track-hurdle-t2-class4-filter.ts", ...args],
@@ -295,7 +298,7 @@ export async function runScheduled(role: Role, deps: Dependencies): Promise<numb
       }
       if (result.code === 0 && !result.timedOut) {
         try {
-          if (await deps.awSprintArmed?.()) {
+          if (runLegacyHooks && await deps.awSprintArmed?.()) {
             const args = role === "collection" ? ["capture", startedAt] : ["settle"];
             const shadow = await deps.command({ executable: BUN,
               args: ["--env-file=.env.local", "run", "scripts/track-aw-profit-sprint-filter.ts", ...args],

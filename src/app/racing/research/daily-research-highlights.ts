@@ -42,7 +42,7 @@ export async function freezeDailyResearchHighlights(date: string) {
   const path = dailySnapshotPath(date);
   const existing = await readSnapshot(path);
   if (existing) return existing;
-  const { cohorts, unavailable } = await loadResearchSystemCohorts(date);
+  const { cohorts, unavailable } = await loadResearchSystemCohorts(date, false, true);
   const now = new Date();
   if (date !== getLocalRacingDate(now)) throw new Error("London race date changed during the daily freeze");
   if (cohorts.some(cohort => cohort.tickets.some(ticket => ticket.date === date))) {

@@ -12,7 +12,7 @@ from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from sporting_life.client import SportingLifeClient  # noqa: E402
+from sporting_life.client import SportingLifeClient, SportingLifeRequestError  # noqa: E402
 from sporting_life.extract import build_racecard_url, fetch_racecard, slugify  # noqa: E402
 
 
@@ -25,6 +25,7 @@ def main() -> None:
     parser.add_argument("--rehearsal-date", type=str)
     parser.add_argument("--morning-attempt", type=datetime.fromisoformat)
     parser.add_argument("--winter-supplementary", choices=("handicap-chase", "non-handicap-chase", "non-handicap-hurdle"))
+    parser.add_argument("--post-import", type=datetime.fromisoformat)
     args = parser.parse_args()
     if not args.race_id.isdecimal():
         raise ValueError("Expected a Sporting Life race ID")
@@ -55,13 +56,25 @@ def main() -> None:
                 or not morning <= now < morning + timedelta(minutes=5)):
             raise RuntimeError("Outside approved morning rehearsal pass")
         cutoff = morning + timedelta(minutes=5)
-    if not cutoff - timedelta(minutes=5) <= now < cutoff:
+    if args.post_import:
+        local_now = now.astimezone(london)
+        if (args.rehearsal_date or morning or args.winter_supplementary
+                or not approved or args.post_import < datetime.fromisoformat(approved)
+                or args.post_import > now or args.post_import.astimezone(london).date() != scheduled.date()
+                or local_now.date() != scheduled.date() or not 8 <= local_now.hour < 12):
+            raise RuntimeError("Outside the verified post-import paper collection window")
+    if not (args.post_import or cutoff - timedelta(minutes=5) <= now) or now >= cutoff:
         raise RuntimeError("Specialist quote fetch is outside T-35 to T-30")
     url = build_racecard_url(
         race_date=scheduled.date().isoformat(), course_slug=slugify(args.course),
         race_id=args.race_id, race_slug=slugify(args.race_name),
     )
-    captured = fetch_racecard(url, SportingLifeClient(timeout=10))
+    try:
+        captured = fetch_racecard(url, SportingLifeClient(timeout=10))
+    except SportingLifeRequestError as error:
+        if error.access_control_signal:
+            raise SystemExit(77) from error
+        raise
     received = datetime.now(timezone.utc)
     race = captured.race_payload
     if not race or received > cutoff:

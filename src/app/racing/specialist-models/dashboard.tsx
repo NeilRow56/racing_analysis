@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { SpecialistDateForm, SpecialistNavigation } from "./navigation";
 import type { SpecialistPageMode } from "./daily-mode";
@@ -86,12 +87,13 @@ function forwardMeasures(summary: Summary) {
   ];
 }
 
-function CumulativePerformance({ forward, rehearsal }: { forward: ForwardView; rehearsal: boolean }) {
+export function CumulativePerformance({ forward, rehearsal, heading = "Cumulative performance", id = "cumulative-performance", showHistorical = true, period }: { forward: ForwardView; rehearsal: boolean; heading?: string; id?: string; showHistorical?: boolean; period?: string }) {
   const combined = forwardMeasures(forward.combined);
-  return <section aria-labelledby="cumulative-performance" className={card}>
-    <h2 id="cumulative-performance" className="text-lg font-semibold">Cumulative performance</h2>
+  return <section aria-labelledby={id} className={card}>
+    <h2 id={id} className="text-lg font-semibold">{heading}</h2>
+    {period && <p className="mt-1 text-sm text-slate-600">Recorded racing dates · {period}</p>}
     <p className="mt-1 text-sm text-slate-600">
-      Historical development covers September–December 2026 archived pre-race prices, with £1 stakes settled at verified final SP.
+      {showHistorical && "Historical development covers September–December 2026 archived pre-race prices, with £1 stakes settled at verified final SP. "}
       Losing runs and drawdowns end at each series’ cutoff. Estimated ranges use race-day blocks over the same number of settled selections.
     </p>
     <div className="mt-4 grid gap-4 lg:grid-cols-2">
@@ -111,22 +113,22 @@ function CumulativePerformance({ forward, rehearsal }: { forward: ForwardView; r
           ["Current drawdown at cutoff", pounds.format(model.currentDrawdown)],
           ["Estimated longest run (P5–P95)", model.losingRunRange],
         ];
-        return <article key={model.id} aria-labelledby={model.id} className="overflow-hidden rounded-md border border-slate-200">
+        return <article key={model.id} aria-labelledby={`${id}-${model.id}`} className="overflow-hidden rounded-md border border-slate-200">
           <div className="px-3 py-3">
-            <h3 id={model.id} className="font-semibold">{model.name}</h3>
+            <h3 id={`${id}-${model.id}`} className="font-semibold">{model.name}</h3>
             <p className="text-sm text-slate-600">{model.model} · {model.cohort}</p>
-            {"capturedProfit" in model && <p className="mt-1 text-xs text-slate-600">
+            {showHistorical && "capturedProfit" in model && <p className="mt-1 text-xs text-slate-600">
               Historical indicative captured-price P/L {signedPounds.format(model.capturedProfit)} · ROI {percentage.format(model.capturedProfit / model.selections)}.
             </p>}
             {summary.opportunities > 0 && <p className="mt-1 text-xs text-slate-600">{summary.nominations} {rehearsal ? "rehearsal" : "forward"} nominations · {summary.pending} pending</p>}
           </div>
           <div className="overflow-x-auto">
-            <table className={table} aria-labelledby={model.id}>
-              <Headers labels={["Measure", "Historical development", rehearsal ? "Timed rehearsal" : "Forward monitoring"]} />
+            <table className={table} aria-labelledby={`${id}-${model.id}`}>
+              <Headers labels={["Measure", ...(showHistorical ? ["Historical development"] : []), rehearsal ? "Prospective paper rehearsals" : "Forward monitoring"]} />
               <tbody className="divide-y divide-slate-100">{metrics.map(([label, value], index) =>
                 <tr key={label}>
                   <th scope="row" className={`${cell} font-normal text-slate-700`}>{label}</th>
-                  <td className={cell}>{value}</td>
+                  {showHistorical && <td className={cell}>{value}</td>}
                   <td className={`${cell} text-slate-500`}>{summary.nominations ? measures[index] : <span aria-label="No forward observations">{unavailable}</span>}</td>
                 </tr>)}</tbody>
             </table>
@@ -150,10 +152,23 @@ function CumulativePerformance({ forward, rehearsal }: { forward: ForwardView; r
           </tr>)}</tbody>
       </table>
     </div>
-    <h3 id="combined-forward" className="mt-5 font-semibold">{rehearsal ? "Combined rehearsal portfolio" : "Combined forward portfolio"}</h3>
+    {forward.combined.benchmarks.some(benchmark => benchmark.races > 0) && <div className="mt-4 overflow-x-auto">
+      <table className={table} aria-label={`Matched market returns · ${heading}`}>
+        <Headers labels={["Portfolio", "Market benchmark", "Matched races", "Specialist P/L", "Market P/L", "Incremental P/L"]} />
+        <tbody>{[...historicalEvidence.map(model => [model.name, forward[model.id]] as const), ["Combined", forward.combined] as const]
+          .flatMap(([name, summary]) => summary.benchmarks.filter(benchmark => benchmark.races > 0).map(benchmark =>
+            <tr key={`${name}-${benchmark.label}`}>
+              <th scope="row" className={cell}>{name}</th><td className={cell}>{benchmark.label}</td>
+              <td className={cell}>{benchmark.races}</td><td className={cell}>{signedPounds.format(benchmark.own.profit)}</td>
+              <td className={cell}>{signedPounds.format(benchmark.market.profit)}</td>
+              <td className={cell}>{signedPounds.format(benchmark.own.profit - benchmark.market.profit)}</td>
+            </tr>))}</tbody>
+      </table>
+    </div>}
+    <h3 id={`${id}-combined`} className="mt-5 font-semibold">{rehearsal ? "Combined rehearsal portfolio" : "Combined forward portfolio"}</h3>
     {forward.combined.opportunities ? <>
       <p className="text-sm text-slate-600">{forward.combined.opportunities} recorded race opportunities · {forward.combined.nominations} nominations · {forward.combined.pending} pending</p>
-      <dl aria-labelledby="combined-forward" className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-5">
+      <dl aria-labelledby={`${id}-combined`} className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-5">
         {["Settled selections", "Winners", "P/L", "ROI", "Strike rate", "Mean winning odds", "Longest losing run",
           "Current losing run", "Maximum drawdown", "Current drawdown", "Estimated longest run (P5–P95)"].map((label, index) =>
           <div key={label} className="rounded border border-slate-200 p-2">
@@ -218,8 +233,8 @@ function MarketBenchmarks({ forward, rehearsal }: { forward: ForwardView; rehear
   </section>;
 }
 
-export function SpecialistForwardDashboard({ forward, date, approved, rehearsal = false, morning = false, thirdApproved = false, chaseApproved = false, nonHandicapChaseApproved = false, nonHandicapHurdleApproved = false, unavailableLedger = false, comparisons = [], schedule, inventoryUnavailable, explicitMode }: {
-  forward: ForwardView; date: string; approved: boolean; rehearsal?: boolean; morning?: boolean; thirdApproved?: boolean; chaseApproved?: boolean; nonHandicapChaseApproved?: boolean; nonHandicapHurdleApproved?: boolean; unavailableLedger?: boolean; comparisons?: Comparison[]; schedule?: SpecialistScheduleRow[]; inventoryUnavailable?:boolean; explicitMode?: SpecialistPageMode;
+export function SpecialistForwardDashboard({ forward, date, approved, rehearsal = false, morning = false, thirdApproved = false, chaseApproved = false, nonHandicapChaseApproved = false, nonHandicapHurdleApproved = false, unavailableLedger = false, comparisons = [], schedule, inventoryUnavailable, explicitMode, cumulative }: {
+  forward: ForwardView; date: string; approved: boolean; rehearsal?: boolean; morning?: boolean; thirdApproved?: boolean; chaseApproved?: boolean; nonHandicapChaseApproved?: boolean; nonHandicapHurdleApproved?: boolean; unavailableLedger?: boolean; comparisons?: Comparison[]; schedule?: SpecialistScheduleRow[]; inventoryUnavailable?:boolean; explicitMode?: SpecialistPageMode; cumulative?: ReactNode;
 }) {
   return <main className="min-h-screen bg-stone-50 px-4 py-8 text-slate-950 sm:px-6">
     <div className="mx-auto max-w-7xl space-y-5">
@@ -245,7 +260,7 @@ export function SpecialistForwardDashboard({ forward, date, approved, rehearsal 
         Forward records could not be verified from the specialist ledger.
       </p>}
       <DailySelections selections={forward.selections} schedule={schedule} inventoryUnavailable={inventoryUnavailable} date={date} approved={approved} rehearsal={rehearsal} mode={explicitMode} />
-      <CumulativePerformance forward={forward} rehearsal={rehearsal} />
+      {cumulative ?? <CumulativePerformance forward={forward} rehearsal={rehearsal} />}
       <MarketBenchmarks forward={forward} rehearsal={rehearsal} />
       {forward["handicap-chase"].opportunities > 0 && <section className={card} aria-labelledby="chase-going">
         <h2 id="chase-going" className="text-lg font-semibold">Handicap Chase going breakdown</h2>

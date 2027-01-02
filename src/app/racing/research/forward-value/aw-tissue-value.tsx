@@ -1,3 +1,4 @@
+import { isVoidRaceOutcome } from "@/lib/racing/settlement-outcome";
 import { awTissueValueAgreement, cleanAwTissueRace, type AwTissueForwardData } from "@/lib/racing/aw-tissue-forward";
 import { FORWARD_VALUE_MARKET_PRICE_BASIS_VERSION, type ForwardValueRecord, type ForwardValuePriceSnapshot } from "@/lib/racing/forward-value";
 import { turfTissueQualifyingPriceProfitLoss } from "@/lib/racing/forward-value-summary";
@@ -28,9 +29,9 @@ export function TurfTissueValueSection({ records, reviews = emptyTissueValueRevi
     headingId="turf-tissue-value-heading"
     title="Turf Tissue VALUE"
     summaryItems={[
-      ["Settled Turf VALUE selections", races.filter((race) => race.settledAt !== null).length],
+      ["Settled Turf VALUE selections", races.filter((race) => race.settledAt !== null && !turfTissueVoided(race)).length],
       ["Reviewed", familyReviews.reviews.filter((review) => review.status === "reviewed").length],
-      ["Not reviewed", Math.max(0, races.filter((race) => race.settledAt !== null).length - familyReviews.reviews.filter((review) => review.status === "reviewed").length)],
+      ["Not reviewed", Math.max(0, races.filter((race) => race.settledAt !== null && !turfTissueVoided(race)).length - familyReviews.reviews.filter((review) => review.status === "reviewed").length)],
     ]}
   >
     <ReviewDiagnostics reviews={familyReviews} />
@@ -404,25 +405,29 @@ function fallbackTurfPriceSnapshot(record: ForwardValueRecord, capturedAt: strin
   };
 }
 
+function turfTissueVoided(record: ForwardValueRecord) {
+  return isVoidRaceOutcome({ resultStatus: record.leaderResultStatus, finishingPosition: null });
+}
 function outcomeSummaryFromTurfTissueRecord(record: ForwardValueRecord): OutcomeSummary {
-  if (record.settledAt === null || record.tissueRunnerId === null) return "non_runner";
+  if (record.settledAt === null || record.tissueRunnerId === null || turfTissueVoided(record)) return "non_runner";
   return record.winnerRunnerIds.includes(record.tissueRunnerId) ? "winner" : "unplaced";
 }
 
 function turfTissueStatusLabel(record: ForwardValueRecord) {
   if (record.settledAt === null) return "Pending";
+  if (turfTissueVoided(record)) return "Void";
   if (record.tissueRunnerId === null) return "Settled";
   return record.winnerRunnerIds.includes(record.tissueRunnerId) ? "Won" : "Lost";
 }
 
 function turfTissueResultLabel(record: ForwardValueRecord) {
-  if (record.tissueRunnerId === null) return "Void";
+  if (record.tissueRunnerId === null || turfTissueVoided(record)) return "Void";
   if (record.winnerRunnerIds.includes(record.tissueRunnerId)) return "Finished 1";
   return record.leaderResultStatus ?? "Lost";
 }
 
 function turfTissueSelectionResult(record: ForwardValueRecord): "WIN" | "LOSS" | "VOID" {
-  if (record.tissueRunnerId === null) return "VOID";
+  if (record.tissueRunnerId === null || turfTissueVoided(record)) return "VOID";
   return record.winnerRunnerIds.includes(record.tissueRunnerId) ? "WIN" : "LOSS";
 }
 

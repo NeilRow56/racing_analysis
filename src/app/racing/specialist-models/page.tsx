@@ -1,5 +1,5 @@
 import { homedir } from "node:os";
-import { readFile } from "node:fs/promises";
+import { readFile, readdir } from "node:fs/promises";
 import { dirname, isAbsolute, join } from "node:path";
 import type { Metadata } from "next";
 import { connection } from "next/server";
@@ -13,7 +13,7 @@ import { specialistSchedule, type Opportunity, type ScheduleEvidence } from "@/l
 import { loadSpecialistScheduleInventory } from "@/lib/racing/market-tpr-specialist-source";
 import { LateMorning, loadLateMorning } from "./late-morning";
 import { specialistDailyMode } from "./daily-mode";
-import { SpecialistForwardDashboard } from "./dashboard";
+import { CumulativePerformance, SpecialistForwardDashboard } from "./dashboard";
 
 export const metadata: Metadata = { title: "Specialist Models – Forward Performance" };
 
@@ -72,25 +72,55 @@ export default async function SpecialistForwardPerformancePage({ searchParams }:
       if ((error as NodeJS.ErrnoException).code==="ENOENT") return "";
       throw error;
     });
-  const researchMorning = awNonHandicapRehearsalPaths(date);
-  const morningPaths = [morningRehearsalPaths(date).ledger, researchMorning.primary,
+  const morningPaths = (day: string) => [morningRehearsalPaths(day).ledger, awNonHandicapRehearsalPaths(day).primary,
     ...["handicap-chase", "non-handicap-chase", "non-handicap-hurdle"].map(model =>
-      `data/research/market-tpr-${model}/rehearsal/${date}/primary.json`)];
-  const hasRecords = async (paths: string[]) => (await Promise.all(paths.map(async path => {
+      `data/research/market-tpr-${model}/rehearsal/${day}/primary.json`)];
+  const recordsForDay = async (paths: string[], day: string) => (await Promise.all(paths.map(async path => {
     const ledger = await readViewLedger(join(rehearsalRoot, path));
-    return Object.values(ledger?.records ?? {}).some(({decision}) =>
-      !decision.card.comparison && getLocalRacingDate(new Date(decision.card.scheduledOff)) === date);
-  }))).some(Boolean);
+    return Object.values(ledger?.records ?? {}).filter(({ decision }) =>
+      !decision.card.comparison && getLocalRacingDate(new Date(decision.card.scheduledOff)) === day);
+  }))).flat();
   const late = () => loadLateMorning(rehearsalRoot, date);
   let lateEvidence: Awaited<ReturnType<typeof loadLateMorning>> | undefined;
   const activationTimes = [effective, thirdEffective, chaseEffective, nonHandicapChaseEffective, hurdleEffective];
   const activeForDate = activationTimes.some(at => at && Date.parse(at) <= now.getTime() && getLocalRacingDate(new Date(at)) <= date);
   const selected = await specialistDailyMode(options.mode, activeForDate, {
     lateMorning: async () => (lateEvidence = await late())?.rows.some(row => row.file !== null) ?? false,
-    morning: () => hasRecords(morningPaths),
-    timed: () => hasRecords([rehearsalPaths(date).ledger]),
+    morning: async () => (await recordsForDay(morningPaths(date), date)).length > 0,
+    timed: async () => (await recordsForDay([rehearsalPaths(date).ledger], date)).length > 0,
   });
-  if (selected === "late-morning") return <LateMorning date={date} evidence={lateEvidence ?? await late()} detail={options.mode === "late-morning"} active={activeForDate} />;
+  const researchRoot = join(rehearsalRoot, "data/research");
+  const cohortDirectories = ["market-tpr-late-morning", "market-tpr-specialist-rehearsal",
+    ...["aw-non-handicap", "handicap-chase", "non-handicap-chase", "non-handicap-hurdle"].map(model => `market-tpr-${model}/rehearsal`)];
+  const days = new Set((await Promise.all(cohortDirectories.map(directory =>
+    readdir(join(researchRoot, directory)).catch(error => {
+      if ((error as NodeJS.ErrnoException).code === "ENOENT") return [];
+      throw error;
+    })))).flat().filter(day => z.iso.date().safeParse(day).success));
+  const officialLedgers = await Promise.all([specialistLedgerPath, awNonHandicapOfficialLedgerPath,
+    handicapChaseOfficialLedgerPath, nonHandicapChaseOfficialLedgerPath, nonHandicapHurdleOfficialLedgerPath].map(readViewLedger));
+  const paperRecords = (await Promise.all([...days].sort().map(async day => {
+    const lateDay = day === date && lateEvidence !== undefined ? lateEvidence : await loadLateMorning(rehearsalRoot, day);
+    return lateDay?.rows.some(row => row.file)
+      ? lateDay.rows.flatMap(row => row.record ? [row.record] : [])
+      : recordsForDay(morningPaths(day), day);
+  }))).flat();
+  const uniquePaper = [...new Map(paperRecords.map(record => [record.decision.card.sourceId, record])).values()];
+  const recordedPaperDays = [...new Set(uniquePaper.map(({ decision }) =>
+    getLocalRacingDate(new Date(decision.card.scheduledOff))))].sort();
+  const paperPeriod = recordedPaperDays.length === 1 ? recordedPaperDays[0]
+    : recordedPaperDays.length > 1 ? `${recordedPaperDays[0]} to ${recordedPaperDays.at(-1)}` : undefined;
+  const commonActivation = activationTimes[0];
+  const cumulative = <>
+    {commonActivation && activationTimes.every(at => at === commonActivation) && <p className="text-sm text-slate-600">
+      Official paper monitoring effective from <time dateTime={commonActivation}>{commonActivation} (UTC)</time>.
+    </p>}
+    <CumulativePerformance forward={specialistForwardView(uniquePaper, date)} rehearsal
+      heading="Prospective paper rehearsals · cumulative performance" period={paperPeriod} />
+    <CumulativePerformance forward={specialistForwardView(officialLedgers.flatMap(ledger => Object.values(ledger?.records ?? {})), date)}
+      rehearsal={false} showHistorical={false} id="official-cumulative" heading="Official forward monitoring · cumulative performance" />
+  </>;
+  if (selected === "late-morning") return <LateMorning date={date} evidence={lateEvidence ?? await late()} detail={options.mode === "late-morning"} active={activeForDate} cumulative={cumulative} />;
   const morning = selected === "morning";
   const rehearsal = morning ? morningRehearsalPaths(date) : selected === "rehearsal" ? rehearsalPaths(date) : null;
   const research = morning ? awNonHandicapRehearsalPaths(date) : null;
@@ -148,6 +178,6 @@ export default async function SpecialistForwardPerformancePage({ searchParams }:
     nonHandicapChaseApproved={!!nonHandicapChaseEffective && Date.parse(nonHandicapChaseEffective)<=now.getTime()}
     chaseApproved={!!chaseEffective && Date.parse(chaseEffective)<=now.getTime()}
     thirdApproved={!!thirdEffective && Date.parse(thirdEffective) <= now.getTime()}
-    rehearsal={!!rehearsal} morning={morning} explicitMode={options.mode === selected ? selected : undefined} unavailableLedger={ledger === null || ((!rehearsal || morning) && third === null)
+    rehearsal={!!rehearsal} morning={morning} cumulative={cumulative} explicitMode={options.mode === selected ? selected : undefined} unavailableLedger={ledger === null || ((!rehearsal || morning) && third === null)
       || ((!rehearsal || morning) && (chase === null || newChase === null || hurdle === null)) || (morning && (!unrestricted || !orOnly))} />;
 }

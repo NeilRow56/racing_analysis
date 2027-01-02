@@ -84,6 +84,20 @@ class CountryFilterTest(unittest.TestCase):
 
 
 class ResultDiscoveryTest(unittest.TestCase):
+    def test_abandoned_meeting_keeps_only_explicit_terminal_races(self) -> None:
+        course = {"name": "Cheltenham", "course_reference": {"id": 1}, "country": {"long_name": "England"}}
+        template = {"name": "National Hunt Flat Race", "date": "2027-01-01", "time": "15:35"}
+        races = [
+            {**template, "race_summary_reference": {"id": 955878}, "race_stage": "ABANDONED"},
+            {**template, "race_summary_reference": {"id": 955879}, "race_stage": "DORMANT"},
+        ]
+        payload = {"props": {"pageProps": {"meetings": [{
+            "meeting_summary": {"course": course, "meeting_reference": {"id": 6}, "abandoned": "Waterlogged course"},
+            "races": races,
+        }]}}}
+        links = discover_uk_ire_result_links(ResultsIndexPayload(page_url="file://abandoned", payload=payload))
+        self.assertEqual([(link.race_id, link.abandoned) for link in links], [("955878", True)])
+
     def test_galway_2026_09_08_fixture_is_discovered(self) -> None:
         fixture = (
             Path(__file__).resolve().parent

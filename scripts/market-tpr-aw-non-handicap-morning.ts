@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { setTimeout } from "node:timers/promises";
 import { promisify } from "node:util";
 import { z } from "zod";
-import { awNonHandicapActivationPath, handicapChaseActivationPath, nonHandicapChaseActivationPath, nonHandicapHurdleActivationPath, readSpecialistActivation } from "../src/lib/racing/market-tpr-specialist-activation";
+import { awNonHandicapActivationPath, handicapChaseActivationPath, nonHandicapChaseActivationPath, nonHandicapHurdleActivationPath, readPostImportSpecialistApproval, readSpecialistActivation } from "../src/lib/racing/market-tpr-specialist-activation";
 import { captureSchema } from "../src/lib/racing/market-tpr-specialist-captures";
 import { awNonHandicapOfficialLedgerPath, handicapChaseOfficialLedgerPath, nonHandicapChaseOfficialLedgerPath, nonHandicapHurdleOfficialLedgerPath, readSpecialistLedger, recordSpecialistDecisions, recordSpecialistSettlement } from "../src/lib/racing/market-tpr-specialist-ledger";
 import { rehearsalTargetsSchema, sameRehearsalDay } from "../src/lib/racing/market-tpr-specialist-rehearsal";
@@ -32,6 +32,7 @@ if (command === "targets") {
   process.exit(0);
 }
 const official = mode === "official";
+if (official && await readPostImportSpecialistApproval()) throw new Error("Official operations use the registered post-import worker");
 const now = new Date();
 if (supplementary && (official || date!==winterSupplementaryDate || (!chase&&!newHurdle))) throw new Error("Invalid supplementary rehearsal");
 const effective = official ? await readSpecialistActivation(newHurdle?nonHandicapHurdleActivationPath:newChase?nonHandicapChaseActivationPath:chase?handicapChaseActivationPath:awNonHandicapActivationPath) : undefined;

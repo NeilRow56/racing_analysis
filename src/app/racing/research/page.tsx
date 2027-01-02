@@ -108,7 +108,8 @@ export default async function ResearchPage({
   const displayRule = data?.rule ?? rule;
   const filterOptions = data?.filterOptions ?? emptyFilterOptions();
   const savedRules = exploratory ? [] : await loadSavedRules();
-  const [probabilityV5, specialistFour] = await Promise.all([TissueProbabilityV5(), SpecialistFour()]);
+  const history = params.get("view") === "history" || exploratory;
+  const [probabilityV5, specialistFour] = history ? await Promise.all([TissueProbabilityV5(), SpecialistFour()]) : [];
   const retiredPaperPanel = <Suspense fallback={<p className="mb-6 text-sm text-slate-600">Loading retired paper ledger…</p>}>
     <SpecialistSelections />
   </Suspense>;
@@ -122,13 +123,17 @@ export default async function ResearchPage({
               Racing Analysis
             </Link>
             <h1 className="mt-2 text-3xl font-semibold tracking-tight">
-              Research Filters
+              {history ? "Research History" : "Research Filters"}
             </h1>
             <p className="mt-2 text-sm text-slate-600">
               {exploratory ? "Controlled reconstructed Jump evidence · read-only exploratory analysis." : "Historical model comparison: 2025 development and 2026 exploratory / previously used evidence."}
             </p>
           </div>
           <nav aria-label="Racing Research" className="flex flex-wrap gap-2">
+            <Link className="border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700"
+              href={history ? "/racing/research" : "/racing/research?view=history"}>
+              {history ? "Current research" : "Research history"}
+            </Link>
             <Link
               className="border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:border-emerald-400 hover:text-emerald-800"
               href="/racing/research/forward-value"
@@ -153,7 +158,7 @@ export default async function ResearchPage({
         <Suspense fallback={<p className="my-6 text-sm text-slate-600">Loading purple selection profitability…</p>}>
           <PurpleSelectionMonitor />
         </Suspense>
-        {exploratory && retiredPaperPanel}
+        {history && <>
         {specialistFour}
         {probabilityV5}
         <Suspense fallback={<p className="my-6 text-sm text-slate-600">Loading hurdle market-offset research…</p>}>
@@ -162,7 +167,8 @@ export default async function ResearchPage({
         <Suspense fallback={<p className="my-6 text-sm text-slate-600">Loading Chase Market Offset research…</p>}>
           <ChaseMarketOffsetMonitor />
         </Suspense>
-        {!exploratory && retiredPaperPanel}
+        {retiredPaperPanel}
+        </>}
         <ModelPerformanceWorkspace params={params} rule={displayRule} />
 
         {!exploratory ? <details className="mt-6" open={params.has("rule") || params.has("family")}>

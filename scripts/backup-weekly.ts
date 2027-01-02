@@ -1,3 +1,9 @@
+import { captureSchema as specialistCaptureSchema } from "../src/lib/racing/market-tpr-specialist-captures";
+import { postImportSpecialistApprovalPath } from "../src/lib/racing/market-tpr-specialist-activation";
+import {
+  awNonHandicapOfficialLedgerPath, handicapChaseOfficialLedgerPath, nonHandicapChaseOfficialLedgerPath,
+  nonHandicapHurdleOfficialLedgerPath, readSpecialistLedger, specialistLedgerPath,
+} from "../src/lib/racing/market-tpr-specialist-ledger";
 import { DAILY_RESEARCH_HIGHLIGHTS_DIRECTORY, readSnapshot } from "../src/app/racing/research/daily-research-highlight-store";
 import { execFile, spawn } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -136,7 +142,38 @@ async function dailyHighlightTrackers(researchRoot: string) {
   }
 }
 
+const specialistLedgerNames = [specialistLedgerPath, awNonHandicapOfficialLedgerPath, handicapChaseOfficialLedgerPath,
+  nonHandicapChaseOfficialLedgerPath, nonHandicapHurdleOfficialLedgerPath].map(path => path.replace("data/research/", ""));
+const specialistEvidenceDirectory = "market-tpr-post-import-evidence";
+const specialistApprovalName = postImportSpecialistApprovalPath.replace("data/research/", "");
+
+async function specialistBackupTrackers(root: string) {
+  const researchRoot = join(root, "data/research");
+  const approval = await readFile(join(researchRoot, specialistApprovalName), "utf8").catch(error => {
+    if ((error as NodeJS.ErrnoException).code === "ENOENT") return null;
+    throw error;
+  });
+  if (approval === null) return [];
+  const dateRoots = await readdir(join(researchRoot, specialistEvidenceDirectory), { withFileTypes: true });
+  const receipts = (await Promise.all(dateRoots.filter(entry => entry.isDirectory() && /^\d{4}-\d{2}-\d{2}$/.test(entry.name))
+    .map(async ({ name }) => {
+      const directory = `${specialistEvidenceDirectory}/${name}`;
+      const entries = await readdir(join(researchRoot, directory), { withFileTypes: true });
+      return entries.filter(entry => entry.isFile() && /^(?:\d+-[12]\.(?:attempt|capture)|provider-hold)\.json$/.test(entry.name))
+        .map(entry => `${directory}/${entry.name}`);
+    }))).flat().sort();
+  return [
+    [specialistApprovalName, "src/lib/racing/market-tpr-specialist-activation.ts"] as const,
+    ...specialistLedgerNames.map(name => [name, "src/lib/racing/market-tpr-specialist-ledger.ts"] as const),
+    ...receipts.map(name => [name, "scripts/market-tpr-post-import.ts"] as const),
+  ];
+}
+
 async function validateActiveLedger(path: string, filename: string) {
+  if (specialistLedgerNames.includes(filename)) await readSpecialistLedger(path);
+  if (filename.startsWith(`${specialistEvidenceDirectory}/`) && filename.endsWith(".capture.json")) {
+    specialistCaptureSchema.parse(JSON.parse(await readFile(path, "utf8")));
+  }
   if (filename.startsWith(`${DAILY_RESEARCH_HIGHLIGHTS_DIRECTORY}/`)) {
     const snapshot = await readSnapshot(path);
     if (!snapshot || filename !== `${DAILY_RESEARCH_HIGHLIGHTS_DIRECTORY}/${snapshot.date}.json`) {
@@ -409,6 +446,12 @@ export async function verifyExtracted(directory: string, manifest: VerifiableMan
     for (const [filename] of requiredTrackers) if (!manifest.trackers.some(file => file.filename === filename)) throw new Error(`Manifest missing required tracker: ${filename}`);
     for (const [filename, role, source] of (manifest.backupVersion === 3 ? BACKUP_ARTIFACTS.slice(0, 18) : BACKUP_ARTIFACTS)) if (!manifest.artifacts.some(file => file.filename === filename && file.role === role && file.source === source)) throw new Error(`Manifest missing required artifact: ${filename}`);
   }
+  const specialistTrackers = manifest.trackers.map(file => file.filename);
+  if (specialistTrackers.includes(specialistApprovalName)) {
+    for (const filename of specialistLedgerNames) {
+      if (!specialistTrackers.includes(filename)) throw new Error(`Manifest missing official specialist ledger: ${filename}`);
+    }
+  }
   if (manifest.backupVersion >= 4 && !Array.isArray(manifest.historicalSources)) throw new Error("Incomplete historical manifest");
   if (manifest.backupVersion === 8) {
     for (const [filename, expected] of AW_STUDY_REGISTRATION) {
@@ -529,7 +572,7 @@ export async function createWeeklyBackup(options: WeeklyBackupOptions = {}) {
   const researchRoot = join(root, "data/research");
   const trainerTrackers = (await trainerTrackerNames(researchRoot)).map(name => [`${trainerDirectory}/${name}`, trainerSource] as const);
   await verifyTrainerTrackers(researchRoot, trainerTrackers.map(([filename]) => filename));
-  const trackers = await Promise.all([...BACKUP_TRACKERS_V8, ...shadowTrackers, ...extraTrackers, ...trainerTrackers, ...await dailyHighlightTrackers(researchRoot),
+  const trackers = await Promise.all([...BACKUP_TRACKERS_V8, ...shadowTrackers, ...extraTrackers, ...trainerTrackers, ...await dailyHighlightTrackers(researchRoot), ...await specialistBackupTrackers(root),
     ...(successors.length ? [
       ["aw-t1-price-band-switch-v1.json", "src/lib/racing/aw-price-band-shadow.ts"],
       ["chase-t2-comment-reduced-v1.json", "src/lib/racing/chase-comment-shadow.ts"],

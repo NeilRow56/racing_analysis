@@ -12,7 +12,7 @@ import { formalValueReport } from "./hurdle-formal-value";
 import { loadHurdleMarketOffsetMonitor } from "./hurdle-market-offset-monitor";
 import { priceReturns } from "./hurdle-offset-profitability";
 import { loadPurpleSelectionReport, purpleStartDate } from "./purple-selection-report";
-import { rankResearchSystems, type Family, type Handicap, type SystemCohort, type Ticket } from "./research-system-rankings";
+import { continuingTopSixIds, rankResearchSystems, type Family, type Handicap, type SystemCohort, type Ticket } from "./research-system-rankings";
 import { loadSpecialistFourView } from "./specialist-four";
 import { getLocalRacingDate } from "@/lib/racing/todays-racing";
 
@@ -213,7 +213,7 @@ async function specialistCohorts(): Promise<SystemCohort[]> {
   return [...cohorts.values()];
 }
 
-export async function loadResearchSystemCohorts(displayDate?: string, displayOnly = false) {
+export async function loadResearchSystemCohorts(displayDate?: string, displayOnly = false, continuingOnly = false) {
   const sources = [
     ["Original Tissue", () => tissueCohorts(displayOnly ? displayDate : undefined)],
     ["AW Profit V1", awCohorts],
@@ -222,20 +222,23 @@ export async function loadResearchSystemCohorts(displayDate?: string, displayOnl
     ["Purple highlights", purpleCohorts],
     ["Specialist systems", specialistCohorts],
   ] as const;
-  const results = await Promise.allSettled(sources.map(([, load]) => load()));
+  const requestedSources = continuingOnly ? sources.slice(0, 2) : sources;
+  const results = await Promise.allSettled(requestedSources.map(([, load]) => load()));
   const reports = results.map((result, i) => {
     if (result.status === "fulfilled") {
       const value = result.value;
       return Array.isArray(value) ? { cohorts: value, unavailable: [] } : value;
     }
-    const name = sources[i][0];
+    const name = requestedSources[i][0];
     console.error(`Research system ranking source unavailable: ${name}`, result.reason);
     return { cohorts: [], unavailable: [name] };
   });
-  return { cohorts: reports.flatMap(r => r.cohorts), unavailable: reports.flatMap(r => r.unavailable) };
+  const cohorts = reports.flatMap(r => r.cohorts);
+  return { cohorts: continuingOnly ? cohorts.filter(cohort => continuingTopSixIds.has(cohort.id)) : cohorts,
+    unavailable: reports.flatMap(r => r.unavailable) };
 }
 
 export async function loadCurrentResearchSystems() {
-  const { cohorts, unavailable } = await loadResearchSystemCohorts();
+  const { cohorts, unavailable } = await loadResearchSystemCohorts(undefined, false, true);
   return { ...rankResearchSystems(cohorts), unavailable };
 }

@@ -121,7 +121,14 @@ export async function activateSuccessor(id: string, reason: string, approvedRevi
     const models = await verifyFrozenEpochModels();
     const retirement = retireLegacy || retiresLegacyProgrammes(previous.manifest);
     const roots = retirement ? [...base.roots, ...RETIREMENT_ROOTS] : base.roots;
-    const provenance = await buildDependencyProvenance(roots, ["data/research/chase-t2-comment-reduced-v1-model.json"]);
+    // The registered research roots remain immutable. The separate paper worker
+    // and its dependencies are additional source pins for this release.
+    const provenance = await buildDependencyProvenance([...roots, "scripts/market-tpr-post-import.ts"], [
+      "data/research/chase-t2-comment-reduced-v1-model.json",
+      "scraper/scripts/capture_market_tpr_specialist_card.py",
+      "ops/launchd/uk.racing-analysis.market-tpr-post-import-collect.plist",
+      "ops/launchd/uk.racing-analysis.market-tpr-post-import-settle.plist",
+    ]);
     const path = successorManifestPath(id);
     const directory = path.slice(0, path.lastIndexOf("/"));
     const binding = (name: string) => ({ id: `${id}/${name}`, ledger: `${directory}/${name}.json` });

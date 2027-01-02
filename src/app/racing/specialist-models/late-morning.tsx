@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { specialistCapturedTicket } from "@/lib/racing/market-tpr-specialist-report";
 import { modelKey, specialistOutcomeSchema, specialistModels, type SpecialistRecord } from "@/lib/racing/market-tpr-specialists";
 import { z } from "zod";
@@ -49,18 +50,24 @@ export async function loadLateMorning(base: string, date: string) {
       ? "Race abandoned by provider" : file?.reason;
     const runner = decision?.card.runners.find(candidate => candidate.id === decision.selection);
     if (decision?.selection && (!runner || !/^[a-zA-Z0-9-]+$/.test(runner.id))) throw new Error("Invalid late-morning nomination");
-    const result = runner && await read<{ actualOff: string | null; outcome: unknown }>(join(root, "outcomes", `${race.sourceId}-${runner.id}.json`));
-    const outcome = result ? specialistOutcomeSchema.parse(result.outcome) : undefined;
-    const capturedProfit = decision && runner && result && outcome
-      ? specialistCapturedTicket({ decision, actualOff: result.actualOff, outcomes: { [runner.id]: outcome } }, runner.id)?.profit
+    const receipts = await Promise.all([...new Set([decision?.selection, decision?.equivalent, ...decision?.topTwo ?? []])]
+      .flatMap(id => id && /^[a-zA-Z0-9-]+$/.test(id) ? [id] : []).map(async id => ({
+        id, receipt: await read<{ actualOff: string | null; outcome: unknown }>(join(root, "outcomes", `${race.sourceId}-${id}.json`)),
+      })));
+    const outcomes = Object.fromEntries(receipts.flatMap(({ id, receipt }) =>
+      receipt ? [[id, specialistOutcomeSchema.parse(receipt.outcome)]] : []));
+    const record: SpecialistRecord | undefined = decision
+      ? { decision, actualOff: receipts.find(({ receipt }) => receipt?.actualOff)?.receipt?.actualOff ?? null, outcomes }
       : undefined;
-    return { race, reason, file, decision, runner, outcome, capturedProfit };
+    const outcome = runner ? outcomes[runner.id] : undefined;
+    const capturedProfit = record && runner ? specialistCapturedTicket(record, runner.id)?.profit : undefined;
+    return { race, reason, file, decision, runner, outcome, capturedProfit, record };
   }));
   return { started: snapshot.started, rows };
 }
 
 type Evidence = Awaited<ReturnType<typeof loadLateMorning>>;
-export function LateMorning({ date, evidence, detail, active }: { date: string; evidence: Evidence; detail: boolean; active: boolean }) {
+export function LateMorning({ date, evidence, detail, active, cumulative }: { date: string; evidence: Evidence; detail: boolean; active: boolean; cumulative?: ReactNode }) {
   const rows = evidence?.rows ?? [];
   const nominations = rows.filter(row => row.runner).length;
   const abstentions = rows.filter(row => row.file && !row.runner).length;
@@ -133,6 +140,7 @@ export function LateMorning({ date, evidence, detail, active }: { date: string; 
           </table>
         </div> : <p className="mt-3 text-sm text-slate-600">No late-morning rehearsal is recorded for this date.</p>}
       </section>
+      {cumulative}
     </div>
   </main>;
 }
