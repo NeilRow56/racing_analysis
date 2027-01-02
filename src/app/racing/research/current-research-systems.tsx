@@ -1,4 +1,5 @@
 import { connection } from "next/server";
+import { continuingResearch } from "@/lib/racing/navigation-read-cache";
 import { CaptureTime, profitMoney, profitPercent } from "./forward-value/aw-profitability";
 import { loadCurrentResearchSystems } from "./current-research-systems-data";
 import { families } from "./research-system-rankings";
@@ -11,7 +12,7 @@ const returnColour = (profit: number) => profit > 0 ? "text-emerald-800" : profi
 
 export async function CurrentResearchSystems() {
   await connection();
-  const { rows, latestSettlement, unavailable } = await loadCurrentResearchSystems();
+  const { rows, latestSettlement, unavailable } = await continuingResearch(loadCurrentResearchSystems);
   return <section aria-labelledby="current-research-systems" className="mb-6 border border-slate-200 bg-white p-4">
     <h2 id="current-research-systems" className="text-xl font-semibold">Current Top Six – Research Systems</h2>
     <p className="mt-1 text-xs text-slate-600">

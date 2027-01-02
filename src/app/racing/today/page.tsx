@@ -1,4 +1,5 @@
 import { getTodaysRacingDataWithProfile } from "@/lib/racing/today-performance";
+import { databaseVisibility, historicalRacecards, historicalTissue } from "@/lib/racing/navigation-read-cache";
 import { isReadOnlyDiagnostic, profileRequest, profileCall, profileSync } from "@/lib/racing/performance-profile";
 import { finishOperationalTasks, withOperationalAccess } from "@/lib/racing/operational-lock";
 import { loadTissueGeneration } from "@/lib/racing/tissue-generation-forward";
@@ -58,6 +59,7 @@ import {
 } from "@/lib/racing/rating-coverage";
 import {
   formatRaceTimeForDisplay,
+  getLocalRacingDate,
   isAllWeatherRaceForDisplay,
   isJumpRaceForDisplay,
   isOrdinaryFlatTurfRaceForDisplay,
@@ -123,21 +125,34 @@ async function renderTodaysRacingPage({ searchParams }: PageProps, operationalAv
 
   try {
     connection = createDbConnection();
-    const savedRulesPromise = profileCall("listSavedResearchRulesWithDb", listSavedResearchRulesWithDb, connection.db);
-    const trainerCohortsPromise = savedRulesPromise.then((rules) =>
-      resolveTodayTrainerCohorts(
-        connection!.db,
+    const { db, client } = connection;
+    const history = !operationalAvailable && raceDate < getLocalRacingDate(requestStartedAt);
+    async function readRaceTypes(meetings: TodayMeeting[]) {
+      return profileCall("loadTissueRaceTypes", loadTissueRaceTypes,
+        meetings.flatMap(meeting => meeting.races.map(race => race.raceId)));
+    }
+    async function loadRacecardInputs() {
+      const rules = profileCall("listSavedResearchRulesWithDb", listSavedResearchRulesWithDb, db);
+      const [initialData, savedRules, trainerCohortsByRule] = await Promise.all([
+        profileCall("getTodaysRacingData", getTodaysRacingDataWithProfile, db, raceDate),
         rules,
-        raceDate,
-      ),
-    );
-    const [initialData, savedRules, initialTrackerData, trainerCohortsByRule, valueCohorts] = await Promise.all([
-      profileCall("getTodaysRacingData", getTodaysRacingDataWithProfile, connection!.db, raceDate),
-      savedRulesPromise,
+        rules.then(saved => resolveTodayTrainerCohorts(db, saved, raceDate)),
+      ]);
+      const cachedRaceTypes = history && initialData.status === "ok"
+        ? await readRaceTypes(initialData.meetings).catch(() => null)
+        : null;
+      return { initialData, savedRules, trainerCohortsByRule, cachedRaceTypes };
+    }
+    // Visibility state invalidates cached dates after backfills and corrections.
+    const inputs = history
+      ? historicalRacecards(raceDate, () => databaseVisibility(client), loadRacecardInputs)
+      : loadRacecardInputs();
+    const [{ initialData, savedRules, trainerCohortsByRule, cachedRaceTypes }, initialTrackerData, valueCohorts] = await Promise.all([
+      inputs,
       profileCall("loadTrackerData", loadTrackerData),
-      trainerCohortsPromise,
       profileCall("loadAllTissueValue", loadAllTissueValue),
     ]);
+    let historicalGeneration: Awaited<ReturnType<typeof loadTissueGeneration>> | undefined;
     let data = initialData;
     let shadowSummary: TurfPerformanceShadowSummary | null = null;
     const attachMatches = () => data.status === "ok"
@@ -166,7 +181,12 @@ async function renderTodaysRacingPage({ searchParams }: PageProps, operationalAv
     }
     if (displayData.status === "ok") {
       if (newTissueForDate) {
-        const generation = await (operationalAvailable ? profileCall("syncTissueGeneration", syncTissueGeneration, connection!, displayData.meetings, raceDate) : profileCall("loadTissueGeneration", loadTissueGeneration));
+        const generation = await (operationalAvailable
+          ? profileCall("syncTissueGeneration", syncTissueGeneration, connection!, displayData.meetings, raceDate)
+          : history ? profileCall("historicalTissue", historicalTissue, raceDate,
+            displayData.meetings.flatMap(meeting => meeting.races.map(race => race.raceId)))
+          : profileCall("loadTissueGeneration", loadTissueGeneration));
+        if (history) historicalGeneration = generation;
         displayData = { ...displayData, meetings: attachTissueGeneration(attachFrozenValueToMeetings(displayData.meetings, valueCohorts.map(c => c.data)), generation) };
       } else {
         const [awTissue, jumpTissue] = await finishOperationalTasks([
@@ -195,27 +215,27 @@ async function renderTodaysRacingPage({ searchParams }: PageProps, operationalAv
 
     // Read after the existing sync so newly captured prospective books can display immediately.
     // Display failure must not hide the racecard or substitute recalculated ranks.
-    const chaseShadow = await (newTissueForDate ? Promise.resolve({ races: [] as ChaseShadowRace[] }) : profileCall("loadChaseShadow", loadChaseShadow)).catch((error: unknown) => {
-      console.error("Unable to read prospective Chase Shadow badges", error);
-      return { races: [] };
-    });
-    const chaseShadowByRace = new Map(chaseShadow.races.map(book => [book.raceId, book]));
-    const hurdleShadowByRace = await profileCall("loadHurdleComparisonShadows", loadHurdleComparisonShadows).catch((error: unknown): Map<string, HurdleV3ShadowObservation> => {
-      console.error("Unable to display Hurdle V3 shadow comparison; production unchanged", error);
-      return new Map();
-    });
     const watchMeetings = displayData.status === "ok" ? displayData.meetings : [];
-    const contextShadows = await profileCall("loadContextWeightShadow", loadContextWeightShadow).then(data => contextWeightShadowViews(watchMeetings, data)).catch((error: unknown): ContextShadowViews => {
-      console.error("Unable to display context-weight shadows; production unchanged", error);
-      return new Map();
-    });
+    const [chaseShadow, hurdleShadowByRace, contextShadows, raceTypes] = await Promise.all([
+      (newTissueForDate ? Promise.resolve({ races: [] as ChaseShadowRace[] }) : profileCall("loadChaseShadow", loadChaseShadow)).catch((error: unknown) => {
+        console.error("Unable to read prospective Chase Shadow badges", error);
+        return { races: [] };
+      }),
+      profileCall("loadHurdleComparisonShadows", loadHurdleComparisonShadows).catch((error: unknown): Map<string, HurdleV3ShadowObservation> => {
+        console.error("Unable to display Hurdle V3 shadow comparison; production unchanged", error);
+        return new Map();
+      }),
+      profileCall("loadContextWeightShadow", loadContextWeightShadow).then(data => contextWeightShadowViews(watchMeetings, data)).catch((error: unknown): ContextShadowViews => {
+        console.error("Unable to display context-weight shadows; production unchanged", error);
+        return new Map();
+      }),
+      cachedRaceTypes ?? readRaceTypes(watchMeetings).catch(() => new Map<string, TissueRaceType>()),
+    ]);
+    const chaseShadowByRace = new Map(chaseShadow.races.map(book => [book.raceId, book]));
     const legacyDailyList = newTissueForDate ? [] : profileSync("today.final.buildNonRedTissueDailyList", () => buildNonRedTissueDailyList(watchMeetings));
     const dailyList = newTissueForDate ? profileSync("today.final.buildTissueDailyWatchList", () => buildTissueDailyWatchList(watchMeetings)) : legacyDailyList;
     const WatchList = newTissueForDate ? TissueDailyWatchList : NonRedTissueDailyList;
-    const raceTypes = await loadTissueRaceTypes(watchMeetings.flatMap(meeting => meeting.races.map(race => race.raceId)))
-      .catch(() => new Map<string, TissueRaceType>());
-
-    const schedule = await loadDailySchedule(raceDate, watchMeetings, raceTypes, valueCohorts).catch((error: unknown) => {
+    const schedule = await profileCall("loadDailySchedule", loadDailySchedule, raceDate, watchMeetings, raceTypes, valueCohorts, historicalGeneration).catch((error: unknown) => {
       console.error("Unable to read the Daily Selection Schedule", error);
       return { rows: [], errors: ["Daily Selection Schedule"] };
     });
@@ -304,7 +324,7 @@ async function renderTodaysRacingPage({ searchParams }: PageProps, operationalAv
           <details className="mt-8 border-t border-slate-200 py-4">
             <summary className="cursor-pointer text-sm font-semibold">Details / research</summary>
             <div className="mt-4">
-              <Link href="/racing/research#saved-rules" className="text-sm text-slate-600 hover:text-emerald-800 hover:underline">
+              <Link href="/racing/research?analysis=advanced#saved-rules" className="text-sm text-slate-600 hover:text-emerald-800 hover:underline">
                 Saved rule research
               </Link>
               <SavedRuleResearchNote />

@@ -109,7 +109,8 @@ export default async function ResearchPage({
     [...params.keys()].some(key => key.startsWith("cmp"));
   const showAdvanced = !exploratory && (params.get("analysis") === "advanced" ||
     (!showComparison && (params.has("rule") || params.has("family") || params.has("settlementMode"))));
-  const analysisHref = (analysis: "comparison" | "advanced") => {
+  const showProfitability = history || params.get("analysis") === "profitability";
+  const analysisHref = (analysis: "comparison" | "advanced" | "profitability") => {
     const next = new URLSearchParams(params);
     next.set("analysis", analysis);
     return `/racing/research?${next}`;
@@ -156,9 +157,12 @@ export default async function ResearchPage({
         <Suspense fallback={<p className="mb-6 text-sm text-slate-600">Loading today&apos;s frozen research systems…</p>}>
           <TodaysFrozenResearchSystems />
         </Suspense>
-        <Suspense fallback={<p className="my-6 text-sm text-slate-600">Loading purple selection profitability…</p>}>
-          <PurpleSelectionMonitor />
-        </Suspense>
+        {showProfitability ? (
+          <Suspense fallback={<p className="my-6 text-sm text-slate-600">Loading purple selection profitability…</p>}>
+            <PurpleSelectionMonitor />
+          </Suspense>
+        ) : <Link id="purple-selection-heading" className="mt-4 block text-emerald-800 underline"
+          href={analysisHref("profitability")} prefetch={false}>Open detailed purple selection profitability</Link>}
         {history && <>
         <Suspense fallback={<p role="status">Loading Specialist Four history…</p>}><SpecialistFour /></Suspense>
         <Suspense fallback={<p role="status">Loading Tissue Probability history…</p>}><TissueProbabilityV5 /></Suspense>

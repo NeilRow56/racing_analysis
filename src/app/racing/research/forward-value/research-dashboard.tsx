@@ -304,7 +304,7 @@ export function ResearchHistory() {
         {RESEARCH_STATUS.map(([name, status]) => <div className="flex flex-wrap justify-between gap-x-4 gap-y-1" key={name}><dt className="text-slate-700">{name}</dt><dd className="text-slate-500">{status}</dd></div>)}
       </dl>
       <div className="mt-4">
-        <Link href="/racing/research#saved-rules" className="text-sm text-slate-600 hover:text-emerald-800 hover:underline">
+        <Link href="/racing/research?analysis=advanced#saved-rules" className="text-sm text-slate-600 hover:text-emerald-800 hover:underline">
           Saved rule research
         </Link>
         <SavedRuleResearchNote />

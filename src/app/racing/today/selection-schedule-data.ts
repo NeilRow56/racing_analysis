@@ -88,9 +88,10 @@ const populationType = (population: string | undefined): TissueRaceType =>
   population?.endsWith("/H") ? "Handicap" : population?.endsWith("/N") ? "Non-handicap" : "Unclassified";
 
 export async function loadDailySchedule(date: string, meetings: readonly TodayMeeting[],
-  raceTypes: ReadonlyMap<string, TissueRaceType>, values: readonly ValueCohortSnapshot[]) {
+  raceTypes: ReadonlyMap<string, TissueRaceType>, values: readonly ValueCohortSnapshot[],
+  verifiedGeneration?: Awaited<ReturnType<typeof loadTissueGeneration>>) {
   const reads = await Promise.allSettled([
-    loadTissueGeneration(), loadAwProfitShadow(), readSpecialistView(), loadActiveAwTissueForward(),
+    verifiedGeneration ?? loadTissueGeneration(), loadAwProfitShadow(), readSpecialistView(), loadActiveAwTissueForward(),
     loadJumpTissueForward(), loadHurdleV3Shadow(), loadContextWeightShadow(),
     loadAwSameOrShadow(), loadChaseClass46(), loadHurdleClass4(), loadHurdleT2Filter(), loadPositiveNeutral(), loadChaseOffset(),
   ] as const);
