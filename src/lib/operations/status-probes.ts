@@ -23,6 +23,8 @@ import {
 } from "./status-model";
 import { lateMorningPresentation, readLateMorningStatus } from "./status-specialist-rehearsal";
 
+import { probeStorage } from "./status-storage";
+
 const run = promisify(execFile);
 const namespace = "uk.racing-analysis.";
 const roles = ["collection", "settlement"] as const;
@@ -414,9 +416,9 @@ async function backupChecks(now: Date, schedule: Slots | null) {
 
 export async function probeOperationalStatus(): Promise<Snapshot> {
   const now = new Date();
-  const [db, integrity, journal, agents, collection, settlement, weekly, specialists, recovery] = await Promise.all([
+  const [db, integrity, journal, agents, collection, settlement, weekly, specialists, recovery, storage] = await Promise.all([
     databaseChecks(now), integrityCheck(), readJournal(), readWorkers(), readSchedule("collection"),
-    readSchedule("settlement"), readSchedule("weekly-backup"), specialistChecks(now), manualRecovery(),
+    readSchedule("settlement"), readSchedule("weekly-backup"), specialistChecks(now), manualRecovery(), probeStorage(),
   ]);
   const worker = (role: typeof roles[number]): Worker => agents?.get(role) ?? { state: agents ? "absent" : "unknown" };
   const collectionWorker = worker("collection");
@@ -443,5 +445,5 @@ export async function probeOperationalStatus(): Promise<Snapshot> {
         "Historical evidence retained locally. Off-device delivery and restore require separate verification.");
   });
   return { verifiedAt: new Date().toISOString(),
-    checks: [...db.slice(0, 1), integrity.row, ...db.slice(1), scheduleRows[0], workerRow, scheduleRows[1], pending, ...specialists, ...historicalWorkers, ...backups] };
+    checks: [...db.slice(0, 1), storage, integrity.row, ...db.slice(1), scheduleRows[0], workerRow, scheduleRows[1], pending, ...specialists, ...historicalWorkers, ...backups] };
 }

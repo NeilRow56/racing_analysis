@@ -104,15 +104,16 @@ export default async function ResearchPage({
   const exploratory = isJumpExploratorySource(params);
   const rule = ruleFromSearchParams(params);
   const settlementMode = parseDevelopmentSettlementMode(params.get("settlementMode"));
-  const data = exploratory ? null : await loadResearchData(rule, settlementMode);
-  const displayRule = data?.rule ?? rule;
-  const filterOptions = data?.filterOptions ?? emptyFilterOptions();
-  const savedRules = exploratory ? [] : await loadSavedRules();
   const history = params.get("view") === "history" || exploratory;
-  const [probabilityV5, specialistFour] = history ? await Promise.all([TissueProbabilityV5(), SpecialistFour()]) : [];
-  const retiredPaperPanel = <Suspense fallback={<p className="mb-6 text-sm text-slate-600">Loading retired paper ledger…</p>}>
-    <SpecialistSelections />
-  </Suspense>;
+  const showComparison = exploratory || params.get("analysis") === "comparison" ||
+    [...params.keys()].some(key => key.startsWith("cmp"));
+  const showAdvanced = !exploratory && (params.get("analysis") === "advanced" ||
+    (!showComparison && (params.has("rule") || params.has("family") || params.has("settlementMode"))));
+  const analysisHref = (analysis: "comparison" | "advanced") => {
+    const next = new URLSearchParams(params);
+    next.set("analysis", analysis);
+    return `/racing/research?${next}`;
+  };
 
   return (
     <main className="min-h-screen bg-stone-50 px-5 py-6 text-slate-950">
@@ -159,67 +160,92 @@ export default async function ResearchPage({
           <PurpleSelectionMonitor />
         </Suspense>
         {history && <>
-        {specialistFour}
-        {probabilityV5}
+        <Suspense fallback={<p role="status">Loading Specialist Four history…</p>}><SpecialistFour /></Suspense>
+        <Suspense fallback={<p role="status">Loading Tissue Probability history…</p>}><TissueProbabilityV5 /></Suspense>
         <Suspense fallback={<p className="my-6 text-sm text-slate-600">Loading hurdle market-offset research…</p>}>
           <HurdleMarketOffsetMonitor params={params} />
         </Suspense>
         <Suspense fallback={<p className="my-6 text-sm text-slate-600">Loading Chase Market Offset research…</p>}>
           <ChaseMarketOffsetMonitor />
         </Suspense>
-        {retiredPaperPanel}
+        <Suspense fallback={<p role="status">Loading retired paper ledger…</p>}><SpecialistSelections /></Suspense>
         </>}
-        <ModelPerformanceWorkspace params={params} rule={displayRule} />
+        {showComparison ? (
+          <Suspense fallback={<p role="status">Loading historical model comparison…</p>}>
+            <ModelPerformanceWorkspace params={params} rule={rule} />
+          </Suspense>
+        ) : <Link className="mt-4 inline-block text-emerald-800 underline" href={analysisHref("comparison")} prefetch={false}>
+          Compare historical models
+        </Link>}
 
-        {!exploratory ? <details className="mt-6" open={params.has("rule") || params.has("family")}>
-          <summary className="cursor-pointer border border-slate-200 bg-white p-5 text-xl font-semibold">
-            Advanced Filters · existing rules, diagnostics and frozen snapshots
-          </summary>
-          <ResearchWorkspace
-            executedRule={displayRule}
-            familyOptions={FAMILY_OPTIONS}
-            filterOptions={filterOptions}
-            handicapStatusOptions={HANDICAP_STATUS_OPTIONS}
-            hasResults={data?.result !== undefined}
-            key={`${researchRuleKey(displayRule)}:${data?.settlementMode ?? settlementMode}`}
-            rankMetricOptions={RANK_METRIC_OPTIONS}
-            ratingMetricOptions={RATING_METRIC_OPTIONS}
-            returnBucketOptions={RETURN_BUCKET_OPTIONS}
-            relativeMetricOptions={CREATABLE_RELATIVE_METRIC_OPTIONS}
-            runAfterBreakOptions={RUN_AFTER_BREAK_OPTIONS}
-            settlementMode={data?.settlementMode ?? settlementMode}
-            saveRulePanel={data?.result ? (
-              <SaveExecutedRulePanel
-                developmentSummary={data.developmentSummary}
-                result={data.result}
-                settlementMode={data.settlementMode}
-              />
-            ) : null}
-            staleSaveRulePanel={<StaleSaveRulePanel />}
-          >
-            {data?.result ? (
-              <ResearchResults
-                developmentSummary={data.developmentSummary}
-                priceSensitivity={data.priceSensitivity}
-                result={data.result}
-                settlementMode={data.settlementMode}
-                stability={data.stability}
-                timeSlice={data.timeSlice}
-                trainerCohort={data.trainerCohort}
-                trainerCohortDiagnostics={data.trainerCohortDiagnostics}
-              />
-            ) : (
-              <section className="mt-6 border border-amber-200 bg-amber-50 p-5 text-sm text-amber-900">
-                Compatible 2025 cache not found for {familyLabel(rule.family)}.
-                Build it with <code>bun run racing:build-backtest-cache --from 2025-01-01 --to 2025-12-31 --family {rule.family}</code>.
-              </section>
-            )}
-          </ResearchWorkspace>
-
-          <SavedRulesSection savedRules={savedRules} />
-        </details> : null}
+        {showAdvanced ? (
+          <Suspense fallback={<p role="status">Loading advanced research filters…</p>}>
+            <AdvancedResearchFilters rule={rule} settlementMode={settlementMode} />
+          </Suspense>
+        ) : !exploratory ? <Link className="mt-4 block text-emerald-800 underline" href={analysisHref("advanced")} prefetch={false}>
+          Open advanced filters and saved rules
+        </Link> : null}
       </div>
     </main>
+  );
+}
+
+async function AdvancedResearchFilters({ rule, settlementMode }: {
+  rule: ResearchRuleV1;
+  settlementMode: DevelopmentSettlementMode;
+}) {
+  const [data, savedRules] = await Promise.all([loadResearchData(rule, settlementMode), loadSavedRules()]);
+  const displayRule = data?.rule ?? rule;
+  const filterOptions = data?.filterOptions ?? emptyFilterOptions();
+
+  return (
+    <details className="mt-6" open>
+      <summary className="cursor-pointer border border-slate-200 bg-white p-5 text-xl font-semibold">
+        Advanced Filters · existing rules, diagnostics and frozen snapshots
+      </summary>
+      <ResearchWorkspace
+        executedRule={displayRule}
+        familyOptions={FAMILY_OPTIONS}
+        filterOptions={filterOptions}
+        handicapStatusOptions={HANDICAP_STATUS_OPTIONS}
+        hasResults={data?.result !== undefined}
+        key={`${researchRuleKey(displayRule)}:${data?.settlementMode ?? settlementMode}`}
+        rankMetricOptions={RANK_METRIC_OPTIONS}
+        ratingMetricOptions={RATING_METRIC_OPTIONS}
+        returnBucketOptions={RETURN_BUCKET_OPTIONS}
+        relativeMetricOptions={CREATABLE_RELATIVE_METRIC_OPTIONS}
+        runAfterBreakOptions={RUN_AFTER_BREAK_OPTIONS}
+        settlementMode={data?.settlementMode ?? settlementMode}
+        saveRulePanel={data?.result ? (
+          <SaveExecutedRulePanel
+            developmentSummary={data.developmentSummary}
+            result={data.result}
+            settlementMode={data.settlementMode}
+          />
+        ) : null}
+        staleSaveRulePanel={<StaleSaveRulePanel />}
+      >
+        {data?.result ? (
+          <ResearchResults
+            developmentSummary={data.developmentSummary}
+            priceSensitivity={data.priceSensitivity}
+            result={data.result}
+            settlementMode={data.settlementMode}
+            stability={data.stability}
+            timeSlice={data.timeSlice}
+            trainerCohort={data.trainerCohort}
+            trainerCohortDiagnostics={data.trainerCohortDiagnostics}
+          />
+        ) : (
+          <section className="mt-6 border border-amber-200 bg-amber-50 p-5 text-sm text-amber-900">
+            Compatible 2025 cache not found for {familyLabel(rule.family)}.
+            Build it with <code>bun run racing:build-backtest-cache --from 2025-01-01 --to 2025-12-31 --family {rule.family}</code>.
+          </section>
+        )}
+      </ResearchWorkspace>
+
+      <SavedRulesSection savedRules={savedRules} />
+    </details>
   );
 }
 
