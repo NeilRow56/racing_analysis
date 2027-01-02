@@ -46,7 +46,11 @@ export function mergePrimaryNominations(rows: readonly PrimaryRow[]) {
     || a.horse.localeCompare(b.horse) || a.runnerId.localeCompare(b.runnerId));
 }
 
-export async function topSixNominations(snapshot: DailyResearchSnapshot | null, rows: readonly ScheduleRow[]) {
+export async function topSixNominations(
+  snapshot: DailyResearchSnapshot | null,
+  rows: readonly ScheduleRow[],
+  storedRaceTypes?: ReadonlyMap<string, ScheduleRow["raceType"]>,
+) {
   if (!snapshot?.picks.length) return [];
   const systems = new Map(snapshot.systems.map(system => [system.id, system]));
   const byRunner = new Map(rows.map(row => [nominationKey(row.raceId, row.runnerId), row]));
@@ -102,7 +106,7 @@ export async function topSixNominations(snapshot: DailyResearchSnapshot | null, 
       }
     }
     return [{ raceId: pick.raceId, runnerId: pick.runnerId, horse: display.horse, course: display.course, off: display.off,
-      family: system.family, raceType: existing?.raceType ?? (system.handicap === "Both" ? "Unclassified" : system.handicap), tickets: [ticket] } satisfies PrimaryRow];
+      family: system.family, raceType: existing?.raceType ?? storedRaceTypes?.get(pick.raceId) ?? (system.handicap === "Both" ? "Unclassified" : system.handicap), tickets: [ticket] } satisfies PrimaryRow];
   });
 }
 

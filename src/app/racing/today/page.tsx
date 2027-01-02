@@ -60,6 +60,7 @@ import {
 import {
   formatRaceTimeForDisplay,
   getLocalRacingDate,
+  getRetainedHistoricalRacecards,
   isAllWeatherRaceForDisplay,
   isJumpRaceForDisplay,
   isOrdinaryFlatTurfRaceForDisplay,
@@ -95,7 +96,9 @@ import { NominationBadges, type NominationMarks } from "./nomination-badges";
 import { loadDailyResearchHighlights } from "../research/daily-research-highlights";
 import { loadResearchHighlightDisplay } from "./research-highlight-display";
 import { DailySelectionSchedule } from "./daily-selection-schedule";
-import { loadDailySchedule } from "./selection-schedule-data";
+import { loadDailySchedule, type ScheduleRow } from "./selection-schedule-data";
+import { retainedScheduleHints } from "./retained-schedule";
+import { isVoidRaceOutcome, settlementOutcomeState } from "@/lib/racing/settlement-outcome";
 import { isLiveRunnerEligible } from "@/lib/racing/live-runner-eligibility";
 
 export const dynamic = "force-dynamic";
@@ -104,17 +107,165 @@ type PageProps = {
   searchParams?: Promise<{
     date?: string;
     scheduleDate?: string;
+    race?: string;
+    analysis?: string;
   }>;
 };
 
 export default async function TodaysRacingPage(props: PageProps) {
   const params = await props.searchParams;
-  return profileRequest("today.page", () => isReadOnlyDiagnostic() || params?.scheduleDate !== undefined
-    ? renderTodaysRacingPage(props, false)
-    : withOperationalAccess("web:today", available => renderTodaysRacingPage(props, available)));
+  const { raceDate } = resolveRacingDate({ dateParam: params?.scheduleDate ?? params?.date });
+  const historical = raceDate < getLocalRacingDate();
+  const race = typeof params?.race === "string" && /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(params.race)
+    ? params.race : undefined;
+  return profileRequest("today.page", () => {
+    if (historical) {
+      if (race || params?.analysis === "metrics") return renderTodaysRacingPage(props, false, race);
+      return RetainedHistoricalView(raceDate, params?.analysis === "research");
+    }
+    return isReadOnlyDiagnostic() || params?.scheduleDate !== undefined
+      ? renderTodaysRacingPage(props, false)
+      : withOperationalAccess("web:today", available => renderTodaysRacingPage(props, available));
+  });
 }
 
-async function renderTodaysRacingPage({ searchParams }: PageProps, operationalAvailable: boolean) {
+async function RetainedHistoricalView(date: string, showResearch: boolean) {
+  const { db, client } = createDbConnection();
+  try {
+    const [data, recorded, specialist] = await Promise.all([
+      db.transaction(tx => getRetainedHistoricalRacecards(Object.assign(tx, { $client: client }), date),
+        { isolationLevel: "repeatable read", accessMode: "read only" }),
+      readSnapshot(dailySnapshotPath(date)).catch((error: unknown) => {
+        console.error("Historical Top Six snapshot unavailable", error);
+        return null;
+      }),
+      specialistNominations(date, new Date()).then(rows => ({ rows, error: false })).catch((error: unknown) => {
+        console.error("Historical specialist nominations unavailable", error);
+        return { rows: [], error: true };
+      }),
+    ]);
+    const snapshot = recorded?.date === date ? recorded : null;
+    const meetings = data.status === "ok" ? data.meetings : [];
+    const raceIds = [...meetings.flatMap(meeting => meeting.races.map(race => race.raceId)),
+      ...(snapshot?.picks.map(pick => pick.raceId) ?? [])];
+    const errors = specialist.error ? ["Market-based TPR specialists"] : [];
+    const raceTypes = await loadTissueRaceTypes(raceIds).catch((error: unknown) => {
+      console.error("Historical race classifications unavailable", error);
+      errors.push("race classifications");
+      return new Map<string, TissueRaceType>();
+    });
+    const hints = snapshot ? retainedScheduleHints(snapshot, raceTypes) : [];
+    let rows: ScheduleRow[] = [];
+    const archivedRows = async () => {
+      try {
+        const schedule = await loadDailySchedule(date, meetings, raceTypes, await loadAllTissueValue());
+        errors.push(...schedule.errors);
+        return schedule.rows;
+      } catch (error) {
+        console.error("Historical research schedule unavailable", error);
+        errors.push("historical research schedule");
+        return [];
+      }
+    };
+    const top = await (async () => {
+      if (!showResearch && hints !== null) {
+        const retained = await topSixNominations(snapshot, hints, raceTypes);
+        if (retained.length === (snapshot?.picks.length ?? 0)) return retained;
+      }
+      rows = await archivedRows();
+      return topSixNominations(snapshot, rows);
+    })().catch((error: unknown) => {
+      console.error("Historical Top Six nominations unavailable", error);
+      errors.push("Top Six");
+      return [];
+    });
+    const displayed = await loadResearchHighlightDisplay(date, showResearch ? rows : [], async () => snapshot);
+    const primary = mergePrimaryNominations([...top, ...specialist.rows]);
+    const marks = new Map(primary.map(row => [nominationKey(row.raceId, row.runnerId), {
+      topSix: row.tickets.some(ticket => ticket.group === "top-six"),
+      specialist: row.tickets.some(ticket => ticket.group === "specialist"),
+      rehearsal: row.tickets.some(ticket => ticket.cohort === "Late-morning paper rehearsal"),
+    }]));
+    const url = `/racing/today?scheduleDate=${date}`;
+    const researchHref = `${url}&analysis=research`;
+    return <main className="min-h-full bg-stone-50 px-4 py-8 text-slate-950 sm:px-6 lg:px-8">
+      <section className="mx-auto max-w-7xl">
+        <header className="border-b border-slate-200 pb-5">
+          <Link href="/" className="text-sm font-medium text-emerald-800 hover:underline">Back to races</Link>
+          <h1 className="mt-4 text-3xl font-semibold">{racingPageTitle({ raceDate: date })}</h1>
+          <p className="mt-2 text-slate-700">{data.displayDate}</p>
+          {data.refreshedAt && <p className="text-sm text-slate-600">Racecard data last refreshed {formatFreshnessTime(data.refreshedAt)}</p>}
+          {showResearch && <Link href={url} className="text-sm text-emerald-800 underline">Back to retained racecards</Link>}
+        </header>
+        <DailySelectionSchedule key={`${date}:${showResearch}`} date={date} rows={showResearch ? displayed.rows : []}
+          primary={primary} errors={errors} badgeSource={displayed.badgeSource} initialView={showResearch ? "all" : "primary"}
+          allResearchHref={showResearch ? undefined : researchHref} />
+        {data.status === "empty" ? <p role="status">{data.message}</p> : <>
+          <nav aria-label="Meetings" className="sticky top-0 z-10 flex gap-3 overflow-x-auto border-b border-slate-200 bg-stone-50 py-3">
+            {meetings.map(meeting => <a key={meeting.courseId} href={`#meeting-${meeting.courseId}`}
+              className="shrink-0 border border-slate-300 px-3 py-1 text-sm">{meeting.courseName}</a>)}
+          </nav>
+          <div className="mt-4 space-y-8">
+            {meetings.map(meeting => <section key={meeting.courseId} id={`meeting-${meeting.courseId}`} className="scroll-mt-16">
+              <h2 className="border-b border-slate-300 pb-2 text-2xl font-semibold">{meeting.courseName}</h2>
+              {meeting.races.map(race => <RetainedRace key={race.raceId} race={race} raceType={raceTypes.get(race.raceId)}
+                marks={marks} href={`${url}&race=${encodeURIComponent(race.raceId)}`} />)}
+            </section>)}
+          </div>
+        </>}
+      </section>
+    </main>;
+  } finally {
+    await client.end();
+  }
+}
+
+function RetainedRace({ race, raceType, marks, href }: {
+  race: TodayRace; raceType?: TissueRaceType; marks: ReadonlyMap<string, NominationMarks>; href: string;
+}) {
+  const conclusive = todayRaceHasConclusiveResult(race);
+  const cancelled = isVoidRaceOutcome({ raceStage: race.raceStage, resultStatus: null, finishingPosition: null });
+  const status = cancelled ? "Race void" : todayRaceStatusLabel(race);
+  return <section className="border-b border-slate-200 py-5" data-race-id={race.raceId}>
+    <header className="flex flex-wrap justify-between gap-2">
+      <div>
+        <time className="text-lg font-semibold">{formatRaceTimeForDisplay(race)}</time>{" "}
+        <TissueRaceTypeBadge type={raceType} />
+        {status && <span className="ml-2 text-sm font-medium text-emerald-800">{status}</span>}
+        <h3 className="font-semibold">{race.raceName ?? "Untitled race"}</h3>
+        <Link href={href} prefetch={false} className="text-sm text-emerald-800 underline">Race details and runner metrics</Link>
+      </div>
+      <RaceMeta race={race} />
+    </header>
+    <div className="mt-3 overflow-x-auto">
+      <table className="w-full text-left text-sm">
+        <thead><tr>{["No.", "Horse", "Trainer", "Jockey", "OR", "Stored odds", "Final SP", "Result"].map(label =>
+          <th key={label} scope="col" className="border-b border-slate-200 px-2 py-1">{label}</th>)}</tr></thead>
+        <tbody>{race.runners.map(runner => {
+          const nomination = marks.get(nominationKey(race.raceId, runner.runnerId));
+          const state = settlementOutcomeState({ ...runner, raceStage: race.raceStage });
+          return <RunnerResultRow key={runner.runnerId} runner={runner} hasConclusiveResult={conclusive && !cancelled}>
+            <td className="px-2 py-1">{runner.saddleclothNumber ?? "—"}</td>
+            <th scope="row" data-runner-id={runner.runnerId} className="px-2 py-1 font-medium">
+              {runner.horseName} <RunnerNonRunnerBadge runner={runner} />{" "}
+              <RunnerWinnerBadge runner={runner} hasConclusiveResult={conclusive && !cancelled} />{" "}
+              {nomination && <NominationBadges {...nomination} />}
+            </th>
+            <td className="px-2 py-1">{runner.trainerName ?? "—"}</td>
+            <td className="px-2 py-1">{runner.jockeyName ?? "—"}</td>
+            <td className="px-2 py-1">{runner.officialRating ?? "—"}</td>
+            <td className="px-2 py-1"><TodayMarketOdds runner={runner} /></td>
+            <td className="px-2 py-1">{conclusive && (state === "win" || state === "loss") ? runner.odds ?? runner.oddsDecimal ?? "—" : "—"}</td>
+            <td className="px-2 py-1">{state === "NR" ? "NR" : state === "void" ? "Void"
+              : conclusive && state !== "unresolved" ? runner.finishingPosition ?? runner.resultStatus ?? "—" : "Awaiting result"}</td>
+          </RunnerResultRow>;
+        })}</tbody>
+      </table>
+    </div>
+  </section>;
+}
+
+async function renderTodaysRacingPage({ searchParams }: PageProps, operationalAvailable: boolean, detailRaceId?: string) {
   const requestStartedAt = new Date();
   const params = await searchParams;
   const { raceDate, invalidDateParam } = resolveRacingDate({
@@ -134,7 +285,8 @@ async function renderTodaysRacingPage({ searchParams }: PageProps, operationalAv
     async function loadRacecardInputs() {
       const rules = profileCall("listSavedResearchRulesWithDb", listSavedResearchRulesWithDb, db);
       const [initialData, savedRules, trainerCohortsByRule] = await Promise.all([
-        profileCall("getTodaysRacingData", getTodaysRacingDataWithProfile, db, raceDate),
+        profileCall("getTodaysRacingData", getTodaysRacingDataWithProfile, db, raceDate,
+          detailRaceId ? { raceFilter: race => race.raceId === detailRaceId } : undefined),
         rules,
         rules.then(saved => resolveTodayTrainerCohorts(db, saved, raceDate)),
       ]);
@@ -144,7 +296,7 @@ async function renderTodaysRacingPage({ searchParams }: PageProps, operationalAv
       return { initialData, savedRules, trainerCohortsByRule, cachedRaceTypes };
     }
     // Visibility state invalidates cached dates after backfills and corrections.
-    const inputs = history
+    const inputs = history && !detailRaceId
       ? historicalRacecards(raceDate, () => databaseVisibility(client), loadRacecardInputs)
       : loadRacecardInputs();
     const [{ initialData, savedRules, trainerCohortsByRule, cachedRaceTypes }, initialTrackerData, valueCohorts] = await Promise.all([
@@ -289,6 +441,7 @@ async function renderTodaysRacingPage({ searchParams }: PageProps, operationalAv
               ) : null}
             </div>
           </header>
+          {detailRaceId && <Link href={`/racing/today?scheduleDate=${raceDate}`} className="text-sm text-emerald-800 underline">Back to retained racecards</Link>}
           {!operationalAvailable ? <p role="status" className="mt-4 text-sm text-slate-600">Racing update busy or awaiting lock review. Showing the latest stored racecards and frozen selections; refresh deferred.</p> : null}
           <div className="mt-4 flex justify-end">
             <form action={refreshTodaySelectionResultsAction}>

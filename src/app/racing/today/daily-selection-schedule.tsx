@@ -70,8 +70,8 @@ export function selectionScheduleRows(primary: readonly PrimaryRow[], research: 
     || a.horse.localeCompare(b.horse) || a.runnerId.localeCompare(b.runnerId));
 }
 
-export function DailySelectionSchedule({ rows, primary = [], date, errors, badgeSource, initialView = "primary" }: {
-  rows: ScheduleRow[]; primary?: PrimaryRow[]; date: string; errors: string[]; badgeSource?: ResearchBadgeSource; initialView?: View;
+export function DailySelectionSchedule({ rows, primary = [], date, errors, badgeSource, initialView = "primary", allResearchHref }: {
+  rows: ScheduleRow[]; primary?: PrimaryRow[]; date: string; errors: string[]; badgeSource?: ResearchBadgeSource; initialView?: View; allResearchHref?: string;
 }) {
   const [view, setView] = useState<View>(initialView);
   const [discipline, setDiscipline] = useState("");
@@ -127,9 +127,10 @@ export function DailySelectionSchedule({ rows, primary = [], date, errors, badge
     <div className="my-4 flex flex-wrap items-end gap-3 text-sm">
       <label className="grid gap-1 font-medium">Selection groups
         <select value={view} onChange={event => setView(event.target.value as View)} className="rounded border border-slate-300 px-2 py-1">
-          {views.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+          {views.filter(([value]) => value !== "all" || !allResearchHref).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
         </select>
       </label>
+      {allResearchHref && <a className="font-semibold text-emerald-800 underline" href={allResearchHref}>Full historical research schedule</a>}
       {all && <>
         <label className="grid gap-1">Discipline
           <select value={discipline} onChange={event => setDiscipline(event.target.value)} className="rounded border border-slate-300 px-2 py-1">

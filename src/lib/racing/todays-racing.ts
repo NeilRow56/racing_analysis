@@ -531,6 +531,55 @@ export async function getTodaysRacingData(
   };
 }
 
+export async function getRetainedHistoricalRacecards(db: Db, raceDate: string): Promise<TodaysRacingData> {
+  const [indexImport, baseRows, prices, freshness] = await Promise.all([
+    getLatestRacecardIndexImport(db, raceDate),
+    getRacecardRowsWhere(db, eq(races.raceDate, raceDate), false),
+    getBatchedStoredRacecardOdds(db, raceDate),
+    getFreshnessRows(db, raceDate),
+  ]);
+  const base = {
+    raceDate,
+    displayDate: formatRacingDate(raceDate),
+    refreshedAt: latestDate(freshness.map(row => row.fetchedAt)),
+    sportingLifeCurrentCardVersion: SPORTING_LIFE_CURRENT_CARD_VERSION,
+  };
+  if (!baseRows.length) return { ...base, status: "empty", message: "No stored racecards for this date." };
+
+  const byRunner = new Map(prices.map(row => [row.runnerId, row]));
+  const rows = baseRows.map(row => {
+    const stored = byRunner.get(row.runnerId);
+    return { ...row, forecastOdds: stored?.forecastOdds ?? null, bookmakerQuotes: stored?.bookmakerQuotes ?? null };
+  });
+  const reconciled = reconcileSportingLifeCurrentCardRows(rows, indexImport?.payload, logCurrentCardDiagnostic);
+  const meetings = groupTodaysRacingRows(reconciled, meetingOrderFromIndexPayload(indexImport?.payload),
+    undefined, undefined, undefined, undefined, undefined, false);
+  return { ...base, status: "ok", meetings };
+}
+
+async function getBatchedStoredRacecardOdds(db: Db, raceDate: string) {
+  return db.execute<{ runnerId: string; forecastOdds: string | null; bookmakerQuotes: unknown }>(sql`
+    with cards as materialized (
+      select id, source, source_id from races
+      where source = ${SPORTING_LIFE_SOURCE} and race_date = ${raceDate}
+    ), expanded as (
+      select c.id, j.ride #>> '{ride_reference,id}' as runner_id,
+        j.ride #>> '{betting,current_odds}' as forecast,
+        coalesce(j.ride -> 'bookmakerOdds', '[]'::jsonb) as quotes, j.ordinal
+      from cards c join source_imports si on si.source = c.source and si.source_id = c.source_id
+        and si.source_type = ${RACECARD_SOURCE_TYPE}
+      cross join lateral jsonb_array_elements(coalesce(si.payload #> '{props,pageProps,race,rides}', '[]'::jsonb))
+        with ordinality j(ride, ordinal)
+    ), rides as materialized (
+      select distinct on (id, runner_id) id, runner_id, forecast, quotes
+      from expanded order by id, runner_id, ordinal
+    )
+    select rr.id as "runnerId", d.forecast as "forecastOdds", d.quotes as "bookmakerQuotes"
+    from cards c join race_runners rr on rr.race_id = c.id and rr.source = c.source
+    left join rides d on d.id = c.id and d.runner_id = rr.source_id
+  `);
+}
+
 export async function getSportingLifeCurrentPricesForDate(
   db: Db,
   raceDate: string,
@@ -722,6 +771,7 @@ export function groupTodaysRacingRows(
   jockeyMetricsByRunnerId: Map<string, JockeyPriorMetrics> = new Map(),
   goingFormByRunnerId: Map<string, GoingForm> = new Map(),
   historicalFormFlagsByRunnerId: Map<string, HistoricalFormFlags> = new Map(),
+  includeRatings = true,
 ): TodayMeeting[] {
   const meetingsByCourseId = new Map<string, TodayMeeting>();
   const racesById = new Map<string, TodayRace>();
@@ -804,6 +854,7 @@ export function groupTodaysRacingRows(
       ...meeting,
       races: meeting.races
         .map((race) => {
+          if (!includeRatings) return { ...race, runners: race.runners.sort(compareRunners) };
           const raceWithTpr = attachTurfPerformanceRatings(race);
           const raceWithJumpRatings = attachJumpRaceRatings(raceWithTpr);
           const raceWithRatings = attachAwRaceRatings(raceWithJumpRatings);
@@ -1347,6 +1398,7 @@ async function getRacecardRows(
 function getRacecardRowsWhere(
   db: Db,
   racePredicate: ReturnType<typeof eq> | ReturnType<typeof inArray>,
+  includeStoredOdds = true,
 ): Promise<TodayRacecardRow[]> {
   return db
     .select({
@@ -1411,7 +1463,7 @@ function getRacecardRowsWhere(
       officialRating: raceRunners.officialRating,
       odds: raceRunners.startingPrice,
       oddsDecimal: raceRunners.startingPriceDecimal,
-      forecastOdds: sql<string | null>`(
+      forecastOdds: includeStoredOdds ? sql<string | null>`(
         select ride #>> '{betting,current_odds}'
         from ${sourceImports}, lateral jsonb_array_elements(
           coalesce(${sourceImports.payload} #> '{props,pageProps,race,rides}', '[]'::jsonb)
@@ -1421,8 +1473,8 @@ function getRacecardRowsWhere(
           and ${sourceImports.sourceId} = ${races.sourceId}
           and ride #>> '{ride_reference,id}' = ${raceRunners.sourceId}
         limit 1
-      )`,
-      bookmakerQuotes: sql<unknown>`(
+      )` : sql<null>`null`,
+      bookmakerQuotes: includeStoredOdds ? sql<unknown>`(
         select coalesce(ride -> 'bookmakerOdds', '[]'::jsonb)
         from ${sourceImports}, lateral jsonb_array_elements(
           coalesce(${sourceImports.payload} #> '{props,pageProps,race,rides}', '[]'::jsonb)
@@ -1432,7 +1484,7 @@ function getRacecardRowsWhere(
           and ${sourceImports.sourceId} = ${races.sourceId}
           and ride #>> '{ride_reference,id}' = ${raceRunners.sourceId}
         limit 1
-      )`,
+      )` : sql<null>`null`,
       resultStatus: raceRunners.resultStatus,
       finishingPosition: raceRunners.finishingPosition,
     })
